@@ -1,9 +1,9 @@
-name: Build and Commit on Merge to Master
+name: Build and Commit on Merge to main
 
 on:
   push:
     branches:
-      - master
+      - main
 
 jobs:
   build-and-commit:
@@ -32,6 +32,6 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git add .
           git diff --cached --quiet || git commit -m "chore: build output [skip ci]"
-          git push origin master
+          git push origin main
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
