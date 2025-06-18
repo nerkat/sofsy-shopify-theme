@@ -1,0 +1,550 @@
+{{ 'component-cart.css' | asset_url | stylesheet_tag }}
+{{ 'component-cart-items.css' | asset_url | stylesheet_tag }}
+{{ 'component-totals.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-discounts.css' | asset_url | stylesheet_tag }}
+{{ 'component-loading-overlay.css' | asset_url | stylesheet_tag }}
+
+<link
+  rel="stylesheet"
+  href="{{ 'sofsy-component-card-style.css' | asset_url }}"
+  media="print"
+  onload="this.media='all'"
+>
+<link
+  rel="stylesheet"
+  href="{{ 'section-product-recommendations.css' | asset_url }}"
+  media="print"
+  onload="this.media='all'"
+>
+
+<noscript>{{ 'sofsy-component-card-style.css' | asset_url | stylesheet_tag }}</noscript>
+<noscript>
+  {{- 'section-product-recommendations.css' | asset_url | stylesheet_tag -}}
+</noscript>
+
+<script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+<div class="cart-overlay">&nbsp</div>
+<cart-items
+  class="cart-wrapper close-drawer{% if cart == empty %} is-empty{% endif %}"
+  data-open-cart-with-url=""
+  {{ section.settings.open_with_url }}
+>
+  <span class="icon-close">
+    <span>{% include 'icon-close' %}</span>
+  </span>
+  <div class="title-wrapper-with-link">
+    <h2 class="cart-header-title">{{ section.settings.header_title }}</h2>
+  </div>
+  <div id="cart_timeline">
+    {% assign bonusPercentage = cart.total_price | divided_by: section.settings.stage3_rate %}
+
+    <div
+      class="black_timeline"
+      data-width="width: calc({{bonusPercentage}}%);"
+      style="width: calc({{bonusPercentage}}%);"
+    >
+      {%- assign bonusTwoId = cart.attributes._bonusTwoId
+        | default: section.settings.stage2_collection.products.first.selected_or_first_available_variant.id
+        | times: 1
+      -%}
+      {%- assign bonusThreeId = cart.attributes._bonusThreeId
+        | default: section.settings.stage3_collection.products.first.selected_or_first_available_variant.id
+        | times: 1
+      -%}
+      {% for product in section.settings.stage2_collection.products %}
+        {%- for variant in product.variants -%}
+          {% if variant.id == bonusTwoId %}
+            {%- assign bonusTwoImage = product.metafields.custom.bonus_product_image -%}
+            {%- assign bonusTwoText = product.metafields.custom.bonus_product_text -%}
+          {% endif %}
+        {%- endfor -%}
+      {% endfor %}
+      {% for product in section.settings.stage3_collection.products %}
+        {%- for variant in product.variants -%}
+          {% if variant.id == bonusThreeId %}
+            {%- assign bonusThreeImage = product.metafields.custom.bonus_product_image -%}
+            {%- assign bonusThreeText = product.metafields.custom.bonus_product_text -%}
+          {% endif %}
+        {%- endfor -%}
+      {% endfor %}
+      {% assign total = cart.total_price | divided_by: 100 %}
+      {% comment %} calcute bonus precntege of cart 100 {% endcomment %}
+      <div class="timeline_wrapper">
+        <div
+          class="cart_timeline"
+          data-cart-variants="[{{ cart.items | map: 'id'| uniq  | join: ', '}}]"
+          data-cart-total="{{ total }}"
+          data-rate-two="{{ section.settings.stage2_rate }}"
+          data-rate-three="{{ section.settings.stage3_rate }}"
+          data-bonus-two-id="{{ bonusTwoId }}"
+          data-bonus-three-id="{{ bonusThreeId }}"
+          data-bonus-percentage="{{bonusPercentage}}"
+        >
+          <div class="cart_timeline_item active">
+            <span class="cart_timeline_item_rate">{{ cart.currency.symbol }}0</span>
+          </div>
+          <div class="cart_timeline_item active {% if total >= section.settings.stage1_rate %}active{% endif %}">
+            <span class="cart_timeline_item_rate">
+              {{- cart.currency.symbol -}}
+              {{- section.settings.stage1_rate -}}
+            </span>
+            <div class="cart_timeline_item_img">
+              <img src="{{ section.settings.stage1_img | img_url: 'master' }}" height="42px">
+            </div>
+            <span class="cart_timeline_item_text">{{ section.settings.stage1_text }}</span>
+          </div>
+          <div class="cart_timeline_item active {% if total >= section.settings.stage2_rate %}active{% endif %}">
+            <span class="cart_timeline_item_rate">
+              {{- cart.currency.symbol -}}
+              {{- section.settings.stage2_rate -}}
+            </span>
+            <div class="cart_timeline_item_img">
+              <img src="{{ bonusTwoImage | img_url: 'master' }}" height="50px">
+            </div>
+            <span class="cart_timeline_item_text">{{ bonusTwoText }}</span>
+          </div>
+          <div class="cart_timeline_item active {% if total >= section.settings.stage3_rate %}active{% endif %}">
+            <span class="cart_timeline_item_rate">
+              {{- cart.currency.symbol -}}
+              {{- section.settings.stage3_rate -}}
+            </span>
+            <div class="cart_timeline_item_img">
+              <img src="{{ bonusThreeImage | img_url: 'master' }}" height="50px">
+            </div>
+            <span class="cart_timeline_item_text">{{ bonusThreeText }}</span>
+          </div>
+          <div class="cart_timeline_line"></div>
+          <div
+            class="cart_timeline_line active"
+            style="width: 100%;"
+          ></div>
+        </div>
+      </div>
+    </div>
+    <div class="gray_timeline">
+      <div class="timeline_wrapper">
+        <div
+          class="cart_timeline"
+          data-cart-variants="[{{ cart.items | map: 'id'| uniq  | join: ', '}}]"
+          data-cart-total="{{ total }}"
+          data-rate-two="{{ section.settings.stage2_rate }}"
+          data-rate-three="{{ section.settings.stage3_rate }}"
+          data-bonus-two-id="{{ bonusTwoId }}"
+          data-bonus-three-id="{{ bonusThreeId }}"
+          data-bonus-percentage="{{bonusPercentage}}"
+        >
+          <div class="cart_timeline_item">
+            <span class="cart_timeline_item_rate">{{ cart.currency.symbol }}0</span>
+          </div>
+          <div class="cart_timeline_item {% if total >= section.settings.stage1_rate %}{% endif %}">
+            <span class="cart_timeline_item_rate">
+              {{- cart.currency.symbol -}}
+              {{- section.settings.stage1_rate -}}
+            </span>
+            <div class="cart_timeline_item_img">
+              <img src="{{ section.settings.stage1_img | img_url: 'master' }}" height="42px">
+            </div>
+            <span class="cart_timeline_item_text">{{ section.settings.stage1_text }}</span>
+          </div>
+          <div class="cart_timeline_item {% if total >= section.settings.stage2_rate %}{% endif %}">
+            <span class="cart_timeline_item_rate">
+              {{- cart.currency.symbol -}}
+              {{- section.settings.stage2_rate -}}
+            </span>
+            <div class="cart_timeline_item_img">
+              <img src="{{ bonusTwoImage | img_url: 'master' }}" height="50px">
+            </div>
+            <span class="cart_timeline_item_text">{{ bonusTwoText }}</span>
+          </div>
+          <div class="cart_timeline_item {% if total >= section.settings.stage3_rate %}{% endif %}">
+            <span class="cart_timeline_item_rate">
+              {{- cart.currency.symbol -}}
+              {{- section.settings.stage3_rate -}}
+            </span>
+            <div class="cart_timeline_item_img">
+              <img src="{{ bonusThreeImage | img_url: 'master' }}" height="50px">
+            </div>
+            <span class="cart_timeline_item_text">{{ bonusThreeText }}</span>
+          </div>
+          <div class="cart_timeline_line"></div>
+          <div
+            class="cart_timeline_line active"
+            style="width: 0;"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cart__warnings">
+    <h2 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h2>
+  </div>
+
+  <form
+    action="{{ routes.cart_url }}"
+    class="cart__contents critical-hidden"
+    method="post"
+    id="cart"
+  >
+    <div class="cart__items" id="cart-drawer" data-id="{{ section.id }}">
+      <div class="js-contents">
+        {%- if cart != empty -%}
+          <div class="overflow-container">
+            <div class="cart-items">
+              <div>
+                {% comment %} BONUS PRODUCTS {% endcomment %}
+                {%- for item in cart.items -%}
+                  {% if item.id == bonusTwoId or item.id == bonusThreeId %}
+                    {% include 'cart-item', isBonus: true %}
+                  {% endif %}
+                {% endfor %}
+
+                {% comment %}
+                  create an array of the cart items' parent products to check if the parent product has more than one child product in the cart.
+                {% endcomment %}
+                {% assign parent_product_groups = '' %}
+                {% for item in cart.items %}
+                  {% assign parent_product = item.product.metafields.meta.sofsy_default_parent_product.value %}
+                  {% if parent_product != blank %}
+                    {% capture parent_product_key %}
+                      parent_product_{{ parent_product.title | downcase | handleize }}__{{ item.product.handle }}
+                    {% endcapture %}
+                    {% assign parent_product_groups = parent_product_groups | append: parent_product_key %}
+                    {% unless forloop.last %}
+                      {% assign parent_product_groups = parent_product_groups | append: ', ' %}
+                    {% endunless %}
+                  {% endif %}
+                {% endfor %}
+
+                {% for item in cart.items %}
+                  {%- liquid
+                    assign disable_size_select = false
+                    assign parent_product_array = parent_product_groups | split: ', '
+                    assign parent_product = item.product.metafields.meta.sofsy_default_parent_product.value
+                    for parent_product_array_item in parent_product_array
+                      assign parent_product_title = parent_product.title | downcase | handleize
+                      assign item_parent_product_key = 'parent_product_' | append: parent_product_title | append: '__' | append: item.product.handle
+                      assign count = parent_product_array | where: item_parent_product_key | size
+                      if count > 1
+                        assign disable_size_select = true
+                        break
+                      endif
+                    endfor
+                  -%}
+                  {%- comment -%}
+                    if the line item is a 'bonus' product > disable remove and quanity change.
+                  {%- endcomment -%}
+                  {% comment %} REGULAR PRODUCTS {% endcomment %}
+                  {% if item.id != bonusTwoId and item.id != bonusThreeId %}
+                    {% include 'cart-item', isBonus: false, disable_size_select: disable_size_select %}
+                  {% endif %}
+                {%- endfor -%}
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+
+        <div class="cart__footer">
+          <div class="cart__blocks">
+            <div class="js-contents" {{ block.shopify_attributes }}>
+              {%- liquid
+                if cart.original_total_price != cart.total_price
+                  assign price_difference = cart.original_total_price | minus: cart.total_price
+                endif
+              -%}
+              <div class="sub-total">
+                <div class="sub-total__label">
+                  <h3>{{ 'sections.cart.headings.subtotal' | t }}</h3>
+                </div>
+                <div>
+                  <h3>
+                    {{ cart.original_total_price | money_with_currency }}
+                  </h3>
+                </div>
+              </div>
+              <div class="discount-total">
+                <div class="discount-total__label">
+                  {% if price_difference > 0 %}
+                    <h3>
+                      {{ cart.discount_applications[0].title }}
+                      <span class="discount-total__icon">
+                        {{
+                          section.settings.discount_icon
+                          | image_url: width: 10
+                          | image_tag: width: '10px', height: '10px'
+                        }}
+                      </span>
+                    </h3>
+                  {% else %}
+                    <h3></h3>
+                  {% endif %}
+                  {% if price_difference > 0 %}
+                    <h3>-{{ price_difference | money_with_currency }}</h3>
+                  {% else %}
+                    <h3></h3>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="discount-info">
+                <p>{{ section.settings.discount_text }}</p>
+              </div>
+              <div class="final-total">
+                <div class="total-label">
+                  <h3>{{ 'sections.cart.headings.total' | t }}</h3>
+                </div>
+                <div>
+                  <h3>
+                    {{ cart.total_price | money_with_currency }}
+                  </h3>
+                </div>
+              </div>
+            </div>
+
+            <div class="cart__ctas" {{ block.shopify_attributes }}>
+              <noscript>
+                <button
+                  type="submit"
+                  class="cart__update-button button button--secondary"
+                  form="cart"
+                >
+                  {{ 'sections.cart.update' | t }}
+                </button>
+              </noscript>
+
+              <button
+                type="submit"
+                id="checkout"
+                class="btn-primary"
+                name="checkout"
+                {% if cart == empty %}
+                  disabled
+                {% endif %}
+                form="cart"
+              >
+                {{ 'sections.cart.checkout' | t -}}
+                {%- render 'icon-arrow-right' %}
+              </button>
+            </div>
+            <div class="free-shipping-notice {% if total >= section.settings.stage1_rate %} show{% endif %}">
+              <span>
+                {{ section.settings.free_shipping_icon | image_url: width: 100, height: 100 | image_tag }}
+              </span>
+              <p>
+                {{ section.settings.free_shipping_text -}}
+                <a href="{{ section.settings.free_shipping_page.url }}">
+                  {{- section.settings.free_shipping_link_text -}}
+                </a>
+              </p>
+            </div>
+            <div id="cart-errors"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p
+      class="visually-hidden"
+      id="cart-live-region-text"
+      aria-live="polite"
+      role="status"
+    ></p>
+    <p
+      class="visually-hidden"
+      id="shopping-cart-line-item-status"
+      aria-live="polite"
+      aria-hidden="true"
+      role="status"
+    >
+      {{ 'accessibility.loading' | t }}
+    </p>
+  </form>
+</cart-items>
+
+<div class="bonus-drawer close-drawer" id="bonus-drawer">
+  <div class="bonus-drawer-header">
+    <h2 class="bonus-header-title">{{ section.settings.bonus_header_title }}</h2>
+    <span class="icon-close">
+      <span class="small-hide">{% include 'icon-close' %}</span>
+      <span class="medium-hide large-up-hide">{% include 'icon-close-mobile' %}</span>
+    </span>
+  </div>
+  <div class="overflow-container">
+    <div class="bonus-collection-two">
+      {%- for product in section.settings.stage2_collection.products %}
+        {%- render 'bonus-product', product: product, collection_class: 'collection-two' -%}
+      {%- endfor -%}
+    </div>
+    <div class="bonus-collection-three">
+      {%- for product in section.settings.stage3_collection.products %}
+        {%- render 'bonus-product', product: product, collection_class: 'collection-three' -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    function isIE() {
+      const ua = window.navigator.userAgent;
+      const msie = ua.indexOf('MSIE ');
+      const trident = ua.indexOf('Trident/');
+
+      return msie > 0 || trident > 0;
+    }
+
+    if (!isIE()) return;
+    const cartSubmitInput = document.createElement('input');
+    cartSubmitInput.setAttribute('name', 'checkout');
+    cartSubmitInput.setAttribute('type', 'hidden');
+    document.querySelector('#cart').appendChild(cartSubmitInput);
+    document.querySelector('#checkout').addEventListener('click', function (event) {
+      document.querySelector('#cart').submit();
+    });
+  });
+</script>
+
+<style>
+  .cart-wrapper {
+    background: {{section.settings.background}};
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "header_title",
+      "default": "Order Summary",
+      "label": "Header Title"
+    },
+    {
+      "type": "text",
+      "id": "bonus_header_title",
+      "default": "Bonus Products",
+      "label": "Bonus Header Title"
+    },
+    {
+      "type": "text",
+      "id": "remove_title",
+      "default": "Remove",
+      "label": "Remove Text"
+    },
+    {
+      "type": "text",
+      "id": "select_button",
+      "default": "Select",
+      "label": "Bonus select button text"
+    },
+    {
+      "type": "text",
+      "id": "change_title",
+      "default": "Change",
+      "label": "Change Text"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_with_url",
+      "default": false,
+      "label": "Open drawer with cart url",
+      "info": "Cart drawer opens whenever the url is ends with /cart"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "default": "#FFF",
+      "label": "Drawer's background color"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.side_cart.bonus"
+    },
+    {
+      "type": "number",
+      "id": "stage1_rate",
+      "label": "t:sections.side_cart.stage1_rate"
+    },
+    {
+      "type": "image_picker",
+      "id": "stage1_img",
+      "label": "t:sections.side_cart.stage1_img"
+    },
+    {
+      "type": "text",
+      "id": "stage1_text",
+      "label": "t:sections.side_cart.stage1_text"
+    },
+    {
+      "type": "number",
+      "id": "stage2_rate",
+      "label": "t:sections.side_cart.stage2_rate"
+    },
+    {
+      "type": "collection",
+      "id": "stage2_collection",
+      "label": "t:sections.side_cart.stage2_collection"
+    },
+    {
+      "type": "number",
+      "id": "stage3_rate",
+      "label": "t:sections.side_cart.stage3_rate"
+    },
+    {
+      "type": "collection",
+      "id": "stage3_collection",
+      "label": "t:sections.side_cart.stage3_collection"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.side_cart.bonus_product_prices.header"
+    },
+    {
+      "type": "text",
+      "id": "bonus_2_price",
+      "label": "t:sections.side_cart.bonus_product_prices.bonus_2_price"
+    },
+    {
+      "type": "text",
+      "id": "bonus_3_price",
+      "label": "t:sections.side_cart.bonus_product_prices.bonus_3_price"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.side_cart.discounts"
+    },
+    {
+      "type": "image_picker",
+      "id": "discount_icon",
+      "label": "t:sections.side_cart.discount_icon"
+    },
+    {
+      "type": "richtext",
+      "id": "discount_text",
+      "label": "t:sections.side_cart.discount_text"
+    },
+    {
+      "type": "image_picker",
+      "id": "free_shipping_icon",
+      "label": "t:sections.side_cart.free_shipping_icon"
+    },
+    {
+      "type": "text",
+      "id": "free_shipping_text",
+      "label": "t:sections.side_cart.free_shipping_text",
+      "default": "You've qualified for Complimentary Shipping."
+    },
+    {
+      "type": "text",
+      "id": "free_shipping_link_text",
+      "label": "t:sections.side_cart.free_shipping_link_text",
+      "default": "Learn more."
+    },
+    {
+      "type": "page",
+      "id": "free_shipping_page",
+      "label": "t:sections.side_cart.free_shipping_page.label",
+      "info": "t:sections.side_cart.free_shipping_page.info"
+    }
+  ]
+}
+{% endschema %}

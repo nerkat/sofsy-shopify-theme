@@ -1,0 +1,197 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "title": false,
+        "menu": ""
+      }
+    },
+    "1657719306ce85a0fd": {
+      "type": "sofsy-slideshow",
+      "blocks": {
+        "165771930573f6cec0-1": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "white_on_black",
+            "image": "shopify:\/\/shop_images\/image_24.png",
+            "heading": "Evolution of a vision",
+            "subheading": "Spotlight Hosiery Lingerie Swim Story",
+            "button_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "165771930573f6cec0-1"
+      ],
+      "settings": {
+        "thumb_color_scheme": "white_on_black",
+        "accessibility_info": "Slideshow about our brand"
+      }
+    },
+    "1657721700bfcbae8b": {
+      "type": "rich-text",
+      "blocks": {
+        "1657721700062eb084-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "BORN IN BRITAIN MATURED IN ITALY",
+            "heading_size": "h1"
+          }
+        },
+        "1657721700062eb084-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed finibus ut nisl a fermentum. Donec lacinia turpis in dictum dictum. Suspendisse sed nunc dolor. Suspendisse dictum odio eget ante posuere tristique. Morbi tempus est non ipsum pulvinar fringilla. Integer luctus sodales nisl, in iaculis nisi aliquam sit amet. Etiam iaculis mi diam, ac vestibulum lectus interdum eget. Praesent facilisis justo ac lacus sagittis venenatis. Donec quis odio laci<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "1657721700062eb084-0",
+        "1657721700062eb084-1"
+      ],
+      "settings": {
+        "color_scheme": "background-1",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "1657721819eec9e645": {
+      "type": "sofsy-slideshow",
+      "blocks": {
+        "16577218191ee16ea4-1": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "white_on_black",
+            "image": "shopify:\/\/shop_images\/image_51.png",
+            "heading": "Our promise",
+            "subheading": "We believe a company should stand by its products.  Should your product not fit or not be to your liking, you can simply return the goods to us  at any time within 30 days of receipt*.",
+            "button_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "16577218191ee16ea4-1"
+      ],
+      "settings": {
+        "thumb_color_scheme": "white_on_black",
+        "accessibility_info": "Slideshow about our brand"
+      }
+    },
+    "16577219327f286cdf": {
+      "type": "sofsy-image-with-text",
+      "blocks": {
+        "1657721932b4dc4293-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Raising  The Bar."
+          }
+        },
+        "1657721932b4dc4293-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>When our Italian Partners ask us what we would like, it has become somewhat of a joke, because we always answer with the same two words...<\/strong><\/p><p><strong>THE BEST.<\/strong><\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "1657721932b4dc4293-0",
+        "1657721932b4dc4293-1"
+      ],
+      "settings": {
+        "color_scheme": "white_on_black",
+        "image": "shopify:\/\/shop_images\/image_25.png",
+        "layout": "text_first",
+        "text_alignment": "right",
+        "heading_style": "bordered"
+      }
+    },
+    "1657722109dce3704a": {
+      "type": "sofsy-image-with-text",
+      "blocks": {
+        "16577221091a08ef13-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Setting The Standard"
+          }
+        },
+        "16577221091a08ef13-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>When our Italian Partners ask us what we would like it has become somewhat of a joke, because we always answer with the same two words...<\/strong><\/p><p><strong>THE BEST.<\/strong><\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "16577221091a08ef13-0",
+        "16577221091a08ef13-1"
+      ],
+      "settings": {
+        "color_scheme": "white_on_black",
+        "image": "shopify:\/\/shop_images\/image_25_1.png",
+        "layout": "image_first",
+        "text_alignment": "right",
+        "heading_style": "bordered"
+      }
+    },
+    "1657722523e3fe82db": {
+      "type": "page",
+      "settings": {
+        "page": "the-secret-sauce",
+        "heading_size": "h0",
+        "color_scheme": "background-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "165772310674477f2e": {
+      "type": "slideshow",
+      "blocks": {
+        "1657723106af0e96de-0": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/image_61_ed4d3778-0cf6-4417-b492-d5ef88ca599c.png",
+            "heading": "",
+            "heading_size": "h1",
+            "subheading": "",
+            "button_label": "",
+            "link": "",
+            "button_style_secondary": false,
+            "box_align": "middle-center",
+            "show_text_box": true,
+            "text_alignment": "center",
+            "image_overlay_opacity": 0,
+            "color_scheme": "background-1",
+            "text_alignment_mobile": "center"
+          }
+        }
+      },
+      "block_order": [
+        "1657723106af0e96de-0"
+      ],
+      "settings": {
+        "layout": "full_bleed",
+        "slide_height": "adapt_image",
+        "slider_visual": "counter",
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "show_text_below": true,
+        "accessibility_info": "Slideshow about our brand"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1657719306ce85a0fd",
+    "1657721700bfcbae8b",
+    "1657721819eec9e645",
+    "16577219327f286cdf",
+    "1657722109dce3704a",
+    "1657722523e3fe82db",
+    "165772310674477f2e"
+  ]
+}

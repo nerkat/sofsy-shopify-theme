@@ -1,0 +1,115 @@
+<details-modal class="header__search">
+  <details class="details">
+    <summary class="header__icon--summary" aria-haspopup="dialog" aria-label="{{ 'general.search.search' | t }}">
+      <span>
+        <a
+          class="modal__toggle-open header__menu-item header__menu-item--search"
+          href="#icon-search"
+          aria-hidden="true"
+          focusable="false"
+          role="presentation"
+        >
+          <span> Search</span>
+        </a>
+        <svg class="modal__toggle-close icon icon-close" aria-hidden="true" focusable="false" role="presentation">
+          <use href="#icon-close">
+        </svg>
+      </span>
+    </summary>
+    <div
+      class="search-modal modal__content"
+      role="dialog"
+      aria-modal="true"
+      aria-label="{{ 'general.search.search' | t }}"
+    >
+      <h4 class="search-modal__title">Search</h4>
+      <button
+        type="button"
+        class="search-modal__close-button modal__close-button link link--text focus-inset"
+        aria-label="{{ 'accessibility.close' | t }}"
+      >
+        <span class="small-hide">{% render 'icon-close' %}</span>
+        <span class="medium-hide large-up-hide">{% render 'icon-close-mobile' %}</span>
+      </button>
+      <div
+        class="search-modal__content{% if settings.inputs_shadow_vertical_offset != 0 and settings.inputs_shadow_vertical_offset < 0 %} search-modal__content-top{% else %} search-modal__content-bottom{% endif %}"
+        tabindex="0"
+      >
+        {% render 'header-search-form' %}
+      </div>
+    </div>
+    <div class="modal-overlay"></div>
+  </details>
+</details-modal>
+
+{%- if shop.customer_accounts_enabled -%}
+  {% if customer %}
+    <a
+      href="/account"
+      class="account-link header__menu-item hidden-medium"
+    >
+      <span>{{ 'customer.account.title' | t }}</span>
+    </a>
+  {% else %}
+    <a
+      href="/account"
+      class="account-link header__menu-item hidden-medium"
+      data-account-drawer-trigger
+      aria-controls="drawer-account"
+      aria-expanded="false"
+    >
+      <span>{{ 'customer.log_in' | t }}</span>
+    </a>
+  {% endif %}
+{%- endif -%}
+
+{% if template contains 'collection' or template.suffix contains 'lookbook' %}
+  {% render 'sofsy-skin-picker', is_mobile: true, class: 'sofsy-perfect-shade-picker--header' %}
+{% endif %}
+
+{%- liquid
+  assign cart_count = 0
+  assign bonusTwoId = cart.attributes._bonusTwoId
+  assign bonusThreeId = cart.attributes._bonusThreeId
+  for item in cart.items
+    if item.id == bonusTwoId or item.id == bonusThreeId
+      continue
+    endif
+
+    assign cart_count = cart_count | plus: item.quantity
+  endfor
+-%}
+
+<cart-toggle class="header__menu-item focus-inset" id="cart-icon-bubble">
+  <span class="hidden-medium"
+    >Bag&nbsp;
+    {%- if cart != empty -%}
+      ({{ cart_count }})
+    {%- else -%}
+      (0)
+    {%- endif -%}
+  </span>
+  <span class="mobile-cart visible-medium">
+    <span>{{ cart_count }}</span>
+    {% render 'icon-mobile-cart' %}
+  </span>
+</cart-toggle>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const searchModal = document.querySelector('.search-modal');
+    const searchInput = document.querySelector('.search-modal__content #Search-In-Modal');
+
+    searchModal.addEventListener('click', function (event) {
+      if (
+        !event.target.tagName == 'A' ||
+        event.target.tagName == 'FORM' ||
+        event.target.tagName == 'P' ||
+        event.target.classList.contains('search-modal__content') ||
+        event.target.classList.contains('search-modal__title')
+      ) {
+        searchInput.focus();
+      }
+    });
+  });
+</script>

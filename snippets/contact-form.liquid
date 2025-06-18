@@ -1,0 +1,319 @@
+{{ 'sofsy-section-contact-form-style.css' | asset_url | stylesheet_tag }}
+{% assign ordersSize = 0 %}
+{% if customer %}
+  {% assign ordersSize = customer.orders | size %}
+{% endif %}
+
+{% comment %} Using country code theme setting for contact form  {% endcomment %}
+{% assign countryCodesArray = settings.country_codes | split: ',' %}
+
+{%- if form.posted_successfully? -%}
+  <div class="form-status form-status-list">
+    {{ 'templates.contact.form.post_success' | t }}
+  </div>
+{%- else -%}
+  <div class="gradient section-contact-form">
+    <div class="contact sofsy-contact page-width page-width--narrow section-{{ section.id }}">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="title title-wrapper--no-top-margin">{{ section.settings.heading | escape }}</h2>
+      {%- else -%}
+        <h2 class="visually-hidden">{{ 'templates.contact.form.title' | t }}</h2>
+      {%- endif -%}
+
+      <div class="sofsy-contact-container">
+        <div class="form__fields">
+          {%- form 'contact' -%}
+            <input type="hidden" name="return_to" value="/pages/contact-us?contact_posted=true">
+            {%- if form.posted_successfully? -%}
+              <div class="form-status form-status-list">
+                {{ 'templates.contact.form.post_success' | t }}
+              </div>
+            {%- elsif form.errors -%}
+              <div class="form-header">
+                <div class="form__message">
+                  <h2 class="form-status caption-large text-body" role="alert" tabindex="-1" autofocus>
+                    {% render 'icon-error' %}
+                    {{ 'templates.contact.form.error_heading' | t }}
+                  </h2>
+                </div>
+                <ul class="form-status-list caption-large" role="list">
+                  <li>
+                    <a href="#ContactForm-email" class="link">
+                      {{ form.errors.translated_fields.email | capitalize }}
+                      {{ form.errors.messages.email }}
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            {%- endif -%}
+            {% unless form.posted_successfully? %}
+              <div class="contact__fields">
+                {% for block in section.blocks %}
+                  {%- case block.type -%}
+                    {%- when 'input_field_text' -%}
+                      {% assign input_id = block.settings.input_title | handleize %}
+
+                      <div
+                        class="
+                          field
+                          {% if block.settings.input_half_width == true %} field--half {% endif %}
+                          {% if block.settings.subject_line_input %} subject-line-field hidden {% endif %}
+                        "
+                      >
+                        <input
+                          class="field__input {% if block.settings.character_limit != blank %}input-with-limit{% endif %}"
+                          autocomplete="{{ input_id }}"
+                          type="text"
+                          id="ContactForm-{{ input_id }}"
+                          name="contact[{{ input_id }}]"
+                          value="{% if form.input_id %}{{ form.input_id }}{% elsif customer %}{{ customer.input_id }}{% endif %}"
+                          {% if block.settings.character_limit != blank %}
+                            data-character-limit="{{ block.settings.character_limit }}"
+                            maxlength="{{ block.settings.character_limit }}"
+                          {% endif %}
+                          {% if block.settings.required %}
+                            placeholder=" "
+                          {% else %}
+                            placeholder="{{ block.settings.input_title }}"
+                          {% endif %}
+                          {% if block.settings.required == true %}
+                            required
+                          {% endif %}
+                        >
+                        <label class="field__label" for="ContactForm-{{ input_id }}">
+                          {{- block.settings.input_title -}}
+                          {%- if block.settings.required == true %}
+                            <span class="required-asterisk" aria-hidden="true">*</span>
+                          {%- endif -%}
+                        </label>
+                        {% if form.errors contains 'author' %}
+                          <span>This field is required.</span>
+                        {% endif %}
+                        {% if block.settings.character_limit != blank %}
+                          <div class="characters-count">
+                            <span class="characters">
+                              {{ block.settings.character_limit }}
+                            </span>
+                            {{ 'templates.contact.form.characters_remaining' | t }}
+                          </div>
+                        {% endif %}
+                      </div>
+                    {%- when 'input_field_email' -%}
+                      <div class="field {% if block.settings.input_half_width == true %} field--half{% endif %}">
+                        <input
+                          autocomplete="email"
+                          type="email"
+                          id="ContactForm-email"
+                          class="field__input"
+                          name="contact[email]"
+                          spellcheck="false"
+                          autocapitalize="off"
+                          value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+                          aria-required="true"
+                          {% if form.errors contains 'email' %}
+                            aria-invalid="true"
+                            aria-describedby="ContactForm-email-error"
+                          {% endif %}
+                          placeholder="{{ block.settings.input_title }}"
+                          {% if block.settings.required == true %}
+                            required
+                          {% endif %}
+                        >
+                        <label class="field__label" for="ContactForm-email">
+                          {{- block.settings.input_title -}}
+                          {%- if block.settings.required == true %}
+                            <span class="required-asterisk" aria-hidden="true">*</span>
+                          {%- endif -%}
+                        </label>
+                        {%- if form.errors contains 'email' -%}
+                          <span>This field is required.</span>
+                        {%- endif -%}
+                      </div>
+                    {%- when 'input_type_order' -%}
+                      <div class="field order-number-field hidden {% if block.settings.input_half_width == true %} field--half{% endif %}">
+                        <input
+                          type="text"
+                          id="ContactForm-orderName"
+                          class="field__input {% if block.settings.character_limit != blank %}input-with-limit{% endif %}"
+                          name="contact[order_number]"
+                          spellcheck="false"
+                          autocapitalize="off"
+                          autocomplete="off"
+                          value=""
+                          aria-required="true"
+                          placeholder="{{ block.settings.input_title }}"
+                          {% if block.settings.character_limit != blank %}
+                            data-character-limit="{{ block.settings.character_limit }}"
+                            maxlength="{{ block.settings.character_limit }}"
+                          {% endif %}
+                          {% if block.settings.required == true %}
+                            required
+                          {% endif %}
+                        >
+                        <label class="field__label" for="ContactForm-email">
+                          {{- block.settings.input_title -}}
+                          {%- if block.settings.required == true %}
+                            <span class="required-asterisk" aria-hidden="true">*</span>
+                          {%- endif -%}
+                        </label>
+                        {% if ordersSize > 0 %}
+                          <div class="customer_orders hidden">
+                            {% for order in customer.orders %}
+                              <span class="customer_order hidden" data-title="{{ order.name }}">{{ order.name }}</span>
+                            {% endfor %}
+                          </div>
+                        {% endif %}
+                        {% if block.settings.character_limit != blank %}
+                          <div class="characters-count">
+                            <span class="characters">
+                              {{ block.settings.character_limit }}
+                            </span>
+                            {{ 'templates.contact.form.characters_remaining' | t }}
+                          </div>
+                        {% endif %}
+                      </div>
+                    {%- when 'input_field_phone' -%}
+                      {% assign input_id = block.settings.input_title | handleize %}
+                      <div class="field phone-fields {% if block.settings.input_half_width == true %} field--half{% endif %}">
+                        <div class="js-phone">
+                          <div class="select country-code">
+                            <select class="select__select" name="customer[phone]">
+                              {% for country in countryCodesArray %}
+                                {% assign pair = country | split: ':' %}
+                                <option value="{{ pair[1] }}" data-country="{{ pair[0] }}">{{ pair[1] }}</option>
+                              {% endfor %}
+                            </select>
+                            <span class="custom-icon">
+                              {% render 'icon-caret-custom' %}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div class="field">
+                          <input
+                            type="number"
+                            id="RegisterForm-phone"
+                            class="field__input"
+                            autocomplete="tel"
+                            name="customer[phone]"
+                            pattern="[0-9\-]*"
+                            value="{{ form.input_id }}"
+                            placeholder="phone"
+                            required
+                          >
+                          <label class="field__label" for="RegisterForm-phone">
+                            {{- 'customer.account.phone' | t -}}
+                            {%- if block.settings.required == true %}
+                              <span class="required-asterisk" aria-hidden="true">*</span>
+                            {%- endif -%}
+                          </label>
+                        </div>
+                      </div>
+                    {%- when 'dropdown' -%}
+                      {% assign input_id = block.settings.input_title | handleize %}
+                      {% assign input_values = block.settings.input_values | split: ',' %}
+
+                      <div
+                        class="select field {% if block.settings.all_products_dropdown %} hidden {% endif %}{% if block.settings.input_half_width == true %} field--half{% endif %} {% if forloop.last %} last-field{% endif %}"
+                        {% if block.settings.all_products_dropdown %}
+                          data-all-products-input
+                        {% endif %}
+                      >
+                        <label class="field__label" for="{{ input_id }}">
+                          {{- block.settings.input_title -}}
+                          {%- if block.settings.required == true %}
+                            <span class="required-asterisk" aria-hidden="true">*</span>
+                          {%- endif -%}
+                        </label>
+                        <select
+                          class="select__select"
+                          id="{{ input_id }}"
+                          name="contact[{{ input_id }}]"
+                          {% if block.settings.required == true %}
+                            required
+                          {% endif %}
+                        >
+                          {% if block.settings.all_products_dropdown %}
+                            {% for product in collections['all-parent-products'].products %}
+                              {% if product.tags contains 'Utility:Parent' %}
+                                <option value="{{ product.title | downcase | handleize }}">{{ product.title }}</option>
+                              {% endif %}
+                            {% endfor %}
+                          {% else %}
+                            {% for value in input_values %}
+                              <option value="{{ value | downcase | strip }}">{{ value }}</option>
+                            {% endfor %}
+                          {% endif %}
+                        </select>
+                        <span class="custom-icon">
+                          {% render 'icon-caret-custom' %}
+                        </span>
+                      </div>
+                    {%- when 'message' -%}
+                      {% assign input_id = block.settings.input_title | handleize %}
+
+                      <div class="field textarea{% if block.settings.input_half_width == true %} field--half{% endif %}">
+                        <textarea
+                          maxlength="400"
+                          rows="15"
+                          id="ContactForm-body"
+                          class="text-area field__input"
+                          name="contact[{{ input_id }}]"
+                          placeholder="{{ block.settings.input_title }}"
+                          data-character-limit="400"
+                          {% if block.settings.required == true %}
+                            required
+                          {% endif %}
+                        >
+                      {{- form.body -}}
+                    </textarea>
+                        <div class="characters-count">
+                          <span class="characters">400</span> {{ 'templates.contact.form.characters_remaining' | t }}
+                        </div>
+                      </div>
+                  {%- endcase -%}
+                {% endfor %}
+              </div>
+
+              <div class="contact__button">
+                {% if section.settings.show_attachments_button %}
+                  <button class="button attachments-button" disabled>
+                    <svg
+                      aria-hidden="true"
+                      focusable="false"
+                      role="presentation"
+                      class="spinner"
+                      viewBox="0 0 66 66"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                    </svg>
+                    <span>{{ 'templates.contact.form.attachments' | t }}</span>
+                  </button>
+                  <input type="hidden" name="contact[attachments]" id="contact-attachments" value="">
+                {% endif %}
+                <button js-contact-btn type="submit" class="button">
+                  {{ section.settings.button_text }}
+                </button>
+              </div>
+            {% endunless %}
+          {%- endform -%}
+
+          <!-- New file upload form -->
+          <form class="hidden" id="fileUploadForm-app-ext" enctype="multipart/form-data">
+            <input type="file" id="fileInput" name="fileInput">
+            <button type="submit" id="uploadButton">Upload</button>
+            <div id="responseMessage"></div>
+          </form>
+        </div>
+        <div class="info__fields">
+          {{ section.settings.contact_info }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if customer.id != blank %}
+    {{ 'contact-orders-validation.js' | asset_url | script_tag }}
+  {% endif %}
+{%- endif -%}

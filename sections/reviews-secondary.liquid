@@ -1,0 +1,22 @@
+<!-- Secondary Reviews.io Widget Section -->
+<section 
+  class="reviews-secondary"
+  data-reload-with-section-api="true" 
+  data-section="{{ section.id }}"
+>
+  <div class="reviews-secondary-container">
+    {% render 'reviews.io.secondary' %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Secondary Reviews.io",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Secondary Reviews",
+      "category": "Reviews"
+    }
+  ]
+}
+{% endschema %}

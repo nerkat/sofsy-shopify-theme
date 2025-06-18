@@ -1,0 +1,96 @@
+.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 500px;
+  background: white;
+  border-left: 1px solid #eee;
+  padding: 40px 60px;
+  z-index: 4;
+  transform: translateX(100%);
+  width: 40vw;
+  max-width: 90%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  opacity: 0;
+  max-height: 100%;
+  transition: all var(--transition-bezier-slow);
+}
+
+.sidebar-open {
+  overflow: hidden;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: block !important;
+  background: rgba(255, 255, 255, 0.7);
+  z-index: 0;
+}
+
+.sidebar-open .sidebar-backdrop {
+  z-index: 3;
+}
+
+.sidebar-open .sidebar {
+  transform: translateX(0%);
+  opacity: 1;
+}
+
+.sidebar input {
+  outline: 0;
+  border-width: 0 0 1px;
+  border-color: #2e2e2e;
+  transition: border-width 0.3s cubic-bezier(0.25, 0.1, 0.25, 1) 0s;
+  width: 100%;
+  padding: 1.2rem 0;
+  letter-spacing: 0.049rem;
+  color: #2e2e2e;
+  box-shadow: none;
+  margin-top: 25px;
+}
+
+.sidebar button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 0;
+  padding: 0 3rem;
+  letter-spacing: .1rem;
+  line-height: calc(1 + .2 / var(--font-body-scale));
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.5rem;
+  text-decoration: none;
+  color: rgb(var(--color-button-text));
+  transition: box-shadow var(--duration-short) ease;
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: rgba(var(--color-button), var(--alpha-button-background));
+  float: right;
+  margin-top: 25px;
+  min-width: calc(12rem + var(--buttons-border-width) * 2);
+  min-height: calc(4.5rem + var(--buttons-border-width) * 2);
+}
+
+.sidebar .sidebar-close-button {
+  position: absolute;
+  top: 0;
+  align-items: center;
+  justify-content: center;
+  right: 0;
+  height: 10rem;
+  display: flex;
+  width: 8rem;
+  cursor: pointer;
+  transition: transform .3s cubic-bezier(.25, .1, .25, 1) 0s;
+}
+
+.sidebar .sidebar-close-button:hover {
+  transform: rotate(90deg);
+}

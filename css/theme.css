@@ -1,0 +1,31 @@
+/* Definitions */
+
+@import './defs/_variables.css';
+
+/* Partials */
+
+@import './partials/_footer.css';
+@import './partials/_grid.css';
+@import './partials/_icon-text.css';
+@import './partials/_navigation.css';
+@import './partials/_social.css';
+@import './partials/_chat-button.css';
+@import './partials/_typo.css';
+@import './partials/_utils.css';
+@import './partials/_global.css';
+@import './partials/_klaviyo-back-in-stock.css';
+@import './partials/_form-inputs.css';
+
+@import './partials/_sofsy-featured-collection-slider.css';
+@import './partials/_drawer-slider.css';
+@import './partials/_revews-io.css';
+
+/* Pages */
+
+@import './pages/_cart.css';
+@import './pages/_collection.css';
+@import './pages/_product.css';
+@import './pages/_wishlist.css';
+
+
+@import '@splidejs/splide/css'

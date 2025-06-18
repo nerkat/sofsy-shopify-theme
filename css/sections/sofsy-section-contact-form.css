@@ -1,0 +1,254 @@
+@import "../defs/_variables.css";
+
+#ContactForm {
+	max-width: 500px;
+}
+
+.sofsy-main-page {
+	padding: 7.5rem 0 5rem;
+}
+
+/* File Upload app */
+#fileUploadForm-app-ext{
+	display: none;
+}
+
+.sofsy-contact {
+	position: relative;
+	padding: 3.5rem 0 10rem 4.5rem;
+	width: fit-content;
+
+	.title {
+		font-size: 1.4rem;
+		font-weight: 400;
+		position: absolute;
+		top: -5rem;
+		font-family: var(--font-body-family);
+	}
+
+	.form-header {
+		padding: 2rem;
+	}
+
+	.field__input:not(:focus):placeholder-shown~.field__label {
+		top: 13px;
+	}
+
+	.sofsy-contact-container {
+		display: flex;
+		flex-direction: row;
+		width: 90rem;
+		gap: 5rem;
+		justify-content: space-between;
+
+		.form__fields {
+			flex-basis: 55%;
+			max-width: 55%;
+
+			form {
+				flex-direction: column;
+
+				.field {
+					&:last-child {
+						margin-bottom: 0;
+						margin-top: 20px;
+					}
+
+					.characters-count {
+						color: #000;
+						font-size: 1.2rem;
+						line-height: 1.5;
+						position: absolute;
+					}
+
+					&.order-number-field,
+					&.subject-line-field {
+						.input-with-limit {
+							margin-right: 100px;
+						}
+
+						.characters-count {
+							right: 0;
+							top: 13px;
+						}
+					}
+
+					&.textarea {
+						.characters-count {
+							left: 2rem;
+							bottom: .9rem;
+						}
+					}
+				}
+
+				.phone-fields {
+					.field {
+						margin-top: 0;
+						margin-bottom: 0 !important;
+
+						.field__input {
+							&:not(:placeholder-shown)~.field__label {
+								top: -2px;
+							}
+						}
+
+						.field__input {
+							&:not(:placeholder-shown) {
+								padding: 2.2rem 1.5rem 2.2rem 0
+							}
+						}
+					}
+				}
+
+				.contact__button {
+					display: flex;
+					gap: 1.5rem;
+
+					.attachments-button {
+						background-color: #fff;
+						color: #000;
+
+						svg.spinner {
+							display: none;
+							width: 30px;
+
+						}
+
+						&.loading {
+							pointer-events: none;
+							opacity: 0.5;
+
+							svg.spinner {
+								display: block;
+							}
+
+							span {
+								display: none;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		.info__fields {
+			flex-basis: 30%;
+			color: #A2A2A2;
+
+			p {
+				font-size: 1rem;
+				margin: .5rem 0;
+			}
+		}
+	}
+}
+
+input:focus,
+input:focus-visible,
+select:focus,
+select:focus-visible,
+textarea:focus,
+textarea:focus-visible {
+	box-shadow: none !important;
+	outline: none !important;
+}
+
+.form__message {
+	.form-status {
+		font-size: 1.4rem;
+	}
+}
+
+.contact__field-error {
+	.form__message {
+		padding: 0 1rem 1rem 1rem;
+	}
+}
+
+.contact .form__message {
+	align-items: flex-start;
+}
+
+.contact .icon-success {
+	margin-top: 0.2rem;
+}
+
+.contact .field {
+	margin-bottom: 2.5rem !important;
+
+	&.field--with-error {
+		flex-wrap: nowrap;
+	}
+
+	span:not(span.required-asterisk):not(span.custom-icon):not(span.characters) {
+		display: none;
+	}
+}
+
+.contact__button {
+	.button {
+		width: 100%;
+		height: 60px;
+		font-size: 12px;
+		letter-spacing: 0.5px;
+	}
+}
+
+.section-contact-form {
+	border-top: 1px solid #000;
+	margin: 1rem 2rem;
+}
+
+.contact__fields {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+}
+
+.grecaptcha-badge {
+	visibility: hidden;
+}
+
+@media screen and (max-width: 989px) {
+
+	.sofsy-contact {
+		.sofsy-contact-container {
+			width: 100%;
+		}
+	}
+
+	#ContactForm {
+		max-width: initial;
+	}
+
+	.contact__fields .textarea {
+		min-height: 200px;
+	}
+
+	.contact__fields .textarea textarea {
+		padding: 1.6rem 1.9rem;
+	}
+}
+
+@media only screen and (max-width: 600px) {
+	.sofsy-contact {
+		padding: 3.5rem 0 10rem 0rem;
+
+		.sofsy-contact-container {
+			flex-direction: column;
+			gap: 1rem;
+
+			.form__fields,
+			.info__fields {
+				flex-basis: 100%;
+				max-width: 100%;
+			}
+		}
+	}
+}
+
+@media only screen and (max-width: 989px) {
+	.sofsy-main-page {
+		padding: 2rem 0;
+	}
+}

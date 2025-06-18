@@ -1,0 +1,7 @@
+  {% comment %} block access to '?sort_by=best-selling' {% endcomment %}
+  <script>
+  if (window.location.href.includes("sort_by=best-selling")) {
+    var newUrl = window.location.href.replace("sort_by=best-selling", "");
+    window.location.replace(newUrl);
+  }
+</script>

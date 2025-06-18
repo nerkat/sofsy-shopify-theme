@@ -1,0 +1,81 @@
+{{ 'customer.css' | asset_url | stylesheet_tag }}
+{{ 'component-accounts-form.css' | asset_url | stylesheet_tag }}
+
+<div class="customer account">
+  <div class="forms-container">
+    {% render 'account-secondary-navigation' %}
+    <div class="form-heading">
+      <h1>{{ 'customer.log_in_details' | t }}</h1>
+    </div>
+    <div class="form-wrapper">
+      <div class="form__fields">
+        <form action="/account" method="post" onsubmit="updateCustomerMetafields(this)" class="updateAccountForm">    
+          <input type="hidden" name="form_type" value="customer_information">
+          <input type="hidden" name="utf8" value="✓">
+    
+            <div class="field">
+                <input placeholder="{{ 'customer.email_address' | t}}" class="field__input" type="text" name="customer[email]" value="{{ customer.email }}" id="customer_email">
+                <label class="field__label" for="customer_first_name">{{ 'customer.email_address' | t }}</label>
+            </div>
+
+            <div class="field">
+                <input placeholder="{{ 'customer.current_password' | t}}" class="field__input" type="password" name="customer[password]" id="customer_password">
+                <label class="field__label" for="customer_password">{{ 'customer.current_password' | t }}</label>
+            </div>
+
+            <div class="field new_password">
+                <input placeholder="{{ 'customer.new_password' | t}}" class="field__input" type="password" name="customer[password]" id="customer_password">
+                <label class="field__label" for="new_password">{{ 'customer.new_password' | t }}</label>
+            </div>
+
+            <div class="field">
+                <input placeholder="{{ 'customer.confirm_password' | t}}" class="field__input" type="password" name="customer[password]" id="confirm_password">
+                <label class="field__label" for="new_password">{{ 'customer.confirm_password' | t }}</label>
+            </div>
+
+    
+        {% render 'customer-hmac', showInputs: true %}
+        <input type="hidden" name="customerId" value="{{ customer.id }}" />
+        <input type="hidden" name="domain" value="{{ shop.permanent_domain }}" />
+        <input type="hidden" name="shop" value="{{ shop.name }}" />
+        <input type="submit" class="button" value="Update">
+        </form>
+        <script type="text/javascript">
+          async function updateCustomerMetafields(form) {
+            try {
+              const response = await fetch('https://us-central1-sofsy-skin-picker-custom-app.cloudfunctions.net/ShopifyCustomer', {
+                method: 'POST',
+                mode: 'cors',
+                body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
+              })
+              const data = response.json();
+            } catch(error) {
+              console.log(error);
+            }
+            return false;
+          }
+        </script>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% unless customer %}
+    <script>
+        var newUrl = window.location.href.replace('/pages/wishlist', '/account/login');
+        window.location.replace(newUrl);
+    </script>
+{% endunless %}
+
+{% schema %}
+{
+  "name": "Account details",
+  "settings": [],
+  "presets": [
+      {
+          "name": "Account details",
+          "category": "Account"
+      }
+  ]
+}
+{% endschema %}

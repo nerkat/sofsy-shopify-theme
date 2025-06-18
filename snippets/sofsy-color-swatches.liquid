@@ -1,0 +1,214 @@
+<!-- Color swatches -->
+
+{% assign parent_products = product.metafields.meta.sofsy_parent_product.value %}
+{% assign current_product_color_name = product.metafields.meta.sofsy_colour_display_name.value %}
+{% assign current_product_color_code = product.metafields.meta.sofsy_colour_code.value %}
+{% assign current_product_color_swatch = product.metafields.meta.sofsy_filter_colour_swatch.value %}
+{% assign current_product_color_bright_code = product.metafields.meta.sofsy_colour_swatch_bright_colour.value %}
+
+{% comment %}
+  logic for product page
+  go to parent product through metafield 'meta.sofsy_parent_product'
+  => loop through all the children in metafield 'meta.sofsy_child_products'
+  => output the color swatch from metafiled 'meta.sofsy_filter_colour_swatch'
+{% endcomment %}
+
+{% for parent_product in parent_products %}
+  {% assign child_products = parent_product.metafields.meta.sofsy_child_products.value %}
+  {% if template_type == 'selected' %}
+    <div class="color-swatch-wrapper selected-mobile {{parent_product.handle}} hidden">
+      <p class="color-swatch__label">{{ current_product_color_name }} | {{ current_product_color_code }}</p>
+      <span class="color-swatch__item color-swatch__item--{{ current_product_color_name | handleize }}">
+        <a>
+          {{ current_product_color_code }}
+        </a>
+        <style>
+          .color-swatch__item--{{ current_product_color_name | handleize }} a::after {
+            background-color: {{ current_product_color_swatch }} !important;
+            {% if current_product_color_bright_code %}
+            border: 1px solid {{ current_product_color_bright_code }};
+            {% endif %}
+            }
+        </style>
+      </span>
+    </div>
+  {% elsif template_type == 'normal' %}
+    <div class="color-swatch-wrapper {{parent_product.handle}} hidden">
+      {% if show_header == true %}
+        <div class="label_container">
+          {% for child_product in child_products %}
+            {% assign color_name = child_product.metafields.meta.sofsy_colour_display_name.value %}
+            {% assign color_code = child_product.metafields.meta.sofsy_colour_code.value %}
+            <p class="color-swatch__label{% if current_product_color_name != color_name %} hidden{% else %} --active{% endif %}">
+              {% if color_name %}
+                {{ color_name }} | {{ color_code }}
+              {% endif %}
+            </p>
+          {% endfor %}
+          <p class="color-swatch__label mobile">More Colours</p>
+        </div>
+      {% endif %}
+      <ul class="color-swatch --reset-list">
+        {% for child_product in child_products %}
+          {% assign color_code = child_product.metafields.meta.sofsy_colour_code.value %}
+          {% assign color_swatch = child_product.metafields.meta.sofsy_filter_colour_swatch.value %}
+          {% assign color_bright_code = child_product.metafields.meta.sofsy_colour_swatch_bright_colour.value %}
+          {% if color_code == current_product_color_code and color_code != blank %}
+            <li
+              class="color-swatch__item color-swatch__item--{{ child_product.title | handleize }}"
+            >
+              <a
+                href="{{ child_product.url }}?parent={{ parent_product.handle }}"
+                data-product-url="{{ child_product.url }}?parent={{ parent_product.handle }}"
+                aria-label="View {{ color_name }}"
+              >
+                {{ color_name }} | {{ color_code }}
+              </a>
+              <style>
+                .color-swatch__item--{{ child_product.title | handleize }} a:after {
+                  background-color: {{ color_swatch }} !important;
+                  {% if color_bright_code %}
+                    border: 1px solid {{ color_bright_code }};
+                  {% endif %}
+                }
+              </style>
+            </li>
+          {% endif %}
+        {% endfor %}
+        {% for child_product in child_products %}
+          {% assign color_swatch = child_product.metafields.meta.sofsy_filter_colour_swatch.value %}
+          {% assign color_name = child_product.metafields.meta.sofsy_colour_display_name.value %}
+          {% assign color_code = child_product.metafields.meta.sofsy_colour_code.value %}
+          {% assign color_bright_code = child_product.metafields.meta.sofsy_colour_swatch_bright_colour.value %}
+          {% if color_code == current_product_color_code %}
+            {% continue %}
+          {% endif %}
+          {% if color_swatch %}
+            <li
+              class="color-swatch__item color-swatch__item--{{ child_product.title | handleize }}"
+            >
+              <a
+                href="{{ child_product.url }}?parent={{ parent_product.handle }}"
+                data-product-url="{{ child_product.url }}?parent={{ parent_product.handle }}"
+                aria-label="View {{ color_name }}"
+              >
+                {{ color_name }} | {{ color_code }}
+              </a>
+              <style>
+                .color-swatch__item--{{ child_product.title | handleize }} a:after {
+                  background-color: {{ color_swatch }} !important;
+                  {% if color_bright_code %}
+                    border: 1px solid {{ color_bright_code }};
+                  {% endif %}
+                }
+              </style>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+{% endfor %}
+
+{% comment %} logic for collection and search {% endcomment %}
+{% if template_type == 'parent' or template_type == 'search' %}
+  {% assign break = 7 %}
+  {% if template_type == 'parent' %}
+    {% assign child_products = product.metafields.meta.sofsy_child_products.value %}
+  {% elsif template_type == 'search' %}
+    {% for parent_product in parent_products %}
+      {% assign child_products = parent_product.metafields.meta.sofsy_child_products.value %}
+    {% endfor %}
+  {% endif %}
+  <div class="color-swatch-wrapper">
+    <ul class="color-swatch --reset-list">
+      {% comment %} show current color first {% endcomment %}
+      {% for child_product in child_products %}
+        {% assign color_code = child_product.metafields.meta.sofsy_colour_code.value %}
+        {% assign color_swatch = child_product.metafields.meta.sofsy_filter_colour_swatch.value %}
+        {% assign color_bright_code = child_product.metafields.meta.sofsy_colour_swatch_bright_colour.value %}
+        {% if color_code == current_product_color_code and color_code != blank %}
+          <li
+            class="color-swatch__item color-swatch__item--{{ child_product.title | handleize }}"
+          >
+            <span></span>
+            <style>
+              .color-swatch__item--{{ child_product.title | handleize }} span {
+                background-color: {{ color_swatch }} !important;
+                {% if color_bright_code %}
+                    border: 1px solid {{ color_bright_code }};
+                  {% endif %}
+                }
+            </style>
+          </li>
+        {% endif %}
+      {% endfor %}
+      {% for child_product in child_products %}
+        {% assign count = count | plus: 1 %}
+        {% if count < break %}
+          {% assign color_swatch = child_product.metafields.meta.sofsy_filter_colour_swatch.value %}
+          {% assign color_name = child_product.metafields.meta.sofsy_colour_display_name.value %}
+          {% assign color_code = child_product.metafields.meta.sofsy_colour_code.value %}
+          {% assign color_bright_code = child_product.metafields.meta.sofsy_colour_swatch_bright_colour.value %}
+          {% comment %} current color already shown first - no need to show again {% endcomment %}
+          {% if color_code == current_product_color_code %}
+            {% continue %}
+          {% endif %}
+          {% if color_swatch %}
+            <li
+              class="color-swatch__item color-swatch__item--{{ child_product.title | handleize }}"
+            >
+              <span></span>
+              <style>
+                .color-swatch__item--{{ child_product.title | handleize }} span {
+                  background-color: {{ color_swatch }} !important;
+                  {% if color_bright_code %}
+                    border: 1px solid {{ color_bright_code }};
+                  {% endif %}
+                 }
+              </style>
+            </li>
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+      {% if count > break %}
+        <li class="color-swatch__item color-swatch-count">+ {{ count }}</li>
+      {% endif %}
+    </ul>
+  </div>
+{% endif %}
+
+{% comment %} code to show only swatches from correct parent on the product page {% endcomment %}
+{% if template_type == 'selected' or template_type == 'normal' %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      initSwatches();
+      window.initProdcutPageSwatches = initSwatches;
+    });
+
+    function initSwatches() {
+      const colorSwatches = document.querySelectorAll('.product__info-wrapper .color-swatch-wrapper');
+      const defualtParentProduct = '{{ product.metafields.meta.sofsy_default_parent_product.value.handle }}' || null;
+      const urlParams = new URLSearchParams(window.location.search);
+      const parent = urlParams.get('parent');
+
+      if (parent) {
+        colorSwatches.forEach((swatch) => {
+          if (swatch.classList.contains(parent)) {
+            swatch.classList.remove('hidden');
+          }
+        });
+      } else if (defualtParentProduct) {
+        colorSwatches.forEach((swatch) => {
+          if (swatch.classList.contains(defualtParentProduct)) {
+            swatch.classList.remove('hidden');
+          }
+        });
+      } else {
+        colorSwatches.forEach((swatch) => {
+          swatch.classList.remove('hidden');
+        });
+      }
+    }
+  </script>
+{% endif %}

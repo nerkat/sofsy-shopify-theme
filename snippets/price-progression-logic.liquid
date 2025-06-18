@@ -1,0 +1,66 @@
+{% assign MOhandle = product.metafields.meta.sofsy_product_price_MF_MO.value.system.handle %}
+{% assign priceProgDataLiquid = shop.metaobjects.tights_rank_1_prices[MOhandle] | json %}
+
+<!-- Embedding JSON data in the HTML document -->
+<script type="application/json" id="priceDataScript">
+  {{ priceProgDataLiquid }}
+</script>
+
+<script>
+  // Function to update the product price based on quantity
+  function updatePrice() {
+    // Retrieve the JSON data script element
+    var jsonData = document.getElementById('priceDataScript');
+
+    // Attempt to parse the JSON data
+    try {
+      var priceProgData = JSON.parse(jsonData.innerHTML);
+    } catch (error) {
+      // Exit the function if parsing fails
+      return;
+    }
+
+    if (priceProgData == null) {
+      return;
+    }
+
+    // Select the element that displays the variant price
+    var price = document.querySelector('.variant-price');
+    // Select the input element for quantity and get its current value
+    var quantity = document.querySelector('.quantity__input').value;
+    // Format the quantity, adding a leading '0' if less than 10
+    if (quantity != 10) {
+      quantity = '0' + quantity;
+    }
+
+    var currentPrice = price.innerHTML.replace('$', '');
+
+    // Update the price display based on the selected quantity
+    if (priceProgData['qty_' + quantity] != undefined && currentPrice != priceProgData['qty_' + quantity]) {
+      // fade out the price
+      price.style.opacity = 0;
+      // fade in the price
+      setTimeout(function () {
+        price.innerHTML = '$' + priceProgData['qty_' + quantity];
+        price.style.opacity = 1;
+      }, 200);
+    }
+  }
+
+  // Set up the initial configuration when the DOM content is fully loaded
+  document.addEventListener('DOMContentLoaded', function () {
+    // Make the updatePrice function available globally
+    window.initProductPriceProgression = initPriceProgression;
+    // Initialize the price progression feature
+    initPriceProgression();
+  });
+
+  initPriceProgression = function () {
+    // Add a change event listener to the quantity input for initial setup
+    document.querySelector('.quantity__input').addEventListener('change', function () {
+      updatePrice();
+    });
+    // Perform an initial price update
+    updatePrice();
+  };
+</script>

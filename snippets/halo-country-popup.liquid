@@ -1,0 +1,40 @@
+<link rel="stylesheet" href="{{ 'sofsy-component-localization-form-style.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'sofsy-component-localization-form-style.css' | asset_url | stylesheet_tag }}</noscript>
+
+<div style="display: none;" class="halo-popup data-popup-country halo-popup-topDown" data-popup-country id="halo-popup-country">
+  <div class="halo-popup-wrapper">
+    <div class="halo-popup-header">
+      <a href="javascript:void(0);" class="halo-popup-close clearfix" data-close-country-popup
+        alt="{{ 'general.common.close' | t }}">
+        {% render 'icon-close-mobile' %}
+      </a>
+    </div>
+    <div class="halo-popup-content">
+      <div class="countryListWrap">
+        <div class="countrySwitcher__wrapperTop">
+          <div class="countrySwitcher__wrapperTop__title">
+            <h3>Location</h3>
+          </div>
+          <div class="countrySwitcher__wrapperSearch">
+            <input type="search" name="" value="" placeholder="Search here..."
+              class="countrySwitcher__wrapperSearch__input" data-selector="inputSearch">
+          </div>
+        </div>
+        <ul id="FooterCountryList" class="-nofilter">
+          {%- for country in localization.available_countries -%}
+            {%- assign handle_iso_code = country.iso_code | handleize -%}
+            {%- assign flag_url = handle_iso_code | append: '.svg' -%}
+          <li class="disclosure__item" tabindex="-1" data-value="{{ country.iso_code }}">
+            <i class="countrySwitcher__flag flag-icon flag-icon-{{ country.iso_code | handle }}" style="background-image: url('{{ flag_url | asset_url }}')"></i>
+            <a class="link link--text disclosure__link caption-large{% if country.iso_code == localization.country.iso_code %} disclosure__link--active{% endif %} focus-inset"
+              href="#" {% if country.iso_code==localization.country.iso_code %} aria-current="true" {% endif %}
+              data-value="{{ country.iso_code }}">
+              {{ country.name }} - {{ country.currency.iso_code }} | {{ localization.language.name }}
+            </a>
+          </li>
+          {%- endfor -%}
+        </ul>
+      </div> 
+    </div>
+  </div>
+</div>

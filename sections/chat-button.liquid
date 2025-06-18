@@ -1,0 +1,23 @@
+<div class="chat-button" >
+  <button class="open-button {% if template == 'index' %} hidden{% endif %}" data-gorgias-chat-open id="chatButton">
+    {{ section.settings.button_text }}
+  </button>
+  <button id="close-button" class="close-button">
+    {% render 'icon-close-mobile', chat_close_button: true %}
+  </button>
+</div>
+{% schema %}
+  {
+    "name": "t:sections.chat-button.name",
+    "tag": "section",
+    "class": "section",
+    "settings": [
+      {
+        "type": "text",
+        "id": "button_text",
+        "default": "Chat",
+        "label": "t:sections.chat-button.settings.button_text"
+      }
+    ]
+  }
+  {% endschema %}

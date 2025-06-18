@@ -1,0 +1,105 @@
+{
+  "sections": {
+    "main": {
+      "type": "page-lookbook",
+      "settings": {}
+    },
+    "1656513901ada3f03a": {
+      "type": "product-and-video",
+      "settings": {
+        "video_url": "https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/531251f9847644478009240343713378.mp4",
+        "layout": "text_first",
+        "description": "",
+        "product": "the-camilla-may"
+      }
+    },
+    "1656677107bcccc701": {
+      "type": "product-and-video",
+      "settings": {
+        "video_url": "https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/531251f9847644478009240343713378.mp4",
+        "layout": "video_first",
+        "description": "",
+        "product": "the-camilla-may"
+      }
+    },
+    "16518403083f3a02f0": {
+      "type": "sofsy-image-with-text",
+      "blocks": {
+        "16518403083eb73d71-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "First-Class presentation"
+          }
+        },
+        "16518403083eb73d71-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>We pride ourselves on creating an experience<\/strong><br\/><br\/>Suspendisse sed nunc dolor. Suspendisse dictum odio eget ante posuere tristique. Morbi tempus est non ipsum pulvinar fringilla. Integer luctus sodales nisl, in iaculis nisi aliquam sit amet.<br\/><br\/>Etiam iaculis mi diam, ac vestibulum lectus interdum eget.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "16518403083eb73d71-0",
+        "16518403083eb73d71-1"
+      ],
+      "settings": {
+        "color_scheme": "white_on_black",
+        "image": "shopify:\/\/shop_images\/nuo_FirstClass_2023-11-14.png",
+        "layout": "text_first",
+        "text_alignment": "right",
+        "heading_style": "bordered"
+      }
+    },
+    "16518404314ab2a343": {
+      "type": "sofsy-image-with-text",
+      "blocks": {
+        "165184043154ef5fca-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Our promise"
+          }
+        },
+        "165184043154ef5fca-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We believe a company should stand by its products.<br\/><br\/>Should your product not fit or not be to your liking, you can simply return the goods to us  at any time within 30 days of receipt. <\/p>"
+          }
+        },
+        "31495cee-0a1a-481f-b530-e5c251f4be48": {
+          "type": "image",
+          "settings": {
+            "content_image_text_1": "",
+            "content_image_text_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "165184043154ef5fca-0",
+        "165184043154ef5fca-1",
+        "31495cee-0a1a-481f-b530-e5c251f4be48"
+      ],
+      "settings": {
+        "color_scheme": "white_on_black",
+        "image": "shopify:\/\/shop_images\/nuo_OurPromise_2023-10-11.png",
+        "layout": "image_first",
+        "text_alignment": "center",
+        "heading_style": "simple"
+      }
+    },
+    "16518397145314d1b8": {
+      "type": "sofsy-featured-collection",
+      "settings": {
+        "title": "More to adore",
+        "collection": "crotchless"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1656513901ada3f03a",
+    "1656677107bcccc701",
+    "16518403083f3a02f0",
+    "16518404314ab2a343",
+    "16518397145314d1b8"
+  ]
+}

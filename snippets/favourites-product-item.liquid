@@ -1,0 +1,26 @@
+<div class="fav-product-item">
+    <div class="fav-product-item__image">
+        <img src="{{  product.featured_image | img_url: '600x' }}" width="100px" height="150px">
+    </div>
+    <div class="fav-product-item__details">
+        <h3>{{ product.title }}</h3>
+        <span>{{ product.type }}</span>
+        <div class="available-colors">
+            <span class="color">
+            </span>
+            <span class="color">
+            </span>
+            <span class="color">
+            </span>
+            <span class="color">
+            </span>
+            <span class="color">
+            </span>
+            <span class="color">
+            </span>
+            + 24
+        </div>
+    </div>
+    
+    {% render 'icon-wishlist' %}
+</div>

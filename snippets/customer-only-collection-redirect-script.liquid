@@ -1,0 +1,7 @@
+{% comment %} block access to '/cart' {% endcomment %}
+<script>
+  {% assign collectionType = collection.metafields.meta.collection_type %}
+  {% if collectionType == 'customer_only' and customer == null %}
+    window.location = '/account/login';
+  {% endif %}
+</script>

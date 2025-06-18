@@ -1,0 +1,278 @@
+{
+  "sections": {
+    "22d82145-ddb2-4bb7-a84e-b644df4a2a39": {
+      "type": "sofsy-quick-navigation",
+      "settings": {
+        "quick_navigation": "quick-navigation",
+        "navigation_color": "color_white"
+      }
+    },
+    "1651760415e4d009f3": {
+      "type": "sofsy-slideshow",
+      "blocks": {
+        "1651760415644305a3-0": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "white_on_black",
+            "video": "shopify:\/\/files\/videos\/Win_SkinToneAngelVegas_FinalCut_Style11_031024.mp4",
+            "video_mobile": "shopify:\/\/files\/videos\/A+ Video.mp4",
+            "heading": "Champagne Shimmer",
+            "subheading": "Sparkle Tights",
+            "button_label": "See More",
+            "link": "shopify:\/\/products\/the-angel-vegas-champagne-nude-skin-tone-sparkle-tights"
+          }
+        }
+      },
+      "block_order": [
+        "1651760415644305a3-0"
+      ],
+      "custom_css": [
+        ".button--secondary {background-color: white !important; color: black !important; border: 1px solid white !important; box-shadow: none !important; font-weight: 700; transition: all 0.35s ease-in-out; text-transform: uppercase;}",
+        ".button--secondary:hover {background-color: #f7f7f7 !important; \/* Subtle grey tone for hover *\/ color: black !important; border-color: #f7f7f7 !important;}"
+      ],
+      "settings": {
+        "thumb_color_scheme": "black_on_white",
+        "accessibility_info": "Champagne Shimmer - The Angel-Vegas - Sparkly Tights by sofsy"
+      }
+    },
+    "sofsy_featured_collection_tk98ye": {
+      "type": "sofsy-featured-collection",
+      "settings": {
+        "title": "Client Adored",
+        "collection": "client-adored"
+      }
+    },
+    "sofsy_featured_collection_Tjagxa": {
+      "type": "sofsy-featured-collection",
+      "settings": {
+        "title": "Tights",
+        "collection": "tights-child-only"
+      }
+    },
+    "sofsy_featured_collection_7AANCi": {
+      "type": "sofsy-featured-collection",
+      "settings": {
+        "title": "Thigh Highs",
+        "collection": "thigh-highs-child-only"
+      }
+    },
+    "sofsy_featured_collection_3eynD4": {
+      "type": "sofsy-featured-collection",
+      "settings": {
+        "title": "Garter Belts",
+        "collection": "garter-belts"
+      }
+    },
+    "sofsy_collection_list_T7AtRN": {
+      "type": "sofsy-collection-list",
+      "blocks": {
+        "featured_collection_j6G7A6": {
+          "type": "featured_collection",
+          "settings": {
+            "color_scheme": "white_on_black",
+            "collection": "the-angel-vegas",
+            "video": "https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/823b9e530876430a92c7222976c014b6.mp4",
+            "full_width": false
+          }
+        },
+        "featured_collection_kkzwwY": {
+          "type": "featured_collection",
+          "settings": {
+            "color_scheme": "white_on_black",
+            "collection": "the-lola-belle-1",
+            "video": "",
+            "full_width": false
+          }
+        },
+        "featured_collection_CCTmej": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "white_on_black",
+            "collection": "garter-belts",
+            "video": "",
+            "full_width": false
+          }
+        },
+        "featured_collection_ekkhrh": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "white_on_black",
+            "collection": "tights",
+            "video": "",
+            "full_width": false
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_j6G7A6",
+        "featured_collection_kkzwwY",
+        "featured_collection_CCTmej",
+        "featured_collection_ekkhrh"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "16517621550f4d9a47": {
+      "type": "sofsy-collection-list",
+      "blocks": {
+        "1651762155ccab2f2a-0": {
+          "type": "featured_collection",
+          "settings": {
+            "color_scheme": "black_on_white",
+            "collection": "tights",
+            "video": "",
+            "full_width": false
+          }
+        },
+        "1651762155ccab2f2a-1": {
+          "type": "featured_collection",
+          "settings": {
+            "color_scheme": "black_on_white",
+            "collection": "thigh-highs",
+            "video": "",
+            "full_width": false
+          }
+        },
+        "1651762155ccab2f2a-2": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "black_on_white",
+            "collection": "knee-highs",
+            "video": "",
+            "full_width": false
+          }
+        },
+        "45829d72-031f-437b-bc07-b2d921e7ea02": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "black_on_white",
+            "collection": "socks",
+            "video": "",
+            "full_width": false
+          }
+        },
+        "39d2f88f-a89e-4e51-8c72-d8a3271d310a": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "black_on_white",
+            "collection": "garter-belts",
+            "video": "",
+            "full_width": false
+          }
+        },
+        "featured_collection_ct6jkj": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "black_on_white",
+            "collection": "gift",
+            "video": "",
+            "full_width": false
+          }
+        },
+        "featured_collection_RtnD8q": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "white_on_black",
+            "collection": "the-angel-vegas",
+            "video": "",
+            "full_width": false
+          }
+        }
+      },
+      "block_order": [
+        "1651762155ccab2f2a-0",
+        "1651762155ccab2f2a-1",
+        "1651762155ccab2f2a-2",
+        "45829d72-031f-437b-bc07-b2d921e7ea02",
+        "39d2f88f-a89e-4e51-8c72-d8a3271d310a",
+        "featured_collection_ct6jkj",
+        "featured_collection_RtnD8q"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".card-collection .card-collection__content {line-height: 50px;}"
+      ],
+      "settings": {}
+    },
+    "sofsy_featured_collection_Ba8H4j": {
+      "type": "sofsy-featured-collection",
+      "disabled": true,
+      "settings": {
+        "title": "Garter Belts & Classic Stockings",
+        "collection": "garter-belts-classic-stockings"
+      }
+    },
+    "sofsy_featured_collection_taEBUR": {
+      "type": "sofsy-featured-collection",
+      "disabled": true,
+      "settings": {
+        "title": "Classic Stockings for Garter Belts",
+        "collection": "customer-intention-classic-stockings"
+      }
+    },
+    "sofsy_featured_collection_4QkEKF": {
+      "type": "sofsy-featured-collection",
+      "disabled": true,
+      "settings": {
+        "title": "New",
+        "collection": "new"
+      }
+    },
+    "sofsy_featured_collection_XEHnCe": {
+      "type": "sofsy-featured-collection",
+      "disabled": true,
+      "settings": {
+        "title": "Tights",
+        "collection": "tights"
+      }
+    },
+    "sofsy_featured_collection_wcpnMD": {
+      "type": "sofsy-featured-collection",
+      "disabled": true,
+      "settings": {
+        "title": "Thigh Highs",
+        "collection": "thigh-highs"
+      }
+    },
+    "sofsy_featured_collection_tLhKzj": {
+      "type": "sofsy-featured-collection",
+      "disabled": true,
+      "settings": {
+        "title": "Garter Belts",
+        "collection": "garter-belts"
+      }
+    },
+    "sofsy_featured_collection_J7RKbm": {
+      "type": "sofsy-featured-collection",
+      "disabled": true,
+      "settings": {
+        "title": "Members-Only",
+        "collection": "members-only"
+      }
+    }
+  },
+  "order": [
+    "22d82145-ddb2-4bb7-a84e-b644df4a2a39",
+    "1651760415e4d009f3",
+    "sofsy_featured_collection_tk98ye",
+    "sofsy_featured_collection_Tjagxa",
+    "sofsy_featured_collection_7AANCi",
+    "sofsy_featured_collection_3eynD4",
+    "sofsy_collection_list_T7AtRN",
+    "16517621550f4d9a47",
+    "sofsy_featured_collection_Ba8H4j",
+    "sofsy_featured_collection_taEBUR",
+    "sofsy_featured_collection_4QkEKF",
+    "sofsy_featured_collection_XEHnCe",
+    "sofsy_featured_collection_wcpnMD",
+    "sofsy_featured_collection_tLhKzj",
+    "sofsy_featured_collection_J7RKbm"
+  ]
+}

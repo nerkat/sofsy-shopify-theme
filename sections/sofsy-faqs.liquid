@@ -1,0 +1,224 @@
+<script src="{{ 'sofsy-faqs-script.js' | asset_url }}" defer="defer"></script>
+
+<link rel="stylesheet" href="{{ 'component-rte.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'section-rich-text.css' | asset_url }}" media="print" onload="this.media='all'">
+
+<noscript>{{ 'component-rte.css' | asset_url | stylesheet_tag }}</noscript>
+<noscript>{{ 'section-rich-text.css' | asset_url | stylesheet_tag }}</noscript>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
+  }
+{%- endstyle -%}
+
+{{ 'sofsy-section-faqs-style.css' | asset_url | stylesheet_tag }}
+
+{% assign faq_groups = section.settings.groups | split: ',' %}
+{% assign active_group = faq_groups[0] %}
+
+<div class="isolate{% unless section.settings.full_width %} page-width{% endunless %}">
+  <div class="rich-text content-container color-{{ section.settings.color_scheme }} gradient{% if section.settings.full_width %} rich-text--full-width content-container--full-width{% endif %} section-{{ section.id }}-padding">
+    <div class="faqs-header">
+      <div class="faqs-header-heading">
+        <h2 class="h3">{{ page.title }}</h2>
+      </div>
+      <div class="faqs-header-search rich-text__blocks">
+        {% if template.suffix == 'legal' %}
+          <h2 class="faqs-section-title h3"></h2>
+        {% else %}
+          <input
+            type="search"
+            name=""
+            id="FaqsSearchInput"
+            class="search-input"
+            placeholder="{{ "sections.faqs.search_placeholder" | t }}"
+          >
+        {% endif %}
+        <select name="" id="faq-mobile-drowdown" class="faqs-groups-mobile-dropdown custom-select">
+          {% for group in faq_groups %}
+            <option value="{{group | handleize}}" data-group="{{group | handleize}}" class="dropdown-item">
+              {{ group }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="faqs-content">
+      <div class="faqs-groups">
+        {% for group in faq_groups %}
+          <p>
+            <a
+              href="{{group | handleize}}"
+              data-group="{{group | handleize}}"
+              class="{% if group == active_group %}active{% endif %}"
+            >
+              {{ group }}
+            </a>
+          </p>
+        {% endfor %}
+      </div>
+      <div class="rich-text__blocks">
+        <div class="sofsy-faqs">
+          {% for group in faq_groups %}
+            <div
+              id="{{group | handleize}}"
+              data-group="{{group | handleize}}"
+              class="group {% if group != active_group %}{% endif %}"
+            >
+              {%- for block in section.blocks -%}
+                {% if group == block.settings.group %}
+                  <div class="question">
+                    <h3>{{ block.settings.question }}</h3>
+                    <div class="rich-text__text rte">{{ block.settings.answer }}</div>
+                  </div>
+                {% endif %}
+              {%- endfor -%}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .dropdown-btn::after {
+    background-image: url({{ "dropdown-arrow.svg" | asset_url }});
+  }
+
+  main .custom-select {
+    background: url({{ "dropdown-arrow.svg" | asset_url }}) no-repeat;
+    font-family: var(--font-body-family);
+    line-height: calc(1 + 0.8 / var(--font-body-scale));
+    background-position: right 10px top 23px;
+    width: 100%;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "sofsy - FAQs",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_search",
+      "default": true,
+      "label": "Enable search bar"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "accent-1",
+          "label": "t:sections.all.colors.accent_1.label"
+        },
+        {
+          "value": "accent-2",
+          "label": "t:sections.all.colors.accent_2.label"
+        },
+        {
+          "value": "background-1",
+          "label": "t:sections.all.colors.background_1.label"
+        },
+        {
+          "value": "background-2",
+          "label": "t:sections.all.colors.background_2.label"
+        },
+        {
+          "value": "inverse",
+          "label": "t:sections.all.colors.inverse.label"
+        }
+      ],
+      "default": "background-1",
+      "label": "t:sections.all.colors.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "default": true,
+      "label": "t:sections.rich-text.settings.full_width.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 52
+    },
+    {
+      "type": "text",
+      "id": "groups",
+      "default": "Ordering,Delivery,Returns,Account",
+      "label": "Groups"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "t:sections.faqs.blocks.question.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "default": "Item is out of stock, when will it be back in?",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "default": "<p>Once you place your order online, you will be able to see the details of the purchase, follow its preparation, and see shipping updates in My Account.</p>",
+          "label": "Answer"
+        },
+        {
+          "type": "text",
+          "id": "group",
+          "default": "Ordering",
+          "label": "Group"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "sofsy - FAQs",
+      "blocks": [
+        {
+          "type": "question"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

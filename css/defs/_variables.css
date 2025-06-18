@@ -1,0 +1,58 @@
+/* Write your styles here */
+
+:root {
+    --font-body-family: "Helvetica Neue", Helvetica, Arial, "Sans Serif";
+    --font-body-style: normal;
+    --font-body-weight: 400;
+    --font-body-weight-bold: 700;
+    --font-body-size: 12px;
+
+    --font-heading-family: Helvetica, Arial, "Sans Serif";
+    --font-heading-style: normal;
+    --font-heading-weight: 700;
+
+    --font-family-secondary: "HCo Chronicle Display", serif;
+
+    --font-body-scale: 1;
+    --font-heading-scale: 1;
+
+    --color-background: #fff;
+    --color-foreground: #000;
+    --color-inventory-message: #AA1008;
+
+    --duration-default: 0.35s;
+
+    --sofsy-skin-dark: #5A2B02;
+    --sofsy-skin-medium: #D5935A;
+    --sofsy-skin-light: #FBD7B8;
+
+    --transition-fast: 0.35s ease-in-out;
+    --transition-medium: 0.55s ease-in-out;
+    --transition-bezier-slow: 0.8s cubic-bezier(0.25, 0.1, 0.25, 1) 0s;
+
+    --grid-desktop-vertical-spacing: 2.5%;
+    --grid-desktop-horizontal-spacing: 2.5%;
+    --grid-mobile-vertical-spacing: 30px;
+    --grid-mobile-horizontal-spacing: 20px;
+
+    --viewport-height: calc(100dvh - 60px)
+
+}
+
+/* https://github.com/postcss/postcss-custom-media
+---------
+
+*/
+
+@custom-media --xxsmall (max-width: 368px);
+@custom-media --xxsmall-and-up (min-width: 369px);
+@custom-media --xsmall (max-width: 449px);
+@custom-media --xsmall-and-up (min-width: 450px);
+@custom-media --small (max-width: 749px);
+@custom-media --tablet-and-up (min-width: 750px);
+@custom-media --tablet (max-width: 1024px);
+@custom-media --medium-and-up (min-width: 1025px);
+@custom-media --large-and-down (max-width: 1280px);
+@custom-media --large-and-up (min-width: 1281px);
+@custom-media --x-large-and-up (min-width: 1440px);
+@custom-media --xxl-and-up (min-width: 1695px);

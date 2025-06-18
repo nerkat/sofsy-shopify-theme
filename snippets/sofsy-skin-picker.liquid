@@ -1,0 +1,61 @@
+{% if is_mobile %}
+  <a href="#" class="sofsy-perfect-shade-picker mobile-skin-picker {{ class }}">
+    <span
+      class="{% if is_mobile %} mobile-skin-picker {% endif %} sofsy-perfect-shade-picker__item sofsy-perfect-shade-picker__item--dark"
+      data-skin="dark"
+      style="font-size: 0;"
+      href=""
+      data-sofsyShadeItem
+    >
+      <span> Dark </span>
+    </span>
+    <span
+      class="{% if is_mobile %} mobile-skin-picker {% endif %} sofsy-perfect-shade-picker__item sofsy-perfect-shade-picker__item--medium sofsy-perfect-shade-picker__item-active"
+      data-skin="medium"
+      style="font-size: 0;"
+      href=""
+      data-sofsyShadeItem
+    >
+      <span> Medium </span>
+    </span>
+    <span
+      class="{% if is_mobile %} mobile-skin-picker {% endif %} sofsy-perfect-shade-picker__item sofsy-perfect-shade-picker__item--light"
+      data-skin="light"
+      style="font-size: 0;"
+      href=""
+      data-sofsyShadeItem
+    >
+      <span> Light </span>
+    </span>
+  </a>
+{% else %}
+  <div class="sofsy-perfect-shade-picker {{ class }} visibility-hidden pointer-events-none">
+    <a
+      class="{% if is_mobile %} mobile-skin-picker {% endif %} sofsy-perfect-shade-picker__item sofsy-perfect-shade-picker__item--dark"
+      data-skin="dark"
+      style="font-size: 0;"
+      href=""
+      data-sofsyShadeItem
+    >
+      <span> Dark </span>
+    </a>
+    <a
+      class="{% if is_mobile %} mobile-skin-picker {% endif %} sofsy-perfect-shade-picker__item sofsy-perfect-shade-picker__item--medium sofsy-perfect-shade-picker__item-active"
+      data-skin="medium"
+      style="font-size: 0;"
+      href=""
+      data-sofsyShadeItem
+    >
+      <span> Medium </span>
+    </a>
+    <a
+      class="{% if is_mobile %} mobile-skin-picker {% endif %} sofsy-perfect-shade-picker__item sofsy-perfect-shade-picker__item--light"
+      data-skin="light"
+      style="font-size: 0;"
+      href=""
+      data-sofsyShadeItem
+    >
+      <span> Light </span>
+    </a>
+  </div>
+{% endif %}

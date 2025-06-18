@@ -1,0 +1,235 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "caption": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.metafields.descriptors.subtitle.value }}",
+            "text_style": "subtitle"
+          }
+        },
+        "price": {
+          "type": "price",
+          "disabled": true,
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "disabled": true,
+          "settings": {
+            "show_dynamic_checkout": false,
+            "free_shipping_notice_text": ""
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "32eeb312-539b-4e4a-b4d3-cc44d7456b0d": {
+          "type": "popup",
+          "settings": {
+            "text": "Details",
+            "page": "product-details",
+            "product_detail": true,
+            "size_chart": false,
+            "notify_me": false,
+            "units_default": "metric",
+            "gender_default": "women"
+          }
+        },
+        "08941978-fed6-47e1-a5ca-0b87d72d716a": {
+          "type": "popup",
+          "settings": {
+            "text": "Delivery & returns",
+            "page": "delivery",
+            "product_detail": false,
+            "size_chart": false,
+            "notify_me": false,
+            "units_default": "metric",
+            "gender_default": "women"
+          }
+        },
+        "bcc6f0e6-f26c-403f-949a-5402816ce46d": {
+          "type": "popup",
+          "settings": {
+            "text": "Reviews",
+            "page": "reviews",
+            "product_detail": false,
+            "size_chart": false,
+            "notify_me": false,
+            "units_default": "metric",
+            "gender_default": "women"
+          }
+        },
+        "1eb7c521-8b58-462d-82d1-c917e3fc24d1": {
+          "type": "popup",
+          "settings": {
+            "text": "Size Guide",
+            "page": "size-guide",
+            "product_detail": false,
+            "size_chart": false,
+            "notify_me": false,
+            "units_default": "metric",
+            "gender_default": "women"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "caption",
+        "price",
+        "variant_picker",
+        "buy_buttons",
+        "description",
+        "32eeb312-539b-4e4a-b4d3-cc44d7456b0d",
+        "08941978-fed6-47e1-a5ca-0b87d72d716a",
+        "bcc6f0e6-f26c-403f-949a-5402816ce46d",
+        "1eb7c521-8b58-462d-82d1-c917e3fc24d1"
+      ],
+      "settings": {
+        "zoom_level": 1.5,
+        "skin_picker_hover_text": "",
+        "mobile_thumbnails": "hide",
+        "hide_variants": true,
+        "enable_video_looping": false
+      }
+    },
+    "1657791652131f844e": {
+      "type": "sofsy-collection-list",
+      "blocks": {
+        "1657791652baee7604-0": {
+          "type": "featured_collection",
+          "settings": {
+            "color_scheme": "white_on_black",
+            "collection": "photoforproductpage1",
+            "video": "",
+            "full_width": false
+          }
+        },
+        "1657791652baee7604-1": {
+          "type": "featured_collection",
+          "settings": {
+            "color_scheme": "white_on_black",
+            "collection": "photoforproductpage2",
+            "video": "",
+            "full_width": false
+          }
+        },
+        "1657791652baee7604-2": {
+          "type": "featured_collection",
+          "settings": {
+            "color_scheme": "white_on_black",
+            "collection": "photoforproductpage3",
+            "video": "",
+            "full_width": false
+          }
+        },
+        "f8838c17-aff7-4b48-955a-29ebc2d5bd2b": {
+          "type": "featured_collection",
+          "settings": {
+            "color_scheme": "white_on_black",
+            "collection": "photoforproductpage4",
+            "video": "",
+            "full_width": false
+          }
+        },
+        "fc39c279-dd5a-4e94-87a0-aacac7e46c42": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "white_on_black",
+            "collection": "the-perfect-match",
+            "video": "",
+            "full_width": false
+          }
+        }
+      },
+      "block_order": [
+        "1657791652baee7604-0",
+        "1657791652baee7604-1",
+        "1657791652baee7604-2",
+        "f8838c17-aff7-4b48-955a-29ebc2d5bd2b",
+        "fc39c279-dd5a-4e94-87a0-aacac7e46c42"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "165538996235909cc9": {
+      "type": "sofsy-product-portraits",
+      "settings": {}
+    },
+    "165538518351ecf37d": {
+      "type": "sofsy-image-with-text",
+      "blocks": {
+        "1655385183a86a1864-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Our promise"
+          }
+        },
+        "1655385183a86a1864-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We believe a company should stand by its products.<br\/><br\/>Should your product not fit or not be to your liking, you can simply return the goods to us at any time within 30 days of receipt. <\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "1655385183a86a1864-0",
+        "1655385183a86a1864-1"
+      ],
+      "settings": {
+        "color_scheme": "white_on_black",
+        "image": "shopify:\/\/shop_images\/sofsy-our-promise-fourbythree.jpg",
+        "layout": "image_first",
+        "text_alignment": "right",
+        "heading_style": "bordered"
+      }
+    },
+    "16553853271e5158c3": {
+      "type": "sofsy-featured-collection",
+      "settings": {
+        "title": "More to adore",
+        "collection": "all"
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "disabled": true,
+      "settings": {
+        "heading": "More to adore",
+        "heading_size": "h2",
+        "products_to_show": 6,
+        "columns_desktop": 3,
+        "color_scheme": "background-1",
+        "image_ratio": "adapt",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1657791652131f844e",
+    "165538996235909cc9",
+    "165538518351ecf37d",
+    "16553853271e5158c3",
+    "product-recommendations"
+  ]
+}

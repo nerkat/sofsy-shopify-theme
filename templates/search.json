@@ -1,0 +1,106 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-search",
+      "settings": {
+        "columns_desktop": 3,
+        "product_limit": 14,
+        "image_ratio": "adapt",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_filtering": false,
+        "filter_type": "drawer",
+        "enable_sorting": false,
+        "article_show_date": true,
+        "article_show_author": false,
+        "columns_mobile": "1",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "165623562851e0def4": {
+      "type": "sofsy-image-with-text",
+      "blocks": {
+        "1656235628b2f54174-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "First-Class Presentation"
+          }
+        },
+        "1656235628b2f54174-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>At sofsy, every detail is crafted with intention.<\/strong><\/p><p>We believe each sofsy creation is a gift, deserving of a presentation which reflects the delicate balance of class and confidence it exudes.<\/p><p>And so, each product arrives to you in one of our signature gift boxes, hand-packaged just for you.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "1656235628b2f54174-0",
+        "1656235628b2f54174-1"
+      ],
+      "settings": {
+        "color_scheme": "white_on_black",
+        "image": "shopify:\/\/shop_images\/box_card_final.png",
+        "layout": "text_first",
+        "text_alignment": "right",
+        "heading_style": "bordered",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "1656235757770575b3": {
+      "type": "sofsy-image-with-text",
+      "blocks": {
+        "16562357574320915f-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Our Promise"
+          }
+        },
+        "16562357574320915f-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We believe a company should stand by its products.<br\/><br\/>Should your product not be to your liking, you can simply return the goods to us at any time within 30 days of receipt. Subject to terms and conditions.<\/p>"
+          }
+        },
+        "99c1d858-1985-4a9c-b980-5208b9ca9598": {
+          "type": "image",
+          "settings": {
+            "content_image_1": "shopify:\/\/shop_images\/Signature_Black-2.png",
+            "content_image_text_1": "Mick May, Father",
+            "content_image_2": "shopify:\/\/shop_images\/Signature_Black-1.png",
+            "content_image_text_2": "Ben May, Son"
+          }
+        }
+      },
+      "block_order": [
+        "16562357574320915f-0",
+        "16562357574320915f-1",
+        "99c1d858-1985-4a9c-b980-5208b9ca9598"
+      ],
+      "settings": {
+        "color_scheme": "white_on_black",
+        "image": "shopify:\/\/shop_images\/nuo_OurPromise_2023-10-11.png",
+        "layout": "image_first",
+        "text_alignment": "center",
+        "heading_style": "simple",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "165623592853a1cce1": {
+      "type": "sofsy-featured-collection",
+      "settings": {
+        "title": "More to adore",
+        "collection": "more-to-adore"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "165623562851e0def4",
+    "1656235757770575b3",
+    "165623592853a1cce1"
+  ]
+}

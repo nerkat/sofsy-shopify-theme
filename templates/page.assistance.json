@@ -1,0 +1,179 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "title": false,
+        "menu": ""
+      }
+    },
+    "1657798990bf60bd4e": {
+      "type": "rich-text",
+      "blocks": {
+        "16577989906319ec5d-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "SEARCH",
+            "heading_size": "h2"
+          }
+        },
+        "16577989906319ec5d-1": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p><strong>Item is out of stock, when will it be back in?<\/strong><\/p><p>Once you place your order online, you will be able to see the details of the purchase, follow its preparation, and see shipping updates in <a href=\"\/pages\/join\" title=\"Join\">My Account<\/a>.<\/p><p>Registered clients will also find all available updates in their <a href=\"\/pages\/join\" title=\"Join\">sofsy Account<\/a>. <\/p><p>We will update you in real-time through the Order Confirmation email, and the Shipping Confirmation email.<\/p><p><\/p><p><strong>If I buy multiple items, will everything come packaged together?<\/strong><\/p><p>Once you place your order online, you will be able to see the details of the purchase, follow its preparation, and see shipping updates in <a href=\"\/pages\/join\" title=\"Join\">My Account<\/a>.<\/p><p>Registered clients will also find all available updates in their <a href=\"\/pages\/join\" title=\"Join\">sofsy Account<\/a>. <\/p><p>We will update you in real-time through the Order Confirmation email, and the Shipping Confirmation email.<\/p><p><\/p><p><strong>Can I cancel or change my order?<\/strong><\/p><p>For details on your 30 days right of return, please see the Returns Policy section of the website. This section details your statutory rights of cancellation.You have the right to cancel your purchase and receive a full refund provided you notify us in writing as set out below that you are exercising this right of cancellation no later than fourteen working days (i.e. excluding weekends and bank holidays) beginning with the day after you received your goods.To exercise this right of cancellation:Contact us by email at customercare@jacquemus.comFollow the returns instructions as laid out in the Returns and exchanges section of this site.Please note that if you fail to take reasonable care of returned goods or fail to return the goods to us, we will be entitled to make a claim against you for any losses which we suffer.If your goods are faulty or do not meet the description given on the site, we will refund the value of your order for those goods. For more information on how to return goods to us please refer to the Return Policy section of the site.We recommend that returned goods be sent via insured, traceable delivery for your protection.Occasionally, orders or parts of an order are cancelled by our system for various reasons. Some reasons are:• Item(s) not available• Difficulty in processing your payment information• Cannot ship to address provided• Duplicate order was placedIf your order is cancelled by us, you will receive an email which will explain the reason for the cancellation. You will not be billed for any cancelled items. If you are interested in alternative products, please contact us by email at customercare@jacquemus.com for a recommendation.<\/p><p><\/p><p><strong>Do I need an account to place an order?<\/strong><\/p><p>Once you place your order online, you will be able to see the details of the purchase, follow its preparation, and see shipping updates in My Account.Registered clients will also find all available updates in their sofsy Account. We will update you in real-time through the Order Confirmation email, and the Shipping Confirmation email.<\/p><p><\/p><p><strong>Item is out of stock, when will it be back in?<\/strong><\/p><p>Once you place your order online, you will be able to see the details of the purchase, follow its preparation, and see shipping updates in My Account.Registered clients will also find all available updates in their sofsy Account. We will update you in real-time through the Order Confirmation email, and the Shipping Confirmation email.<\/p><p><\/p><p><strong>Can I pay for my order in Bitcoin?<\/strong><\/p><p>Once you place your order online, you will be able to see the details of the purchase, follow its preparation, and see shipping updates in My Account.Registered clients will also find all available updates in their sofsy Account. We will update you in real-time through the Order Confirmation email, and the Shipping Confirmation email.<\/p><p><\/p><p><strong>Can I place an order over the phone?<\/strong><\/p><p>Once you place your order online, you will be able to see the details of the purchase, follow its preparation, and see shipping updates in My Account.Registered clients will also find all available updates in their sofsy Account. We will update you in real-time through the Order Confirmation email, and the Shipping Confirmation email.<\/p><p><\/p><p><strong>Have your prices increased?<\/strong><\/p><p><\/p><p>Once you place your order online, you will be able to see the details of the purchase, follow its preparation, and see shipping updates in My Account.Registered clients will also find all available updates in their sofsy Account. We will update you in real-time through the Order Confirmation email, and the Shipping Confirmation email.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "16577989906319ec5d-0",
+        "16577989906319ec5d-1"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "background-1",
+        "full_width": true,
+        "padding_top": 100,
+        "padding_bottom": 52
+      }
+    },
+    "1659955153f3db184b": {
+      "type": "sofsy-faqs",
+      "blocks": {
+        "question_pqwQmA": {
+          "type": "question",
+          "settings": {
+            "question": "Can I cancel or change my order?",
+            "answer": "<p>For details on your 30 days right of return, please see the Returns Policy section of the website. This section details your statutory rights of cancellation. You have the right to cancel your purchase and receive a full refund provided you notify us in writing as set out below that you are exercising this right of cancellation no later than<br\/>fourteen working days (i.e. excluding weekends and bank holidays) beginning with the day after you received your goods. To exercise this right of cancellation: Contact us by email at concierge@sofsy.com<\/p><p>Follow the returns instructions as laid out in the Returns and exchanges section of this site. Please note that if you fail to take reasonable care of returned goods or fail to return the goods to us, we will be entitled to make a claim against you for any losses which we suffer. If your goods are faulty or do not meet the description given on the site, we will refund the value of your order for those goods. For more information on how to return goods to us please refer to the Return Policy section of the site.<\/p><p>We recommend that returned goods be sent via insured, traceable delivery for your protection. Occasionally, orders or parts of an order are cancelled by our system for various reasons.<\/p><p>Some reasons are:<\/p><p>• Item(s) not available<\/p><p>• Difficulty in processing your payment information<\/p><p>• Cannot ship to address provided<\/p><p>• Duplicate order was placed If your order is cancelled by us, you will receive an email which will explain the reason for the cancellation. You will not be billed for any cancelled items.<\/p><p><br\/>If you are interested in alternative products, please contact us by email at concierge@sofsy.com for a recommendation.<\/p>",
+            "group": "FAQ"
+          }
+        },
+        "question_Gac6KH": {
+          "type": "question",
+          "settings": {
+            "question": "How do I find the correct size for me?",
+            "answer": "<p>You can refer to our Size Guide located near the size selector on each product page, or feel free to contact us at concierge@sofsy.com for further assistance.<\/p>",
+            "group": "Ordering"
+          }
+        },
+        "question_fzCHyN": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I find my order?",
+            "answer": "<p>Once you place your order online, you can view your purchase details, track its preparation, and stay updated on shipping progress through your <strong>My Account<\/strong> page.<\/p>",
+            "group": "Ordering"
+          }
+        },
+        "question_66my6U": {
+          "type": "question",
+          "settings": {
+            "question": "How can I confirm that my order was processed successfully?",
+            "answer": "<p>Your order is confirmed when you receive a confirmation email containing all the relevant details.<\/p>",
+            "group": "Ordering"
+          }
+        },
+        "question_QEn36J": {
+          "type": "question",
+          "settings": {
+            "question": "Item is out of stock, when will it be back in?",
+            "answer": "<p>If the item you desire is presently unavailable, we invite you to join our exclusive email list for updates and revisit our website soon. Stay connected to secure your place in experiencing the finest creation.<\/p>",
+            "group": "Ordering"
+          }
+        },
+        "question_tF4TA9": {
+          "type": "question",
+          "settings": {
+            "question": "Could I receive an update when this product is back in stock?",
+            "answer": "<p>Should the product you’re looking for be unavailable, you can sign up for our waiting list and get notified as soon as it’s back in stock.<\/p>",
+            "group": "Ordering"
+          }
+        },
+        "question_48A8Lf": {
+          "type": "question",
+          "settings": {
+            "question": "Does sofsy delivery internationally?",
+            "answer": "<p>Our digital storefront offers international delivery. See the available destinations in the \"Country\" menu at checkout.<\/p><p>Here are trusted services we offer through UPS and USPS:<\/p><h5><strong>UPS<\/strong><\/h5><ul><li>UPS Worldwide Expedited®<\/li><li>UPS Worldwide Express Plus®<\/li><li>UPS Worldwide Express®<\/li><li>UPS Worldwide Saver®<\/li><\/ul><h5><strong>USPS<\/strong><\/h5><ul><li>USPS First Class Package International<\/li><li>USPS Priority Mail Express International<\/li><li>USPS Priority Mail International<\/li><\/ul><p>Shipping fees and delivery times vary by destination and selected service. All applicable charges and estimated delivery times will be displayed during checkout.<\/p><p>Please note that <strong>import duties, taxes, and customs charges<\/strong> <strong>may apply upon delivery, depending on your country’s regulations.<\/strong> These fees are determined by the destination country and are the responsibility of the customer. We recommend checking with your local customs office for more information on potential charges before placing your order.<\/p>",
+            "group": "Delivery"
+          }
+        },
+        "question_ykiH7L": {
+          "type": "question",
+          "settings": {
+            "question": "What should I do if my order hasn’t arrived?",
+            "answer": "<p>Please open a claim with your carrier and reach out to our concierge at <a>concierge@sofsy.com<\/a>. Note that any delivery-related claims must be submitted within 14 working days of the parcel’s delivery.<\/p>",
+            "group": "Delivery"
+          }
+        },
+        "question_hrNhJ4": {
+          "type": "question",
+          "settings": {
+            "question": "How can I track the shipping status of my order?",
+            "answer": "<p>Once your order has shipped, you will receive an email with tracking information. You can also check the shipping or order status on your <a href=\"https:\/\/www.sofsy.com\/pages\/join\" title=\"Join\">My Account<\/a> page. If you haven’t received a confirmation email, please contact us for further assistance.<\/p>",
+            "group": "Delivery"
+          }
+        },
+        "7c8823c6-56a9-415a-aab9-993e8ed8f336": {
+          "type": "question",
+          "settings": {
+            "question": "Return and Refund policy",
+            "answer": "<p>Should an item not be to your liking, you can simply return the goods to us within 30 days of receipt, free of charge. Items must be unworn and in their original packaging. At this time, we are only able to process returns for orders within the USA (Domestic).<\/p><p>We apologize for any inconvenience this may cause. We are actively working on expanding our return and exchange options to other regions and will keep you updated as soon as these become available.<\/p><h5>Return Instructions:<\/h5><p>Pack the return item(s) in the original packaging.<\/p><p>After your return request has been reviewed and approved, you will receive a return shipping label. Please use this label to ship the package.<\/p><p>Drop off the package at your nearest shipping carrier's location.<\/p><h5><strong>Exchange Instructions:<\/strong><\/h5><p>To request an exchange, contact us at <a><strong>concierge@sofsy.com<\/strong><\/a> with details of the item you wish to exchange and your preferred replacement and we will provide you the steps to proceed accordingly.<\/p><p>If you need help with your return\/exchange, contact us at <a><strong>concierge@sofsy.com.<\/strong><\/a><\/p><h5>Refund Information:<\/h5><p>If you would like a refund, please contact our concierge team at <a><strong>concierge@sofsy.com<\/strong><\/a>. Once we receive and inspect the returned items, we will process your refund within 30 days to your original payment method (credit card, PayPal, or bank account).<\/p><h5>Return Address:<\/h5><p><strong>sofsy c\/o Cajun Prep<\/strong><br\/>925 Ave G, Kentwood, LA 70444, United States<br\/><br\/><\/p><h5>Additional Return Information:<\/h5><p>Returns must include the original sales or gift receipt.<\/p><p>Only items in saleable condition will be accepted for return or exchange.<\/p><p>If you have any questions or need further assistance, contact our concierge team at <a><strong>concierge@sofsy.com<\/strong><\/a>.<\/p>",
+            "group": "Returns"
+          }
+        },
+        "question_6hqJ9L": {
+          "type": "question",
+          "settings": {
+            "question": "What should I do if my package arrives damaged?",
+            "answer": "<p>If your parcel arrives damaged, we kindly invite you to contact our concierge team at <strong>concierge@sofsy.com<\/strong>. Please ensure to take photos of the package and retain it for any required inspection by the carrier.<\/p>",
+            "group": "Returns"
+          }
+        },
+        "79a7224b-f02f-4391-9619-a97c25be1d83": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need an account to place an order?",
+            "answer": "<p>You can place an order and check out as a Guest. <\/p><p>However, <a href=\"https:\/\/sofsy.com\/account\/register\" target=\"_blank\" title=\"Create Account\">becoming our member<\/a> offer a faster checkout with saved addresses, payment details, and order history. <\/p><p>Once you place your order online, you can view your purchase details, track its preparation, and see shipping updates directly in <a href=\"https:\/\/www.sofsy.com\/pages\/join\" title=\"Join\">My Account<\/a> and real-time notifications will be sent via Order Confirmation and Shipping Confirmation emails.<\/p>",
+            "group": "Account"
+          }
+        },
+        "question_jFEcPm": {
+          "type": "question",
+          "settings": {
+            "question": "Is my personal information safe?",
+            "answer": "<p>Your privacy is of the highest importance to us. We handle your personal information strictly in accordance with our <a href=\"\/policies\/privacy-policy\" target=\"_blank\" title=\"Privacy Policy\">Privacy Policy.<\/a><\/p><p>We encourage you to review our Privacy Policy, as it contains important terms that apply to you.<\/p>",
+            "group": "Account"
+          }
+        }
+      },
+      "block_order": [
+        "question_pqwQmA",
+        "question_Gac6KH",
+        "question_fzCHyN",
+        "question_66my6U",
+        "question_QEn36J",
+        "question_tF4TA9",
+        "question_48A8Lf",
+        "question_ykiH7L",
+        "question_hrNhJ4",
+        "7c8823c6-56a9-415a-aab9-993e8ed8f336",
+        "question_6hqJ9L",
+        "79a7224b-f02f-4391-9619-a97c25be1d83",
+        "question_jFEcPm"
+      ],
+      "settings": {
+        "enable_search": true,
+        "color_scheme": "background-1",
+        "full_width": true,
+        "padding_top": 52,
+        "padding_bottom": 52,
+        "groups": "FAQ,Ordering,Delivery,Returns,Account"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1657798990bf60bd4e",
+    "1659955153f3db184b"
+  ]
+}

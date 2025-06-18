@@ -1,0 +1,20 @@
+{% case skin %}
+  {% when 'default' %}
+    <svg width="40" height="10" viewBox="0 0 40 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="5" cy="5" r="5" fill="#5A2B02"/>
+      <circle cx="20" cy="5" r="5" fill="#D5935A"/>
+      <circle cx="35" cy="5" r="5" fill="#FBD7B8"/>
+  </svg>
+  {% when 'dark' %}
+    <svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle id="Ellipse 30" cx="6.42375" cy="6" r="6" fill="#5A2B02"/>
+    </svg>
+  {% when 'medium' %}
+    <svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="6.42377" cy="6" r="6" fill="#D5935A"/>
+    </svg>
+  {% when 'light' %}
+    <svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="6.42371" cy="6" r="6" fill="#FBD7B8"/>
+    </svg>
+{% endcase %}

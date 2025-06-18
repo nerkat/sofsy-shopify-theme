@@ -1,0 +1,33 @@
+<script src="https://widget.reviews.io/rating-snippet/dist.js"></script>
+<link rel="stylesheet" href="https://widget.reviews.io/rating-snippet/dist.css" />
+
+{%- capture rating_snippet_config -%}
+  ratingSnippet("ruk_rating_snippet", {
+    store: "sofsy.com",
+    mode: "stars_only",
+    color: "#000000",
+    linebreak: false,
+    text: "Reviews",
+    singularText: "Review",
+    lang: "en",
+    usePolaris: false,
+    showEmptyStars: false,
+    removeBrackets: true
+  });
+{%- endcapture -%}
+
+<script>{{ rating_snippet_config }}</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const starsReviewsClickable = document.querySelector('.stars-reviews-clickable');
+    const reviewsSection = document.querySelector('#ReviewsSecondaryWidget');
+    if (starsReviewsClickable && reviewsSection) {
+      starsReviewsClickable.addEventListener('click', function (e) {
+        e.preventDefault();
+        reviewsSection.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+  });
+</script>
+

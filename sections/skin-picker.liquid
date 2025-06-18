@@ -1,0 +1,96 @@
+{% render 'skin-picker-menu', section: section %}
+
+{% schema %}
+{
+  "name": "Skin Picker",
+  "tag": "div",
+  "class": "skin-picker-menu-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Default"
+    },
+    { "type": "checkbox", "id": "default_skin_video_enabled", "label": "Use Video", "default": true },
+    {
+      "type": "image_picker",
+      "id": "default_skin_image",
+      "label": "Image"
+    },
+    {
+      "type": "video",
+      "id": "default_skin_video",
+      "label": "Video"
+    },
+    {
+      "type": "header",
+      "content": "Light"
+    },
+    { "type": "checkbox", "id": "light_skin_video_enabled", "label": "Use Video", "default": true },
+    {
+      "type": "image_picker",
+      "id": "light_skin_image",
+      "label": "Image"
+    },
+    {
+      "type": "video",
+      "id": "light_skin_video",
+      "label": "Video"
+    },
+    {
+      "type": "header",
+      "content": "Medium"
+    },
+    { "type": "checkbox", "id": "medium_skin_video_enabled", "label": "Use Video", "default": true },
+    {
+      "type": "image_picker",
+      "id": "medium_skin_image",
+      "label": "Image"
+    },
+    {
+      "type": "video",
+      "id": "medium_skin_video",
+      "label": "Video"
+    },
+    {
+      "type": "header",
+      "content": "Dark"
+    },
+    { "type": "checkbox", "id": "dark_skin_video_enabled", "label": "Use Video", "default": true },
+    {
+      "type": "image_picker",
+      "id": "dark_skin_image",
+      "label": "Image"
+    },
+    {
+      "type": "video",
+      "id": "dark_skin_video",
+      "label": "Video"
+    },
+    {
+      "type": "header",
+      "content": "Popup"
+    },
+    {
+      "type": "richtext",
+      "id": "popup_title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "popup_vendor",
+      "label": "Vendor"
+    },
+    {
+      "type": "richtext",
+      "id": "popup_content",
+      "label": "Content"
+    }
+
+  ],
+  "presets": [
+    {
+      "name": "Skin Picker"
+    }
+  ]
+}
+{% endschema %}

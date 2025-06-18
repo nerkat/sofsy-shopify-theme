@@ -1,0 +1,179 @@
+{
+  "sections": {
+    "main": {
+      "type": "page-lookbook",
+      "settings": {}
+    },
+    "1656513901ada3f03a": {
+      "type": "product-and-video",
+      "settings": {
+        "video_url": "",
+        "image": "shopify:\/\/shop_images\/SH1_2401_MN88_LX47_PR40_S2.jpg",
+        "layout": "text_first",
+        "description": "",
+        "product": "the-roxy-faye-sparkly-silver"
+      }
+    },
+    "product_and_video_9t8QDK": {
+      "type": "product-and-video",
+      "settings": {
+        "video_url": "",
+        "image": "shopify:\/\/shop_images\/SH2_2401_MN88_LX88_PR40_S2.jpg",
+        "layout": "video_first",
+        "description": "",
+        "product": "the-roxy-faye-sparkly-black"
+      }
+    },
+    "product_and_video_b7dRCa": {
+      "type": "product-and-video",
+      "disabled": true,
+      "settings": {
+        "video_url": "",
+        "layout": "text_first",
+        "description": "",
+        "product": ""
+      }
+    },
+    "product_and_video_aTgG46": {
+      "type": "product-and-video",
+      "disabled": true,
+      "settings": {
+        "video_url": "",
+        "layout": "video_first",
+        "description": "",
+        "product": ""
+      }
+    },
+    "product_and_video_xHDyCN": {
+      "type": "product-and-video",
+      "disabled": true,
+      "settings": {
+        "video_url": "",
+        "layout": "text_first",
+        "description": "",
+        "product": ""
+      }
+    },
+    "product_and_video_jJ6h4X": {
+      "type": "product-and-video",
+      "disabled": true,
+      "settings": {
+        "video_url": "",
+        "layout": "video_first",
+        "description": "",
+        "product": ""
+      }
+    },
+    "product_and_video_txJjnK": {
+      "type": "product-and-video",
+      "disabled": true,
+      "settings": {
+        "video_url": "",
+        "layout": "text_first",
+        "description": "",
+        "product": ""
+      }
+    },
+    "product_and_video_hQNB8t": {
+      "type": "product-and-video",
+      "disabled": true,
+      "settings": {
+        "video_url": "",
+        "layout": "video_first",
+        "description": "",
+        "product": ""
+      }
+    },
+    "16518403083f3a02f0": {
+      "type": "sofsy-image-with-text",
+      "blocks": {
+        "16518403083eb73d71-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "First-Class Presentation"
+          }
+        },
+        "16518403083eb73d71-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>At sofsy, every detail is crafted with intention.<\/strong><\/p><p>We believe each sofsy creation is a gift, deserving of a presentation which reflects the delicate balance of class and confidence it exudes.<\/p><p>And so, each product arrives to you in one of our signature gift boxes, hand-packaged just for you.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "16518403083eb73d71-0",
+        "16518403083eb73d71-1"
+      ],
+      "settings": {
+        "color_scheme": "white_on_black",
+        "image": "shopify:\/\/shop_images\/Packaging_Plain.jpg",
+        "layout": "text_first",
+        "text_alignment": "right",
+        "heading_style": "bordered",
+        "padding_top": 100,
+        "padding_bottom": 60
+      }
+    },
+    "16518404314ab2a343": {
+      "type": "sofsy-image-with-text",
+      "blocks": {
+        "165184043154ef5fca-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Our Promise"
+          }
+        },
+        "165184043154ef5fca-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We believe a company should stand by its products.<br\/><br\/>Should your product not be to your liking, you can simply return the goods to us  at any time within 30 days of receipt. Subject to terms and conditions.<\/p>"
+          }
+        },
+        "31495cee-0a1a-481f-b530-e5c251f4be48": {
+          "type": "image",
+          "settings": {
+            "content_image_1": "shopify:\/\/shop_images\/Signature_Black-2.png",
+            "content_image_text_1": "Mick May, Father",
+            "content_image_2": "shopify:\/\/shop_images\/Signature_Black-1.png",
+            "content_image_text_2": "Ben May, Son"
+          }
+        }
+      },
+      "block_order": [
+        "165184043154ef5fca-0",
+        "165184043154ef5fca-1",
+        "31495cee-0a1a-481f-b530-e5c251f4be48"
+      ],
+      "settings": {
+        "color_scheme": "white_on_black",
+        "image": "shopify:\/\/shop_images\/nuo_OurPromise_2023-10-11.png",
+        "layout": "image_first",
+        "text_alignment": "center",
+        "heading_style": "simple",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "16518397145314d1b8": {
+      "type": "sofsy-featured-collection",
+      "settings": {
+        "title": "MORE TO ADORE",
+        "collection": "more-to-adore"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1656513901ada3f03a",
+    "product_and_video_9t8QDK",
+    "product_and_video_b7dRCa",
+    "product_and_video_aTgG46",
+    "product_and_video_xHDyCN",
+    "product_and_video_jJ6h4X",
+    "product_and_video_txJjnK",
+    "product_and_video_hQNB8t",
+    "16518403083f3a02f0",
+    "16518404314ab2a343",
+    "16518397145314d1b8"
+  ]
+}

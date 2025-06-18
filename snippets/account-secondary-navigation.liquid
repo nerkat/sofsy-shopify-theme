@@ -1,0 +1,37 @@
+{% assign pageType = '' %}
+{% if request.path contains 'register' %}
+  {% assign pageType = 'register' %}
+  {% else  %}
+  {% assign pageType = 'login' %}
+{% endif %}
+
+<div class="secondary_navigation">
+    <span>{{ 'customer.account.title' | t }}</span>
+    <div class="secondary-navigation__bottom">
+      {% if customer.id == blank %}
+        <a href="/account/login">{{ 'customer.log_in' | t }}</a>
+        <a href="/account/register">{{ 'customer.register.title' | t }}</a>
+      {% else %}
+        <a href="/pages/order-history">{{ 'customer.orders.title' | t }}</a>
+        <a href="/account/addresses">{{ 'customer.addresses.title' | t }}</a>
+        <a href="/pages/wishlist-favourites" data-src="wishlist">{{ 'customer.favourites' | t }}</a>
+        <a href="/account" data-src="updateProfile">{{ 'customer.profile' | t }}</a>
+        {% comment %} <a href="/pages/log-in-details">{{ 'customer.log_in_details' | t }}</a> {% endcomment %}
+        <a href="/account/logout">{{ 'customer.log_out' | t }}</a>
+      {% endif %}
+    </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    var currentUrl = window.location.pathname;
+    var links = document.querySelectorAll(".secondary-navigation__bottom a");
+
+    links.forEach((link) => {
+      const href = link.getAttribute('href')
+      if (href == currentUrl) {
+        link.classList.add("active");
+      }
+    });
+  });
+</script>

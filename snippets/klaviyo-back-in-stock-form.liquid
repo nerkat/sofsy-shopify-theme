@@ -1,0 +1,22 @@
+<div class="klaviyo-back-in-stock-form">
+  <div class="body">
+    <form action="#">
+      <input
+        class="input" 
+        type="email" 
+        value="{% if customer %}{{ customer.email }}{% endif %}"
+        name="email"
+        placeholder="{{ 'klaviyo.label' | t }}"
+        required 
+      />
+      <input
+        type="hidden" 
+        value=""
+        name="variant"
+      />
+      <input type="submit" class="button button--primary" value="{{ 'products.product.notify' | t }}" />
+    </form>
+    <div class="success-message" style="display: none;">{{ 'klaviyo.success' | t }}</div>    
+    <div class="error-message" style="display: none;">{{ 'klaviyo.error' | t }}</div>
+  </div>
+</div>

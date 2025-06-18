@@ -1,0 +1,18 @@
+{% assign timestamp = 'now' | date: '%Y%m%d' %}
+{% assign secretKey = 'sofsyCustomerSImdn4701' %}
+{% assign hmacString = timestamp | append: "/" | append:shop.permanent_domain | append: "/" | append: shop.name  %}
+{% if customer %}
+  {% assign secretKey = secretKey | append: customer.id %}
+  {% assign hmacString = hmacString | append: "/" | append: customer.id  %}
+{% endif %}
+{% assign customerHmac = hmacString | hmac_sha256: secretKey %}
+
+{% if showInputs %}
+  <input type="hidden" name="hmac" value="{{ customerHmac }}" />
+  <input type="hidden" name="timestamp" value="{{ timestamp }}" />
+{% else %}
+  <script type="text/javascript">
+    const customerHmac = '{{ customerHmac }}';
+    const customerTimestamp = '{{ timestamp }}';
+  </script>
+{% endif %}

@@ -1,0 +1,167 @@
+<div class="product-popup-modal__content-info size_chart">
+  {% assign size_chart_data_men = product.metafields.custom.sofsy_size_chart_data.value.men %}
+  {% assign size_chart_data_women = product.metafields.custom.sofsy_size_chart_data.value.women %}
+
+  <div class="tabs tabs--full-width">
+    <a
+      class="tabs__item {% if block.settings.units_default == 'metric' %}--active{% endif %}"
+      data-toggle-table="size-table-row"
+      href="#size-chart-table"
+      >{{ 'products.product.size_chart.measurement_units.cm' | t }}</a
+    >
+    <a
+      class="tabs__item {% if block.settings.units_default == 'imperial' %}--active{% endif %}"
+      data-toggle-table="size-table-row"
+      href="#size-chart-table"
+      >{{ 'products.product.size_chart.measurement_units.in' | t }}</a
+    >
+  </div>
+  <table
+    id="size-chart-table-women"
+    class="size-chart-table size-chart-table-women size-chart-table--show-metric {% if block.settings.gender_default == 'women' %}--active{% endif %}"
+  >
+    <thead>
+      <tr>
+        <th>{{ 'products.product.size_chart.size' | t }}</th>
+        {% for props in size_chart_data_women.first[1] %}
+          {% assign props_length = props.last | size %}
+          {% if props_length <= 2 %}
+            <th>{{ props.first | capitalize }}</th>
+          {% endif %}
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in size_chart_data_women %}
+        {% liquid
+          assign size_women = item | first
+          for data in item[1]
+            for props in data[1]
+              if props[0] contains 'cm'
+                assign length_metric_women = props[1]
+              elsif props[0] contains 'kg'
+                assign weight_metric_women = props[1]
+              elsif props[0] contains 'inches'
+                assign length_imperial_women = props[1]
+              elsif props[0] contains 'lb'
+                assign weight_imperial_women = props[1]
+              endif
+            endfor
+          endfor
+        %}
+        <tr class="size-table-row size-table-row-metric {% if block.settings.units_default == 'metric' %}--active{% endif %}">
+          <td>{{ size_women }}</td>
+          {% if length_metric_women %}
+            <td>{{ length_metric_women | replace: "'", '′' }}</td>
+          {% endif %}
+          {% if weight_metric_women %}
+            <td>{{ weight_metric_women | replace: "'", '′' }}</td>
+          {% endif %}
+        </tr>
+        <tr class="size-table-row size-table-row-imperial {% if block.settings.units_default == 'imperial' %}--active{% endif %}">
+          <td>{{ size_women }}</td>
+          {% if length_imperial_women %}
+            <td>{{ length_imperial_women | replace: "'", '′' }}</td>
+          {% endif %}
+          {% if weight_imperial_women %}
+            <td>{{ weight_imperial_women | replace: "'", '′' }}</td>
+          {% endif %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <table
+    id="size-chart-table-men"
+    class="size-chart-table size-chart-table-men size-chart-table--show-metric {% if block.settings.gender_default == 'men' %}--active{% endif %}"
+  >
+    <thead>
+      <tr>
+        <th>{{ 'products.product.size_chart.size' | t }}</th>
+        {% for props in size_chart_data_men.first[1] %}
+          {% assign props_length = props.last | size %}
+          {% if props_length <= 2 %}
+            <th>{{ props.first | capitalize }}</th>
+          {% endif %}
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in size_chart_data_men %}
+        {% liquid
+          assign size_men = item | first
+          for data in item[1]
+            for props in data[1]
+              if props[0] contains 'cm'
+                assign length_metric_men = props[1]
+              elsif props[0] contains 'kg'
+                assign weight_metric_men = props[1]
+              elsif props[0] contains 'inches'
+                assign length_imperial_men = props[1]
+              elsif props[0] contains 'lb'
+                assign weight_imperial_men = props[1]
+              endif
+            endfor
+          endfor
+        %}
+        <tr class="size-table-row size-table-row-metric {% if block.settings.units_default == 'metric' %}--active{% endif %}">
+          <td>{{ size_men }}</td>
+          {% if length_metric_men %}
+            <td>{{ length_metric_men | replace: "'", '′' }}</td>
+          {% endif %}
+          {% if weight_metric_men %}
+            <td>{{ weight_metric_men | replace: "'", '′' }}</td>
+          {% endif %}
+        </tr>
+        <tr class="size-table-row size-table-row-imperial {% if block.settings.units_default == 'imperial' %}--active{% endif %}">
+          <td class="size">{{ size_men }}</td>
+          {% if length_imperial_men %}
+            <td class="length">{{ length_imperial_men | replace: "'", '′' }}</td>
+          {% endif %}
+          {% if weight_imperial_men %}
+            <td class="weight">{{ weight_imperial_men | replace: "'", '′' }}</td>
+          {% endif %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="tabs tabs--small">
+    <a
+      class="tabs__item {% if block.settings.gender_default == 'women' %}--active{% endif %}"
+      data-toggle-table="size-chart-table"
+      href="#size-chart-table"
+      >
+        {{ 'products.product.size_chart.women' | t }}
+    </a>
+    <a
+      class="tabs__item {% if block.settings.gender_default == 'men' %}--active{% endif %}"
+      data-toggle-table="size-chart-table"
+      href="#size-chart-table"
+      >
+        {{ 'products.product.size_chart.men' | t }}
+    </a>
+  </div>
+  <p class="size-chart-note">
+    <em>{{ 'products.product.size_chart.size_chart_note.content' | t }}</em>
+  </p>
+  <div class="size-chart-buttons">
+    <a href="{{ section.settings.link_fitting_room }}">
+      {{ 'products.product.size_chart.fitting_room_html' | t }}
+    </a>
+    <a href="#" data-gorgias-chat-open>
+      {{ 'products.product.size_chart.sizing_help_html' | t }}
+    </a>
+  </div>
+  <div class="sofsy-product-info__model">
+    <p data-skin-type="0" class="hidden">
+      {{ product.metafields.meta.sofsy_skin1_model_wearing_xx }}
+    </p>
+    <p data-skin-type="1" class="hidden">
+      {{ product.metafields.meta.sofsy_skin2_model_wearing_xx }}
+    </p>
+    <p data-skin-type="2" class="hidden">
+      {{ product.metafields.meta.sofsy_skin3_model_wearing_xx }}
+    </p>
+  </div>
+</div>

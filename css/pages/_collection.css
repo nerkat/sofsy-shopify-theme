@@ -1,0 +1,369 @@
+/* Write your styles here */
+
+.template-collection,
+.template-search {
+    .collection-hero {
+        display: none;
+    }
+
+    .facets-wrapper {
+        margin-top: 1.5rem;
+        padding: 0 25px 0 0;
+
+        @media (--medium-and-up) {
+            padding: 0 29px 0 0;
+        }
+    }
+
+    .facets-container {
+        column-gap: 0;
+    }
+
+    .mobile-facets__wrapper {
+        flex-direction: row-reverse;
+    }
+}
+
+.grid__item--perfect-shade {
+    display: none;
+}
+
+.mobile-filter-buttons-wrapper {
+    display: flex;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    .mobile-facets__clear--wrapper {
+        width: 50%;
+
+        .mobile-facets__clear {
+            width: 100%;
+            border-color: var(--color-foreground);
+            color: var(--color-foreground);
+            font-weight: 400;
+            min-height: 50px;
+        }
+    }
+
+    .filters-apply-btn__wrapper {
+        width: 50%;
+
+        button {
+            width: 100%;
+            min-height: 50px;
+        }
+    }
+}
+
+.load-more-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .loadMore {
+        margin: 0 auto;
+        display: flex;
+        transition: opacity 0.35s ease-in-out;
+    }
+
+    .loading-overlay__spinner {
+        position: absolute;
+        display: inline-flex;
+    }
+}
+
+
+.mobile-facets__clear-wrapper {
+    width: 100%;
+    height: 50px;
+    border: 1px solid #000;
+    background: white;
+
+    a {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+.template-collection .sofsy-featured-collection__heading {
+    margin-top: 0;
+}
+
+.template-collection .--heading-style-simple .sofsy-image-with-text__heading {
+    margin-top: 0;
+}
+
+@media (--tablet) {
+
+    /* Product type navigation */
+
+    .sofsy-pan-wrapper-grd {
+        display: block !important;
+        pointer-events: none;
+        height: 36px;
+        position: absolute;
+        right: 65px;
+        top: 60px;
+        width: 40px;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.00) 0%, #FFF 50%);
+        z-index: 9999999999;
+    }
+
+    .sofsy-pan-wrapper {
+        width: calc(100% - 7rem);
+        margin-left: 12px;
+        margin-top: -2.65rem;
+        overflow-x: scroll;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .sofsy-pan-wrapper__title {
+        display: none;
+    }
+
+    .sofsy-product-type-nav {
+        display: flex;
+        padding: 9.5px 0;
+        position: relative;
+        z-index: 99999;
+    }
+
+    .sofsy-product-type-nav__item {
+        font-size: 12px;
+        text-transform: uppercase;
+
+        a {
+            display: block;
+            margin: 0 0.85rem;
+            text-decoration: none;
+            white-space: nowrap;
+            letter-spacing: 0;
+            color: #000;
+            line-height: .8;
+            font-weight: 300;
+        }
+
+        &.sofsy-product-type-nav__item--active {
+            a {
+                color: #000;
+                font-weight: 700;
+            }
+
+        }
+
+        &:last-of-type {
+            a {
+                padding-right: 30px;
+            }
+        }
+    }
+
+}
+
+@media (--small) {
+    .sofsy-pan-wrapper {
+        padding-left: 12px;
+        margin-left: 0px;
+        position: absolute;
+        z-index: 999999999;
+    }
+}
+
+@media (--medium-and-up) {
+
+    .collection {
+        padding: 0 120px;
+        text-align: center;
+    }
+
+    .product-grid {
+        gap: 0;
+        margin-top: 9px;
+        margin-bottom: 80px;
+
+        .grid__item {
+            width: 33.33% !important;
+            max-width: 33.33% !important;
+            transition: opacity 0.35s ease-in-out;
+        }
+
+        .card__media {
+            .skinPickerImage_card {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+        }
+
+        .sofsy-product-card {
+            margin-bottom: 50px;
+        }
+    }
+
+    /* Product type menu */
+
+    .sofsy-pan-wrapper__title {
+        display: block;
+        font-style: italic;
+        padding: 15px 25px 2px;
+        letter-spacing: 1px;
+    }
+
+    .sofsy-pan-wrapper {
+        transition: all var(--transition-bezier-slow);
+        left: 4px;
+        position: fixed;
+        z-index: 1;
+        top: 195px;
+
+        &.--hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+    }
+
+    .sofsy-product-type-nav__item {
+        margin-bottom: -4px;
+        font-size: 12px;
+        letter-spacing: 0;
+
+        &:first-of-type {
+            margin-bottom: 5px;
+        }
+
+        a {
+            display: block;
+            padding: 0.85rem 2.5rem;
+            text-decoration: none;
+            white-space: nowrap;
+            color: #A4A4A4;
+            transition: color 0.35s ease-in-out;
+
+            &:hover {
+                color: #000;
+            }
+        }
+
+        &.sofsy-product-type-nav__item--active a {
+            /* font-weight: 700; */
+            opacity: 1;
+            color: #000;
+        }
+    }
+
+    .grid__item--perfect-shade {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: transparent;
+
+        .sofsy-menu-drawer__perfect-shade {
+            height: auto;
+            max-height: 500px;
+            text-align: left;
+            padding-bottom: 135px;
+            padding-left: 33px;
+            display: block;
+        }
+
+        .sofsy-menu-drawer__perfect-shade-subtitle {
+            font-size: 12px;
+            opacity: 0.8;
+            margin: 0px 0 -1em;
+            letter-spacing: 0.6px;
+            line-height: normal;
+            max-width: 190px;
+
+            &::after {
+                content: '';
+                display: inline-block;
+                width: 100%;
+            }
+        }
+
+        .sofsy-perfect-shade-picker {
+            margin: 16px 0 0;
+            justify-content: space-between;
+        }
+
+        .sofsy-perfect-shade-picker__item {
+            width: 40px;
+            height: 40px;
+            border-radius: 45px;
+
+            &::after {
+                width: 36px;
+                height: 36px;
+            }
+        }
+
+    }
+
+    #main-collection-filters {
+        transition: all var(--transition-bezier-slow);
+
+        &.--hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+    }
+
+    #main-collection-filters,
+    #main-search-filters {
+        position: fixed;
+        right: -17px;
+        top: 45px;
+        z-index: 11;
+    }
+}
+
+[data-sofsyShadeItem] {
+    border: 1px solid transparent;
+    position: relative;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+
+    &::after {
+        transition: all var(--transition-bezier-slow);
+        border: 1px solid #fff;
+        opacity: 0;
+        border-radius: 50%;
+        position: absolute;
+        content: "";
+        width: 10px;
+        height: 10px;
+    }
+}
+
+.sofsy-perfect-shade-picker__item-active {
+    &::after {
+        opacity: 1;
+    }
+}
+
+[data-product-type-hidden],
+[data-products-type-loading] {
+    display: none !important;
+}
+
+.sofsy-pan-wrapper {
+    opacity: 1;
+    transition: opacity var(--transition-fast);
+}
+
+aside.facets-wrapper:has(details[open]) + .sofsy-pan-wrapper-grd + .sofsy-pan-wrapper,
+.drawer-skinPicker-opened .sofsy-pan-wrapper,
+.drawer-skinPicker-opened .sofsy-pan-wrapper-grd {
+    opacity: 0;
+}

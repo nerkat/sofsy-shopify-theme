@@ -1,0 +1,81 @@
+{{ 'customer.css' | asset_url | stylesheet_tag }}
+{{ 'component-accounts-form.css' | asset_url | stylesheet_tag }}
+
+{% style %}
+    .acount-wishlist {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+    .fav-product-item {
+        display: flex;
+        justify-content: start;
+        width: 100%;
+        align-items: center;
+        gap: 1.5rem;
+    }
+    .fav-product-item .fav-product-item__details {
+        min-height: 150px;
+        text-align: left;
+    }
+    .fav-product-item .fav-product-item__details h3 {
+        font-weight: 600;
+        font-size: 1.2rem;
+        margin-bottom: 0;
+    }
+    .fav-product-item .fav-product-item__details span {
+        font-weight: 400;
+        font-size: 1rem;
+        color: #A0A0A0;
+    }
+    .fav-product-item .fav-product-item__details .available-colors {
+        margin-top: 2rem;
+    }
+
+    .fav-product-item .icon-wishlist {
+        position: absolute;
+        right: 0;
+    }
+{% endstyle %}
+
+<div class="customer account-details">
+    <div class="forms-container">
+      {% render 'account-secondary-navigation' %}
+      <div class="form-heading">
+        <h1>{{ 'customer.favourites' | t }}</h1>
+      </div>
+      <div class="form-wrapper">
+        <div class="account-wishlist">
+            {% for product in section.settings.products_to_show %}
+                {% render 'favourites-product-item', product: product %}
+            {% endfor %}
+        </div>
+      </div>
+    </div>
+</div>
+
+{% unless customer %}
+    <script>
+        var newUrl = window.location.href.replace('/pages/wishlist', '/account/login');
+        window.location.replace(newUrl);
+    </script>
+{% endunless %}
+
+{% schema %}
+    {
+        "name": "Account wishlist",
+        "settings": [
+            {
+                "id": "products_to_show",
+                "label": "Products to show",
+                "type": "product_list"
+            }
+        ],
+        "presets": [
+            {
+                "name": "Account wishlit",
+                "category": "Account"
+            }
+        ]
+    }
+{% endschema %}

@@ -1,0 +1,63 @@
+{{ 'sofsy-component-card-style.css' | asset_url | stylesheet_tag }}
+
+<div class="sofsy-featured-collection">
+  {% if section.settings.title != blank %}
+    <h2 class="sofsy-featured-collection__heading heading-h2">{{ section.settings.title }}</h2>
+  {% endif %}
+
+  <div class="carousel splide">
+    <div class="splide__track sofsy-featured-collection-products">
+      <div class="splide__list">
+        {%- for product in section.settings.collection.products limit: 9 -%}
+          {% include 'sub-product-logic', product: product, type: 'featured' %}
+          <div class="carousel-cell splide__slide">
+            {% render 'card-product',
+              card_product: product,
+              media_aspect_ratio: 'adapt',
+              show_secondary_image: false,
+              show_vendor: false,
+              show_rating: false,
+              show_quick_add: false,
+              section_id: section.id,
+              productSubURL: productSubURL
+            %}
+          </div>
+        {%- else -%}
+          {%- for i in (1..4) -%}
+            <div class="carousel-cell splide__slide">
+              {% render 'card-product' %}
+            </div>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  {% render 'slider-paging' %}
+</div>
+
+{% schema %}
+{
+  "name": "sofsy - Carousel",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Collection",
+      "label": "t:sections.featured-collection.settings.title.label"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:sections.featured-collection.settings.collection.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "sofsy - Carousel"
+    }
+  ]
+}
+{% endschema %}

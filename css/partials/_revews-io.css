@@ -1,0 +1,155 @@
+#ReviewsWidget {
+
+  .ElementsWidget__header {
+    border-color: transparent;
+    margin-bottom: 19px !important;
+
+    .header__group {
+      padding-right: 0 !important;
+    }
+
+    .header__inner{
+      margin-right: 0 !important;
+    }
+
+    .header__inner {
+      flex-wrap: nowrap;
+
+      .header__group--left {
+        flex-basis: content;
+
+        .R-TextBody {
+          font-size: 14px;
+          color: #A4A4A4;
+
+          .avg-rating {
+            margin-right: 20px;
+            color: var(--color-foreground);
+          }
+        }
+      }
+
+      .header__group--right {
+        .R-Button {
+          white-space: nowrap;
+          line-height: 1;
+          padding: 18px 20px;
+        }
+      }
+    }
+
+    .ElementsWidget__media {
+      display: none;
+    }
+  }
+
+  .ElementsWidget__subheader {
+    .subheader__group {
+      .R-TabControls {
+        width: 100%;
+
+        .R-TabControls__item {
+          width: 100%;
+
+          .R-TextHeading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            font-style: italic;
+            font-weight: 400;
+            font-size: 14px;
+          }
+
+          .R-DropUpDownMenu {
+            width: 100%;
+            box-shadow: none;
+          }
+        }
+      }
+
+      &:nth-child(2) {
+        display: none;
+      }
+    }
+  }
+
+  .ElementsWidget__list {
+
+    .item__meta {
+      .c-meta__authorDetails {
+        .R-RatingStars {
+          span {
+            line-height: 1;
+          }
+        }
+
+        .c-meta__authorName {
+          margin: 6px 0 9px;
+
+          .cssVar-authorName {
+            line-height: 1.1;
+            letter-spacing: 0.6px;
+            font-weight: 700;
+          }
+        }
+
+        .R-TextBody.R-TextBody--xxxs.u-textRight--all.u-marginBottom--none {
+          text-align: left !important;
+
+          div {
+            font-size: 10px;
+            letter-spacing: 0.5px;
+            opacity: 0.5;
+          }
+        }
+      }
+    }
+
+    .item__review {
+
+      .u-marginBottom--md {
+
+        .R-TextHeading {
+          display: none;
+        }
+
+        .R-TextBody {
+          font-size: 12px;
+          line-height: 1.6;
+          letter-spacing: 0.6px;
+          opacity: 0.8;
+        }
+
+        [r-tooltip]::after,
+        [r-tooltip]::before {
+          content: none;
+        }
+      }
+
+      .R-flex-row {
+        justify-content: flex-end;
+
+        .u-marginBottom--sm:nth-child(1) {
+
+          .R-flex-row {
+            opacity: 0.5;
+
+            .R-TextHeading {
+              font-weight: 400;
+            }
+
+            .R-TextBody {
+              text-decoration: none;
+
+              &:hover {
+                text-decoration: underline;
+                text-underline-offset: 2px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

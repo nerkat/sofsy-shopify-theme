@@ -1,0 +1,93 @@
+/* Write your styles here */
+
+@import "../defs/_variables.css";
+
+body {
+    color: #000;
+    font-size: 12px;
+}
+
+.heading-h1 {
+    font-size: 3rem;
+    letter-spacing: 0;
+}
+.heading-h2 {
+    font-size: 3rem;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+/* 
+
+Headline font setup
+
+HCo Chronicle Display */
+
+h1,
+.badge,
+.heading-h1 {
+    font-family: 'HCo Chronicle Display', serif;
+    font-weight: 400;
+    letter-spacing: 0;
+    font-style: italic;
+}
+
+.button,
+button {
+    font-family: var(--font-body-family);
+    font-size: 10px;
+    line-height:1em;
+    text-transform: uppercase;
+}
+
+.button.button--secondary {
+    background: transparent;
+    border: 1px solid #fff;
+    box-shadow: none;
+    outline: none;
+    color: #fff;
+    font-weight: 700;
+    transition: all var(--transition-fast);
+
+    &:before,
+    &:after {
+        display: none;
+    }
+
+    &:hover {
+        color: #000;
+        background: #fff;
+        border: 1px solid #fff;
+        box-shadow: none;
+        outline: none;
+        transition: all var(--transition-fast);
+    }
+
+    &.button--white {
+        background: #fff;
+        color: #000;
+
+        &:hover {
+            color: #fff;
+            background: #000;
+            border: 1px solid #000;
+        }
+    }
+}
+
+@media (--tablet-and-up) {
+    .heading-h1 {
+        font-size: 4rem;
+    }
+    .button {
+        height: 50px;
+        padding: 0 3.1rem;
+    }
+}
+
+@media (--very-large-and-up) {
+    .heading-h1 {
+        font-size: 5rem;
+    }
+}
+

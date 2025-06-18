@@ -1,0 +1,35 @@
+<div class="bonus-product">
+  <div class="bonus-product__image">
+    <img src="{{ product.featured_image | img_url: '300x300' }}" alt="{{ product.title }}">
+  </div>
+  <div class="bonus-product__info">
+    <div class="bonus-product__title">
+      {{ product.title }}
+    </div>
+    <div class="bonus-product__options">
+      {%- if product.variants.size > 1 -%}
+        <div class="custom-select">
+          <select class="bonus-product-select" id="product-select-{{product.id}}">
+            {% for variant in product.variants %}
+              <option value="{{ variant.id }}"
+                {% if variant == product.selected_or_first_available_variant %}selected="selected"{% endif %}>
+                {{ variant.title }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+      {%- endif -%}
+      </div>
+    </div>
+    <div class="bonus-product__price">
+      <div class="bonus-product__select {{collection_class}}" id="bonus-product__select-{{product.id}}"
+        data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+        data-bonus-image="{{ product.metafields.custom.bonus_product_image | img_url: '300x300' }}"
+        data-bonus-text="{{ product.metafields.custom.bonus_product_text }}"
+      >
+          {{ section.settings.select_button }}
+      </div>
+      
+      {{ product.price | money_with_currency }}
+    </div>
+  </div>

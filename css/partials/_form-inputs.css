@@ -1,0 +1,407 @@
+
+.form__fields {
+    form {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+
+            .field {
+                max-width: 100%;
+                width: 100%;
+                position: relative;
+                margin-bottom: 1rem;
+                border-bottom: 1px solid #000;
+
+                &.no-visibility {
+                    visibility: hidden;
+                }
+                .label {
+                    display: block;
+                    width: 100%;
+                    flex-basis: 100%;
+                    position: absolute;
+                    top: -1rem;
+                    left: 0;
+                    z-index: 999;
+                    font-size: 1rem;
+                    text-transform: capitalize;
+                    color: rgba(0,0,0, .75);
+                }
+
+                &.new_password {
+                    margin-top: 4rem;
+                }
+
+                .field__label {
+                    color: #757575;
+                }
+
+                &.field--no-border {
+                    margin: auto;
+                    border: none;
+                }
+
+                &.field--half {
+                    width: 48%;
+                }
+
+                &.field--with-error {
+                    &::before {
+                        border-color: #c00;
+                    }
+                    &::after {
+                        content: "This field is required";
+                        left: 0;
+                        bottom: -25px;
+                        position: absolute;
+                        color: #c00;
+                        font-size: 11px;
+                        line-height: 20px;
+                    }
+
+                    @media only screen and (--small-and-down) {
+                        &::after {
+                            font-size: .8rem;
+                            white-space: nowrap;
+                        }
+                    }
+                }
+
+                &.field--invalid-email {
+                    &::after {
+                        content: "Enter a valid email address";
+
+                        @media (max-width: 349px) {
+                            bottom: -40px;
+                        }
+                    }
+                }
+
+                .field__input:not(:placeholder-shown):invalid:not(:focus) + .field__label {
+                    color: #c00;
+                }
+
+                &.textarea {
+                    border: 1px solid #000;
+                    width: 100%;
+                    min-height: 15rem;
+                    margin-bottom: 2.5rem;
+                    padding-bottom: 4rem;
+                    min-height: auto !important;
+
+                    textarea {
+                        padding: 1rem 1.9rem;
+                        letter-spacing: 0.6px;
+                        height: 12.9rem;
+                        width: 100%;
+
+                        &::placeholder {
+                            opacity: 1;
+                            color: #2e2e2e;
+                        }
+                    }
+
+                    &:before {
+                        display: none;
+                    }
+
+                    .characters-count {
+                        bottom: .9rem;
+                        color: #000;
+                        font-size: 1.2rem;
+                        left: 2rem;
+                        position: absolute;
+                    }
+                }
+
+                .customer_orders {
+                    border: 1px solid #000;
+                    flex-direction: column;
+                    max-height: 400px;
+                    width: 100%;
+                    position: absolute;
+                    top: 100%;
+                    z-index: 999;
+                    background: #fff;
+                    overflow-y: scroll;
+
+
+                    .customer_order {
+                        border-bottom: 1px solid #000;
+                        display: block!important;
+                        font-size: 1.6rem;
+                        font-weight: 600;
+                        border-bottom: 1px solid #000;
+                        display: block !important;
+                        padding: .5rem;
+                        font-size: 1.2rem;
+                        line-height: 1.5;
+                        font-weight: 600;
+                        cursor: pointer;
+
+                        &.hidden {
+                            display: none!important;
+                        }
+                        &:last-child {
+                            border-bottom: none;
+                        }
+                    }
+                }
+            }
+
+            .create_account {
+                font-size: 1.2rem;
+                font-weight: 400;
+                display: flex;
+                align-items: baseline;
+                justify-content: center;
+                margin: auto;
+
+                a {
+                    margin: 0 0 0 5px;
+                    font-size: 1.2rem;
+                    font-weight: 600;
+                    text-decoration: none;
+                }
+            }
+
+            .recover_password {
+                text-align: right;
+                width: 100%;
+                text-decoration: none;
+                font-size: 1rem;
+                margin-top: 0;
+                color: #757575;
+                margin-bottom: 2rem;
+                margin-top: 0!important;
+            }
+
+            .select {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                max-width: 100%;
+
+                .field__label {
+                    display: none;
+                }
+
+                .custom-icon {
+                    position: absolute;
+                    right: 1rem;
+                    top: 1rem;
+                }
+
+                .select__select {
+                    padding-left: 0;
+                    z-index: 99;
+                    background-color: transparent;
+                }
+            }
+
+            .login__field-error {
+                display: none;
+            }
+
+            .birthday-fields {
+                display: flex;
+                gap: 10px;
+                border-bottom: none;
+
+                select.select__select {
+                    padding: 1.2rem .5rem!important
+                }
+
+                .field {
+                    margin: 0;
+                    border-bottom: 1px solid #000;
+                }
+
+                .custom-icon {
+                    right: 0px;
+                }
+
+                &:before {
+                    border-bottom: 0;
+                }
+
+                .days-field {
+                    max-width: 5rem;
+                    width: 100%;
+                }
+
+            }
+
+            .skin-tone {
+                border-bottom: 0;
+
+                .skins-container {
+                    max-width: 10rem;
+                    width: 100%;
+                    display: flex;
+                    justify-content: space-between;
+                    gap: 1rem;
+                    margin-top: 3rem;
+
+                    &:after {
+                        display: block;
+                        width: 10px;
+                        height: 10px;
+                        border-radius: 50%;
+                        content: '';
+                    }
+                }
+
+                .field__label {
+                    top: .5rem;
+                }
+
+                .field-color {
+                    width: 1rem;
+                    height: 1rem;
+                    border-radius: 50%;
+                    margin-bottom: -4rem;
+                    cursor: pointer;
+                    position: relative;
+
+                    &.--active {
+                        &:after {
+                            border-radius: 50%;
+                            content: "";
+                            display: block;
+                            height: .7rem;
+                            width: .7rem;
+                            border: 1px solid #fff;
+                            position: absolute;
+                            top: 50%;
+                            left: 50%;
+                            transform: translate(-50%, -50%);
+                        }
+                    }
+                }
+
+                .field-color--dark {
+                    background-color: #6E3F16;
+                }
+                .field-color--tan {
+                    background-color: #D5935A;
+                }
+                .field-color--light {
+                    background-color: #fbd7b8;
+                }
+            }
+
+            .phone-fields {
+                border-bottom: none;
+                .js-phone {
+                    display: flex;
+                    width: 100%;
+                    border-bottom: 1px solid #000;
+                    max-width: 6rem;
+                    .country-code {
+                        margin: 0 !important;
+                        width: auto;
+                        height: 4.5rem;
+                        max-width: 8rem;
+
+                        .select__select {
+                            padding: 0rem 2rem 0 1rem;
+                        }
+
+                    }
+                }
+                .field {
+                    margin: 0;
+                    padding-left: 2rem;
+
+                    input {
+                        padding: 1rem 0;
+                    }
+                    &:after {
+                        left: 2rem;
+                    }
+                }
+            }
+
+            .checkbox-field {
+                margin-top: 6rem;
+                text-align: left;
+                .newsletter-subscribe {
+                    display: flex;
+                    text-align: left;
+                    align-items: center;
+                    gap: 1rem;
+                    input[type=checkbox] {
+                        margin-left: 0;
+                    }
+                }
+
+                .newsletter-disclaimer {
+                    font-size: 1rem;
+                    color: #A5A5A5;
+                    font-weight: 400;
+                }
+            }
+
+            button {
+                margin: 1rem auto;
+                padding: 2rem 0;
+                font-weight: 600;
+                width: 100%;
+            }
+    }
+
+    .loading-state {
+        display: flex;
+        justify-content: center;
+        padding: 1rem;
+        width: 3.5rem;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .form-messages {
+        padding: 1.5rem;
+        text-align: center;
+        span {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        #successMessage {
+            span {
+                color : #4bad5b;
+            }
+        }
+        #skinError,
+        #phoneError{
+            span {
+                color : #c71c1c;
+                display: block;
+            }
+        }
+
+        .error-field {
+            color: #c71c1c;
+        }
+    }
+}
+
+@media screen and (--small) {
+    .form__fields {
+        form {
+            .field--half {
+                width: 100%;
+            }
+            .birthday-fields {
+                select.select__select {
+                    padding: 1.2rem 0rem!important;
+                    font-size: 1rem;
+                }
+            }
+        }
+    }
+}

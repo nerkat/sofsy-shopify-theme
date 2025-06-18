@@ -1,0 +1,12 @@
+<script>
+  // block access to '/cart'
+  if (window.location.href.includes('/cart')) {
+      var newUrl = window.location.href.replace('/cart', '');
+      window.location.replace(newUrl);
+    }
+  // block access to '/register'
+  if (window.location.href.includes('/register')) {
+      var newUrl = window.location.href.replace('/register', '');
+      window.location.replace(newUrl);
+    }
+</script>

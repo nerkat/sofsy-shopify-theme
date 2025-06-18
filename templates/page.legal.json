@@ -1,0 +1,373 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "title": false,
+        "menu": ""
+      }
+    },
+    "1659955153f3db184b": {
+      "type": "sofsy-faqs",
+      "blocks": {
+        "16599551537db8d9d2-0": {
+          "type": "question",
+          "settings": {
+            "question": "OVERVIEW",
+            "answer": "<p>This website is operated by sofsy. Throughout the site, the terms “we”, “us” and “our” refer to sofsy. sofsy offers this website, including all information, tools and services available from this site to you, the user, conditioned upon your acceptance of all terms, conditions, policies and notices stated here.<\/p><p>By visiting our site and or purchasing products and services from us, you engage in our “Service” and agree to be bound by the following terms and conditions (“Terms of Service”, “Terms”), including those additional terms and conditions and policies referenced herein and\/or available by hyperlink. These Terms of Service apply to all users of the site, including but not limited to browsers, vendors, customers, merchants, and\/ or contributors of content.<\/p><p>Please read these Terms of Service carefully before accessing or using our website. By accessing or using any part of the site, you agree to be bound by these Terms of Service. If you do not agree to all the terms and conditions of this agreement, then you may not access the website or use any services. If these Terms of Service are considered an offer, acceptance is expressly limited to these Terms of Service.<\/p><p>Any new features or tools which are added to the current store shall also be subject to the Terms of Service. You can review the most current version of the Terms of Service at any time on this page. We reserve the right to update, change or replace any part of these Terms of Service by posting updates and\/or changes to our website. You are responsible for periodically reviewing this page for updates. By continuing to use or access the website after changes are posted, you accept and agree to those changes.<\/p><p>Our store is hosted on Shopify Inc. They provide us with the online e-commerce platform that allows us to sell our products and services to you.<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "question_LQdHBx": {
+          "type": "question",
+          "settings": {
+            "question": "Item is out of stock, when will it be back in?",
+            "answer": "<p>Once you place your order online, you will be able to see the details of the purchase, follow its preparation, and see shipping updates in My Account.<\/p>",
+            "group": "Ordering"
+          }
+        },
+        "94256ab7-585d-4d35-8cc3-3132809ffb8b": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 1 - ONLINE STORE TERMS",
+            "answer": "<p>By agreeing to these Terms of Service, you represent that you are either the age of majority in your state or province of residence, or you have given us your consent to allow any of your minor dependents to use this site. You agree not to use our products for any unlawful, illegal or unauthorized purpose, and in your use of the Service, you must not violate any laws in your jurisdiction (including but not limited to copyright laws). Additionally, you must not transmit any worms, viruses, or any code of a destructive nature. Any breach or violation of these Terms will result in the immediate suspension or termination of your access to the Services.<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "455da0a2-a6a0-49fc-82e0-f38dfabf5de8": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 2 - GENERAL CONDITIONS",
+            "answer": "<p>We reserve the right to refuse service to anyone, for any reason, at any time. You understand that your content (excluding credit card information) may be transferred unencrypted and may involve: (a) transmissions across various networks, and (b) changes to conform and adapt to the technical requirements of connecting networks or devices. Credit card information is always encrypted during transfer over networks. <\/p><p>You agree not to reproduce, duplicate, copy, sell, resell, or exploit any portion of the Service, use of the Service, or access to the Service, or any contact on the website through which the Service is provided, without express written permission from us. The headings used in this agreement are included for convenience only and will not limit or otherwise affect these Terms.<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "79a7224b-f02f-4391-9619-a97c25be1d83": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 3 - ACCURACY, COMPLETENESS AND TIMELINESS OF INFORMATION",
+            "answer": "<p>We are not responsible if information made available on this site is not accurate, complete, or current, and disclaim any liability for reliance on such information. The material on this site is provided for general information only and should not be relied upon as the sole basis for making decisions without consulting primary, more accurate, more complete, or more timely sources of information. Any reliance on the material on this site is at your own risk. This site may contain certain historical information. Historical information is not current and is provided for your reference only. We reserve the right to modify the contents of this site at any time, but we have no obligation to update any information on our site. You agree that it is your responsibility to monitor changes to our site.<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "e5ecd560-86e7-49ba-87fb-665e59208d86": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 4 - MODIFICATIONS TO THE SERVICE AND PRICES",
+            "answer": "<p>Prices for our products are subject to change without prior notice. We reserve the right to modify or discontinue the Service (or any part or content thereof) at any time, without prior notice. We shall not be liable to you or any third party for any modification, price change, suspension, or discontinuance of the Service.<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "add0c8b2-7310-4e15-8215-edafae436e37": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 5 - PRODUCTS OR SERVICES (if applicable)",
+            "answer": "<p>Certain products or services may be available exclusively online through the website. These products or services may have limited quantities and are subject to return or exchange only according to our Return Policy. We have made every effort to display the colors and images of our products as accurately as possible. However, we cannot guarantee that the colors seen on your screen will precisely match the product’s colors.<\/p><p>We reserve the right, but are not obligated, to limit the sales of our products or Services to any person, geographic region, or jurisdiction. We may exercise this right on a case-by-case basis. Furthermore, we reserve the right to limit quantities or discontinue products or services at our discretion. All descriptions and pricing of products are subject to change at any time without notice. Any offer for a product or service is void where prohibited.<\/p><p>While we strive to deliver products of the highest quality, we do not warrant that the quality of any products, services, information, or other material purchased or obtained by you will meet your exact expectations, or that any errors in the Service will be corrected.<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "55ee6d8d-7071-43ac-a0af-28ea28945671": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 6 - ACCURACY OF BILLING AND ACCOUNT INFORMATION",
+            "answer": "<p>We reserve the right to refuse any order you place with us. We may, at our sole discretion, limit or cancel quantities purchased per person, per household, or per order. These limitations may apply to orders placed under the same customer account, the same credit card, and\/or orders using the same billing and\/or shipping address. Should we need to make a change to or cancel your order, we may attempt to notify you by contacting the email and\/or billing address or phone number provided at the time the order was placed. We reserve the right to limit or prohibit orders that, in our sole judgment, appear to be placed by dealers, resellers, or distributors.<\/p><p>You agree to provide current, complete, and accurate purchase and account information for all purchases made at our store. You agree to promptly update your account and other information, including your email address and credit card numbers with expiration dates, so that we can complete your transactions and contact you as needed.<\/p><p>For more details, please review our Returns Policy.<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "82a225b2-1e82-4136-8d80-bea039cce07c": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 7 - OPTIONAL TOOLS",
+            "answer": "<p>We may provide you with access to third-party tools over which we neither monitor nor have any control or input.<\/p><p>You acknowledge and agree that we provide access to such tools “as is” and “as available,” without any warranties, representations, or conditions of any kind and without any endorsement. We shall have no liability whatsoever arising from or relating to your use of optional third-party tools.<\/p><p>Any use by you of optional tools offered through the site is entirely at your own risk and discretion, and you should ensure that you are familiar with and approve of the terms on which tools are provided by the relevant third-party provider(s).<\/p><p>We may also, in the future, offer new services and\/or features through the website (including the release of new tools and resources). Such new features and\/or services shall also be subject to these Terms of Service.<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "6a7ce398-7923-42fb-a0de-6bf90c91a3c0": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 8 - THIRD-PARTY LINKS",
+            "answer": "<p>Certain content, products, and services available via our Service may include materials from third parties.<\/p><p>Third-party links on this site may direct you to third-party websites that are not affiliated with us. We are not responsible for examining or evaluating the content or accuracy, and we do not warrant and will not have any liability or responsibility for any third-party websites, or for any other materials, products, or services from third parties.<\/p><p>We are not liable for any harm or damages related to the purchase or use of goods, services, resources, content, or any other transactions made in connection with any third-party websites. Please carefully review the third party's policies and practices to ensure you understand them before engaging in any transaction. Complaints, claims, concerns, or questions regarding third-party products should be directed to the third party.4<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "c2b5a1f1-7c20-4294-b4a4-6aa9fbaba71f": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 9 - USER COMMENTS, FEEDBACK AND OTHER SUBMISSIONS",
+            "answer": "<p>If, at our request, you send specific submissions (for example, contest entries), or if without a request from us you send creative ideas, suggestions, proposals, plans, or other materials—whether online, by email, by postal mail, or otherwise (collectively, 'comments')—you agree that we may, at any time, without restriction, edit, copy, publish, distribute, translate, and otherwise use in any medium any comments that you forward to us. We are and shall be under no obligation (1) to maintain any comments in confidence; (2) to pay compensation for any comments; or (3) to respond to any comments.<\/p><p>We may, but have no obligation to, monitor, edit, or remove content that we determine in our sole discretion to be unlawful, offensive, threatening, libelous, defamatory, pornographic, obscene, or otherwise objectionable, or that violates any party’s intellectual property or these Terms of Service.<\/p><p>You agree that your comments will not violate any right of any third party, including copyright, trademark, privacy, personality, or other personal or proprietary rights. You further agree that your comments will not contain libelous or otherwise unlawful, abusive, or obscene material, nor contain any computer virus or other malware that could in any way affect the operation of the Service or any related website. You may not use a false email address, pretend to be someone other than yourself, or otherwise mislead us or third parties as to the origin of any comments. You are solely responsible for the comments you make and their accuracy. We take no responsibility and assume no liability for any comments posted by you or any third party.<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "a0ad1cde-1b0c-4e2b-ac81-d9408974f469": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 10 - PERSONAL INFORMATION",
+            "answer": "<p>Your submission of personal information through the store is governed by our Privacy Policy. To view our Privacy Policy, please visit the designated section on our website.<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "3409fff8-602b-4958-854e-e3d692e6cb7d": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 11 - ERRORS, INACCURACIES AND OMISSIONS",
+            "answer": "<p>Occasionally, there may be information on our site or in the Service that contains typographical errors, inaccuracies, or omissions that may relate to product descriptions, pricing, promotions, offers, product shipping charges, transit times, and availability. We reserve the right to correct any errors, inaccuracies, or omissions, and to change or update information or cancel orders if any information in the Service or on any related website is inaccurate at any time without prior notice (including after you have submitted your order).<\/p><p>We undertake no obligation to update, amend, or clarify information in the Service or on any related website, including, without limitation, pricing information, except as required by law. No specified update or refresh date applied in the Service or on any related website should be taken to indicate that all information in the Service or on any related website has been modified or updated.<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "8e073fd9-d1f9-4a8a-9c02-3871b2751b9d": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 12 - PROHIBITED USES",
+            "answer": "<p>In addition to other prohibitions set forth in these Terms of Service, you are prohibited from using the site or its content for: (a) any unlawful purpose; (b) soliciting others to perform or participate in any unlawful acts; (c) violating any international, federal, provincial, or state regulations, rules, laws, or local ordinances; (d) infringing upon or violating our intellectual property rights or the intellectual property rights of others; (e) harassing, abusing, insulting, harming, defaming, slandering, disparaging, intimidating, or discriminating based on gender, sexual orientation, religion, ethnicity, race, age, national origin, or disability; (f) submitting false or misleading information; (g) uploading or transmitting viruses or any other type of malicious code that may affect the functionality or operation of the Service, any related website, other websites, or the Internet; (h) collecting or tracking the personal information of others; (i) spamming, phishing, pharming, pretexting, spidering, crawling, or scraping; (j) any obscene or immoral purpose; or (k) interfering with or circumventing the security features of the Service, any related website, other websites, or the Internet. We reserve the right to terminate your access to the Service or any related website for violating any of these prohibited uses, ensuring a safe and respectful environment for all users.<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "87f7c7eb-bd63-4696-8d4a-e93573506bb1": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 13 - DISCLAIMER OF WARRANTIES; LIMITATION OF LIABILITY",
+            "answer": "<p>We do not guarantee, represent, or warrant that your use of our Service will be uninterrupted, timely, secure, or error-free. We do not warrant that the results obtained from the use of the Service will be accurate or reliable. You agree that, from time to time, we may remove the Service for indefinite periods or cancel the Service at any time, without prior notice to you. You expressly agree that your use of, or inability to use, the Service is at your sole risk. The Service and all products and services delivered to you through the Service are (except as expressly stated by us) provided 'as is' and 'as available' for your use, without any representations, warranties, or conditions of any kind, either express or implied, including all implied warranties or conditions of merchantability, merchantable quality, fitness for a particular purpose, durability, title, and non-infringement.<\/p><p>In no case shall sofsy, our directors, officers, employees, affiliates, agents, contractors, interns, suppliers, service providers, or licensors be liable for any injury, loss, claim, or any direct, indirect, incidental, punitive, special, or consequential damages of any kind, including, without limitation, lost profits, lost revenue, lost savings, loss of data, replacement costs, or any similar damages, whether based in contract, tort (including negligence), strict liability, or otherwise, arising from your use of the Service or any products procured using the Service, or for any other claim related in any way to your use of the Service or any product, including, but not limited to, any errors or omissions in any content, or any loss or damage of any kind incurred as a result of the use of the Service or any content (or product) posted, transmitted, or otherwise made available via the Service, even if advised of their possibility. Because some states or jurisdictions do not allow the exclusion or limitation of liability for consequential or incidental damages, in such states or jurisdictions, our liability shall be limited to the maximum extent permitted by law.<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "4be81a75-9862-4fc1-8940-e81a0864f529": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 14 - INDEMNIFICATION",
+            "answer": "<p>You agree to indemnify, defend, and hold harmless sofsy, along with our parent company, subsidiaries, affiliates, partners, officers, directors, agents, contractors, licensors, service providers, subcontractors, suppliers, interns, and employees, from any claim or demand, including reasonable attorneys’ fees, made by any third party due to or arising from your breach of these Terms of Service, the documents they incorporate by reference, or your violation of any law or the rights of a third party.<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "84a19112-e0a2-4c54-82cc-85916c5d9abc": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 15 - SEVERABILITY",
+            "answer": "<p>In the event that any provision of these Terms of Service is determined to be unlawful, void, or unenforceable, such provision shall still be enforceable to the fullest extent permitted by applicable law. The unenforceable portion shall be deemed severed from these Terms of Service, and such determination shall not affect the validity and enforceability of the remaining provisions.<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "eea2fe5c-8286-400e-bf93-269b4dd11a0c": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 16 - TERMINATION",
+            "answer": "<p>The obligations and liabilities of the parties incurred prior to the termination date shall survive the termination of this agreement for all purposes.<\/p><p>These Terms of Service are effective unless and until terminated by either you or us. You may terminate these Terms of Service at any time by notifying us that you no longer wish to use our Services, or when you cease using our site.<\/p><p>If, in our sole judgment, you fail, or we suspect that you have failed, to comply with any term or provision of these Terms of Service, we may also terminate this agreement at any time without notice, and you will remain liable for all amounts due up to and including the date of termination. Additionally, we may deny you access to our Services (or any part thereof)<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "a4e574ea-a0c6-4371-8b3c-270c8b77e100": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 17 - ENTIRE AGREEMENT",
+            "answer": "<p>The failure by us to exercise or enforce any right or provision of these Terms of Service shall not constitute a waiver of such right or provision. These Terms of Service, along with any policies or operating rules posted by us on this site or in respect to the Service, constitute the entire agreement and understanding between you and us and govern your use of the Service, superseding any prior or contemporaneous agreements, communications, and proposals, whether oral or written, between you and us (including, but not limited to, any prior versions of the Terms of Service).Any ambiguities in the interpretation of these Terms of Service shall not be construed against the drafting party.<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "9a296907-e31a-4d3a-907e-9c41f55984f5": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 18 - GOVERNING LAW",
+            "answer": "<p>These Terms of Service and any separate agreements whereby we provide you Services shall be governed by and construed in accordance with the laws of the state of California, United States, with our address at 7257 Beverly Boulevard, Suite 100, Los Angeles, California, 90036.<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "e4fb9dea-e4a1-4ab5-b352-a6cef67b086c": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 19 - CHANGES TO TERMS OF SERVICE",
+            "answer": "<p>You can review the most current version of the Terms of Service at any time on this page. We reserve the right, at our sole discretion, to update, change, or replace any part of these Terms of Service by posting updates and changes to our website. It is your responsibility to check our website periodically for changes. Your continued use of or access to our website or the Service following the posting of any changes to these Terms of Service constitutes acceptance of those changes.<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "9157eb2b-c664-4cd7-8797-6e47190f40e2": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 20 - CONTACT INFORMATION",
+            "answer": "<p>Questions about the Terms of Service should be sent to us at concierge@sofsy.com<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "337cf43e-734e-4cc4-a67f-a4536d47d934": {
+          "type": "question",
+          "settings": {
+            "question": "SECTION 21 - SMS\/MMS MOBILE MESSAGE MARKETING PROGRAM TERMS AND CONDITIONS",
+            "answer": "<p>sofsy (hereinafter, \"We,\" \"Us,\" \"Our\") offers a mobile messaging program (the “Program”) subject to these Mobile Messaging Terms and Conditions and our Privacy Policy (the “Agreement”). By opting in or participating in any of our Programs, you agree to these terms and conditions, including your agreement to resolve disputes with us through binding, individual-only arbitration as detailed in the “Dispute Resolution” section below. This Agreement applies exclusively to the Program and does not modify other Terms of Service or Privacy Policy that govern our relationship in other contexts.<\/p><h3><strong>User Opt-In:<\/strong><\/h3><p>The Program allows Users to receive SMS\/MMS mobile messages by opting in, such as through online or app-based enrollment forms. Regardless of the opt-in method, you agree that this Agreement applies to your participation in the Program. By participating, you consent to receive autodialed or prerecorded marketing messages at the phone number associated with your opt-in. Consent is not required to make any purchase. While you consent to receive autodialed messages, it does not imply that all mobile messages are sent using an automatic telephone dialing system (“ATDS” or “autodialer”). Message and data rates may apply.<\/p><h3><strong>User Opt-Out:<\/strong><\/h3><p>If you wish to stop participating in the Program, reply STOP, END, CANCEL, UNSUBSCRIBE, or QUIT to any mobile message from Us. You may receive a confirmation message after opting out. The listed keywords are the only valid ways to opt out. Any other method, including texting words other than those specified or verbally requesting removal, is not considered valid.<\/p><h3><strong>Duty to Notify and Indemnify:<\/strong><\/h3><p>If you plan to stop using the phone number used for the Program (e.g., canceling your service plan, selling, or transferring the number), you agree to complete the User Opt-Out process before discontinuing use of the phone number. You understand that your agreement to this process is essential to these terms. Failure to notify us of such changes could result in your responsibility for all costs and liabilities, including attorneys' fees, incurred due to any third-party claims. This duty to notify and indemnify survives the termination of your participation in the Program.<\/p><p>YOU AGREE TO INDEMNIFY, DEFEND, AND HOLD US HARMLESS FROM ANY CLAIM OR LIABILITY ARISING FROM YOUR FAILURE TO NOTIFY US OF A CHANGE IN YOUR PROVIDED INFORMATION, INCLUDING ANY CLAIMS UNDER THE TELEPHONE CONSUMER PROTECTION ACT, 47 U.S.C. § 227, OR SIMILAR STATE AND FEDERAL LAWS.<\/p><h3><strong>Program Description:<\/strong><\/h3><p>The Program may include messages related to the marketing and sale of digital and physical products, services, and events.<\/p><h3><strong>Cost and Frequency:<\/strong><\/h3><p>Message and data rates may apply. The Program involves recurring messages, with additional messages sent based on your interactions with Us.<\/p><h3><strong>Support Instructions:<\/strong><\/h3><p>For support, text \"HELP\" to the number you received messages from, or email us at concierge@sofsy.com. Note that email is not a valid method for opting out of the Program; opt-out requests must follow the procedures outlined above.<\/p><h3><strong>MMS Disclosure:<\/strong><\/h3><p>If your mobile device does not support MMS, the Program will send SMS TMs (terminating messages).<\/p><h3><strong>Disclaimer of Warranty:<\/strong><\/h3><p>The Program is provided \"as-is\" and \"as available\" and may not be available in all areas or at all times. We are not liable for delays or failures in message delivery, which are subject to effective transmission from your wireless service provider. T-Mobile is not liable for delayed or undelivered mobile messages.<\/p><h3><strong>Participant Requirements:<\/strong><\/h3><p>You must have a wireless device with two-way messaging, a participating wireless carrier, and an active text messaging plan. Not all carriers support participation.<\/p><h3><strong>Age Restriction:<\/strong><\/h3><p>You may not use or engage with the Program if you are under 13 years of age. If you are between 13 and 18, you must have your parent’s or guardian’s permission. By engaging with the Program, you confirm that you meet these age requirements and are permitted by law to use the Platform.<\/p><h3><strong>Prohibited Content:<\/strong><\/h3><p>You agree not to send any prohibited content, including but not limited to:<\/p><ul><li>Fraudulent, defamatory, or threatening activity;<\/li><li>Objectionable content, including profanity, obscenity, and discrimination;<\/li><li>Pirated software or harmful code;<\/li><li>Unlawful products, services, or promotions;<\/li><li>Content referencing personal health information protected under HIPAA;<\/li><li>Any other content prohibited by law.<\/li><\/ul><h3><strong>Dispute Resolution:<\/strong><\/h3><p>Disputes arising from the Program will be resolved through binding arbitration in Los Angeles, California, in accordance with the Commercial Arbitration Rules of the American Arbitration Association (“AAA”). The arbitrator’s decision is final and binding, and each party shall bear its own costs unless otherwise ordered. Class arbitration is not permitted. If a dispute proceeds in court, both parties waive the right to a jury trial. This arbitration agreement survives the termination of your participation in the Program.<\/p><h3><strong>Miscellaneous:<\/strong><\/h3><p>You represent that you have all necessary rights to agree to these terms. If any provision is deemed invalid, the remainder of the Agreement remains in force. Any updates to this Agreement will be communicated to you, and by continuing to participate, you accept the modified Agreement.<\/p>",
+            "group": "Terms of service"
+          }
+        },
+        "e9df1c2f-1c76-488b-90a1-9276bdca9461": {
+          "type": "question",
+          "settings": {
+            "question": "INTRODUCTION",
+            "answer": "<p>SOFSY INTERNATIONAL LTD. (\"Company,\" \"we\" or “us”) respects your privacy and is committed to protecting it through our compliance with this policy. This policy explains the personal information we may collect online at www.sofsy.com (\"Website\" or \"Site\") and by other ways in which you may interact with us (e.g., speaking with customer service). Please read this policy carefully to understand our practices regarding your personal information and how we will treat it. By accessing or using the Website, you agree to this privacy policy. This policy may change from time to time (see section 12 below). Your continued use of this Website after we make changes is deemed to be acceptance of those changes, so please consult this policy periodically for updates.<\/p>",
+            "group": "Privacy policy"
+          }
+        },
+        "798bebdb-df6d-48a9-9e2f-5cde70ddb886": {
+          "type": "question",
+          "settings": {
+            "question": "1. INFORMATION WE COLLECT",
+            "answer": "<p>We collect several types of information from you in various ways when you interact with us, including information by which you may be personally identified, such as your name, postal address, telephone number, credit\/debit card or other payment method information, date of birth, or email address (\"Personal Information\") or information about your internet connection, the equipment you use to access our Website and usage details.<br\/><br\/><br\/>INFORMATION YOU PROVIDE US<br\/>The types of Personal Information we obtain about you depends on how you interact with us and our products and services. The following are the categories and specific types of Personal Information that we collect:<br\/><br\/>Personal identifiers, such as name and address, device and online identifiers and related information, such as telephone number and email address<br\/>Internet, application, and network activity, such as cookie IDs and browser visits.<br\/><\/p><p>Government identifiers, such as national identification numbers and driver’s license numbers, demographic information, such as age and date of birth.<br\/><\/p><p>Financial information, such as credit and debit card numbers and claims information<br\/>Characteristics of protected classifications under state or federal law, such as gender and nationality.<br\/><\/p><p>Purchase history information<br\/>Location information, such as geo-location information (e.g., if you manually provide location or enable your mobile device to send us precise location information)<br\/>Audio, visual, and other sensory information, such as audio and video recordings (e.g., when we record customer service calls for quality assurance).<br\/><\/p><p>Employment information, such as occupation, title, licenses and professional memberships.<br\/><\/p><p>Education information, such as degree and schooling information.<br\/>Individual preferences, opinions, and characteristics, such as inferences related to shopping patterns and behaviors or responses to surveys that we might ask you to complete for research purposes.<\/p><p><br\/>You may also provide information to be published or displayed (hereinafter, \"posted\") on public areas of the Website or transmitted to other users of the Website or third parties (collectively, \"User Contributions\"). Your User Contributions are posted on and transmitted to others at your own risk. Although we may limit access to certain pages, please be aware that no security measures are perfect or impenetrable. Additionally, we cannot control the actions of other users of the Website with whom you may choose to share your User Contributions. Therefore, we cannot and do not guarantee that your User Contributions will not be viewed by unauthorized persons.<br\/><br\/>CATALOG REQUESTS AND EMAIL NEWSLETTER SUBSCRIPTIONS<br\/><br\/><br\/>Upon placing an order with us, you may begin receiving our email newsletter, unless you opt-out of receiving such communications. Furthermore, the welcome email will alert you if someone else has entered your email address into our email newsletter subscription list. In order to make our email newsletters more relevant and useful to you, our servers may receive a confirmation when you open an email message from us.<br\/><br\/>GAME PROMOTIONS<br\/><br\/>From time to time, we may run game promotions such as sweepstakes, contests or other promotions (collectively, \"game promotions\"). If you enter a game promotion, you will have the option to receive email or other communications from us and our affiliated partners. You may subsequently opt-out of the receipt of such email or communications by following the directions in the email or contacting that site. Your opt-out status will not affect your participation or chances to win in the game promotion. During the applicable game promotion period, however, you may nevertheless receive emails which we deem are related to the game promotion.<\/p>",
+            "group": "Privacy policy"
+          }
+        },
+        "71b13f5c-1ac6-4e31-88c0-466e037bd304": {
+          "type": "question",
+          "settings": {
+            "question": "2. HOW WE COLLECT PERSONAL INFORMATION",
+            "answer": "<p>We collect personal information about you in various ways when you interact with us. We collect this information directly from you when you provide it to us, automatically as you navigate through the Website, or through third parties, as further detailed below. More specifically, we collect and obtain information:<\/p><p><br\/><strong>Directly From You<\/strong><br\/>We collect personal information you provide, such as when you make a purchase, register for an account or create a profile, contact us, respond to a survey, participate in game promotions, respond to a survey, apply for a job, or sign up to receive emails, text messages, and\/or postal mailings.<br\/>Using Cookies and Other Automatic Data Collection Technologies<br\/>When you visit our websites, open or click on emails we send you, or interact with our advertisements, we or third parties we work with automatically collect certain information using technologies such as cookies, web beacons, clear GIF, pixels, internet tags, web server logs, and other data collection tools. For more information, please see “USAGE DETAILS, IP ADDRESSES, COOKIES AND OTHER TECHNOLOGIES” section below.<br\/><br\/><strong>From Social Media Platforms and Networks<\/strong><br\/>If you interact with us on social media or use features such as plugins, widgets, or other tools made available by social media platforms or networks (including Instagram, Facebook, Twitter, Google, YouTube, TikTok, and Pinterest) in connection with our websites, we collect information that you share with us, or that the social media platforms share with us. For more information about the privacy practices of those social media platforms, please review the privacy policies and settings of the social media platforms and networks that you use.<\/p><p><br\/><strong>From Other Sources<\/strong><br\/>We may obtain information about you from other sources, such as data analytics providers, marketing or advertising service providers, fraud prevention service providers, vendors that provide services on our behalf, or publicly available sources. We may obtain other people’s names and email addresses that you may choose to provide as part of our \"email a friend\" feature. We also create information based on our analysis of the information we have collected from you.<\/p>",
+            "group": "Privacy policy"
+          }
+        },
+        "d147ad91-cd78-4400-9c42-4ebb91abef43": {
+          "type": "question",
+          "settings": {
+            "question": "3. USAGE DETAILS, IP ADDRESSES, COOKIES AND OTHER TECHNOLOGIES",
+            "answer": "<p>As you navigate and interact with our Website, we may automatically collect certain information about your equipment, browsing actions and patterns, including: (i) details of your visits, traffic data, location data, logs and other communication data and the resources that you access and use on the Website; and (ii) information about your computer, device, and internet connection, including your IP address, operating system, and browser type. The information we collect is statistical data that helps us to improve our Website and to deliver a better and more personalized service by enabling us to estimate our audience size and usage patterns, store information about your preferences, allowing us to customize our Website according to your individual interests, speed up your searches, and recognize you when you return to our Website. The technologies we use for this automatic data collection may include:<br\/><br\/>WEB BEACONS<br\/><br\/>We (or service providers on our behalf) may collect information through the use of \"Web Beacons\" on pages of our Website and emails. Web Beacons are small electronic files (also referred to as clear gifs, pixel tags and single-pixel gifs), which may employ cookie technology that enable us to record data about visits to or transactions made on the Site. This information is sometimes known as \"clickstream data.\" We may use this data to analyze trends and statistics to improve your online experience and our customer service.<\/p><p><br\/>COOKIES<\/p><p><br\/>A cookie is a small file placed on the hard drive of your computer or device. Using cookies, we may also collect and analyze the IP address used to connect to the Internet; computer and connection information such as your browser type and version, operating system and platform, purchase history, confirmation when you open email that we send you, and the URLs which lead you to and around the Site including the date and time. You can generally set your browser and device to reject cookies or to notify you when you are sent a cookie. However, if you reject cookies, we may not be able to offer you personalized services, you may be unable to access certain areas of the Site, and we may be unable to accept any online orders from you.<\/p><p><br\/>When you use the Website or the content therein, certain third parties may use automatic information collection technologies to collect information about you or your device. These third parties may include advertisers, ad networks, ad servers, analytics companies, your mobile device manufacturer, and your mobile service provider. These third parties may use tracking technologies to collect information about you when you use the Website. They may use this information to provide you with interest-based advertising or other targeted content. We do not control these third parties’ tracking technologies or how they may be used. If you have any questions about an advertisement, you should contact the responsible provider directly.<\/p><p><br\/>We might also receive information about you from other sources and add it to our account information such as through co-branded or joint offerings with third parties.<\/p>",
+            "group": "Privacy policy"
+          }
+        },
+        "cd9d33ec-2271-476b-a7ff-22a8bbc12f8a": {
+          "type": "question",
+          "settings": {
+            "question": "4. USE OF INFORMATION COLLECTED BY US",
+            "answer": "<p>We use information that we collect about you or that you provide to us, including any Personal Information to: present our Website and its contents to you; improve your experience on the Website; provide you with information, products or services and to communicate with you about information that you request; fulfill any other purpose for which you provide it; provide you with notices about your account; carry out our obligations and enforce our rights arising from any contracts entered into between you and us, including for billing and collection; notify you about changes to our Website, or any products or services we offer or provide though it; allow you to participate in interactive features on our Website; or help us target specific offers to you; to help us develop and improve our Site, and to tailor our Site to your interests. We may also use such information in any other way we may describe when you provide the information or for any other purpose with your express consent.<\/p>",
+            "group": "Privacy policy"
+          }
+        },
+        "be82be2a-00a5-47d2-a2c5-364ad33e3b8b": {
+          "type": "question",
+          "settings": {
+            "question": "5. DISCLOSURE OF PERSONAL INFORMATION",
+            "answer": "<p>We may disclose aggregated information about our users, and information that does not identify any individual, without restriction. In addition, we may disclose Personal Information that we collect or you provide as described in this privacy policy:<br\/><br\/>TO SERVICE PROVIDERS<br\/><br\/>We may employ other companies or individuals to provide certain services to, or on behalf of, us such as fulfilling orders, delivering shipments, sending postal mail or email, analyzing customer lists and data, processing rebates transactions, providing warranty services, or performing marketing or consulting services. These third parties (\"Service Providers\") may be given access to your Personal Information needed to perform these services but will not be permitted to use your Personal Information for any other purpose.<br\/>TO CREDIT CARD COMPANIES<br\/><br\/>If you place an order, the Personal Information you provide is transmitted to your credit card company to verify and authorize your purchase.<br\/><br\/><br\/>TO THIRD PARTY MARKETING PARTNERS<br\/><br\/>From time to time we might establish a business relationship with other third parties whom we believe are trustworthy. In such cases, we might license, exchange, share and\/or cross-reference information, including your name, postal mailing address, telephone number or email address that will enable such third parties to contact you regarding products and services that may be of interest to you.<br\/><br\/><br\/>TO SHIPPERS<br\/><br\/>We may share your information, such as your name, telephone number and shipping information, to third party shippers (such as UPS, FEDEX and the United States Postal Service) to deliver your product(s). There also may be instances in which we drop-ship orders directly to you from one of our manufacturers or suppliers. These drop-shippers are given your information, such as your name, email address, postal address, and telephone number, for the sole purpose of fulfilling your order.<br\/>In addition to the foregoing, the Personal Information collected may be used for the following purposes:<\/p><ul><li>To fulfill the purpose for which you provide it.<br\/><\/li><li>For any other purpose disclosed by us prior to when you provide the information with your consent.<\/li><li>To comply with any court order, law or legal process, including responding to any government or regulatory request.<\/li><li>To enforce or apply our terms and conditions and other agreements, including for billing and collection purposes.<\/li><li>If we believe disclosure is necessary or appropriate to protect the rights, property, or safety of the Company, our customers or others. This includes exchanging information with other companies and organizations for the purposes of fraud protection and credit risk reduction.<\/li><li>For any other reasons as required by applicable law.<br\/><br\/><br\/>THIRD PARTY TRANSACTION-LEVEL DATA<br\/><br\/>If you visit the Site from a third-party website, the third-party website may be able to access select information from your individual transaction information. In order to track and credit your transaction the third-party website may give you a unique code, cookie or graphic which will uniquely identify you. This will only happen if you link directly from a third-party website to the Site. Any transactions made at the Site while such a code is active will be reported back to the third-party website. We will only report non-Personal Information to these websites such as the date of the transaction, the product(s) purchased, and the amount spent. We will not report any information to these third-party websites that will allow them to personally identify you.<br\/><br\/>LINKS TO THIRD PARTY SITE<br\/><br\/>Our Site, sites we operate, and unaffiliated sites display interest-based advertising and contain certain links to third party websites, such as our vendors’ websites and links to other websites intended to facilitate our customers’ shopping experience, such as Google Translate. We are not responsible or liable for the privacy practices or content found on these websites. We recommend that you check the privacy notice of each website you visit. Links to third party websites are provided solely for your convenience and any submission of data to such websites shall be at your sole risk.<br\/><br\/>CATALOGUE REQUESTS<br\/><br\/>When you request a catalogue from us, we may share your name and postal address with a third-party fulfillment company for the purpose of sending you the requested catalogue. This information will not be used for any other purpose.<br\/><br\/>LAW ENFORCEMENT AND PROTECTION OF USER<br\/><br\/>To the extent permitted by law, we will disclose Personal Information to government authorities or third parties pursuant to a legal request, subpoena or other legal process. We may also use or disclose your information as permitted by law to perform charge verifications, report or collect debts owed, fight fraud or protect our rights or property, as well as those of our affiliates or customers. You should be aware that, following disclosure to any third party, your Personal Information may be accessible by others to the extent permitted or required by applicable law.<\/li><\/ul>",
+            "group": "Privacy policy"
+          }
+        },
+        "b336aab3-d680-4d39-8b0e-fe753a11bad2": {
+          "type": "question",
+          "settings": {
+            "question": "6. CHILDREN AND PRIVACY",
+            "answer": "<p>Our Website is not intended for children under 13 years of age. No one under age 13 may provide any Personal Information to us or on the Website. We do not knowingly collect Personal Information from children under 13. If you are under 13, do not use or provide any information on the Website on or through any of its features, register on the Website, make any purchases through the Website, use any of the interactive or public comment features of this Website or provide any information about yourself to us, including your name, address, telephone number, email address or any username you may use. If we learn we have collected or received Personal Information from a child under 13 without verification of parental consent, we will work to delete that information.<\/p>",
+            "group": "Privacy policy"
+          }
+        },
+        "14e456ff-17b7-4c5e-90c1-c4edc8721dc2": {
+          "type": "question",
+          "settings": {
+            "question": "7. SECURITY",
+            "answer": "<p>We employ 128-bit encryption technology in all areas of the Site that require you to provide your personal or account information, including those areas related to online ordering and order status. The Site utilizes industry-standard firewalls and Secure Sockets Layer (SSL) technology to allow for the encryption of potentially sensitive Personal Information, such as your name, address and credit card number.<br\/><br\/>The safety and security of your information also depends on you. Where we have given you (or where you have chosen) a password for access to certain parts of our Website, you are responsible for keeping this password confidential. We ask you not to share your password with anyone. You should recognize, however, that no computer system is fully secure and that there are inherent risks associated with Internet transactions. Although we do our best to protect your Personal Information, we cannot guarantee the security of your Personal Information transmitted to our Website. Any transmission of Personal Information is at your own risk. We are not responsible for circumvention of any privacy settings or security measures contained on the Website. To make sure you have the latest security features on your browser, you may want to download the most recent version of your favorite browser, which should have full SSL support.<\/p>",
+            "group": "Privacy policy"
+          }
+        },
+        "717b23ab-a914-4aa7-bf93-0c2efd68643f": {
+          "type": "question",
+          "settings": {
+            "question": "8. YOUR RIGHTS",
+            "answer": "<p>Consistent with applicable law, you may exercise the rights described in this section. Please note that some of the rights may vary depending on your country, province, or state of residence.<br\/><br\/>Accessing, Updating, Correcting or Deleting Personal Information<br\/>You may at any time access your Personal Information by emailing us at concierge@sofsy.com. If your name, email or postal address, telephone number or other Personal Information changes, you may update, correct or omit the relevant information by contacting us at concierge@sofsy.com.<br\/><br\/>Removal\/Opt-Out<br\/><br\/>If you no longer wish to receive communications from us you may opt-out by sending an email to concierge@sofsy.com or by clicking on the unsubscribe link within any marketing email you receive from us.<br\/><br\/>California Residents<br\/>You Have the Following Rights Under the CCPA:<\/p><ul><li>Right to request sofsy disclose Personal Information, or Categories of Personal Information, it collects, uses, discloses, and sells<\/li><li>Right to request sofsy delete Personal Information we have collected from your right to request sofsy opt you out of the sale of your Personal Information<\/li><\/ul><p><br\/>For more information regarding these rights and how to exercise these rights, please consult the “13. INFORMATION FOR CALIFORNIA RESIDENTS – CALIFORNIA PRIVACY RIGHTS” section below.<br\/><\/p>",
+            "group": "Privacy policy"
+          }
+        },
+        "77570f92-3e85-4735-bb31-bbb8a12b903b": {
+          "type": "question",
+          "settings": {
+            "question": "9. CONTACT INFORMATION",
+            "answer": "<p>If you have any questions or concerns about this Privacy Policy, please contact us at concierge@sofsy.com.<\/p>",
+            "group": "Privacy policy"
+          }
+        },
+        "eb97766c-fd29-4ab4-b226-2988739734f1": {
+          "type": "question",
+          "settings": {
+            "question": "10. BUSINESS TRANSFER",
+            "answer": "<p>We may transfer or assign any customer information, including Personal Information, owned, under the control of, or received by the Company or its affiliates, in connection with a merger, divestiture, stock sale, restructuring, reorganization, dissolution or other sale or transfer of some or all of the Company’s assets, whether as a going concern or as part of bankruptcy, liquidation or similar proceeding.<\/p>",
+            "group": "Privacy policy"
+          }
+        },
+        "92a000b3-1567-4f0c-8765-98ea660e2b47": {
+          "type": "question",
+          "settings": {
+            "question": "11. LIMITATIONS ON LIABILITY",
+            "answer": "<p>IN NO EVENT WILL SOFSY INTERNATIONAL LTD. OR ITS PARENT, AFFILIATES, EMPLOYEES, AGENTS, OFFICERS, DIRECTORS, LICENSEES OR ANY PARTY INVOLVED IN CREATING, PRODUCING OR DELIVERING THE SITE OR ITS PRODUCTS OR SERVICES BE LIABLE IN ANY MANNER WHATSOEVER FOR ANY INCIDENTAL, CONSEQUENTIAL, INDIRECT, SPECIAL OR PUNITIVE DAMAGES ARISING OUT OF YOUR ACCESS, USE OR INABILITY TO USE THE SITE, OR IN CONNECTION WITH ANY FAILURE OR PERFORMANCE, ERROR, OMISSION, INTERRUPTION, DEFECT, DELAY IN OPERATION OR TRANSMISSION, COMPUTER VIRUS OR LINE OR SYSTEM FAILURE (INCLUDING LOSS OF PROFITS, LOSS OF BUSINESS OR DATA, BUSINE<br\/><br\/>Accessing, Updating, Correcting or Deleting Personal Information<br\/>SS INTERRUPTION, AND DAMAGES THAT RESULT FROM INACCURACY OF THE INFORMATION OR INCONVENIENCE, DELAY, OR LOSS OF THE USE OF THE SITE). THE FOREGOING LIMITATIONS APPLY WHETHER THE ALLEGED LIABILITY IS BASED ON CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR ANY OTHER BASIS, EVEN IF SOFSY INTERNATIONAL LTD. OR ITS AFFILIATES OR ANY OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. YOU ACKNOWLEDGE, BY YOUR USE OF THE SITE, THAT YOUR USE OF THE SITE IS AT YOUR SOLE RISK. APPLICABLE LAW MAY NOT ALLOW THE LIMITATION OF LIABILITY SET FORTH ABOVE, SO THIS LIMITATION OF LIABILITY MAY NOT APPLY TO YOU, AND YOU MAY HAVE RIGHTS ADDITIONAL TO THOSE CONTAINED HEREIN.<\/p>",
+            "group": "Privacy policy"
+          }
+        },
+        "fc9fabf4-6909-463c-a2fb-7f87f332d58c": {
+          "type": "question",
+          "settings": {
+            "question": "12. CHANGES TO OUR PRIVACY POLICY",
+            "answer": "<p>It is our policy to post any changes we make to our privacy policy on this page. If we make material changes to how we treat our users' Personal Information, we will notify you through a notice on the Website home page. The date the privacy policy was last revised is identified at the top of the privacy policy. You are responsible for ensuring we have an up-to-date active and deliverable email address for you, and for periodically visiting this privacy policy to check for any changes.<\/p>",
+            "group": "Privacy policy"
+          }
+        },
+        "992805b6-d126-438b-98c2-f1725c65834d": {
+          "type": "question",
+          "settings": {
+            "question": "13. INFORMATION FOR CALIFORNIA RESIDENTS – CALIFORNIA PRIVACY RIGHTS",
+            "answer": "<p>Categories of Personal Information We Collect and Our Purposes for Collection and Use You can find a list of the categories of personal information that we collect in the “INFORMATION WE COLLECT” section above. For details regarding the sources from which we obtain Personal Information, please see the “HOW WE COLLECT PERSONAL INFORMATION” section above. We collect and use Personal Information for the business or commercial purposes described in the “USE OF INFORMATION COLLECTED BY US” section above. For details regarding how Personal Information is shared, please see the “DISCLOSURE OF PERSONAL INFORMATION” section above.<br\/><br\/>Deletion and Access Requests<br\/>Subject to certain limitations, California residents have the right to request deletion of their personal information. Once we receive a request, we will delete the Personal Information (to the extent required by law) we hold about you as of the date of your request from our records and direct any service providers to do the same. In some cases, deletion may be accomplished through de-identification of the information. Choosing to delete your information may impact your ability to use our websites and online features.<br\/><br\/>You may submit a request for a copy of the information collected about you in the last twelve (12) months, or request deletion of information.<br\/><br\/>Sale of Personal Information and the Right to Opt-Out<br\/>Though we do not receive any monetary compensation, our use of tracking technologies may be considered a “sale” under California law. You can opt-out of being tracked by these third parties by clicking the “Do Not Sell My Personal Information” link at the bottom of our website and by selection your preferences. Please note that your use of our website may still be tracked by sofsy and\/or our services providers. We do not knowingly sell the Personal Information of consumers under 16 years of age.<br\/><br\/>Categories of Personal Information disclosed that may be considered a “sale” under California law: basic identifying information, device information and other unique identifiers, internet or other network activity, geolocation data, and commercial data.<br\/><br\/>Categories of third parties to whom personal information was disclosed that may be considered a “sale” under California law: advertisers and marketing partners, data analytics providers, and social media networks.<br\/>How to Submit a Verifiable Request<br\/><br\/>You can submit a request to access or delete your Personal information using the methods listed below:<br\/>Access Requests: Call 1-209-732-5446<br\/>Deletion Requests: Call 1-209-732-5446<br\/>Opt-Out of Sale of Personal Information Request: send an email to concierge@sofsy.com<br\/><br\/>Non-Discrimination<br\/><br\/>sofsy will not discriminate against you because you exercise your rights. For example, sofsy will not deny you goods or services or charge you a different price or rate for goods or services if you make an access, deletion, or opt out of sale of Personal Information request.<br\/><br\/><br\/>CONTACT US<br\/><br\/>For any questions or comments about this Privacy Policy or personal information, to exercise any applicable rights, to make a complaint, or to obtain information about our policies and practices, our Privacy Officer can be reached by email at legal@sofsy.com or by mail using the following contact information:<br\/><br\/>SOFSY INTERNATIONAL LTD.<br\/><br\/>Attn: Privacy Officer<br\/><br\/>Amelia House, Crescent Rd, Worthing, BN11 1QR, UNITED KINGDOM<\/p>",
+            "group": "Privacy policy"
+          }
+        },
+        "8e09ca98-eaaa-4ec6-84e7-28e39d361ab7": {
+          "type": "question",
+          "settings": {
+            "question": "Legal statement",
+            "answer": "<p>This document contains the Terms of Service and Privacy Policy for the use of the services provided by sofsy. By using the services, you agree to the Terms of Service and Privacy Policy outlined in this document. The Terms of Service include provisions regarding prohibited uses, disclaimer of warranties, limitation of liability, and indemnification. The Privacy Policy outlines the collection and use of personal information. You are responsible for reviewing any updates to the Terms of Service or Privacy Policy. If you do not agree to the Terms of Service or Privacy Policy, you should not use the services provided by sofsy.<\/p>",
+            "group": "Legal statement"
+          }
+        }
+      },
+      "block_order": [
+        "16599551537db8d9d2-0",
+        "question_LQdHBx",
+        "94256ab7-585d-4d35-8cc3-3132809ffb8b",
+        "455da0a2-a6a0-49fc-82e0-f38dfabf5de8",
+        "79a7224b-f02f-4391-9619-a97c25be1d83",
+        "e5ecd560-86e7-49ba-87fb-665e59208d86",
+        "add0c8b2-7310-4e15-8215-edafae436e37",
+        "55ee6d8d-7071-43ac-a0af-28ea28945671",
+        "82a225b2-1e82-4136-8d80-bea039cce07c",
+        "6a7ce398-7923-42fb-a0de-6bf90c91a3c0",
+        "c2b5a1f1-7c20-4294-b4a4-6aa9fbaba71f",
+        "a0ad1cde-1b0c-4e2b-ac81-d9408974f469",
+        "3409fff8-602b-4958-854e-e3d692e6cb7d",
+        "8e073fd9-d1f9-4a8a-9c02-3871b2751b9d",
+        "87f7c7eb-bd63-4696-8d4a-e93573506bb1",
+        "4be81a75-9862-4fc1-8940-e81a0864f529",
+        "84a19112-e0a2-4c54-82cc-85916c5d9abc",
+        "eea2fe5c-8286-400e-bf93-269b4dd11a0c",
+        "a4e574ea-a0c6-4371-8b3c-270c8b77e100",
+        "9a296907-e31a-4d3a-907e-9c41f55984f5",
+        "e4fb9dea-e4a1-4ab5-b352-a6cef67b086c",
+        "9157eb2b-c664-4cd7-8797-6e47190f40e2",
+        "337cf43e-734e-4cc4-a67f-a4536d47d934",
+        "e9df1c2f-1c76-488b-90a1-9276bdca9461",
+        "798bebdb-df6d-48a9-9e2f-5cde70ddb886",
+        "71b13f5c-1ac6-4e31-88c0-466e037bd304",
+        "d147ad91-cd78-4400-9c42-4ebb91abef43",
+        "cd9d33ec-2271-476b-a7ff-22a8bbc12f8a",
+        "be82be2a-00a5-47d2-a2c5-364ad33e3b8b",
+        "b336aab3-d680-4d39-8b0e-fe753a11bad2",
+        "14e456ff-17b7-4c5e-90c1-c4edc8721dc2",
+        "717b23ab-a914-4aa7-bf93-0c2efd68643f",
+        "77570f92-3e85-4735-bb31-bbb8a12b903b",
+        "eb97766c-fd29-4ab4-b226-2988739734f1",
+        "92a000b3-1567-4f0c-8765-98ea660e2b47",
+        "fc9fabf4-6909-463c-a2fb-7f87f332d58c",
+        "992805b6-d126-438b-98c2-f1725c65834d",
+        "8e09ca98-eaaa-4ec6-84e7-28e39d361ab7"
+      ],
+      "settings": {
+        "enable_search": true,
+        "color_scheme": "background-1",
+        "full_width": true,
+        "padding_top": 52,
+        "padding_bottom": 52,
+        "groups": "Terms of service,Privacy policy,Legal statement"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1659955153f3db184b"
+  ]
+}

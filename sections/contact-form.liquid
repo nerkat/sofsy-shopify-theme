@@ -1,0 +1,220 @@
+{% render 'contact-form' %}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script src="{{ 'sofsy-contact-page-script.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'drive-attachment-script.js' | asset_url }}" defer="defer"></script>
+
+
+{% schema %}
+{
+  "name": "t:sections.contact-form.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "t:sections.contact-form.settings.heading.default",
+      "label": "t:sections.all.heading"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "t:sections.contact-form.settings.button_text.default",
+      "label": "t:sections.contact-form.settings.button_text.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_attachments_button",
+      "label": "t:sections.contact-form.settings.show_attachments_button.label",
+      "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "contact_info",
+      "label": "t:sections.contact-form.settings.contact_info.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "input_field_text",
+      "name": "t:sections.contact-form.blocks.input_field_text.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "input_title",
+          "label": "t:sections.all.title",
+          "info": "t:sections.contact-form.blocks.input_field_text.settings.input_title.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "input_half_width",
+          "label": "t:sections.contact-form.settings.input_half_width.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:sections.all.required"
+        },
+        {
+          "type": "checkbox",
+          "id": "subject_line_input",
+          "label": "t:sections.contact-form.settings.subject_line_input.label"
+        },
+        {
+          "type": "text",
+          "id": "character_limit",
+          "label": "t:sections.contact-form.settings.character_limit.label",
+          "info": "t:sections.contact-form.settings.character_limit.info"
+        }
+      ]
+    },
+    {
+      "type": "input_field_email",
+      "name": "t:sections.contact-form.blocks.input_field_email.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "input_title",
+          "label": "t:sections.all.title"
+        },
+        {
+          "type": "checkbox",
+          "id": "input_half_width",
+          "label": "t:sections.contact-form.settings.input_half_width.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:sections.all.required"
+        }
+      ]
+    },
+    {
+      "type": "input_field_phone",
+      "name": "t:sections.contact-form.blocks.input_field_phone.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "input_title",
+          "label": "t:sections.all.title",
+          "info": "t:sections.contact-form.blocks.input_field_text.settings.input_title.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:sections.all.required"
+        },
+        {
+          "type": "textarea",
+          "id": "country_codes",
+          "label": "t:sections.contact-form.blocks.input_field_phone.settings.country_codes.label",
+          "info": "t:sections.contact-form.blocks.input_field_phone.settings.country_codes.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "input_half_width",
+          "label": "t:sections.contact-form.settings.input_half_width.label"
+        }
+      ]
+    },
+    {
+      "type": "input_type_order",
+      "name": "t:sections.contact-form.blocks.input_type_order.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "input_title",
+          "label": "t:sections.all.title",
+          "info": "t:sections.contact-form.blocks.input_field_text.settings.input_title.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "input_half_width",
+          "label": "t:sections.contact-form.settings.input_half_width.label"
+        },
+        {
+          "type": "text",
+          "id": "character_limit",
+          "label": "t:sections.contact-form.settings.character_limit.label",
+          "info": "t:sections.contact-form.settings.character_limit.info"
+        }
+      ]
+    },
+    {
+      "type": "dropdown",
+      "name": "t:sections.contact-form.blocks.dropdown.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "input_title",
+          "label": "t:sections.all.title",
+          "info": "t:sections.contact-form.blocks.input_field_text.settings.input_title.info"
+        },
+        {
+          "type": "text",
+          "id": "input_values",
+          "label": "t:sections.contact-form.blocks.dropdown.settings.input_values.label",
+          "info": "t:sections.contact-form.blocks.dropdown.settings.input_values.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "input_half_width",
+          "label": "t:sections.contact-form.settings.input_half_width.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:sections.all.required"
+        },
+        {
+          "type": "checkbox",
+          "id": "all_products_dropdown",
+          "label": "t:sections.contact-form.blocks.dropdown.settings.all_products_dropdown.label",
+          "info": "t:sections.contact-form.blocks.dropdown.settings.all_products_dropdown.info"
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "name": "t:sections.contact-form.blocks.message.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "input_title",
+          "label": "t:sections.all.title"
+        },
+        {
+          "type": "checkbox",
+          "id": "input_half_width",
+          "label": "t:sections.contact-form.settings.input_half_width.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:sections.all.required"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.contact-form.presets.name",
+      "blocks": [
+        {
+          "type": "input_field_text"
+        },
+        {
+          "type": "input_field_email"
+        },
+        {
+          "type": "message"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

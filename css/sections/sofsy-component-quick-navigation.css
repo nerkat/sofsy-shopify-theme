@@ -1,0 +1,79 @@
+@import "../defs/_variables.css";
+
+.section-quick-navigation {
+    display: none;
+}
+
+@media (--tablet) {
+
+    .section-quick-navigation {
+        display: block;
+    }
+
+    /* Product type navigation */
+
+    .sofsy-quick-navigation {
+        position: absolute;
+        top: 6.5rem;
+        left: 0px;
+        padding-left: 1.15rem;
+        width: 100%;
+        overflow-x: scroll;
+        z-index: 11;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .sofsy-quick-nav {
+        display: flex;
+        padding: 1rem 0;
+    }
+
+    .sofsy-quick-nav__item {
+        font-size: 12px;
+        /* letter-spacing: -0.25px; */
+        text-transform: uppercase;
+
+        a {
+            display: block;
+            padding-left: 0.85rem;
+            padding-right: 2rem;
+            text-decoration: none;
+            white-space: nowrap;
+            color: #000;
+            font-weight: 700;
+
+            sup {
+                position: absolute;
+                top: -4px;
+            }
+        }
+
+        a:has(sup) {
+            padding-right: 4rem;
+            position: relative;
+        }
+    }
+
+    .sofsy-quick-navigation--color_white {
+        .sofsy-quick-nav__item {
+            a {
+                color: #fff;
+            }
+        }
+    }
+
+    /* Make the items black in case the menu is black */
+
+    .menu-theme--black_on_white {
+        .sofsy-quick-navigation--color_white {
+            .sofsy-quick-nav__item {
+                a {
+                    color: #000;
+                }
+            }
+        }
+    }
+}

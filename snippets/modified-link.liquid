@@ -1,0 +1,71 @@
+{% assign formatTitle = nav_link.title
+  | replace: 'prefix:', ' || prefix:'
+  | replace: 'suffix:', ' || suffix:'
+  | replace: 'color:', ' || color:'
+%}
+{% assign keywords = formatTitle | split: ' || ' %}
+{% assign color = '' %}
+{% assign prefix = '' %}
+{% assign suffix = '' %}
+{% for keyword in keywords %}
+  {% if keyword contains 'prefix:' %}
+    {% assign prefix = keyword | split: 'prefix:' | last | strip %}
+    {% assign formatTitle = formatTitle | replace: keyword, '' | strip %}
+  {% endif %}
+  {% if keyword contains 'suffix:' %}
+    {% assign suffix = keyword | split: 'suffix:' | last | strip %}
+    {% assign formatTitle = formatTitle | replace: keyword, '' | strip %}
+  {% endif %}
+  {% if keyword contains 'color:' %}
+    {% assign color = keyword | split: 'color:' | last | strip %}
+    {% assign formatTitle = formatTitle | replace: keyword, '' | strip %}
+  {% endif %}
+{% endfor %}
+{% assign formatTitle = formatTitle | split: ' || ' | first | replace: '||', '' | strip %}
+
+{% if color != '' %}
+  <style>
+    .parent__item--{{ nav_link.title | handleize }} a:after {
+      background-color: {{ color }};
+    }
+    .parent__item.parent__item--{{ nav_link.title | handleize }} a > span:after {
+      background-color: {{ color }};
+    }
+  </style>
+{% endif %}
+{% for block in section.blocks %}
+  {% assign title = formatTitle | handleize %}
+  {% assign handle = block.settings.handle | handleize %}
+  {% if handle == title and block.settings.useMegamenu %}
+
+    <style>
+      .parent__item.parent__item--{{ nav_link.title | handleize }} a > span:after {
+        background-color: {{ block.settings.nav_item_color }} !important;
+      }
+    </style>
+  {% endif %}
+{% endfor %}
+<span
+  {% for block in section.blocks %}
+    {% assign title = formatTitle | handleize %}
+    {% assign handle = block.settings.handle | handleize %}
+    {% if handle == title and block.settings.useMegamenu %}
+      data-hover-color="{{ block.settings.nav_item_color }}"
+      data-handle="{{ block.settings.handle  |  handleize }}"
+    {% endif %}
+  {% endfor %}
+
+  {% if color != '' %}
+    style="color: {{ color }}"
+  {% endif %}
+
+  class="{% if suffix != '' %} has-suffix {% endif %}{% if prefix != '' %} has-prefix {% endif %}"
+>
+  {% if prefix != '' %}
+    <sup class="prefix"> {{ prefix }}</sup>
+  {% endif %}
+  {{ formatTitle }}
+  {% if suffix != '' %}
+    <sup class="suffix"> {{ suffix }}</sup>
+  {% endif %}
+</span>

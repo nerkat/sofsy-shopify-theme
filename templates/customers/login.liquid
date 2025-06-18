@@ -1,0 +1,168 @@
+{{ 'customer.css' | asset_url | stylesheet_tag }}
+{{ 'component-accounts-form.css' | asset_url | stylesheet_tag }}
+
+<div class="customer login">
+  <div class="forms-container">
+    {% render 'account-secondary-navigation' %}
+    <div class="form-heading">
+      <h1>{{ 'customer.login_page.welcome_back' | t }}</h1>
+    </div>
+    <div class="form-wrapper">
+      <h2 class="hidden" id="recover" tabindex="-1">
+        {{ 'customer.recover_password.title' | t }}
+      </h2>
+      <div class="form__fields">
+        {%- form 'recover_customer_password' -%}
+          {%- assign recover_success = false -%}
+
+          {%- if form.posted_successfully? or request.params.recovery == 'success' -%}
+            {%- assign recover_success = true -%}
+          {%- endif -%}
+
+          <p>
+            {%- if recover_success == true -%}
+              {{ 'customer.recover_password.success' | t }}
+            {%- else -%}
+              {{ 'customer.recover_password.subtext' | t }}
+            {%- endif -%}
+          </p>
+
+          <input type="hidden" name="return_to" value="/account/login?recovery=success#recover">
+
+          <div class="field {{recover_success}}">
+            <input
+              type="email"
+              value=""
+              name="email"
+              id="RecoverEmail"
+              autocorrect="off"
+              autocapitalize="off"
+              autocomplete="email"
+              class="field__input"
+              {% if form.errors %}
+                aria-invalid="true"
+                aria-describedby="RecoverEmail-email-error"
+                autofocus
+              {% endif %}
+              placeholder="{{ 'customer.login_page.email' | t }}"
+            >
+            <label class="field__label" for="RecoverEmail">
+              {{ 'customer.login_page.email' | t }}
+            </label>
+          </div>
+          {%- if form.errors -%}
+            <small id="RecoverEmail-email-error" class="form__message">
+              {% render 'sga-icon-error' %}
+              {{ form.errors.messages.form }}
+            </small>
+          {%- endif -%}
+
+          <button>
+            {{ 'customer.login_page.submit' | t }}
+          </button>
+
+          <a href="#login">
+            {{ 'customer.login_page.cancel' | t }}
+          </a>
+        {%- endform -%}
+      </div>
+    </div>
+    <div class="form-wrapper">
+      <h2 class="hidden" id="login" tabindex="-1">
+        {{ 'customer.log_in' | t }}
+      </h2>
+      <div class="form__fields">
+        {%- form 'customer_login', novalidate: 'novalidate' -%}
+          {%- if form.errors -%}
+            <h2 class="form__message" tabindex="-1" autofocus>
+              <span class="visually-hidden">{{ 'accessibility.error' | t }} </span>
+              <svg aria-hidden="true" focusable="false" role="presentation" viewBox="0 0 13 13">
+                <circle cx="6.5" cy="6.50049" r="5.5" stroke="white" stroke-width="2"/>
+                <circle cx="6.5" cy="6.5" r="5.5" fill="#EB001B" stroke="#EB001B" stroke-width="0.7"/>
+                <path d="M5.87413 3.52832L5.97439 7.57216H7.02713L7.12739 3.52832H5.87413ZM6.50076 9.66091C6.88091 9.66091 7.18169 9.37267 7.18169 9.00504C7.18169 8.63742 6.88091 8.34917 6.50076 8.34917C6.12061 8.34917 5.81982 8.63742 5.81982 9.00504C5.81982 9.37267 6.12061 9.66091 6.50076 9.66091Z" fill="white"/>
+                <path d="M5.87413 3.17832H5.51535L5.52424 3.537L5.6245 7.58083L5.63296 7.92216H5.97439H7.02713H7.36856L7.37702 7.58083L7.47728 3.537L7.48617 3.17832H7.12739H5.87413ZM6.50076 10.0109C7.06121 10.0109 7.5317 9.57872 7.5317 9.00504C7.5317 8.43137 7.06121 7.99918 6.50076 7.99918C5.94031 7.99918 5.46982 8.43137 5.46982 9.00504C5.46982 9.57872 5.94031 10.0109 6.50076 10.0109Z" fill="white" stroke="#EB001B" stroke-width="0.7">
+              </svg>
+              {{ 'templates.contact.form.error_heading' | t }}
+            </h2>
+            {{ form.errors | default_errors }}
+          {%- endif -%}
+
+          <div class="field">
+            <input
+              type="email"
+              name="customer[email]"
+              id="CustomerEmail"
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="off"
+              class="field__input"
+              {% if form.errors contains 'form' %}
+                aria-invalid="true"
+              {% endif %}
+              placeholder="{{ 'customer.login_page.email' | t }}"
+            >
+            <label class="field__label" for="CustomerEmail">
+              {{ 'customer.login_page.email' | t }}
+            </label>
+          </div>
+
+          {%- if form.password_needed -%}
+            <div class="field">
+              <input
+                type="password"
+                value=""
+                name="customer[password]"
+                id="CustomerPassword"
+                autocomplete="current-password"
+                class="field__input"
+                {% if form.errors contains 'form' %}
+                  aria-invalid="true"
+                {% endif %}
+                placeholder="{{ 'customer.login_page.password' | t }}"
+              >
+              <label class="field__label" for="CustomerPassword">
+                {{ 'customer.login_page.password' | t }}
+              </label>
+            </div>
+          {%- endif -%}
+          <a class="recover_password" href="#recover">
+            {{ 'customer.login_page.forgot_password' | t }}
+          </a>
+
+          <button>
+            <span class="button-text">{{ 'customer.login_page.sign_in' | t }}</span>
+            <div class="loading-overlay__spinner hidden">
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                role="presentation"
+                class="spinner"
+                viewBox="0 0 66 66"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle class="path path-white" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+              </svg>
+            </div>
+          </button>
+          <div class="create_account">
+            {{ 'customer.account.dont_have' | t }}
+            <a href="/account/register">{{ 'customer.login_page.create_account' | t }}</a>
+          </div>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if shop.checkout.guest_login -%}
+    <div>
+      <hr>
+      <h2>{{ 'customer.login_page.guest_title' | t }}</h2>
+
+      {%- form 'guest_login' -%}
+        <button>
+          {{ 'customer.login_page.guest_continue' | t }}
+        </button>
+      {%- endform -%}
+    </div>
+  {%- endif -%}
+</div>

@@ -1,0 +1,177 @@
+{
+  "sections": {
+    "1651760415e4d009f3": {
+      "type": "sofsy-slideshow",
+      "blocks": {
+        "6330b32e-f085-4bc6-866b-72c278ba6c13": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "white_on_black",
+            "image": "shopify:\/\/shop_images\/sofsy-portia.jpg",
+            "heading": "Devil is in the detail",
+            "subheading": "Classic stockings",
+            "button_label": "See More",
+            "link": "shopify:\/\/collections\/all"
+          }
+        },
+        "1651760415644305a3-0": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "white_on_black",
+            "image": "shopify:\/\/shop_images\/The_Perfect_Cut_RED.png",
+            "heading": "Devil is in the detail",
+            "subheading": "Classic Stockings",
+            "button_label": "See More",
+            "link": "shopify:\/\/collections\/all"
+          }
+        },
+        "1651760415644305a3-1": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "white_on_black",
+            "image": "shopify:\/\/shop_images\/L-20210125_Mustang_Blu_BEN05811_1_8281f233-2e75-4f6a-8cad-a6473883e9f1.png",
+            "heading": "Devil is in the detail",
+            "subheading": "Classic stockings",
+            "button_label": "See More",
+            "link": "shopify:\/\/collections\/all"
+          }
+        }
+      },
+      "block_order": [
+        "6330b32e-f085-4bc6-866b-72c278ba6c13",
+        "1651760415644305a3-0",
+        "1651760415644305a3-1"
+      ],
+      "settings": {
+        "thumb_color_scheme": "white_on_black",
+        "accessibility_info": "Slideshow about our brand"
+      }
+    },
+    "16517621550f4d9a47": {
+      "type": "sofsy-collection-list",
+      "blocks": {
+        "1651762155ccab2f2a-0": {
+          "type": "featured_collection",
+          "settings": {
+            "color_scheme": "white_on_black",
+            "collection": "tights",
+            "video": "",
+            "full_width": false
+          }
+        },
+        "1651762155ccab2f2a-1": {
+          "type": "featured_collection",
+          "settings": {
+            "color_scheme": "white_on_black",
+            "collection": "thigh-highs",
+            "video": "",
+            "full_width": false
+          }
+        },
+        "1651762155ccab2f2a-2": {
+          "type": "featured_collection",
+          "settings": {
+            "color_scheme": "white_on_black",
+            "collection": "knee-highs",
+            "video": "",
+            "full_width": false
+          }
+        },
+        "45829d72-031f-437b-bc07-b2d921e7ea02": {
+          "type": "featured_collection",
+          "settings": {
+            "color_scheme": "white_on_black",
+            "collection": "socks",
+            "video": "",
+            "full_width": false
+          }
+        }
+      },
+      "block_order": [
+        "1651762155ccab2f2a-0",
+        "1651762155ccab2f2a-1",
+        "1651762155ccab2f2a-2",
+        "45829d72-031f-437b-bc07-b2d921e7ea02"
+      ],
+      "settings": {}
+    },
+    "165183641793a575d0": {
+      "type": "sofsy-featured-collection",
+      "settings": {
+        "title": "Featured",
+        "collection": "rita"
+      }
+    },
+    "16518403083f3a02f0": {
+      "type": "sofsy-image-with-text",
+      "blocks": {
+        "16518403083eb73d71-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "First-Class presentation"
+          }
+        },
+        "16518403083eb73d71-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>We pride ourselves on creating an experience<\/strong><br\/><br\/>Suspendisse sed nunc dolor. Suspendisse dictum odio eget ante posuere tristique. Morbi tempus est non ipsum pulvinar fringilla. Integer luctus sodales nisl, in iaculis nisi aliquam sit amet.<br\/><br\/>Etiam iaculis mi diam, ac vestibulum lectus interdum eget.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "16518403083eb73d71-0",
+        "16518403083eb73d71-1"
+      ],
+      "settings": {
+        "color_scheme": "white_on_black",
+        "image": "shopify:\/\/shop_images\/nuo_FirstClass_2023-11-14.png",
+        "layout": "text_first",
+        "text_alignment": "right",
+        "heading_style": "bordered"
+      }
+    },
+    "16518404314ab2a343": {
+      "type": "sofsy-image-with-text",
+      "blocks": {
+        "165184043154ef5fca-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Our promise"
+          }
+        },
+        "165184043154ef5fca-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We believe a company should stand by its products.<br\/><br\/>Should your product not fit or not be to your liking, you can simply return the goods to us  at any time within 30 days of receipt. <\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "165184043154ef5fca-0",
+        "165184043154ef5fca-1"
+      ],
+      "settings": {
+        "color_scheme": "white_on_black",
+        "image": "shopify:\/\/shop_images\/nuo_OurPromise_2023-10-11.png",
+        "layout": "image_first",
+        "text_alignment": "right",
+        "heading_style": "bordered"
+      }
+    },
+    "16518397145314d1b8": {
+      "type": "sofsy-featured-collection",
+      "settings": {
+        "title": "More to adore",
+        "collection": "rita"
+      }
+    }
+  },
+  "order": [
+    "1651760415e4d009f3",
+    "16517621550f4d9a47",
+    "165183641793a575d0",
+    "16518403083f3a02f0",
+    "16518404314ab2a343",
+    "16518397145314d1b8"
+  ]
+}

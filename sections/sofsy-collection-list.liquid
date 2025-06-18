@@ -1,0 +1,94 @@
+{{ 'sofsy-section-collection-list-style.css' | asset_url | stylesheet_tag }}
+
+<div class="collection-list">
+    <ul>
+      {%- for block in section.blocks -%}
+        <li
+          class="collection-list__item
+          {% if block.settings.full_width == true %} collection-list__item--full-width{% endif %}
+          {% if block.settings.color_scheme == 'black_on_white' %} --color-inverse{% endif %}
+          "
+          {{ block.shopify_attributes }}>
+
+          {% assign video = "" %}
+          {% if block.settings.video != empty %}
+            {% assign video = block.settings.video %}
+          {% endif %}
+          {% render 'card-collection',
+            card_collection: block.settings.collection,
+            video: video,
+            inverse_color_scheme: block.settings.color_scheme
+          %}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "sofsy - Coll. List",
+  "tag": "section",
+  "class": "section section-collection-list",
+  "max_blocks": 15,
+  "settings": [
+  ],
+  "blocks": [
+    {
+      "type": "featured_collection",
+      "name": "t:sections.collection-list.blocks.featured_collection.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "color_scheme",
+          "options": [
+            {
+              "value": "white_on_black",
+              "label": "White on black"
+            },
+            {
+              "value": "black_on_white",
+              "label": "Black on white"
+            }
+          ],
+          "default": "white_on_black",
+          "label": "Color scheme"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.collection-list.blocks.featured_collection.settings.collection.label"
+        },
+        {
+          "type": "text",
+          "id": "video",
+          "label": "MP4 Video URL",
+          "info" : "MP4 videos you can upload to files and fill the URL here"
+        },
+        {
+          "type": "checkbox",
+          "id": "full_width",
+          "default": false,
+          "label": "Display on full width"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "sofsy - Coll. List",
+      "blocks": [
+        {
+          "type": "featured_collection"
+        },
+        {
+          "type": "featured_collection"
+        },
+        {
+          "type": "featured_collection"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

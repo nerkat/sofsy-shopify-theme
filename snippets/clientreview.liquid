@@ -1,0 +1,27 @@
+{% if product.metafields.meta.sofsy_client_review %}
+  {% assign video_url = product.metafields.meta.sofsy_client_review | file_url %}
+  
+  {% if video_url %}
+    <video autoplay loop muted playsinline style="width: 100%; max-width: 100%; height: auto;">
+      <source src="{{ video_url }}" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  {% endif %}
+{% endif %}
+
+{% comment %}
+  {% if product.metafields.meta.sofsy_client_review %}
+  {% assign video_url = product.metafields.meta.sofsy_client_review | file_url %}
+  
+  {% if video_url %}
+    <video autoplay loop muted playsinline style="width: 100%; max-width: 100%; height: auto;">
+      <source src="{{ video_url }}" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  {% else %}
+    {% render 'reviews.io' %}
+  {% endif %}
+{% else %}
+  {% render 'reviews.io' %}
+{% endif %}
+{% endcomment %}

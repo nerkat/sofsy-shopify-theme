@@ -1,0 +1,163 @@
+{% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
+{%- if predictive_search.performed -%}
+  <div id="predictive-search-results">
+    {%- if predictive_search.resources.products.size > 0 -%}
+      <h2 id="predictive-search-products" class="predictive-search__heading text-body">
+        {{ 'templates.search.products' | t }}
+
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          role="presentation"
+          class="spinner"
+          viewBox="0 0 66 66"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+        </svg>
+      </h2>
+    {%- endif -%}
+
+    {% comment %} check if all products are from the same family {% endcomment %}
+    {% for product in predictive_search.resources.products %}
+      {% include 'sub-product-logic', product: product %}
+      {% if forloop.index == 1 %}
+        {% assign product_line_family = product_line %}
+      {% endif %}
+      {% if product_line != product_line_family %}
+        {% assign isOneFamily = false %}
+        {% break %}
+      {% else %}
+        {% assign isOneFamily = true %}
+      {% endif %}
+    {% endfor %}
+
+    {% comment %} check if results include the parentProduct {% endcomment %}
+    {% assign hasParentProduct = false %}
+    {% for product in predictive_search.resources.products %}
+      {% include 'sub-product-logic', product: product %}
+      {% if isParentProduct %}
+        {% assign hasParentProduct = true %}
+      {% endif %}
+    {% endfor %}
+
+    <ul
+      id="predictive-search-results-list"
+      class="predictive-search__results-list list-unstyled"
+      role="listbox"
+      aria-labelledby="predictive-search-products"
+    >
+      {%- for product in predictive_search.resources.products -%}
+        {% include 'sub-product-logic', product: product %}
+        {% if isOneFamily and hasParentProduct and predictive_search.resources.products.size > 1 %}
+          {% if isParentProduct %}
+            <li
+              id="predictive-search-option-{{ forloop.index }}"
+              class="predictive-search__list-item"
+              role="option"
+              aria-selected="false"
+            >
+              <a
+                href="{{ product.url }}"
+                class="predictive-search__item predictive-search__item--link link link--text"
+                tabindex="-1"
+              >
+                {% render 'search-product-image', product: product %}
+                <div class="predictive-search__item-content{% unless settings.predictive_search_show_vendor or settings.predictive_search_show_price %} predictive-search__item-content--centered{% endunless %}">
+                  {%- if settings.predictive_search_show_vendor -%}
+                    <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
+                    <div class="predictive-search__item-vendor caption-with-letter-spacing">{{ product.vendor }}</div>
+                  {%- endif -%}
+                  <h3 class="predictive-search__item-heading h5">
+                    {{ product.metafields.meta.sofsy_product_title.value }}
+                    <br>
+                    <span class="product_color_text" style="font-weight: 400; color: #A4A4A4;">{{ product.metafields.meta.sofsy_colour_display_name.value }} | {{ product.metafields.meta.sofsy_colour_code.value }}</span>
+                   
+                  </h3>
+                  {%- if settings.predictive_search_show_price -%}
+                    {% render 'price', product: product, use_variant: true, show_badges: false %}
+                  {%- endif -%}
+                  <p class="predictive-search__custom-type">{{ product.type }}</p>
+                  {% render 'sofsy-color-swatches',
+                    product: product,
+                    show_header: false,
+                    template_type: 'search',
+                    search_string: predictive_search.terms
+                  %}
+                </div>
+              </a>
+            </li>
+          {% endif %}
+        {% else %}
+          <li
+            id="predictive-search-option-{{ forloop.index }}"
+            class="predictive-search__list-item"
+            role="option"
+            aria-selected="false"
+          >
+            <a
+              href="{{ product.url }}"
+              class="predictive-search__item predictive-search__item--link link link--text"
+              tabindex="-1"
+            >
+              {% render 'search-product-image', product: product %}
+              <div class="predictive-search__item-content{% unless settings.predictive_search_show_vendor or settings.predictive_search_show_price %} predictive-search__item-content--centered{% endunless %}">
+                {%- if settings.predictive_search_show_vendor -%}
+                  <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
+                  <div class="predictive-search__item-vendor caption-with-letter-spacing">{{ product.vendor }}</div>
+                {%- endif -%}
+                <h3 class="predictive-search__item-heading h5">
+                  {{ product.metafields.meta.sofsy_product_title.value }}
+                  <br>
+                  <span class="product_color_text" style="font-weight: 400; color: #A4A4A4;">{{ product.metafields.meta.sofsy_colour_display_name.value }} | {{ product.metafields.meta.sofsy_colour_code.value }}</span>
+                 
+                </h3>
+                {%- if settings.predictive_search_show_price -%}
+                  {% render 'price', product: product, use_variant: true, show_badges: false %}
+                {%- endif -%}
+                {% render 'sofsy-color-swatches',
+                  product: product,
+                  show_header: false,
+                  template_type: 'search',
+                  search_string: predictive_search.terms
+                %}
+              </div>
+            </a>
+          </li>
+        {% endif %}
+      {%- endfor -%}
+      <li id="predictive-search-option-search-keywords" class="predictive-search__list-item" role="option">
+        <button
+          class="predictive-search__item predictive-search__item--term link link--text h5 animate-arrow"
+          tabindex="-1"
+        >
+          {% render 'icon-arrow' %}
+        </button>
+      </li>
+    </ul>
+
+    <div class="predictive-search__loading-state" aria-hidden="true">
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        role="presentation"
+        class="spinner"
+        viewBox="0 0 66 66"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+      </svg>
+    </div>
+  </div>
+
+  <span class="hidden" data-predictive-search-live-region-count-value>
+    {%- if search.results_count == 0 -%}
+      {{ 'templates.search.no_results' | t: terms: predictive_search.terms }}
+    {%- else -%}
+      {{
+        'templates.search.results_with_count'
+        | t: terms: predictive_search.terms, count: predictive_search.resources.products.size
+      }}
+    {%- endif -%}
+  </span>
+{%- endif -%}

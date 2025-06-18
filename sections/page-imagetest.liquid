@@ -1,0 +1,70 @@
+<link rel="stylesheet" href="{{ 'component-rte.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'section-main-page.css' | asset_url }}" media="print" onload="this.media='all'">
+
+<noscript>{{ 'component-rte.css' | asset_url | stylesheet_tag }}</noscript>
+<noscript>{{ 'section-main-page.css' | asset_url | stylesheet_tag }}</noscript>
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width page-width--narrow section-{{ section.id }}-padding">
+    <br>
+    <br>
+
+    <h1>Original image size with Shopify compression</h1>
+
+    <img src="{{ '1-SHOPIFY-3D-40-TIGHTS-AVO-SKIN1.jpg' | file_img_url: '3126x' }}" />
+
+    <img src="{{ '2-SHOPIFY-3D-40-TIGHTS-AVO-SKIN1.jpg' | file_img_url: '3126x' }}" />
+   
+    <img src="{{ '3-SHOPIFY-3D-40-TIGHTS-AVO-SKIN1.jpg' | file_img_url: '3126x' }}" />
+
+    <h1>Half the original size with Shopify compression, this kind of image is server to non retina, old displays.</h1>
+
+    <img src="{{ '1-SHOPIFY-3D-40-TIGHTS-AVO-SKIN1.jpg' | file_img_url: '1563x' }}" />
+
+    <img src="{{ '2-SHOPIFY-3D-40-TIGHTS-AVO-SKIN1.jpg' | file_img_url: '1563x' }}" />
+   
+    <img src="{{ '3-SHOPIFY-3D-40-TIGHTS-AVO-SKIN1.jpg' | file_img_url: '1563x' }}" />
+
+    <h1>Original image size displayed in half the physical size for High density displays with Shopify compression, this would be served to retina displays, 2k displays and higher</h1>
+
+    <img src="{{ '1-SHOPIFY-3D-40-TIGHTS-AVO-SKIN1.jpg' | file_img_url: '3126x' }}" width="1563" />
+
+    <img src="{{ '2-SHOPIFY-3D-40-TIGHTS-AVO-SKIN1.jpg' | file_img_url: '3126x' }}" width="1563" />
+   
+    <img src="{{ '3-SHOPIFY-3D-40-TIGHTS-AVO-SKIN1.jpg' | file_img_url: '3126x' }}" width="1563" />
+
+    <h1>Half the original size displayed in half the physical size for High density displays with Shopify compression, same as above, for retina displays, 2k displays and higher, just smaller dimension on the screen.</h1>
+
+    <img src="{{ '1-SHOPIFY-3D-40-TIGHTS-AVO-SKIN1.jpg' | file_img_url: '1563x' }}" width="780" />
+
+    <img src="{{ '2-SHOPIFY-3D-40-TIGHTS-AVO-SKIN1.jpg' | file_img_url: '1563x' }}" width="780" />
+   
+    <img src="{{ '3-SHOPIFY-3D-40-TIGHTS-AVO-SKIN1.jpg' | file_img_url: '1563x' }}" width="780" />
+
+    <h1>Original image size displayed in on third the physical size for 3+ K displays with Shopify compression, this will be served to 3K plus screens for best clarity</h1>
+
+    <img src="{{ '1-SHOPIFY-3D-40-TIGHTS-AVO-SKIN1.jpg' | file_img_url: '3126x' }}" width="1042" />
+
+    <img src="{{ '2-SHOPIFY-3D-40-TIGHTS-AVO-SKIN1.jpg' | file_img_url: '3126x' }}" width="1042" />
+   
+    <img src="{{ '3-SHOPIFY-3D-40-TIGHTS-AVO-SKIN1.jpg' | file_img_url: '3126x' }}" width="1042" />
+
+  </div>
+</div>
+
+
+
+{% schema %}
+{
+  "name": "Lookbook",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+  ],
+  "presets": [
+    {
+      "name": "Lookbook"
+    }
+  ]
+}
+{% endschema %}

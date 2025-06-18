@@ -1,0 +1,48 @@
+{{ 'sofsy-component-quick-navigation-style.css' | asset_url | stylesheet_tag }}
+
+<div class="sofsy-quick-navigation sofsy-quick-navigation--{{ section.settings.navigation_color }}">
+    <ul class="sofsy-quick-nav list-unstyled">
+
+        {% for link in section.settings.quick_navigation.links %}
+            <li class="sofsy-quick-nav__item">
+                <a href="{{ link.url }}">{{ link.title }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+
+{% schema %}
+{
+  "name": "sofsy - Quick navigation",
+  "tag": "section",
+  "class": "section section-quick-navigation",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "quick_navigation",
+      "label": "Quick navigation"
+    },
+    {
+        "type": "select",
+        "id": "navigation_color",
+        "options": [
+            {
+            "value": "color_black",
+            "label": "Black"
+            },
+            {
+            "value": "color_white",
+            "label": "White"
+            }
+        ],
+        "default": "color_white",
+        "label": "White"
+    }
+  ],
+  "presets": [
+    {
+      "name": "sofsy - Quick navigation"
+    }
+  ]
+}
+{% endschema %}

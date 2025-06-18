@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "account-details",
+      "disabled": true,
+      "settings": {}
+    },
+    "account_details_AQ3rta": {
+      "type": "account-details",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "account_details_AQ3rta"
+  ]
+}

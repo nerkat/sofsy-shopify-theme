@@ -1,0 +1,120 @@
+@import '../defs/_variables.css';
+
+.perfect-match__video {
+    video {
+        margin: auto;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    display: none;
+
+    &.show {
+        display: block;
+    }
+
+    &.mobile {
+        display: block;
+    }
+
+}
+
+.perfect-match {
+    position: relative;
+}
+
+.perfect-match__img {
+    position: relative;
+    padding-bottom: 150%;
+    overflow: hidden;
+    display: none;
+
+    &.show,
+    &.is-no-mobile {
+        display: block;
+    }
+
+    &.mobile {
+        display: block;
+    }
+
+    img {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: auto;
+        height: 100%;
+    }
+}
+
+.perfect-match__text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 3rem;
+    text-align: center;
+
+    &.--color-inverse {
+        .perfect-match__headline,
+        .perfect-match__body {
+            color: var(--color-foreground);
+        }
+    }
+}
+
+.perfect-match__headline {
+    font-family: var(--font-family-secondary);
+    font-weight: 300;
+    font-size: 27px;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.3px;
+}
+
+.perfect-match__body {
+    color: #fff;
+    font-size: 12px;
+    margin-top: 0;
+    margin-bottom: 2.5rem
+}
+
+@media (--tablet-and-up) {
+    .perfect-match__img {
+        padding-bottom: 56%;
+        display: block;
+
+        img {
+            width: 100%;
+            height: auto;
+        }
+
+        &.mobile {
+            display: none;
+        }
+    }
+
+    .perfect-match__video {
+        display: initial;
+
+        &.mobile {
+            display: none;
+        }
+    }
+
+    .perfect-match__headline {
+        font-size: 30px;
+    }
+
+    .perfect-match__text {
+        bottom: auto;
+        left: auto;
+        max-width: 400px;
+        right: calc(15% - 4rem);
+        top: 15%;
+    }
+}

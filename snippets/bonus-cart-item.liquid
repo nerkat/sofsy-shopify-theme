@@ -1,0 +1,51 @@
+<div class="bonus-product">
+  <div class="bonus-product__image">
+    <img src="{{ product.featured_image | img_url: '300x300' }}" alt="{{ product.title }}">
+  </div>
+  <div class="bonus-product__info">
+    <div class="bonus-product__title">
+      {{ product.title }}
+    </div>
+    <div class="bonus-product__options">
+      {%- unless product.has_only_default_variant -%}
+
+      <select id="product-select-{{product.id}}" name="id">
+        {% for variant in product.variants %}
+          <option value="{{ variant.id }}"
+            {% if variant == product.selected_or_first_available_variant %}selected="selected"{% endif %}
+          >
+            {{ variant.title }} - {{ variant.price | money }}
+          </option>
+        {% endfor %}
+      </select>
+<script>
+  // setup shopify product options selector
+  new Shopify.OptionSelectors('product-select-{{product.id}}', {
+    product: {{ product | json }},
+    enableHistoryState: true,
+    onVariantSelected: selectCallback,
+  });
+
+  var selectCallback = function(variant, selector) {
+    var select = document.querySelector('#bonus-product__select-' + selector.product.id);
+    if (select){
+      select.setAttribute('data-variant-id', variant.id);
+    }
+  }
+</script>
+{%- endunless -%}
+
+      </div>
+    </div>
+    <div class="bonus-product__price">
+      <div class="bonus-product__select {{modeClass}} id="bonus-product__select-{{product.id}}"
+        data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+        data-bonus-image="{{ product.metafields.custom.bonus_product_image | img_url: '300x300' }}"
+        data-bonus-text="{{ product.metafields.custom.bonus_product_text }}"
+      >
+          {{ section.settings.select_button }}
+      </div>
+      
+      {{ product.price | money_with_currency }}
+    </div>
+  </div>

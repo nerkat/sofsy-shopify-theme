@@ -1,0 +1,193 @@
+{% comment %}
+  logic for the price per quantity
+{% endcomment %}
+{% assign MOhandle = product.metafields.meta.sofsy_product_price_MF_MO.value.system.handle %}
+{% assign priceObj = shop.metaobjects.tights_rank_1_prices[MOhandle] %}
+
+<div class="quan-size-selector">
+  <div class="drop-selector drop-selector-quantity">
+    <span class="drop-selector-quantity-pairs">2 pairs</span>
+    <span class="drop-selector-quantity-price">{{ priceObj.qty_02 | times: 2 }} USD</span>
+    <div class="arrow">
+      {% render 'icon-caret' %}
+    </div>
+  </div>
+  <div class="drop-selector drop-selector-size">
+    <span>Select Size</span>
+    <div class="arrow">
+      {% render 'icon-caret' %}
+    </div>
+  </div>
+  <div class="bottom-panel">
+    <div class="size-selector">
+      <div class="size-selector-radios">
+        {%- for option in product.options_with_values -%}
+          {%- for value in option.values -%}
+            <input
+              type="radio"
+              id="size-selector-{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+              name="{{ option.name }}"
+              data-variant-id="{{ product.variants[forloop.index0].id }}"
+              value="{{ value | escape }}"
+              form="{{ product_form_id }}"
+              {% unless product.variants[forloop.index0].available %}
+                disabled="disabled"
+              {% endunless %}
+            >
+            <label
+              for="size-selector-{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+              {% unless product.variants[forloop.index0].available %}
+                class="product-unavailable__label-mobile"
+              {% endunless %}
+            >
+              {{ value }}
+            </label>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+      <div class="size-selector-info">
+        {% assign size_chart_data_women = product.metafields.custom.sofsy_size_chart_data.value.women %}
+        <div>
+          {% for item in size_chart_data_women -%}
+            <p
+              data-size-id="{{ item[0] }}"
+              class="hidden"
+            >
+              {{ item[1].mini_size_info }}
+            </p>
+          {% endfor %}
+        </div>
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'popup' -%}
+              {% if block.settings.text contains 'Size' %}
+                <!-- Mobile View Size Guide -->
+                <modal-opener
+                  class="size-guide-opener size-guide-mobile"
+                  data-modal="#PopupModal-productDrawer-mobile"
+                  {{ block.shopify_attributes }}
+                >
+                  <button
+                    id="ProductPopupMobile-{{ block.id }}"
+                    class="product-popup-modal__button link"
+                    type="button"
+                    aria-haspopup="dialog"
+                    data-content-id="{{ block.id }}"
+                  >
+                    {{ block.settings.text | default: block.settings.page.title }}
+                  </button>
+                </modal-opener>
+              {% endif %}
+          {% endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    <div class="quantity-selector">
+      <div class="quantity-selector-info">Delivery is complementary for all orders over 100 USD</div>
+
+      <input
+        type="radio"
+        id="quantity-selector-1"
+        name="quantity"
+        value="1"
+        data-title="1 pair"
+        data-price="{{ product.selected_or_first_available_variant.price | money_without_trailing_zeros }} USD"
+      >
+      <label for="quantity-selector-1">
+        <strong>1 pair</strong>
+        <span class="quantity-price">
+          <span class="total">
+            {{- product.selected_or_first_available_variant.price | money_without_trailing_zeros -}}
+            &nbsp;USD</span
+          >
+          <span class="per">
+            {{- product.selected_or_first_available_variant.price | money_without_trailing_zeros -}}
+            &nbsp;USD / pair</span
+          >
+        </span>
+      </label>
+      <input
+        type="radio"
+        id="quantity-selector-2"
+        name="quantity"
+        checked
+        value="2"
+        data-title="2 pairs"
+        data-price="{{ priceObj.qty_02 | times: 2  }} USD"
+      >
+      <label for="quantity-selector-2">
+        {% assign qty_02_total = priceObj.qty_02 | times: 2 %}
+        <strong>2 pairs</strong>
+        {% if qty_02_total > 100 %}
+          <span class="complementary">Complementary Delivery</span>
+        {% endif %}
+        <span class="quantity-price">
+          <span class="total">
+            {{ qty_02_total }}
+            USD</span
+          >
+          <span class="per">
+            {{ priceObj.qty_02 }}
+            USD / pair</span
+          >
+        </span>
+      </label>
+      <input
+        type="radio"
+        id="quantity-selector-3"
+        name="quantity"
+        value="3"
+        data-title="3 pairs"
+        data-price="{{ priceObj.qty_03 | times: 3 }} USD"
+      >
+      <label for="quantity-selector-3">
+        {% assign qty_03_total = priceObj.qty_03 | times: 3 %}
+        <strong>3 pairs</strong>
+        {% if qty_03_total > 100 %}
+          <span class="complementary">Complementary Delivery</span>
+        {% endif %}
+        <span class="quantity-price">
+          <span class="total">
+            {{ qty_03_total }}
+            USD</span
+          >
+          <span class="per">
+            {{ priceObj.qty_03 }}
+            USD / pair</span
+          >
+        </span>
+      </label>
+    </div>
+    <div class="product-form__buttons">
+      <button
+        {% if hasOneSize == false %}
+          disabled="disabled"
+        {% endif %}
+        type="submit"
+        name="add"
+        disabled="disabled"
+        class="product-form__submit button button-add-to-cart button--full-width {% if block.settings.show_dynamic_checkout and product.selling_plan_groups == empty %}button--secondary{% else %}button--primary{% endif %}"
+      >
+        <div class="select-size-overlay">select your size</div>
+        <span class="sofsy-add-to-cart__price">
+          <span>
+            <span>{{ 'products.product.add_to_cart' | t }}</span>{% render 'icon-arrow' %}
+          </span>
+        </span>
+        <div class="loading-overlay__spinner hidden">
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            role="presentation"
+            class="spinner"
+            viewBox="0 0 66 66"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+          </svg>
+        </div>
+      </button>
+    </div>
+  </div>
+  <div class="panel-backdrop"></div>
+</div>

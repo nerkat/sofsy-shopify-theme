@@ -1,0 +1,737 @@
+<style>
+    /* This is the space for the spinner to appear, applied to the button */
+    #customer_login .spin {
+      padding-left: 37px;
+      position: relative;
+      display: block;
+    }
+
+    /* position of the spinner when it appears, you might have to change these values */
+    #customer_login .spin .spinner {
+      left: 12px;
+      top: 14.5px;
+      display: flex;
+      position: absolute;
+    }
+
+    /* spinner animation */
+    @keyframes spinner {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(760deg);
+      }
+    }
+
+    /* The actual spinner element is a pseudo-element */
+    #customer_login .spin .spinner::before {
+      content: "";
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: solid 2px #999;
+      border-bottom-color: #555;
+      animation: .8s linear infinite spinner;
+    }
+    #customer_login button{
+      transition: all var(--duration-short) ease;
+
+    }
+    @keyframes show-from-bottom {
+      0% {
+          opacity: 0;
+          transform: translate3d(0, 16px, 0)
+      }
+
+      100% {
+          opacity: 1;
+          transform: translate3d(0, 0, 0)
+      }
+  }
+
+  @keyframes hide-from-bottom {
+    0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0)
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(0, -16px, 0)
+    }
+  }
+
+  .hide-from-bottom{
+    animation: hide-from-bottom 0.3s cubic-bezier(0.25, 0.1, 0.25, 1) 0s;
+  }
+
+  .show-from-bottom{
+    animation: show-from-bottom 0.3s cubic-bezier(0.25, 0.1, 0.25, 1) 0s;
+  }
+    #newsletter_register_text{
+      display: block;
+      font-size: 11px;
+      color: #A4A4A4;
+    opacity: 0;
+    }
+
+    #newsletter_register_text.hide-from-bottom{
+      opacity: 0;
+    }
+    #newsletter_register_text.show-from-bottom{
+      opacity: 1;
+    }
+
+    #customer_login .field{
+      animation: show-from-bottom 0.3s cubic-bezier(0.25, 0.1, 0.25, 1) 0s;
+      margin-bottom: 15px;
+    }
+    .form-errors{
+      color: #f66;
+      font-size: 11px;
+      display: block;
+      margin-top: 12px;
+    }
+
+    .form-errors.hide-from-bottom{
+      opacity: 0
+    }
+    .validate-msg{
+      font-size: 11px !important;
+    }
+    .drawer .drawer__content {
+      padding-top: 57px;
+    }
+    .account_drawer__body {
+      padding: 1.5rem 0;
+    }
+
+    .drawer__title > h4 {
+      color: #000;
+      font-size: 12px;
+      font-weight: 400;
+      margin: 0;
+      text-transform: uppercase;
+    }
+    .drawer .drawer__content h4 {
+      font-size: 12px;
+      line-height: 14.32px;
+      margin-bottom: 15px;
+      letter-spacing: 0;
+      margin-top: 0;
+      font-weight: {{ settings.text_cart_header_weight }};
+    }
+
+    .drawer .drawer__content .account-sub-header {
+      color: #A4A4A4;
+      margin-bottom: 0px;
+    }
+
+    .drawer .drawer__content .account-sub-header a {
+      text-decoration: underline;
+      color: #A4A4A4;
+    }
+
+    .drawer .drawer__content .account-sub-header a:hover {
+      color: #000000;
+    }
+
+    .drawer .drawer__content input {
+      border-bottom: 1px solid;
+    }
+
+    .drawer .drawer__content .field__input:not(:focus):placeholder-shown~.field__label{
+      top: 13px;
+    }
+
+    .drawer .drawer__content input::placeholder {
+      color: #2E2E2E;
+      font-size: 12px;
+      line-height: 14px;
+      font-weight: {{ settings.text_cart_header_weight }};
+      letter-spacing: 5%;
+    }
+
+    .drawer .drawer__content button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      border: 0;
+      padding: 0 3rem;
+      letter-spacing: 0.1rem;
+      line-height: calc(1 + 0.2 / var(--font-body-scale));
+      cursor: pointer;
+      font: inherit;
+      font-size: 1.5rem;
+      text-decoration: none;
+      color: rgb(var(--color-button-text));
+      transition: box-shadow var(--duration-short) ease;
+      -webkit-appearance: none;
+      appearance: none;
+      background-color: rgba(var(--color-button), var(--alpha-button-background));
+      float: right;
+      margin-top: 25px;
+      min-width: calc(12rem + var(--buttons-border-width) * 2);
+      min-height: calc(4.5rem + var(--buttons-border-width) * 2);
+    }
+    .validate-msg {
+      color: #f66;
+      opacity: 0;
+    }
+    #accountFooter button{
+      opacity: 0;
+    }
+    #accountFooter button.show-from-bottom{
+      opacity: 1;
+    }
+</style>
+
+<section class="drawer" id="drawer-account" data-account-drawer-target>
+  <div class="drawer__overlay" data-account-drawer-close tabindex="-1"></div>
+  <div class="drawer__wrapper">
+    <div class="drawer__header">
+      <div class="drawer__title">
+        <h4>{{ 'customer.account.title' | t }}</h4>
+      </div>
+      <button class="drawer__close" data-account-drawer-close aria-label="Close Drawer">
+        {% include 'icon-close-mobile' %}
+      </button>
+    </div>
+    <div class="drawer__content ">
+      <div class="account_drawer__body">
+        <div id="drawerHeaderMessage">
+          <h4>{{ 'customer.good_morning' | t }}</h4>
+          <h4 class="account-sub-header account-sub-header--with-register-link">
+            {{ 'customer.enter_mail_or_register_html' | t | html }}
+          </h4>
+        </div>
+        <div>
+          {%- if recover_success == true -%}
+            <h3 class="form__message" tabindex="-1" autofocus>
+              <svg aria-hidden="true" focusable="false" role="presentation" viewBox="0 0 13 13">
+                <path d="M6.5 12.35C9.73087 12.35 12.35 9.73086 12.35 6.5C12.35 3.26913 9.73087 0.65 6.5 0.65C3.26913 0.65 0.65 3.26913 0.65 6.5C0.65 9.73086 3.26913 12.35 6.5 12.35Z" fill="#428445" stroke="white" stroke-width="0.7"/>
+                <path d="M5.53271 8.66357L9.25213 4.68197" stroke="white"/>
+                <path d="M4.10645 6.7688L6.13766 8.62553" stroke="white">
+              </svg>
+              {{ 'customer.recover_password.success' | t }}
+            </h3>
+          {%- endif -%}
+          <span id="formErrorsSpan" class="form-errors"> &nbsp; </span>
+
+          <form id="customer_login" onsubmit="return false;" data-action="/account/login">
+            <div id="validateArea">
+              <h4 id="validateMsg" class="validate-msg">{{ 'customer.valid_mail' | t }}</h4>
+            </div>
+            <div class="field">
+              <input
+                placeholder="{{ 'customer.login_page.email' | t }}"
+                type="email"
+                class="field__input"
+                name="customer[email]"
+                id="customerEmail"
+                onkeyup="this.setAttribute('value', this.value);"
+                value=""
+              >
+              <label class="field__label" for="customerEmail"> {{ 'customer.login_page.email' | t }} </label>
+            </div>
+            <div id="passwordField"></div>
+
+            <div id="accountFooter">
+              <button class="hide-from-bottom">
+                {{ 'customer.login_page.sign_in' | t -}}
+                <span class="spinner"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+
+
+
+  const formErrorsSpan = document.querySelector('#formErrorsSpan');
+  const customer_login = document.querySelector('#customer_login');
+  console.log("🚀 ~ customer_login:", customer_login)
+  const emailInput = document.querySelector('#customerEmail');
+  const drawerHeaderMessage = document.querySelector('#drawerHeaderMessage');
+  const passwordField = document.querySelector('#passwordField');
+  const accountFooter = document.querySelector('#accountFooter');
+  const validateMsg = document.querySelector('#validateMsg');
+  const customerForm = document.querySelector('#customer_login')
+
+  const emailVerified = {
+    headerArea: (customerName) => {
+      return `<h4>{{ 'customer.good_morning' | t }}${customerName ? `, ${customerName}` : ''}</h4>
+      <h4 class="account-sub-header account-sub-header--with-register-link">{{ 'customer.enter_mail_or_register_html' | t | html }}</h4>`;
+    },
+    passwordArea: `<div class="field">
+                      <input placeholder="{{ 'customer.login_page.password' | t }}" type="password" class="field__input" value="" name="customer[password]" id="customerPassword"
+                        autocomplete="current-password" {% if form.errors contains 'form' %} aria-invalid="true" {% endif %}
+                         onkeyup="this.setAttribute('value', this.value);" value="">
+                        <label class="field__label" for="customerEmail">{{ 'customer.login_page.password' | t }} </label>
+                     </div>`
+
+  };
+
+  const emailNotRegiestered = {
+    accountForm: `<input placeholder="{{ 'customer.login_page.email' | t }}" name='return_to' class="field__input" type="hidden" value="${window.location.href}"  onkeyup="this.setAttribute('value', this.value);" value=""/>
+    <label class="field__label" for="customerEmail"> {{ 'customer.login_page.email' | t }} </label>
+    `,
+    headerArea: `<h4>{{ 'customer.good_morning' | t }}</h4>
+        <h4 class="account-sub-header account-sub-header--with-login-link">{{ 'customer.already_have_account_html' | t | html }}</h4>`,
+    passwordArea: `<div class="field">
+      <input placeholder="{{ 'customer.register.first_name' | t }}" class="field__input"
+        type="text"
+        name="customer[first_name]"
+        id="RegisterForm-FirstName"
+        {% if form.first_name %}value="{{ form.first_name }}"{% endif %}
+        autocomplete="given-name"
+        onkeyup="this.setAttribute('value', this.value);" value=""  >
+        <label class="field__label" for="customerEmail"> {{ 'customer.register.first_name' | t }} </label>
+
+      </div>
+      <div class="field">
+        <input placeholder="{{ 'customer.register.last_name' | t }}" class="field__input"
+          type="text"
+          name="customer[last_name]"
+          id="RegisterForm-LastName"
+          {% if form.last_name %}value="{{ form.last_name }}"{% endif %}
+          autocomplete="family-name"
+          onkeyup="this.setAttribute('value', this.value);" value="" >
+          <label class="field__label" for="customerEmail"> {{ 'customer.register.last_name' | t }} </label>
+
+      </div>
+      <div class="field">
+        <input placeholder="{{ 'customer.register.password' | t }}" class="field__input"
+          type="password"
+          name="customer[password]"
+          id="RegisterForm-password"
+          aria-required="true"
+          {% if form.errors contains 'password' %}
+            aria-invalid="true"
+            aria-describedby="RegisterForm-password-error"
+          {% endif %}
+          onkeyup="this.setAttribute('value', this.value);" value=""   >
+          <label class="field__label" for="customerEmail"> {{ 'customer.register.password' | t }} </label>
+
+      </div>
+      <div class="field">
+        <input placeholder="{{ 'customer.confirm_password' | t }}" class="field__input"
+          type="password"
+          name="customer[confirmPassword]"
+          id="RegisterForm-confirmPassword"
+          aria-required="true"
+          {% if form.errors contains 'password' %}
+            aria-invalid="true"
+            aria-describedby="RegisterForm-password-error"
+          {% endif %}
+          onkeyup="this.setAttribute('value', this.value);" value=""   >
+          <label class="field__label" for="customerEmail"> {{ 'customer.confirm_password' | t }} </label>
+
+      </div>
+      <div class="field">
+        <input placeholder="{{ 'customer.register.weight' | t }}" class="field__input"
+          type="text"
+          name="weight"
+          id="RegisterForm-Weight"
+          {% if form.weight %}value="{{ form.weight }}"{% endif %}
+          autocomplete="family-weight"
+          onkeyup="this.setAttribute('value', this.value);" value="" >
+          <label class="field__label" for="RegisterForm-Weight"> {{ 'customer.register.weight' | t }} </label>
+
+      </div>
+
+      </div>
+      <div class="field">
+        <input placeholder="{{ 'customer.register.height' | t }}" class="field__input"
+          type="text"
+          name="height"
+          id="RegisterForm-Height"
+          {% if form.height %}value="{{ form.height }}"{% endif %}
+          autocomplete="family-height"
+          onkeyup="this.setAttribute('value', this.value);" value="" >
+          <label class="field__label" for="RegisterForm-Height"> {{ 'customer.register.height' | t }} </label>
+
+      </div>
+
+      <div class="select">
+        <select placeholder="{{ 'customer.register.gender' | t }}" class="field__input"
+          name="gender"
+          id="RegisterForm-Gender"
+          autocomplete="family-gender"
+        >
+          <option value="{{ 'customer.register.male' | t }}">{{ 'customer.register.male' | t }}</option>
+          <option value="{{ 'customer.register.female' | t }}">{{ 'customer.register.female' | t }}</option>
+          <option value="{{ 'customer.register.other' | t }}">{{ 'customer.register.other' | t }}</option>
+        </select>
+        <label class="field__label" for="RegisterForm-Gender"> {{ 'customer.register.gender' | t }} </label>
+
+      </div>
+      <div class="field">
+        <input placeholder="{{ 'customer.subscribe_newsletter_text' | t }}" style="width:auto;" type="checkbox" name="customer[accepts_marketing]" id="check-newsletter" />
+        <label for="check-newsletter">{{ 'customer.subscribe_newsletter' | t }}</label>
+      </div>
+      <input type="hidden" name="hmac" value="` + customerHmac + `" />
+      <input type="hidden" name="timestamp" value="` + customerTimestamp + `" />
+      <input type="hidden" name="customerId" value="" />
+      <input type="hidden" name="domain" value="{{ shop.permanent_domain }}" />
+      <input type="hidden" name="shop" value="{{ shop.name }}" />
+      <span id="newsletter_register_text">{{ 'customer.subscribe_newsletter_text' | t }}</span>
+      `,
+  };
+
+  function updateVerifiedEmail(firstName) {
+    customer_login.dataset.action = '/account/login';
+    validateMsg.style.opacity = 0;
+    formErrorsSpan.classList.remove('show-from-bottom');
+    formErrorsSpan.classList.add('hide-from-bottom');
+    drawerHeaderMessage.innerHTML = emailVerified.headerArea(firstName);
+    passwordField.innerHTML = emailVerified.passwordArea;
+    customer_login.querySelector('button').innerHTML = `{{ 'customer.login_page.sign_in' | t }}<span class="spinner"></span>`;
+    customer_login.querySelector('button').classList.add('hide-from-bottom');
+    customer_login.querySelector('button').classList.remove('show-from-bottom');
+  }
+
+  function updateRegisterEmail() {
+    validateMsg.style.opacity = 0;
+    customer_login.dataset.action = '/account';
+    formErrorsSpan.classList.remove('show-from-bottom');
+    formErrorsSpan.classList.add('hide-from-bottom');
+    drawerHeaderMessage.innerHTML = emailNotRegiestered.headerArea;
+    passwordField.innerHTML = emailNotRegiestered.passwordArea;
+    this.addEventListenersForPasswordValidation();
+    this.addEventListenersForNewsletter();
+    customer_login.querySelector('button').innerHTML = `{{ 'customer.login_page.create_account' | t }}<span class="spinner"></span>`;
+    customer_login.querySelector('button').classList.add('hide-from-bottom');
+    customer_login.querySelector('button').classList.remove('show-from-bottom');
+  }
+
+  document.addEventListener('click', function(event) {
+    const clickedElement = event.target;
+    if (clickedElement.matches('.account-sub-header--with-register-link a')) {
+      event.preventDefault();
+      updateRegisterEmail();
+    }
+
+    if (clickedElement.matches('.account-sub-header--with-login-link a')) {
+      event.preventDefault();
+      updateVerifiedEmail();
+    }
+  });
+
+  function validateEmail() {
+    formErrorsSpan.classList.remove('show-from-bottom');
+    formErrorsSpan.classList.add('hide-from-bottom');
+    validateMsg.style.opacity = 1;
+    passwordField.innerHTML = '';
+    const subHeader = document.querySelector('.account-sub-header');
+    subHeader.classList.add('account-sub-header--with-register-link');
+    subHeader.innerHTML = `{{ 'customer.enter_mail_or_register_html' | t | html }}`;
+  }
+
+  function validateUserOnBlur(input, emailCheck) {
+    input.addEventListener('blur', () => {
+      if (! emailCheck) {
+        validateEmail()
+      }
+    })
+  }
+
+  const accountDebounce = (func, delay) => {
+    let debounceTimer
+    return function() {
+      const context = this
+      const args = arguments
+      clearTimeout(debounceTimer)
+      debounceTimer = setTimeout(() => func.apply(context, args), delay)
+    }
+  }
+
+  const login = (email, password) => {
+    const data = {
+      'customer[email]': email,
+      'customer[password]': password,
+      form_type: 'customer_login',
+      utf8: '✓'
+    };
+
+    const promise = $.ajax({
+      url: '/account/login',
+      method: 'post',
+      data: data,
+      dataType: 'html',
+      async: true
+    });
+
+    return promise;
+  }
+
+  const register = (email, password, firstName, lastName, weight, height, gender) => {
+    const data = {
+      'customer[email]': email,
+      'customer[password]': password,
+      'customer[first_name]': firstName,
+      'customer[last_name]': lastName,
+      'weight': weight,
+      'height': height,
+      'gender': gender,
+      form_type: 'create_customer',
+      utf8: '✓'
+    };
+
+    const promise = $.ajax({
+      url: '/account',
+      method: 'post',
+      data: data,
+      async: true
+    });
+
+    return promise;
+  }
+
+  function getReturnUrl() {
+    function getParameterByName(name) {
+      name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+      var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"),
+        results = regex.exec(location.search);
+      return results === null
+        ? window.location.reload()
+        : decodeURIComponent(results[1].replace(/\+/g, " "));
+    }
+    return getParameterByName('return_url');
+  }
+
+  emailInput.addEventListener('input', accountDebounce((e) => {
+    const inputValue = e.target.value;
+    const mailformat = /^(?!.*?\.\.)[a-z\-0-9\_][a-z\-0-9_.]+[a-z\-0-9\_]@([a-z\-0-9]+\.)+[a-z]{2,}$/;
+    const emailCheck = mailformat.test(inputValue);
+
+    if (emailCheck) {
+      axios(`https://us-central1-sofsy-backend-wrappers.cloudfunctions.net/accountData?email=${inputValue}`).then((res) => {
+        const customerExists = res.data.customers.length > 0;
+        if (customerExists && emailCheck) {
+          const firstName = res.data.customers[0].first_name;
+          updateVerifiedEmail(firstName);
+        } else if (customerExists === false && emailCheck) {
+          updateRegisterEmail();
+        } else if (customerExists && emailCheck === false) {
+          validateEmail();
+        }
+      });
+    } else {
+      validateEmail();
+    }
+  }, 500));
+  emailInput.attributes.disabled = true;
+
+
+  var isLogin;
+  var submitButton;
+
+  customer_login.addEventListener('submit', (event) => {
+
+    // show loading gif on submit button
+    submitButton = event.target.querySelector('button');
+    submitButton.classList.add('spin');
+    submitButton.disabled = true;
+
+    // prevent form submit
+    event.preventDefault();
+
+    // boolean flag - form is for login/register
+    isFormLogin = event.target.dataset.action.includes('account/login')?true:false;
+
+    // fetch call to get answer from shopify
+    fetch(event.target.dataset.action, {
+        method: 'POST',
+        body: new URLSearchParams(new FormData(event.target))
+    })
+    .then((response) => {
+
+      // boolean flag - redicrect url is login/account (login/register success)
+      isLogin = response.url.includes('account/login');
+
+      // return response THML body
+      return response.text();
+
+    })
+    .then(async(body) => {
+
+      // hide loading gif on submit button
+      submitButton.classList.remove('spin');
+      submitButton.disabled = false;
+
+      if(isFormLogin){
+
+        if(!isLogin){
+
+          let wishlistOriginLocation = localStorage.getItem('wishlistOriginLocation');
+          if (wishlistOriginLocation) {
+            window.location.href = wishlistOriginLocation;
+          } else {
+            // go to redirect
+            window.location.href = '/account';
+          }
+        }
+        else{
+
+          // show error on page
+          document.querySelector('#formErrorsSpan').innerHTML = '{{ 'customer.login_failed' | t }}';
+          document.querySelector('#formErrorsSpan').classList.remove('hide-from-bottom');
+          document.querySelector('#formErrorsSpan').classList.add('show-from-bottom');
+        }
+      }
+      else{
+
+        // create elemnt to parse the response body to HTML and get the DOM  element holding the errors
+        var el = document.createElement( 'html' );
+        el.innerHTML = body;
+        let errors = el.getElementsByClassName("errors")[0];
+        if(errors){
+
+          // if exist - map to string array
+          errors = Array.from(el.getElementsByClassName("errors")[0].getElementsByTagName("UL")[0].getElementsByTagName("li")).map(li=>{
+            return li.innerHTML;
+          });
+
+          // show errors on page - with line-break between them if multiple
+          document.querySelector('#formErrorsSpan').innerHTML = errors.join('<br>');
+          document.querySelector('#formErrorsSpan').classList.remove('hide-from-bottom');
+          document.querySelector('#formErrorsSpan').classList.add('show-from-bottom');
+
+        }
+        else{
+          // Set weight, height and gender metafields
+          try {
+            const response = await fetch('https://us-central1-sofsy-skin-picker-custom-app.cloudfunctions.net/ShopifyCustomer', {
+              method: 'POST',
+              mode: 'cors',
+              body: JSON.stringify(Object.fromEntries(new FormData(event.target).entries()))
+            })
+            const data = response.json();
+          } catch(error) {
+            console.log(error);
+          }
+
+          // go to redirect
+          window.location.href = '/account';
+       }
+      }
+    })
+    .catch((error) => {
+      console.log('error: ' + error);
+      // TODO handle error
+    });
+});
+
+  // register to customer_login key up event
+  customer_login.addEventListener('keyup', (event) => {
+    const btn = customer_login.querySelector('button');
+
+    if (customer_login.getElementsByTagName('input').length < 2) {
+      return;
+    }
+    // check if all form inputs except hidden have value
+    let allInputsFilled = Array.from(customer_login.getElementsByTagName('input')).filter(input => input.type !== "hidden").every(input => input.value !== "");
+
+    if (document.getElementById('RegisterForm-password') && document.getElementById('RegisterForm-confirmPassword')) {
+      const password = document.getElementById('RegisterForm-password').value;
+      const confirmPassword = document.getElementById('RegisterForm-confirmPassword').value;
+       if (password.length < 5 || password !== confirmPassword) {
+        allInputsFilled=false;
+      }
+    }
+
+    // if all inputs have value and btn not null  - show submit button
+    if(allInputsFilled && btn){
+      btn.classList.remove('hide-from-bottom');
+      btn.classList.add('show-from-bottom');
+    }
+    else if(btn){
+      btn.classList.remove('show-from-bottom');
+      btn.classList.add('hide-from-bottom');
+    }
+  });
+
+
+
+  addEventListenersForPasswordValidation = () => {
+    const password = document.getElementById('RegisterForm-password');
+    const confirmPassword = document.getElementById('RegisterForm-confirmPassword');
+    const passwordError = document.getElementById('formErrorsSpan');
+
+    password.addEventListener('blur', () => {
+      if (password.value.length < 5) {
+        passwordError.innerHTML = '{{ 'customer.password_length_error' | t }}';
+        passwordError.classList.remove('hide-from-bottom');
+        passwordError.classList.add('show-from-bottom');
+
+      }
+      else if (password.value !== confirmPassword.value && confirmPassword.value.length > 0) {
+        passwordError.innerHTML = '{{ 'customer.password_match_error' | t }}';
+        passwordError.classList.remove('hide-from-bottom');
+        passwordError.classList.add('show-from-bottom');
+      }
+      else {
+        passwordError.classList.remove('show-from-bottom');
+        passwordError.classList.add('hide-from-bottom');
+      }
+    });
+
+    password.addEventListener('keyup', () => {
+      if (password.value.length >= 5) {
+        passwordError.classList.remove('show-from-bottom');
+        passwordError.classList.add('hide-from-bottom');
+      }
+     });
+
+     confirmPassword.addEventListener('keyup', () => {
+      if (password.value == confirmPassword.value) {
+        passwordError.classList.remove('show-from-bottom');
+        passwordError.classList.add('hide-from-bottom');
+      }
+     });
+
+    confirmPassword.addEventListener('blur', () => {
+      if (password.value.length < 5) {
+        passwordError.innerHTML =  '{{ 'customer.password_length_error' | t }}';
+        passwordError.classList.remove('hide-from-bottom');
+        passwordError.classList.add('show-from-bottom');
+      }
+      else if (password.value !== confirmPassword.value) {
+        passwordError.innerHTML = '{{ 'customer.password_match_error' | t }}';
+        passwordError.classList.remove('hide-from-bottom');
+        passwordError.classList.add('show-from-bottom');
+      }
+      else {
+        passwordError.classList.remove('show-from-bottom');
+        passwordError.classList.add('hide-from-bottom');
+      }
+    });
+  }
+
+  addEventListenersForNewsletter = () => {
+    const newsletterCheckbox = document.getElementById('check-newsletter');
+    newsletterCheckbox.addEventListener('change', () => {
+      if (newsletterCheckbox.checked) {
+        document.getElementById('newsletter_register_text').classList.remove('hide-from-bottom');
+        document.getElementById('newsletter_register_text').classList.add('show-from-bottom');
+      }
+      else {
+        document.getElementById('newsletter_register_text').classList.remove('show-from-bottom');
+        document.getElementById('newsletter_register_text').classList.add('hide-from-bottom');
+         }
+    });
+
+  }
+
+
+
+
+</script>

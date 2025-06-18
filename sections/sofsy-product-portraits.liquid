@@ -1,0 +1,75 @@
+{{ 'sofsy-product-portraits-style.css' | asset_url | stylesheet_tag }}
+
+<section 
+  class="section section-product-portrait"
+  data-reload-with-section-api="true" 
+  data-section="{{ section.id }}"
+>
+  {% assign portrait_list = product.metafields.meta.sofsy_4x_lifestyle_images_pp.value %}
+  <div class="product-portrait">
+    <div>
+      <ul>
+        {%- for portrait in portrait_list -%}
+          {% capture thecycle %}{% cycle 'odd', 'even' %}{% endcapture %}
+          {% if forloop.last and thecycle == 'odd' %}
+          {% else %}
+            <li
+              class="
+                product-portrait__item
+                {% if block.settings.full_width == true %} product-portrait__item--full-width{% endif %}
+                {{ block.shopify_attributes }}
+              "
+            >
+              <div class="product-portrait__img">
+                {%- if portrait.media_type == 'video' -%}
+                  {{ portrait | video_tag: autoplay: true, loop: true, muted: true, image_size: '2000x' }}
+                {% else %}
+                  <img
+                    class=""
+                    srcset="
+                      {%- if portrait.width >= 550 -%}{{ portrait | image_url: width: 550 }} 550w,{%- endif -%}
+                      {%- if portrait.width >= 1100 -%}{{ portrait | image_url: width: 1100 }} 1100w,{%- endif -%}
+                      {%- if portrait.width >= 1445 -%}{{ portrait | image_url: width: 1445 }} 1445w,{%- endif -%}
+                      {%- if portrait.width >= 1680 -%}{{ portrait | image_url: width: 1680 }} 1680w,{%- endif -%}
+                      {%- if portrait.width >= 2048 -%}{{ portrait | image_url: width: 2048 }} 2048w,{%- endif -%}
+                      {%- if portrait.width >= 2200 -%}{{ portrait | image_url: width: 2200 }} 2200w,{%- endif -%}
+                      {%- if portrait.width >= 2890 -%}{{ portrait | image_url: width: 2890 }} 2890w,{%- endif -%}
+                      {%- if portrait.width >= 4096 -%}{{ portrait | image_url: width: 4096 }} 4096w,{%- endif -%}
+                      {{ portrait | image_url }} {{ portrait.width }}w
+                    "
+                    sizes="(min-width: 750px) calc((100vw) / 2), 100vw"
+                    src="{{ portrait | image_url: width: 1445 }}"
+                    alt="{{ portrait.alt | escape }}"
+                    width="1100"
+                    height="{{ 1100 | divided_by: portrait.aspect_ratio | ceil }}"
+                    loading="lazy"
+                  >
+                {% endif %}
+              </div>
+            </li>
+          {% endif %}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "sofsy - Product Portraits",
+  "tag": "section",
+  "class": "section section-product-portrait",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Product Portraits Settings"
+    }
+  ],
+  "presets": [
+    {
+      "name": "sofsy - Product Portraits",
+      "category": "Product Media"
+    }
+  ]
+}
+{% endschema %}

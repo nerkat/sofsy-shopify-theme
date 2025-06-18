@@ -1,0 +1,7 @@
+  {% comment %} block access to '/cart' {% endcomment %}
+  <script>
+  if (window.location.href.includes("/cart")) {
+    var newUrl = window.location.href.replace("/cart", "");
+    window.location.replace(newUrl);
+  }
+</script>

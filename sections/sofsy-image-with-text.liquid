@@ -1,0 +1,330 @@
+{{ 'sofsy-component-image-with-text-style.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+
+<div
+  class="
+    section-{{ section.id }}-padding
+    sofsy-image-with-text page-width
+    {% if section.settings.layout == "text_first" %} --text-first{% endif %}
+    {% if section.settings.text_alignment == "left" %} --text-align-left{% endif %}
+    {% if section.settings.text_alignment == "right" %} --text-align-right{% endif %}
+    {% if section.settings.text_alignment == "center" %} --text-align-center{% endif %}
+    {% if section.settings.heading_style == "bordered" %} --heading-style-bordered{% endif %}
+    {% if section.settings.heading_style == "simple" %} --heading-style-simple{% endif %}
+    {% if section.settings.color_scheme == "black_on_white" %} --color-inverse{% endif %}
+  "
+>
+  <div class="sofsy-image-with-text__img">
+    {%- if section.settings.image != blank -%}
+      <img
+        srcset="
+          {%- if section.settings.image.width >= 165 -%}{{ section.settings.image | image_url: width: 165 }} 165w,{%- endif -%}
+          {%- if section.settings.image.width >= 360 -%}{{ section.settings.image | image_url: width: 360 }} 360w,{%- endif -%}
+          {%- if section.settings.image.width >= 535 -%}{{ section.settings.image | image_url: width: 535 }} 535w,{%- endif -%}
+          {%- if section.settings.image.width >= 750 -%}{{ section.settings.image | image_url: width: 750 }} 750w,{%- endif -%}
+          {%- if section.settings.image.width >= 1070 -%}{{ section.settings.image | image_url: width: 1070 }} 1070w,{%- endif -%}
+          {%- if section.settings.image.width >= 1500 -%}{{ section.settings.image | image_url: width: 1500 }} 1500w,{%- endif -%}
+          {{ section.settings.image | image_url }} {{ section.settings.image.width }}w
+        "
+        src="{{ section.settings.image | image_url: width: 1500 }}"
+        sizes="(min-width: 750px) calc((100vw) / 2), 100vw"
+        alt="{{ section.settings.image.alt | escape }}"
+
+        width="{{ section.settings.image.width }}"
+        height="{{ section.settings.image.height }}"
+      >
+    {%- else -%}
+      {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+  <div class="sofsy-image-with-text__content">
+    {%- for block in section.blocks -%}
+      {% case block.type %}
+        {%- when 'heading' -%}
+          <h2 class="sofsy-image-with-text__heading heading-h1" {{ block.shopify_attributes }}>
+            {{ block.settings.heading | escape }}
+          </h2>
+        {%- when 'caption' -%}
+          <p class="" {{ block.shopify_attributes }}>{{ block.settings.caption | escape }}</p>
+        {%- when 'text' -%}
+          <div class="sofsy-image-with-text__content-text" {{ block.shopify_attributes }}>
+            {{ block.settings.text }}
+          </div>
+        {%- when 'button' -%}
+          {%- if block.settings.button_label != blank -%}
+            <a
+              {% if block.settings.button_link == blank %}
+                role="link" aria-disabled="true"
+              {% else %}
+                href="{{ block.settings.button_link }}"
+              {% endif %}
+              class="button{% if block.settings.button_style_secondary %} button--secondary{% else %} button--primary{% endif %}"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.button_label | escape }}
+            </a>
+          {%- endif -%}
+        {%- when 'image' -%}
+          <div class="content-image-container">
+            <div class="content-left">
+              <img
+                class="sofsy-image-with-text__content-image"
+                src="{{ block.settings.content_image_1 | image_url: width: 400 }}"
+                alt="{{ block.settings.content_image_1.alt }}"
+              >
+              <div>
+                {%- liquid
+                  if block.settings.content_image_text_1 contains ','
+                    assign text = block.settings.content_image_text_1 | split: ','
+                    assign name = text | first
+                    assign relation = text | last
+                  endif
+                -%}
+                {% if block.settings.content_image_text_1 contains ',' %}
+                  <strong>{{ name }}</strong><br>
+                  <span>{{ relation }}</span>
+                {% else %}
+                  {{ block.settings.content_image_text_1 }}
+                {% endif %}
+              </div>
+            </div>
+            <div class="content-right">
+              <img
+                class="sofsy-image-with-text__content-image"
+                src="{{ block.settings.content_image_2 | image_url: width: 400 }}"
+                alt="{{ block.settings.content_image_2.alt }}"
+              >
+              <div>
+                {%- liquid
+                  if block.settings.content_image_text_2 contains ','
+                    assign text = block.settings.content_image_text_2 | split: ','
+                    assign name = text | first
+                    assign relation = text | last
+                  endif
+                -%}
+                {% if block.settings.content_image_text_2 contains ',' %}
+                  <strong>{{ name }}</strong><br>
+                  <span>{{ relation }}</span>
+                {% else %}
+                  {{ block.settings.content_image_text_2 }}
+                {% endif %}
+              </div>
+            </div>
+          </div>
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "sofsy - Image & Text",
+  "class": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "white_on_black",
+          "label": "White on black"
+        },
+        {
+          "value": "black_on_white",
+          "label": "Black on white"
+        }
+      ],
+      "default": "white_on_black",
+      "label": "Color scheme"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.image-with-text.settings.image.label"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "options": [
+        {
+          "value": "image_first",
+          "label": "t:sections.image-with-text.settings.layout.options__1.label"
+        },
+        {
+          "value": "text_first",
+          "label": "t:sections.image-with-text.settings.layout.options__2.label"
+        }
+      ],
+      "default": "image_first",
+      "label": "t:sections.image-with-text.settings.layout.label",
+      "info": "t:sections.image-with-text.settings.layout.info"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "right",
+      "label": "Text alignment"
+    },
+    {
+      "type": "select",
+      "id": "heading_style",
+      "options": [
+        {
+          "value": "bordered",
+          "label": "With borders"
+        },
+        {
+          "value": "simple",
+          "label": "Simple"
+        }
+      ],
+      "default": "bordered",
+      "label": "Heading style"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Desktop padding top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Desktop padding bottom",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "t:sections.image-with-text.blocks.heading.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Image with text",
+          "label": "t:sections.image-with-text.blocks.heading.settings.heading.label"
+        }
+      ]
+    },
+    {
+      "type": "caption",
+      "name": "t:sections.image-with-text.blocks.caption.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "caption",
+          "default": "Add a tagline",
+          "label": "t:sections.image-with-text.blocks.caption.settings.text.label"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:sections.image-with-text.blocks.text.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+          "label": "t:sections.image-with-text.blocks.text.settings.text.label"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "t:sections.image-with-text.blocks.button.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "default": "Button label",
+          "label": "t:sections.image-with-text.blocks.button.settings.button_label.label",
+          "info": "t:sections.image-with-text.blocks.button.settings.button_label.info"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:sections.image-with-text.blocks.button.settings.button_link.label"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "content_image_1",
+          "label": "Left Signature Image"
+        },
+        {
+          "type": "text",
+          "id": "content_image_text_1",
+          "label": "Left Signature text",
+          "info": "Separate text with a comma to create a new line"
+        },
+        {
+          "type": "image_picker",
+          "id": "content_image_2",
+          "label": "Right Signature Image"
+        },
+        {
+          "type": "text",
+          "id": "content_image_text_2",
+          "label": "Right Signature text",
+          "info": "Separate text with a comma to create a new line"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "sofsy - Image & Text",
+      "blocks": [
+        {
+          "type": "heading"
+        },
+        {
+          "type": "text"
+        },
+        {
+          "type": "button"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,42 @@
+{% comment %} redirect out of 404
+<script>window.location.replace("/pages/contact-us");</script>
+
+Removed this redirect as it was messing with Same Origin tagging (Ben 20240216)
+{% endcomment %}
+<style type="text/css">
+  .template-404 .container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+  }
+  .template-404 .container h1.h2 {
+    text-transform: uppercase;
+  }
+  .template-404 .container h1, .template-404 .container h2 {
+    font-size: 1.2rem;
+  }
+
+  @media only screen and (min-width: 991px) {
+    .template-404 .container h2 {
+      max-width: 60%;
+      margin: auto;
+    }
+  }
+</style>
+
+
+<div class="template-404 page-width page-margin center">
+  <div class="container">
+    <h1 class="h2">
+      {{ 'templates.404.subtext' | t }}
+    </h1>
+    <h2>
+      {{ 'templates.404.title' | t }}
+    </h2>
+  </div>
+  {% comment %} <a href="{{ routes.all_products_collection_url }}" class="button">
+    {{ 'general.continue_shopping' | t }}
+  </a> {% endcomment %}
+</div>

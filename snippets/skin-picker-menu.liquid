@@ -1,0 +1,77 @@
+{% assign skinTypes = 'dark,medium,light,default' | split: ',' %}
+{% capture gallery %}
+    {% for skin in skinTypes %}
+      {% if skin == 'default' %}
+        <div class="image splide__slide"  data-skin="{{ skin }}" data-index="{{ forloop.index }}">
+          {% if section.settings.default_skin_video_enabled == false %}
+            <img src="{{ section.settings.default_skin_image | image_url: width: 800 }}"  />
+          {% else %}
+            {{ section.settings.default_skin_video | video_tag: autoplay: true, loop: true, muted: true, image_size: '800x', poster: "" }}
+          {% endif %}
+        </div>
+      {% endif %}
+      {% if skin == 'light' %}
+        <div class="image splide__slide"  data-skin="{{ skin }}" data-index="{{ forloop.index }}">
+          {% if section.settings.light_skin_video_enabled == false %}
+            <img src="{{ section.settings.light_skin_image | image_url: width: 800 }}"  />
+          {% else %}
+            {{ section.settings.light_skin_video | video_tag: autoplay: true, loop: true, muted: true, image_size: '800x', poster: "" }}
+          {% endif %}
+        </div>
+      {% endif %}
+      {% if skin == 'medium' %}
+        <div class="image splide__slide"  data-skin="{{ skin }}" data-index="{{ forloop.index }}">
+          {% if section.settings.medium_skin_video_enabled == false %}
+            <img src="{{ section.settings.medium_skin_image | image_url: width: 800 }}" />
+          {% else %}
+            {{ section.settings.medium_skin_video | video_tag: autoplay: true, loop: true, muted: true, image_size: '800x', poster: "" }}
+          {% endif %}
+        </div>
+      {% endif %}
+      {% if skin == 'dark' %}
+        <div class="image splide__slide"  data-skin="{{ skin }}" data-index="{{ forloop.index }}">
+          {% if section.settings.dark_skin_video_enabled == false %}
+            <img src="{{ section.settings.dark_skin_image | image_url: width: 800 }}"  />
+          {% else %}
+            {{ section.settings.dark_skin_video | video_tag: autoplay: true, loop: true, muted: true, image_size: '800x', poster: "" }}
+          {% endif %}
+        </div>
+      {% endif %}
+
+
+    {% endfor %}
+  {% endcapture %}
+
+<div class="sofsy-perfect-shade-picker__gallerySlider splide" style="display: none;">
+  <img class="shade-picker-logo" src="https://sofsy.com/cdn/shop/files/sofsy_Logo_Figma.png?v=1705133236&width=480" width="80" height="30">
+  <div class="splide__track">
+    <div class="splide__list">
+      {{ gallery }}
+    </div>
+    <div class="sofsy-perfect-shade-picker__more-info save_button" >
+      {% if customer.id %}
+        <button>
+          {{ 'skin-picker.save' | t }}
+        </button>
+      {% else %}
+        <a href="/account">
+          {{ 'skin-picker.save' | t }}
+        </a>
+      {% endif %}
+    </div>
+    <div class="sofsy-perfect-shade-picker__more-info confirm_button">
+      <button>
+        {{ 'skin-picker.confirm' | t }}
+      </button>
+    </div>
+    <div class="sofsy-perfect-shade-picker__more-info" data-perfect-shade-popup>
+    </div>
+    <div class="sofsy-perfect-shade-picker__popup">
+      <h3>{{ section.settings.popup_title }}</h3>
+      <strong class="vendor">{{ section.settings.popup_vendor }}</strong>
+      <p>
+        {{ section.settings.popup_content | strip }}
+      </p>
+    </div>
+  </div>
+</div>

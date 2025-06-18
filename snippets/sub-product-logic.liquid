@@ -1,0 +1,55 @@
+{% comment %}
+  This code finds the URL of a sub-product for a given product in Shopify.
+  If a default sub-product has been set, its URL is assigned to productSubURL.
+  If no default sub-product is set, the code retrieves the product line based on the product tags,
+  generates a random URL from the handleized product line and color combination,
+  and assigns the URL to productSubURL.
+{% endcomment %}
+
+{% assign parentProduct = '?parent=' | append: product.handle %}
+
+{% comment %} Check if the default sub-product has been set {% endcomment %}
+{% if product.metafields.meta.sofsy_default_sub_product.value %}
+  {% comment %} Assign the URL of the default sub-product to `productSubURL` {% endcomment %}
+  {% assign productSubURL = product.metafields.meta.sofsy_default_sub_product.value.url | append: parentProduct %}
+{% else %}
+  {% assign child_products = product.metafields.meta.sofsy_child_products.value %}
+  {% if child_products != blank %}
+    {% assign child_products = child_products | split: ',' %}
+
+    {% for child_product in child_products %}
+      {% assign ProductLineURLs = ProductLineURLs | append: child_product.url | append: ', ' %}
+    {% endfor %}
+
+    {% comment %} Split the `ProductLineURLs` string and get the number of elements {% endcomment %}
+    {% assign ProductLineURLs = ProductLineURLs | split: ',' %}
+
+    {% assign randomNumber = ProductLineURLs.size | minus: 1 %}
+
+    {% comment %} Get a random number using the current time {% endcomment %}
+    {% assign randomNumber = 'now' | date: '%N' | modulo: randomNumber %}
+
+    {% comment %} Get the URL of a random sub-product by indexing into `ProductLineURLs` {% endcomment %}
+    {% assign productSubURL = ProductLineURLs[randomNumber] | append: parentProduct %}
+  {% endif %}
+{% endif %}
+
+{% comment %} checks if it's a parent product {% endcomment %}
+{% liquid
+  for tag in product.tags
+    if tag contains 'Utility:Parent'
+      assign isParentProduct = true
+      break
+    endif
+  endfor
+%}
+
+{% comment %} Redirect to the sub-product URL if the product is a parent product {% endcomment %}
+{% if isParentProduct and template contains 'product' and type != 'featured' %}
+  <script>
+    // get the URL of the sub-product
+    var productSubURL = '{{ productSubURL }}';
+    // redirect to the sub-product URL
+    location.replace(productSubURL);
+  </script>
+{% endif %}

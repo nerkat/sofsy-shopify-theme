@@ -1,0 +1,15 @@
+<!-- Color swatches count -->
+
+{% assign this_collection = '' %}
+{% for tag in product.tags %}
+  {% if tag contains 'ProductLine:' %}
+    {% assign this_collection = tag | remove: 'ProductLine:' | downcase | handleize %}
+    {% assign this_collection_handle = tag | remove: 'ProductLine:' | downcase | handleize %}
+    {% if this_collection != '' %}
+      {% assign this_collection = collections[this_collection] %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+
+{% assign this_collection = collections[this_collection] %}
+<span id="swatchesScrollButton" class="hide">+ {{ this_collection.products.size | minus: 1 }} Colours</span>

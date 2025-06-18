@@ -1,0 +1,83 @@
+{{ 'sofsy-component-card-style.css' | asset_url | stylesheet_tag }}
+{{ 'sofsy-component-product-and-video-style.css' | asset_url | stylesheet_tag }}
+
+{% include 'sub-product-logic', product: section.settings.product %}
+<div class="sofsy-product-and-video{% if section.settings.layout == "text_first" %} sofsy-product-and-video--reversed{% endif %}">
+  <div class="sofsy-product-and-video__video">
+    {% if productSubURL %}
+      <a href="{{ productSubURL }}">
+    {% endif %}
+      {% if section.settings.video_url != blank %}
+        <video width="100%" height="100%" autoplay muted loop>
+          <source src="{{ section.settings.video_url }}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      {% else %}
+        <img src="{{ section.settings.image | img_url: 'master' }}" alt="{{ section.settings.image.alt | escape }}">
+      {% endif %}
+    {% if productSubURL %}
+      </a>
+    {% endif %}
+  </div>
+  <div class="sofsy-product-and-video__product">
+    {% render 'card-product',
+      card_product: section.settings.product,
+      image_sizes: 'half',
+      media_aspect_ratio: 'portrait',
+      productSubURL: productSubURL
+    %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "sofsy - Product & Video",
+  "tag": "section",
+  "class": "section-cp-alt",
+  "settings": [
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "image"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "options": [
+        {
+          "value": "video_first",
+          "label": "Media first"
+        },
+        {
+          "value": "text_first",
+          "label": "Text first"
+        }
+      ],
+      "default": "video_first",
+      "label": "Media first"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "t:sections.video.settings.description.label",
+      "info": "t:sections.video.settings.description.info"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Select your product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "sofsy - Product & Video"
+    }
+  ]
+}
+{% endschema %}

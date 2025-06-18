@@ -1,0 +1,66 @@
+{% layout none %}
+{%- paginate collection.products by section.settings.products_per_page -%}
+  {%- if collection.products.size == 0 -%}
+    <div class="collection collection--empty" id="product-grid" data-id="{{ section.id }}">
+      <div class="loading-overlay gradient"></div>
+      <div class="title-wrapper center">
+        <h2 class="title title--primary">
+          {{ 'sections.collection_template.empty' | t -}}
+          <br>
+          {{
+            'sections.collection_template.use_fewer_filters_html'
+            | t: link: collection.url, class: 'underlined-link link'
+          }}
+        </h2>
+      </div>
+    </div>
+  {%- else -%}
+    <div class="collection">
+      <div class="loading-overlay gradient"></div>
+      <ul
+        id="product-grid"
+        data-id="{{ section.id }}"
+        class="
+          grid product-grid grid--{{ section.settings.columns_mobile }}-col grid--3-col-tablet
+          grid--{{ section.settings.columns_desktop }}-col-desktop
+        "
+      >
+        <li class="grid__item grid__item--perfect-shade">
+          <div id="drawer-perfect-shade" class="sofsy-menu-drawer__perfect-shade visibility-hidden pointer-events-none">
+            <p class="sofsy-menu-drawer__perfect-shade-title">
+              The<br>
+              Perfect Shade
+            </p>
+            <p class="sofsy-menu-drawer__perfect-shade-subtitle">
+              Discover the perfect sofsy hue for your complexion&hellip;
+            </p>
+            {% render 'sofsy-skin-picker' %}
+          </div>
+        </li>
+        {%- for product in collection.products -%}
+          {% include 'sub-product-logic', product: product %}
+
+          {% assign lazy_load = false %}
+          {%- if forloop.index > 2 -%}
+            {%- assign lazy_load = true -%}
+          {%- endif -%}
+
+          <li class="grid__item" data-product-type="{{ product.type }}">
+            {% render 'card-product',
+              card_product: product,
+              media_aspect_ratio: 'portrait',
+              show_secondary_image: false,
+              show_vendor: false,
+              show_rating: false,
+              lazy_load: lazy_load,
+              show_quick_add: false,
+              section_id: section.id,
+              hide_price: section.settings.hide_price,
+              productSubURL: productSubURL
+            %}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+{%- endpaginate -%}

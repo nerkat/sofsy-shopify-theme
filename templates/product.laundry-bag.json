@@ -1,0 +1,295 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "caption": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.metafields.descriptors.subtitle.value }}",
+            "text_style": "subtitle"
+          }
+        },
+        "price": {
+          "type": "price",
+          "disabled": true,
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "free_shipping_notice_text": ""
+          }
+        },
+        "contact_info_aYjmjg": {
+          "type": "contact_info",
+          "settings": {
+            "title": "Contact concierge",
+            "sub_title": "sofsy Client Concierge is available seven days a week to answer all your questions",
+            "email": "Replies within 30 minutes",
+            "email_address": "concierge@sofsy.com",
+            "chat": "Immediate response",
+            "phone_number": "+18557293486"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "32eeb312-539b-4e4a-b4d3-cc44d7456b0d": {
+          "type": "popup",
+          "settings": {
+            "text": "Details",
+            "page": "product-details",
+            "product_detail": true,
+            "size_chart": false,
+            "notify_me": false,
+            "units_default": "metric",
+            "gender_default": "women"
+          }
+        },
+        "08941978-fed6-47e1-a5ca-0b87d72d716a": {
+          "type": "popup",
+          "settings": {
+            "text": "Delivery & Returns",
+            "page": "delivery-returns",
+            "product_detail": false,
+            "size_chart": false,
+            "notify_me": false,
+            "units_default": "metric",
+            "gender_default": "women"
+          }
+        },
+        "bcc6f0e6-f26c-403f-949a-5402816ce46d": {
+          "type": "popup",
+          "disabled": true,
+          "settings": {
+            "text": "",
+            "page": "test",
+            "product_detail": false,
+            "size_chart": false,
+            "notify_me": false,
+            "units_default": "metric",
+            "gender_default": "women"
+          }
+        },
+        "popup_kLdmPG": {
+          "type": "popup",
+          "disabled": true,
+          "settings": {
+            "text": "Reviews",
+            "page": "reviews",
+            "product_detail": false,
+            "size_chart": false,
+            "notify_me": false,
+            "units_default": "metric",
+            "gender_default": "women"
+          }
+        },
+        "a8d3d5bb-1510-44bd-979d-249a2d6bc74d": {
+          "type": "popup",
+          "settings": {
+            "text": "Notify Me",
+            "page": "",
+            "product_detail": false,
+            "size_chart": false,
+            "notify_me": true,
+            "units_default": "metric",
+            "gender_default": "women"
+          }
+        },
+        "1eb7c521-8b58-462d-82d1-c917e3fc24d1": {
+          "type": "popup",
+          "settings": {
+            "text": "<span style=\"display: none;\">View Size Guide<\/span>",
+            "page": "size-guide",
+            "product_detail": false,
+            "size_chart": true,
+            "notify_me": false,
+            "units_default": "imperial",
+            "gender_default": "women"
+          }
+        },
+        "wishlist_king_wishlist_button_block_aKLCDy": {
+          "type": "shopify:\/\/apps\/swish-formerly-wishlist-king\/blocks\/wishlist-button-block\/194f5011-a43c-4b22-b12e-eaf20dc4506a",
+          "settings": {
+            "button_style": "plain_accent_1",
+            "button_alignment": "center",
+            "button_content_alignment": "center",
+            "button_margin_top": 0,
+            "button_margin_bottom": 0,
+            "button_max_width": 0,
+            "button_padding_horizontal": 15,
+            "button_full_width": true,
+            "button_show_text": true,
+            "button_show_icon": true,
+            "icon_size": 18,
+            "icon_stroke_width": 1,
+            "icon_offset_vertical": 0
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "caption",
+        "price",
+        "variant_picker",
+        "buy_buttons",
+        "contact_info_aYjmjg",
+        "description",
+        "32eeb312-539b-4e4a-b4d3-cc44d7456b0d",
+        "08941978-fed6-47e1-a5ca-0b87d72d716a",
+        "bcc6f0e6-f26c-403f-949a-5402816ce46d",
+        "popup_kLdmPG",
+        "a8d3d5bb-1510-44bd-979d-249a2d6bc74d",
+        "1eb7c521-8b58-462d-82d1-c917e3fc24d1",
+        "wishlist_king_wishlist_button_block_aKLCDy"
+      ],
+      "custom_css": [],
+      "settings": {
+        "zoom_level": 1.5,
+        "skin_picker_hover_text": "<p>*NOT ROCKET SCIENCE, JUST SOFSY DOING IT THE WAY IT SHOULD HAVE ALWAYS BEEN DONE.<\/p>",
+        "mobile_thumbnails": "hide",
+        "hide_variants": true,
+        "enable_video_looping": true,
+        "link_fitting_room": "https:\/\/typeform.com"
+      }
+    },
+    "e21192d7-3c73-4e2b-9c6d-539d57b169e8": {
+      "type": "sofsy-image-with-text",
+      "blocks": {
+        "template--14495582781522__e21192d7-3c73-4e2b-9c6d-539d57b169e8-168801508260e05bba-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "First-Class Presentation"
+          }
+        },
+        "template--14495582781522__e21192d7-3c73-4e2b-9c6d-539d57b169e8-168801508260e05bba-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>At sofsy, every detail is crafted with intention.<\/strong><\/p><p><\/p><p>We believe each sofsy creation is a gift, deserving of a presentation which reflects the delicate balance of class and confidence it exudes. <\/p><p>And so, each product arrives to you in one of our signature gift boxes, hand-packaged just for you.<\/p>"
+          }
+        }
+      },
+      "block_order": [
+        "template--14495582781522__e21192d7-3c73-4e2b-9c6d-539d57b169e8-168801508260e05bba-0",
+        "template--14495582781522__e21192d7-3c73-4e2b-9c6d-539d57b169e8-168801508260e05bba-1"
+      ],
+      "settings": {
+        "color_scheme": "white_on_black",
+        "image": "shopify:\/\/shop_images\/nuo_FirstClass_2023-11-14.png",
+        "layout": "text_first",
+        "text_alignment": "right",
+        "heading_style": "bordered",
+        "padding_top": 100,
+        "padding_bottom": 60
+      }
+    },
+    "165538518351ecf37d": {
+      "type": "sofsy-image-with-text",
+      "blocks": {
+        "1655385183a86a1864-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Our Promise"
+          }
+        },
+        "1655385183a86a1864-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We believe a company should stand by its products.<br\/><br\/>Should your purchase not be to your liking, you can simply return this item to us at anytime within 30 days of receipt. Subject to terms and conditions.<\/p>"
+          }
+        },
+        "e7ff01c9-08b0-4b0c-bd35-fa4c1bd221aa": {
+          "type": "image",
+          "settings": {
+            "content_image_1": "shopify:\/\/shop_images\/Mask_group_60453505-b187-46ef-8c39-2cb40eb69f2a.png",
+            "content_image_text_1": "Mick May,Father",
+            "content_image_2": "shopify:\/\/shop_images\/Mask_group_1_34c9486c-6a1e-4594-a53a-602aa00c4a61.png",
+            "content_image_text_2": "Ben May,Son"
+          }
+        }
+      },
+      "block_order": [
+        "1655385183a86a1864-0",
+        "1655385183a86a1864-1",
+        "e7ff01c9-08b0-4b0c-bd35-fa4c1bd221aa"
+      ],
+      "settings": {
+        "color_scheme": "white_on_black",
+        "image": "shopify:\/\/shop_images\/nuo_OurPromise_2023-10-11.png",
+        "layout": "image_first",
+        "text_alignment": "center",
+        "heading_style": "simple",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "16553853271e5158c3": {
+      "type": "sofsy-featured-collection",
+      "settings": {
+        "title": "More to adore",
+        "collection": "{{ product.metafields.meta.sofsy_more_to_adore.value }}"
+      }
+    },
+    "165538996235909cc9": {
+      "type": "sofsy-product-portraits",
+      "disabled": true,
+      "settings": {}
+    },
+    "242bf75e-12f4-4a5a-b84b-e1d7da3aad44": {
+      "type": "sofsy-perfect-match",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "white_on_black",
+        "image": "{{ section.settings.product.metafields.meta.sofsy_the_perfect_match_image.value }}",
+        "video": "{{ section.settings.product.metafields.meta.sofsy_the_perfect_match_image.value }}",
+        "image_mobile": "{{ section.settings.product.metafields.meta.sofsy_the_perfect_match_image_mobile.value }}",
+        "video_mobile": "{{ section.settings.product.metafields.meta.sofsy_the_perfect_match_image_mobile.value }}",
+        "product": "{{ product.metafields.meta.sofsy_the_perfect_match.value }}",
+        "headline": "{{ section.settings.product.metafields.meta.sofsy_the_perfect_match_title.value }}",
+        "body": "{{ section.settings.product.metafields.meta.sofsy_the_perfect_match_body_text | metafield_tag }}",
+        "button_text": "{{ section.settings.product.metafields.meta.sofsy_the_perfect_match_button.value }}",
+        "new_tab": true
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "disabled": true,
+      "settings": {
+        "heading": "ALL COLOURS",
+        "heading_size": "h2",
+        "products_to_show": 10,
+        "columns_desktop": 3,
+        "color_scheme": "background-1",
+        "image_ratio": "adapt",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": [
+    "main",
+    "e21192d7-3c73-4e2b-9c6d-539d57b169e8",
+    "165538518351ecf37d",
+    "16553853271e5158c3",
+    "165538996235909cc9",
+    "242bf75e-12f4-4a5a-b84b-e1d7da3aad44",
+    "product-recommendations"
+  ]
+}

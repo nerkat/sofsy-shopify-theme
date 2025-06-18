@@ -1,0 +1,114 @@
+/* Write your styles here */
+
+
+
+
+.sofsy-featured-collection__heading {
+    font-size: 20px;
+    margin-left: 20px;
+    background: white;
+
+    @media (--small) {
+        text-align: center;
+    }
+
+    @media (--medium-and-up) {
+        margin-bottom: 43px;
+    }
+
+    @media (--tablet-and-up) {
+        margin-left: 3rem;
+    }
+}
+
+.sofsy-featured-collection {
+    padding: 60px 0 80px;
+    background-color: white;
+
+
+    .slider-paging {
+        margin-top: 20px;
+        line-height: 1.2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        a {
+            cursor: pointer;
+            margin: 0 10px;
+
+            &:hover {
+                color: #000;
+            }
+        }
+
+        .slider-paging-next,
+        .slider-paging-prev {
+            transition: opacity 0.3s ease-in-out;
+
+            svg {
+                height: 8px;
+            }
+        }
+
+        .slider-paging-prev svg {
+            transform: rotate(180deg);
+        }
+
+    }
+
+
+    @media screen and (min-width: 769px) {
+        .slider-paging {
+          display: none;
+        }
+      }
+
+    .card__content {
+        margin-bottom: 0 !important;
+    }
+
+    .carousel {
+        box-shadow: none;
+        outline: none;
+    }
+
+    .carousel-cell {
+        width: 100%;
+        margin-right: 10px;
+        padding-bottom: 3px;
+
+
+        &:after {
+            content: "";
+            padding-top: 125%;
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    @media (--tablet-and-up) {
+        .carousel-cell {
+            width: calc(33.333333% - 10px);
+        }
+    }
+}
+
+.sofsy-featured-collection {
+    .splide__arrow {
+        padding: 0 !important;
+    }
+
+    .splide__arrow,
+    .splide__arrow svg {
+        height: auto !important;
+        width: auto !important;
+
+        path {
+            transform: translate(17px, 15px);
+        }
+    }
+}

@@ -1,0 +1,30 @@
+{{ 'customer.css' | asset_url | stylesheet_tag }}
+{{ 'component-accounts-form.css' | asset_url | stylesheet_tag }}
+
+<div id="wishlist-{{ section.id }}" class="customer wishlist">
+  <div class="forms-container">
+    {% render 'account-secondary-navigation' %}
+    <div class="form-heading">
+      <h1>{{ 'customer.favourites' | t }}</h1>
+    </div>
+    <div class="form-wrapper">
+      <wishlist-page
+        show-product-title
+        product-options="swatches"
+        wishlist-empty-link="/collections/all"
+      ></wishlist-page>
+      <script id="wishlist-product-map" type="application/ld+json">
+        {
+          {% for product in collections['all-child'].products %}
+            "{{ product.title }}": {
+              "product_id": "{{ product.id }}",
+              "product_handle": "{{ product.handle }}",
+              "product_parent_title": "{{ product.metafields.meta.sofsy_product_title }}",
+              "product_color_swatch": "{{ product.metafields.meta.sofsy_filter_colour_swatch.value }}"
+            }{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        }
+      </script>
+    </div>
+  </div>
+</div>

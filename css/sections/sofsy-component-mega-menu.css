@@ -1,0 +1,107 @@
+@import "../defs/_variables.css";
+
+.mega-menu {
+    position: static;
+  }
+  
+  .mega-menu__content {
+    height: 100svh;
+    background: rgba(0,0,0,0.5);
+    border-left: 0;
+    border-radius: 0;
+    border-right: 0;  
+    left: 0;
+    overflow-y: auto;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: -1;
+  }
+  
+  .js .mega-menu__content {
+    opacity: 0;
+    transform: translateY(-1.5rem);
+  }
+  
+  .mega-menu[open] .mega-menu__content {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.35s ease-out;
+  }
+  
+  .mega-menu__list {
+    position: absolute;
+    top: -100%;
+    left: 0;
+    display: flex;
+    margin: 0;
+    padding: 0;
+
+    li {
+        overflow: hidden;
+        position: relative;
+    }
+  }
+
+.mega-menu[open] .mega-menu__list {
+      top: 0;
+      transition: top 0.35s ease-in;
+}
+  
+  .mega-menu__link {
+    list-style: none;
+    
+    &:hover {
+        img {
+            transform: scale(1.05);
+            transition: transform 1s ease-out;
+        }
+
+        .mega-menu__link-title {
+            text-decoration: underline;
+        }
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: transform 0.25s ease-in;
+    }
+  }
+  
+  .mega-menu__link-title {
+      position: absolute;
+      bottom: 12.5%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #fff;
+      z-index: 1;
+
+  }
+  
+  .mega-menu__link--level-2 {
+    font-size: 1.4rem;
+  }
+  
+  .mega-menu__link--level-2:not(:only-child) {
+    margin-bottom: 0.8rem;
+  }
+  
+  .header--top-center .mega-menu__list > li {
+    width: 16%;
+    padding-right: 2.4rem;
+  }
+  
+  .mega-menu__link:hover,
+  .mega-menu__link--active {
+    color: rgb(var(--color-foreground));
+    text-decoration: underline;
+  }
+  
+  .mega-menu__link--active:hover {
+    text-decoration-thickness: 0.2rem;
+  }

@@ -1,0 +1,47 @@
+{{ 'sofsy-section-main-page-style.css' | asset_url | stylesheet_tag }}
+{{ 'component-rte.css' | asset_url | stylesheet_tag }}
+
+
+<div class="page-width page-width--narrow sofsy-main-page">
+  {% if section.settings.title %}
+    <h1 class="main-page-title page-title h2">
+      {{ page.title | escape }}
+    </h1>
+  {% endif %}
+  <div class="rte">
+    {{ page.content }}
+  </div>
+
+  {% if section.settings.menu %}
+    <div class="sofsy-secondary-navigation">
+      <h3 class="sofsy-secondary-navigation__title">{{ section.settings.menu.title }}</h3>
+      <ul class="sofsy-secondary-navigation__linklist">
+        {% for link in section.settings.menu.links %}
+          <li class="sofsy-secondary-navigation__linklist-item{% if page.url == link.url %} sofsy-secondary-navigation__linklist-item--active{% endif %}">
+            <a href="{{ link.url }}">{{ link.title }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div> 
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-page.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "title",
+      "label": "Page title"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Secondary menu"
+    }
+  ]
+}
+{% endschema %}

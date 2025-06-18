@@ -1,0 +1,202 @@
+import Splide, { DEFAULTS } from '@splidejs/splide'
+import '@splidejs/splide/css'
+
+const initMobileGallery = () => {
+    const elements = document.querySelectorAll('.main-mobile-slider');
+    const defaultSliderIndex = window.sessionStorage.getItem('defaultSliderIndex') || 0
+    let startIndex = parseInt(defaultSliderIndex, 10)
+
+    elements.forEach(element => {
+        let destroy = true;
+
+        if (element.dataset.hasSingleSkinImg === "false") {
+            destroy = false;
+        }
+
+        const slider = new Splide(element, {
+            pagination: false,
+            arrows: true,
+            type: 'loop',
+            destroy: destroy,
+            start: startIndex,
+            perPage: 1,
+            drag: true,
+            rewind: false,
+            rewindByDrag: false,
+            arrowPath: 'M1.24796 20.2188L0.466675 19.3713L8.90411 10.2188L0.466675 1.06625L1.24796 0.21875L10.4667 10.2188L1.24796 20.2188Z'
+        })
+
+        slider.on('ready', () => {
+            const posters = element.querySelectorAll('.deferred-media__poster.loaded')
+            posters.forEach(poster => {
+                poster.classList.remove('loaded')
+            })
+
+            element.querySelectorAll('.splide__slide.is-active').forEach(el => {
+                const video = el.querySelector('.deferred-media__poster')
+                if (video !== null) {
+                    window.dispatchEvent(new CustomEvent('videoPlay', { detail: { el: video } }))
+                }
+            })
+
+            // get first thumb li in uk and add .selected class to it
+            document.querySelectorAll('.thumbnail-list__item').forEach(thumbnail => {
+                thumbnail.classList.remove('selected');
+                if (thumbnail.dataset.mediaPosition == startIndex) {
+                    thumbnail.classList.add('selected');
+                };
+                thumbnail.addEventListener('click', (e) => {
+                    thumbnail.scrollIntoView({
+                        behavior: 'smooth',
+                        inline: 'center', // or 'start' / 'nearest'
+                        block: 'nearest'
+                    });
+                });
+            })
+
+
+        })
+
+        slider.on('moved', (newIndex) => {
+            element.querySelectorAll('.splide__slide.is-active').forEach(el => {
+                const video = el.querySelector('.deferred-media__poster')
+                if (video !== null) {
+                    window.dispatchEvent(new CustomEvent('videoPlay', { detail: { el: video } }))
+                }
+            })
+
+            //add .selected to thumbnail
+            const thumbnails = document.querySelectorAll('.thumbnail-list__item')
+            thumbnails.forEach(thumbnail => {
+                thumbnail.classList.remove('selected');
+                if (thumbnail.dataset.mediaPosition == newIndex) {
+                    thumbnail.classList.add('selected');
+                }
+            });
+        })
+
+        document.addEventListener('skinPickerChange', () => {
+            slider.refresh();
+            slider.go(0);
+        });
+
+        window.addEventListener('thumbnailClicked', e => {
+            if (slider.root.classList.contains('slider-active')) {
+                slider.go(e.detail.index);
+            }
+        });
+
+
+        slider.mount()
+    })
+
+    setTimeout(function () {
+        const toggler = document.querySelector('.product-extra-infos__main h3');
+        if (!toggler) return;
+        const wrapper = toggler.closest('.product-extra-infos');
+        const infosContainer = document.querySelector('.product-extra-infos__details');
+        const html = document.querySelector('html');
+
+        function showHideElements() {
+            wrapper.classList.toggle('overlay-shown');
+            infosContainer.classList.toggle('hidden');
+            html.classList.toggle('overflow-hidden');
+        }
+
+        toggler.addEventListener('click', showHideElements)
+
+        wrapper.addEventListener('click', function (event) {
+            if (!event.target.closest('.product-extra-infos__details') && event.target != toggler) {
+                showHideElements();
+            }
+        });
+    }, 1500)
+
+    // fire custome evnt 'mobileGalleryLoaded' when the mobile gallery is loaded
+    document.dispatchEvent(new CustomEvent('mobileGalleryLoaded'));
+}
+
+const fadeInAnimation = () => {
+    const gallery = document.querySelector('.product__media-wrapper');
+    if (gallery) {
+        gallery.classList.remove('no-opacity');
+    }
+}
+
+const initDesktopGallery = () => {
+    const elements = document.querySelectorAll('.sliderDesktop')
+
+    elements.forEach(element => {
+        const bar = element.querySelector('.pdp-slider-progress-bar')
+        const defaultSliderIndex = window.sessionStorage.getItem('defaultSliderIndex') || 0
+        const startIndex = parseInt(defaultSliderIndex, 10)
+        const slider = new Splide(element, {
+            type: 'slide',
+            pagination: false,
+            arrows: false,
+            direction: 'ttb',
+            wheel: true,
+            height: '100svh',
+            speed: 700,
+            wheelSleep: 1000,
+            easing: 'cubic-bezier(0.42, 0, 0.58, 1)',
+            start: startIndex,
+        })
+
+        slider.on('mounted move', (newIndex) => {
+            const end = slider.Components.Controller.getEnd() + 1
+            const rate = Math.min((slider.index + 1) / end, 1)
+            bar.style.height = String(100 * rate) + '%'
+            const newEl = element.querySelectorAll('.splide__slide')[newIndex]
+            if (newEl) {
+                const newElVideo = newEl.querySelector('video')
+                if (newElVideo) {
+                    newElVideo.play()
+                }
+            }
+
+            const slideCount = element.querySelectorAll('li.splide__slide').length;
+
+            // hide the progress bar if there is no scroll
+            if (slideCount <= 1) {
+                bar.parentElement.style.opacity = 0;
+            } else {
+                bar.parentElement.style.opacity = 1;
+            }
+
+            scrollToTop();
+        })
+
+        window.addEventListener('thumbnailClicked', e => {
+            if (slider.root.classList.contains('slider-component-active')) {
+                slider.go(e.detail.index)
+            }
+        })
+
+        slider.mount()
+    })
+
+    setTimeout(fadeInAnimation, 300)
+}
+
+const scrollToTop = () => {
+    // Get the current viewport position
+    const viewPortPosition = window.scrollY;
+    // if the viewport is not at the top and the user is scrolling the gallery,
+    // scroll to the top of the page
+    if (viewPortPosition > 0) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+}
+
+const initSliders = el => window.innerWidth < 989 ? initMobileGallery(el) : initDesktopGallery(el)
+
+const initProductGallery = () => {
+    initSliders()
+    document.addEventListener('sectionReloadFinished', () => initSliders())
+}
+
+const sofsyProductGallery = initProductGallery()
+
+export default sofsyProductGallery
+
