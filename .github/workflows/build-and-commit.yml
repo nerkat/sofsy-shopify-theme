@@ -33,6 +33,7 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git add .
           git diff --cached --quiet || git commit -m "chore: build output [skip ci]"
+          git remote set-url origin https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git
           git push origin main
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
