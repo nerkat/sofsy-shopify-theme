@@ -257,6 +257,7 @@ details.--is-active>.search-modal {
   position: absolute;
   top: 0;
   height: 100dvh;
+  background-color: white;
 }
 
 /* Search */
