@@ -16385,6 +16385,7 @@ const initMobileGallery = /* @__PURE__ */ __name(() => {
         thumbnail.classList.remove("selected");
         if (thumbnail.dataset.mediaPosition == startIndex) {
           thumbnail.classList.add("selected");
+          moveIndicatorTo(thumbnail);
         }
         thumbnail.addEventListener("click", (e) => {
           thumbnail.scrollIntoView({
@@ -16408,6 +16409,7 @@ const initMobileGallery = /* @__PURE__ */ __name(() => {
         thumbnail.classList.remove("selected");
         if (thumbnail.dataset.mediaPosition == newIndex) {
           thumbnail.classList.add("selected");
+          moveIndicatorTo(thumbnail);
         }
       });
     });
@@ -16443,6 +16445,14 @@ const initMobileGallery = /* @__PURE__ */ __name(() => {
   }, 1500);
   document.dispatchEvent(new CustomEvent("mobileGalleryLoaded"));
 }, "initMobileGallery");
+function moveIndicatorTo(thumb) {
+  const indicator = document.querySelector(".thumb-indicator");
+  const thumbRect = thumb.getBoundingClientRect();
+  const wrapperRect = thumb.parentElement.getBoundingClientRect();
+  const centerOffset = thumbRect.left + thumbRect.width / 2 - wrapperRect.left - indicator.offsetWidth / 2;
+  indicator.style.transform = `translateX(${centerOffset}px)`;
+}
+__name(moveIndicatorTo, "moveIndicatorTo");
 const fadeInAnimation = /* @__PURE__ */ __name(() => {
   const gallery = document.querySelector(".product__media-wrapper");
   if (gallery) {

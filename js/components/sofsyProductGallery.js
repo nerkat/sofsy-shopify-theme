@@ -44,6 +44,7 @@ const initMobileGallery = () => {
                 thumbnail.classList.remove('selected');
                 if (thumbnail.dataset.mediaPosition == startIndex) {
                     thumbnail.classList.add('selected');
+                    moveIndicatorTo(thumbnail);
                 };
                 thumbnail.addEventListener('click', (e) => {
                     thumbnail.scrollIntoView({
@@ -52,6 +53,7 @@ const initMobileGallery = () => {
                         block: 'nearest'
                     });
                 });
+
             })
 
 
@@ -71,6 +73,7 @@ const initMobileGallery = () => {
                 thumbnail.classList.remove('selected');
                 if (thumbnail.dataset.mediaPosition == newIndex) {
                     thumbnail.classList.add('selected');
+                    moveIndicatorTo(thumbnail);
                 }
             });
         })
@@ -114,6 +117,14 @@ const initMobileGallery = () => {
 
     // fire custome evnt 'mobileGalleryLoaded' when the mobile gallery is loaded
     document.dispatchEvent(new CustomEvent('mobileGalleryLoaded'));
+}
+
+function moveIndicatorTo(thumb) {
+    const indicator = document.querySelector('.thumb-indicator');
+    const thumbRect = thumb.getBoundingClientRect();
+    const wrapperRect = thumb.parentElement.getBoundingClientRect();
+    const centerOffset = (thumbRect.left + thumbRect.width / 2) - wrapperRect.left - (indicator.offsetWidth / 2);
+    indicator.style.transform = `translateX(${centerOffset}px)`;
 }
 
 const fadeInAnimation = () => {

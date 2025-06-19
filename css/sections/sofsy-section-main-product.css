@@ -3120,8 +3120,22 @@ a.product__text {
       padding: 0;
       position: relative;
       margin-top: 20px;
-      overflow-x: auto;
+      overflow-x: visible;
       direction: ltr;
+
+      .thumb-indicator {
+        position: absolute;
+        height: 1px;
+        width: 20px;
+        background-color: black;
+        bottom: -12px;
+        left: 0;
+        transform: translateX(0);
+        transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        pointer-events: none;
+        z-index: 9;
+        display: flex;
+      }
 
       &::-webkit-scrollbar {
         display: none;
@@ -3146,10 +3160,6 @@ a.product__text {
           .thumbnail {
             height: 73px;
             width: 48px;
-          }
-
-          &.selected {
-            border-color: #E6E6E6;
           }
         }
       }
