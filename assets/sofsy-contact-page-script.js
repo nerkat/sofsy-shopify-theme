@@ -125,4 +125,3 @@ if (contactForm) {
     localStorage.setItem("formHeight", this.offsetHeight);
   });
 }
-//# sourceMappingURL=sofsy-contact-page-script.js.map

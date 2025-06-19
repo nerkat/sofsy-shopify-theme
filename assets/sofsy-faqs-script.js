@@ -111,4 +111,3 @@ document.addEventListener("DOMContentLoaded", function() {
 window.addEventListener("popstate", function(event) {
   setActiveFromUrl();
 });
-//# sourceMappingURL=sofsy-faqs-script.js.map

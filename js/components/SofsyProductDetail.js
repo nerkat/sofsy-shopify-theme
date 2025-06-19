@@ -686,6 +686,7 @@ class SofsyProductDetail {
             const bounds = swatchList.getBoundingClientRect();
             const clickY = e.clientY - bounds.top;
             const height = bounds.height;
+  ;
 
             const threshold = 35; // px from bottom
 

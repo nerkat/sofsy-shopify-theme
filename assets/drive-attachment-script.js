@@ -63,4 +63,3 @@ function createHmacSignatureFromFile(file, secretKey, timestamp) {
   });
 }
 __name(createHmacSignatureFromFile, "createHmacSignatureFromFile");
-//# sourceMappingURL=drive-attachment-script.js.map

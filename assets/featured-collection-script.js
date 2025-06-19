@@ -2904,4 +2904,3 @@ initFeaturedSlider();
 export {
   Splide$1 as S
 };
-//# sourceMappingURL=featured-collection-script.js.map
