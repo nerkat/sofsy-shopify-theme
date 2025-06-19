@@ -1505,6 +1505,70 @@ a.product__text {
   }
 
 @media (max-width: 1024px) {
+
+    .product_detail p {
+      line-height: 16px;
+      letter-spacing: 0.1em;
+    }
+
+    .product_detail .product_details_description {
+      margin-bottom: 20px;
+    }
+
+    .product_detail .product-definition-list {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 27px 15px;
+      flex-wrap: wrap;
+    }
+
+      .product_detail .product-definition-list .product-definition-list__item {
+        width: calc(50% - 1rem);
+      }
+
+        .product_detail .product-definition-list .product-definition-list__item.--full-width {
+          width: 100%;
+          margin-top: 9px;
+        }
+
+      .product_detail .product-definition-list .product-definition-list__title {
+        letter-spacing: 0;
+        font-weight: 600;
+      }
+
+
+    .product_detail .product-origin-country {
+      padding-top: 65px;
+    }
+
+      .product_detail .product-origin-country img {
+        width: 80px;
+        height: auto;
+      }
+      .product_detail .product-wash-care-icons img {
+        width: 20px;
+        height: auto;
+      }
+
+    .product_detail .product-material-composition {
+      margin: 12px 0;
+      letter-spacing: 0;
+    }
+
+    .product_detail .product-wash-care-icons {
+      margin: 0;
+    }
+
+      .product_detail .product-wash-care-icons img {
+        margin-right: 5px;
+      }
+
+    .product_detail .product-wash-care-instructions {
+      margin: 0;
+      letter-spacing: 0;
+    }
+
   .template-product.not-index #MainContent {
     margin-top: 0px;
   }
