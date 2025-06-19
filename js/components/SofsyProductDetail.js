@@ -69,8 +69,8 @@ class SofsyProductDetail {
 
         let bottomPanel = document.querySelector('.quan-size-selector .bottom-panel');
         if (type === 'sizeMode') {
-            bottomPanel.classList.add(type);
             bottomPanel.classList.remove('quantityMode');
+            bottomPanel.classList.add(type);
         }
         else if (type === 'quantityMode') {
             bottomPanel.classList.remove('sizeMode');
@@ -717,13 +717,15 @@ class SofsyProductDetail {
         let quantityRadios = document.querySelectorAll('.quantity-selector input');
         let quantityInput = document.querySelector(".quantity__input");
         let productForm = document.querySelector("product-form");
-        let productFormButtons = document.querySelector(".product-form__buttons.main");
+        let productFormButtons = document.querySelectorAll(".product-form__buttons");
 
-        productFormButtons.addEventListener('click', (e) => {
-            let button = productFormButtons.querySelector('.product-form__submit');
-            if (button.hasAttribute('disabled')) {
-                this.openQuanSizeSelectorPanel('sizeMode');
-            }
+        productFormButtons.forEach((productFormButton, index) => {
+            productFormButton.addEventListener('click', (e) => {
+                let button = productFormButton.querySelector('.product-form__submit');
+                if (button.hasAttribute('disabled')) {
+                    this.openQuanSizeSelectorPanel('sizeMode');
+                }
+            });
         });
 
         sizeLabel.forEach((label, index) => {

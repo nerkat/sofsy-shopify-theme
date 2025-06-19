@@ -14944,8 +14944,8 @@ const _SofsyProductDetail = class _SofsyProductDetail {
     __publicField(this, "openQuanSizeSelectorPanel", /* @__PURE__ */ __name((type) => {
       let bottomPanel = document.querySelector(".quan-size-selector .bottom-panel");
       if (type === "sizeMode") {
-        bottomPanel.classList.add(type);
         bottomPanel.classList.remove("quantityMode");
+        bottomPanel.classList.add(type);
       } else if (type === "quantityMode") {
         bottomPanel.classList.remove("sizeMode");
         bottomPanel.classList.add(type);
@@ -15804,12 +15804,14 @@ const _SofsyProductDetail = class _SofsyProductDetail {
     let quantityRadios = document.querySelectorAll(".quantity-selector input");
     let quantityInput = document.querySelector(".quantity__input");
     let productForm = document.querySelector("product-form");
-    let productFormButtons = document.querySelector(".product-form__buttons.main");
-    productFormButtons.addEventListener("click", (e) => {
-      let button = productFormButtons.querySelector(".product-form__submit");
-      if (button.hasAttribute("disabled")) {
-        this.openQuanSizeSelectorPanel("sizeMode");
-      }
+    let productFormButtons = document.querySelectorAll(".product-form__buttons");
+    productFormButtons.forEach((productFormButton, index) => {
+      productFormButton.addEventListener("click", (e) => {
+        let button = productFormButton.querySelector(".product-form__submit");
+        if (button.hasAttribute("disabled")) {
+          this.openQuanSizeSelectorPanel("sizeMode");
+        }
+      });
     });
     sizeLabel.forEach((label, index) => {
       label.addEventListener("click", (e) => {

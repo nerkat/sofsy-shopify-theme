@@ -2655,20 +2655,23 @@ a.product__text {
           pointer-events: all;
         }
         .quan-size-selector .bottom-panel.sizeMode .size-selector {
-          display: initial;
+          opacity: 1;
+          transform: translateY(0);
+          position: relative;
         }
-
-        .quan-size-selector .bottom-panel.sizeMode .quantity-selector {
-          display: none;
-        }
-        .quan-size-selector .bottom-panel.quantityMode .size-selector {
-          display: none;
-        }
-
         .quan-size-selector .bottom-panel.quantityMode .quantity-selector {
-          display: flex;
+          opacity: 1;
+          transform: translateY(0);
+          position: relative;
         }
 
+      .quan-size-selector .bottom-panel .size-selector {
+
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        position: absolute;
+      }
 
         .quan-size-selector .bottom-panel .size-selector .size-selector-radios {
           display: grid;
@@ -2720,6 +2723,10 @@ a.product__text {
           }
 
       .quan-size-selector .bottom-panel .quantity-selector {
+        transform: translateY(10px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        position: absolute;
+        opacity: 0;
         display: flex;
         flex-direction: column;
         gap: 10px;
