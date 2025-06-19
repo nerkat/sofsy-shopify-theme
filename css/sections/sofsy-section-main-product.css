@@ -2281,7 +2281,7 @@ a.product__text {
 
   .button-add-to-cart {
     font-weight: 700;
-    text-transform: lowercase;
+    text-transform: initial;
   }
 }
 

@@ -2182,6 +2182,7 @@ a.product__text {
 .size-guide-opener button {
     font-size: 10px;
     color: #a4a4a4;
+    text-decoration: none;
     padding: 0;
     text-transform: none;
     padding-top: 4px;
@@ -2316,7 +2317,7 @@ a.product__text {
 
 .product__info-container .button-add-to-cart {
     font-weight: 700;
-    text-transform: lowercase;
+    text-transform: initial;
   }
 
 /* Product form */
