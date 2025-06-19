@@ -3115,26 +3115,34 @@ a.product__text {
       bottom: 0;
       height: fit-content;
       top: auto;
-      height: 75px;
+      height: 88px;
       width: 100vw;
       padding: 0;
       position: relative;
       margin-top: 20px;
-      overflow-x: visible;
+      overflow-x: auto;
       direction: ltr;
+      padding-bottom: 13px;
+
+      .thumb-indicator-wrapper {
+        position: absolute;
+        bottom: -12px;
+        width: 20px;
+        height: 3px;
+        pointer-events: none;
+      }
 
       .thumb-indicator {
         position: absolute;
-        height: 1px;
-        width: 20px;
-        background-color: black;
-        bottom: -12px;
-        left: 0;
-        transform: translateX(0);
-        transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-        pointer-events: none;
-        z-index: 9;
+        bottom: 2px;
         display: flex;
+        height: 1px;
+        width: 30px;
+        background: black;
+        transform: translateX(0);
+        transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        pointer-events: none;
+        z-index: 10;
       }
 
       &::-webkit-scrollbar {
@@ -3146,11 +3154,14 @@ a.product__text {
         flex-direction: row;
         direction: ltr;
         flex-wrap: nowrap;
-        height: 75px;
-        padding: 0 20px;
+        height: 90px;
+        padding: 0 20px 15px 20px;
         justify-content: flex-start;
         gap: 15px;
         width: fit-content;
+        position: absolute;
+        display: flex;
+        overflow-x: auto;
 
         .thumbnail-list__item {
           margin: 0;

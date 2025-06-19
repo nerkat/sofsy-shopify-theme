@@ -120,11 +120,20 @@ const initMobileGallery = () => {
 }
 
 function moveIndicatorTo(thumb) {
-    const indicator = document.querySelector('.thumb-indicator');
+    const indicator = thumb.closest('.thumbnail-vertical-slider').querySelector('.thumb-indicator');
+    const scrollContainer = thumb.closest('.thumbnail-vertical-slider');
+    // Use getBoundingClientRect to get the visible position of the thumb relative to the container
     const thumbRect = thumb.getBoundingClientRect();
-    const wrapperRect = thumb.parentElement.getBoundingClientRect();
-    const centerOffset = (thumbRect.left + thumbRect.width / 2) - wrapperRect.left - (indicator.offsetWidth / 2);
-    indicator.style.transform = `translateX(${centerOffset}px)`;
+    const containerRect = scrollContainer.getBoundingClientRect();
+    const offsetLeft = thumbRect.left - containerRect.left;
+    // Center the indicator to the thumb
+    const centerOffset = offsetLeft + (thumb.offsetWidth / 2) - (indicator.offsetWidth / 2);
+
+    setTimeout(() => {
+        indicator.style.transform = `translateX(${centerOffset}px)`;
+    }, 300);
+
+
 }
 
 const fadeInAnimation = () => {
