@@ -2797,12 +2797,6 @@ a.product__text {
       opacity: 0 !important;
     }
 
-      .product__title--mobile .hide.mobile-skin-picker {
-        opacity: 1 !important;
-        position: absolute;
-        top: 15px;
-      }
-
   .sofsy-buy-buttons__container {
     padding: 63px 0 40px !important;
   }

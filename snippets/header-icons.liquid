@@ -63,7 +63,7 @@
   {% endif %}
 {%- endif -%}
 
-{% if template contains 'collection' or template.suffix contains 'lookbook' %}
+{% if template contains 'collection' or template contains 'product' or template.suffix contains 'lookbook' %}
   {% render 'sofsy-skin-picker', is_mobile: true, class: 'sofsy-perfect-shade-picker--header' %}
 {% endif %}
 

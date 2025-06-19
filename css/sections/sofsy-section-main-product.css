@@ -2782,12 +2782,6 @@ a.product__text {
 
     .hide {
       opacity: 0 !important;
-
-      &.mobile-skin-picker {
-        opacity: 1 !important;
-        position: absolute;
-        top: 15px;
-      }
     }
   }
 

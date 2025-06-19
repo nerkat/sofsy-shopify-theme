@@ -48,7 +48,7 @@
     <div class="splide__list">
       {{ gallery }}
     </div>
-    <div class="sofsy-perfect-shade-picker__more-info save_button" >
+    {% comment %} <div class="sofsy-perfect-shade-picker__more-info save_button" >
       {% if customer.id %}
         <button>
           {{ 'skin-picker.save' | t }}
@@ -58,7 +58,7 @@
           {{ 'skin-picker.save' | t }}
         </a>
       {% endif %}
-    </div>
+    </div> {% endcomment %}
     <div class="sofsy-perfect-shade-picker__more-info confirm_button">
       <button>
         {{ 'skin-picker.confirm' | t }}
