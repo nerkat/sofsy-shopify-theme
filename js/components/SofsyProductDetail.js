@@ -687,7 +687,7 @@ class SofsyProductDetail {
             const clickY = e.clientY - bounds.top;
             const height = bounds.height;
 
-            const threshold = 25; // px from bottom
+            const threshold = 35; // px from bottom
 
             if (clickY > height - threshold) {
                 swatchList.classList.toggle('--show-all');
