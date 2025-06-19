@@ -7,7 +7,7 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
- {
+{
   "current": {
     "colors_solid_button_labels": "#ffffff",
     "colors_accent_1": "#000000",
@@ -140,23 +140,22 @@
         "blocks": {
           "d68b5924-7f42-46ae-948d-79e51eceef2d": {
             "type": "megaMenuTwoColumns",
-            "disabled": true,
             "settings": {
               "useMegamenu": true,
               "handle": "HALLOWEEN",
               "logo_image": "shopify://shop_images/sofsy_logo_figma_white.png",
               "nav_item_color": "#ffffff",
               "opened_dropdown_color": "#ffffff",
-              "img1": "shopify://shop_images/Angel-Vagas_Forest_Mega.jpg",
-              "text1": "THE ANGEL-VEGAS",
-              "subtext1": "Sparkly Tights",
+              "img1": "shopify://shop_images/6a._The_Cindy-Rose-x2400.jpg",
+              "text1": "THE CINDY-ROSE",
+              "subtext1": "Mesh Garter Belt",
               "text_color1": "#ffffff",
-              "url1": "shopify://products/the-angel-vegas-poison-ivy-green-sparkle-tights",
-              "img2": "shopify://shop_images/Lola-Belle_Red_Mega.jpg",
-              "text2": "THE LOLA-BELLE",
-              "subtext2": "Suspender Tights",
+              "url1": "shopify://products/the-cindy-rose-black",
+              "img2": "shopify://shop_images/sofsy-portia_73b23163-8277-45f4-82e0-68f8cf183bd6.jpg",
+              "text2": "THE PORTIA",
+              "subtext2": "Lace & Mesh Garter Belt",
               "text_color2": "#ffffff",
-              "url2": "shopify://products/the-lola-belle-cherry-red"
+              "url2": "shopify://products/the-portia"
             }
           },
           "mega_menu_three_columns_MQRNyf": {
@@ -414,14 +413,6 @@
               "is_bright_color": false
             }
           },
-          "color_E46qw4": {
-            "type": "color",
-            "settings": {
-              "title": "Concealing Cream",
-              "color_code": "#FeFFEC",
-              "is_bright_color": true
-            }
-          },
           "color_cJtwrM": {
             "type": "color",
             "settings": {
@@ -501,22 +492,6 @@
               "color_code": "#000435",
               "is_bright_color": false
             }
-          },
-          "color_6Njzrc": {
-            "type": "color",
-            "settings": {
-              "title": "Camel",
-              "color_code": "#B6946E",
-              "is_bright_color": false
-            }
-          },
-          "color_rapKU4": {
-            "type": "color",
-            "settings": {
-              "title": "Grey",
-              "color_code": "#5C5351",
-              "is_bright_color": false
-            }
           }
         },
         "block_order": [
@@ -551,7 +526,6 @@
           "color_mhpgAU",
           "color_Mg7nnR",
           "color_dYTJUU",
-          "color_E46qw4",
           "color_cJtwrM",
           "color_nkTJjh",
           "color_ztbQQ7",
@@ -561,9 +535,7 @@
           "color_FePAgV",
           "color_RDtTWr",
           "color_zfWidw",
-          "color_AAwEVn",
-          "color_6Njzrc",
-          "color_rapKU4"
+          "color_AAwEVn"
         ],
         "custom_css": [],
         "settings": {
@@ -639,7 +611,6 @@
       },
       "cart-drawer": {
         "type": "cart-drawer",
-        "custom_css": [],
         "settings": {
           "header_title": "Order Summary",
           "bonus_header_title": "Complimentary Products",
@@ -650,16 +621,16 @@
           "background": "#ffffff",
           "stage1_rate": 100,
           "stage1_img": "shopify://shop_images/Delivery_Van_v20221120_2.jpg",
-          "stage1_text": "Complimentary US Shipping",
+          "stage1_text": "Complimentary Shipping",
           "stage2_rate": 200,
           "stage2_collection": "complementary-collection-1",
           "stage3_rate": 300,
           "stage3_collection": "complementary-collection-2",
-          "bonus_2_price": "40 USD",
-          "bonus_3_price": "45 USD",
+          "bonus_2_price": "45 USD",
+          "bonus_3_price": "50 USD",
           "discount_icon": "shopify://shop_images/i_thick_grey.svg",
-          "discount_text": "<p>Our exclusive indulgence privilege awaits those who indulge a little more...</p>",
-          "free_shipping_icon": "shopify://shop_images/Final_Black_Tick_Thick2_3.svg",
+          "discount_text": "<p>Indulge a little more; the exclusive privilege of our Indulgence Tiers awaits...</p>",
+          "free_shipping_icon": "shopify://shop_images/Final_Black_Tick_Thick2.svg",
           "free_shipping_text": "You've qualified for Complimentary Shipping.",
           "free_shipping_link_text": "",
           "free_shipping_page": "delivery-returns"
@@ -683,9 +654,13 @@
         "type": "skin-picker",
         "settings": {
           "default_skin_video_enabled": false,
+          "default_skin_image": "shopify://shop_images/Placeholder_BW.png",
           "light_skin_video_enabled": false,
+          "light_skin_image": "shopify://shop_images/SH2_2401_MN88_PR30_PR17_S3.jpg",
           "medium_skin_video_enabled": false,
+          "medium_skin_image": "shopify://shop_images/SH2_2401_MN88_PR30_PR17_S2.jpg",
           "dark_skin_video_enabled": false,
+          "dark_skin_image": "shopify://shop_images/SH3_2401_MN88_PR30_PR17_S1.jpg",
           "popup_title": "<p>THE</p><p>PERFECT SHADE</p>",
           "popup_vendor": "by sofsy",
           "popup_content": "<p>Not rocket science, just <strong>sofsy </strong>setting the standard as it should have always been.</p>"
@@ -701,6 +676,11 @@
     },
     "content_for_index": [],
     "blocks": {
+      "855628211100114053": {
+        "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507",
+        "disabled": true,
+        "settings": {}
+      },
       "3915993389370480168": {
         "type": "shopify://apps/wishlist-king/blocks/wishlist-link-floating/194f5011-a43c-4b22-b12e-eaf20dc4506a",
         "disabled": true,
@@ -732,54 +712,10 @@
           "version": "main"
         }
       },
-      "4139971114690857691": {
-        "type": "shopify://apps/wishlist-king/blocks/wishlist-button-collection/194f5011-a43c-4b22-b12e-eaf20dc4506a",
+      "2153490007123654574": {
+        "type": "shopify://apps/consentmo-gdpr/blocks/gdpr_cookie_consent/4fbe573f-a377-4fea-9801-3ee0858cae41",
         "disabled": false,
-        "settings": {
-          "button_style": "plain_accent_1",
-          "button_placement": "top-end",
-          "button_offset_horizontal": 0,
-          "button_offset_vertical": 0,
-          "button_background_opacity": 85,
-          "button_background_size": 34,
-          "button_background_border_radius": 24,
-          "button_border_width": 1,
-          "show_shadow": false,
-          "icon_size": 10,
-          "icon_stroke_width": 1,
-          "app_integration_preset": "none",
-          "product_link_selector": "",
-          "floating_reference_js": ""
-        }
-      },
-      "14197025361042770389": {
-        "type": "shopify://apps/wishlist-king/blocks/app-settings-main/194f5011-a43c-4b22-b12e-eaf20dc4506a",
-        "disabled": false,
-        "settings": {
-          "theme_preset": "dawn",
-          "color_accent_1": "#000000",
-          "color_accent_2": "#000000",
-          "color_solid_button_label": "#ffffff",
-          "color_outline_button_label": "#000000",
-          "color_background_1": "#ffffff",
-          "color_background_2": "#ffffff",
-          "color_text": "#000000",
-          "button_min_height": 45,
-          "button_border_width": 1,
-          "button_border_radius": 0,
-          "input_min_height": 45,
-          "input_border_width": 1,
-          "input_border_radius": 0,
-          "shadow_opacity": 15,
-          "shadow_horizontal_offset": 0,
-          "shadow_vertical_offset": 2,
-          "shadow_blur": 4,
-          "font_text_scale": 100,
-          "access_mode": "REQUIRE_LOGIN_BEFORE_USE",
-          "wishlist_mode": "VARIANT",
-          "wishlist_path": "/apps/wishlist",
-          "money_show_currency_code": true
-        }
+        "settings": {}
       },
       "6680288666557934739": {
         "type": "shopify://apps/wishlist-king/blocks/wishlist-page/194f5011-a43c-4b22-b12e-eaf20dc4506a",
@@ -807,63 +743,59 @@
           "show_variant_input_label": false
         }
       },
-      "855628211100114053": {
-        "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507",
-        "disabled": false,
-        "settings": {}
-      },
-      "2153490007123654574": {
-        "type": "shopify://apps/consentmo-gdpr/blocks/gdpr_cookie_consent/4fbe573f-a377-4fea-9801-3ee0858cae41",
-        "disabled": false,
-        "settings": {}
-      },
       "14327677521557774844": {
         "type": "shopify://apps/simprosys-google-shopping-feed/blocks/core_settings_block/1f0b859e-9fa6-4007-97e8-4513aff5ff3b",
         "disabled": false,
         "settings": {}
       },
-      "10830403595879607806": {
-        "type": "shopify://apps/reviews-io/blocks/reviewsio-core/92a082e5-b297-4e88-b428-ac96cbc505f9",
-        "disabled": true,
+      "14197025361042770389": {
+        "type": "shopify://apps/swish-formerly-wishlist-king/blocks/app-settings-main/194f5011-a43c-4b22-b12e-eaf20dc4506a",
+        "disabled": false,
         "settings": {
-          "url_key": "REVIEWS.io",
-          "lang": "auto",
-          "enable_syndication": false
+          "theme_preset": "dawn",
+          "color_accent_1": "#000000",
+          "color_accent_2": "#000000",
+          "color_solid_button_label": "#ffffff",
+          "color_outline_button_label": "#000000",
+          "color_background_1": "#ffffff",
+          "color_background_2": "#ffffff",
+          "color_text": "#000000",
+          "button_min_height": 45,
+          "button_border_width": 1,
+          "button_border_radius": 0,
+          "input_min_height": 45,
+          "input_border_width": 1,
+          "input_border_radius": 0,
+          "shadow_opacity": 15,
+          "shadow_horizontal_offset": 0,
+          "shadow_vertical_offset": 2,
+          "shadow_blur": 4,
+          "font_text_scale": 100,
+          "access_mode": "REQUIRE_LOGIN_BEFORE_USE",
+          "wishlist_mode": "VARIANT",
+          "wishlist_path": "/apps/wishlist",
+          "money_show_currency_code": true
         }
       },
-      "15316669992541710076": {
-        "type": "shopify://apps/reviews-io/blocks/reviewsio-rating-snippet/92a082e5-b297-4e88-b428-ac96cbc505f9",
+      "4139971114690857691": {
+        "type": "shopify://apps/swish-formerly-wishlist-king/blocks/wishlist-button-collection/194f5011-a43c-4b22-b12e-eaf20dc4506a",
         "disabled": true,
         "settings": {
-          "star": "#000",
-          "text_color": "#333",
-          "snippet_mode": "default",
-          "text": "Reviews",
-          "line_break": false,
-          "listen_for_changes": false,
-          "rating_without_brackets": false,
-          "format_review_count": false,
-          "show_popup": true,
-          "anchor_to_reviews_widget": false,
-          "show_empty_stars": false
+          "button_style": "plain_accent_1",
+          "button_placement": "top-end",
+          "button_offset_horizontal": 0,
+          "button_offset_vertical": 0,
+          "button_background_opacity": 85,
+          "button_background_size": 34,
+          "button_background_border_radius": 24,
+          "button_border_width": 1,
+          "show_shadow": false,
+          "icon_size": 10,
+          "icon_stroke_width": 1,
+          "app_integration_preset": "none",
+          "product_link_selector": "",
+          "floating_reference_js": ""
         }
-      },
-      "16274361319697914395": {
-        "type": "shopify://apps/reviews-io/blocks/reviewsio-floating/92a082e5-b297-4e88-b428-ac96cbc505f9",
-        "disabled": true,
-        "settings": {
-          "widget_id": "",
-          "show_all": true,
-          "show_index": true,
-          "show_product": true,
-          "show_collection": true,
-          "show_cart": true
-        }
-      },
-      "6913107989674730356": {
-        "type": "shopify://apps/reviews-io/blocks/reviewsio-sessions/92a082e5-b297-4e88-b428-ac96cbc505f9",
-        "disabled": true,
-        "settings": {}
       }
     }
   },

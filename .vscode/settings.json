@@ -1,0 +1,18 @@
+{
+    "liquid.format.enable": true,
+    "search.exclude": {
+        "**/*-style.css": true,
+        "**/*-script.js": true,
+        "**/style.css": true,
+        "**/bundle.js": true,
+        "**/bundle.js.map": true,
+    },
+    "cSpell.words": [
+        "gsap",
+        "sofsy",
+        "Sofy",
+        "splide",
+        "splidejs",
+        "xsmall"
+    ]
+}

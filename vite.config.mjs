@@ -27,17 +27,8 @@ export default defineConfig(({ mode }) => ({
     outDir: 'assets',
     emptyOutDir: false,
     cssCodeSplit: true,
-    sourcemap: mode === 'development',
-    minify: mode === 'production',
-    terserOptions: {
-      compress: {
-        drop_console: mode === 'production',
-        drop_debugger: mode === 'production',
-      },
-      mangle: mode === 'production',
-      keep_fnames: mode === 'development',
-      keep_classnames: mode === 'development',
-    },
+    sourcemap: false, // ❌ no sourcemap to avoid debugger offset
+    minify: false,    // ✅ readable output
     rollupOptions: {
       input: {
         ...jsEntries,
@@ -50,9 +41,9 @@ export default defineConfig(({ mode }) => ({
     },
   },
   esbuild: {
-    minify: mode === 'production',
+    minify: false,           // ✅ readable output
     legalComments: 'none',
-    keepNames: mode === 'development',
-    sourcemap: mode === 'development',
+    keepNames: true,
+    sourcemap: false,        // ❌ prevent sourcemap from interfering
   },
 }));

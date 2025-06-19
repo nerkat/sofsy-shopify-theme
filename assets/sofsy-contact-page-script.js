@@ -1,1 +1,127 @@
-function d(){var t=window.location.hash.replace("#",""),e=document.querySelector("select#topic");const n=document.querySelector("#ContactForm-order-number");if(!e||!n)return;e.selectedIndex=0;for(var c=0;c<e.options.length;c++)if(e.options[c].value==t){e.selectedIndex=c;break}const o=document.querySelector("[data-all-products-input]");t=="careers"?(o.classList.add("hidden"),n.setAttribute("placeholder","Subject"),n.nextElementSibling.textContent="Subject"):(o.classList.remove("hidden"),n.setAttribute("placeholder","Order Number"),n.nextElementSibling.textContent="Order Number")}document.addEventListener("DOMContentLoaded",function(){s(),d();var t=localStorage.getItem("formHeight");if(t){const e=document.querySelector("#ContactForm");e&&(e.style.height=t+"px")}});function s(){const t=document.querySelector(".attachments-button"),e=document.querySelector("[js-contact-btn]"),n=document.getElementById("contact-attachments"),c=document.getElementById("fileInput");t.addEventListener("click",function(o){o.preventDefault(),c.click()}),c.addEventListener("change",function(){if(c.files[0].size>10*1024*1024){alert("File size should not exceed 10MB."),c.value="";return}}),document.addEventListener("ext-fileUpload-start",function(o){t.classList.add("loading"),e.disabled=!0}),document.addEventListener("ext-fileUploaded",function(o){n.value=o.detail,t.classList.remove("loading"),e.disabled=!1})}window.addEventListener("popstate",function(t){d()});document.querySelectorAll("[data-character-limit]").forEach(function(t){t.addEventListener("keyup",function(e){const n=e.target.getAttribute("data-character-limit");e.target.parentElement.querySelector(".characters-count .characters").innerHTML=n-e.target.value.length})});document.querySelectorAll(".customer_order").forEach(function(t){t.addEventListener("click",function(e){const n=e.target.textContent.length,c=document.querySelector(".order-number-field input"),o=c.getAttribute("data-character-limit");c.parentElement.querySelector(".characters-count .characters").innerHTML=o-n})});const i=document.querySelector("#topic"),l=document.querySelector("#ContactForm-email");function r(){const t=document.querySelector(".order-number-field"),e=document.querySelector("[data-all-products-input]"),n=document.querySelector(".subject-line-field");switch(e.classList.add("hidden"),n.classList.add("hidden"),t.classList.add("hidden"),i.value){case"order status":t.classList.remove("hidden");break;case"sizing":case"product":case"ordering and shipping":e.classList.remove("hidden");break;case"feedback":n.classList.remove("hidden");break}}document.addEventListener("DOMContentLoaded",function(){r()});r();l.addEventListener("keydown",u);i.addEventListener("change",r);function u(t){const e=document.querySelector(".attachments-button");t.target.validity.valid?e.disabled=!1:e.disabled=!0}const a=document.querySelector("#ContactForm");a&&a.addEventListener("submit",function(t){localStorage.setItem("formHeight",this.offsetHeight)});
+var __defProp = Object.defineProperty;
+var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
+function setActiveFromUrl() {
+  var hash = window.location.hash.replace("#", "");
+  var select = document.querySelector("select#topic");
+  const order = document.querySelector("#ContactForm-order-number");
+  if (!select || !order) return;
+  select.selectedIndex = 0;
+  for (var i = 0; i < select.options.length; i++) {
+    if (select.options[i].value == hash) {
+      select.selectedIndex = i;
+      break;
+    }
+  }
+  const productSelect = document.querySelector("[data-all-products-input]");
+  if (hash == "careers") {
+    productSelect.classList.add("hidden");
+    order.setAttribute("placeholder", "Subject");
+    order.nextElementSibling.textContent = "Subject";
+  } else {
+    productSelect.classList.remove("hidden");
+    order.setAttribute("placeholder", "Order Number");
+    order.nextElementSibling.textContent = "Order Number";
+  }
+}
+__name(setActiveFromUrl, "setActiveFromUrl");
+document.addEventListener("DOMContentLoaded", function() {
+  initFileUpload();
+  setActiveFromUrl();
+  var savedFormHeight = localStorage.getItem("formHeight");
+  if (savedFormHeight) {
+    const contactForm2 = document.querySelector("#ContactForm");
+    if (contactForm2) {
+      contactForm2.style.height = savedFormHeight + "px";
+    }
+  }
+});
+function initFileUpload() {
+  const attachmentsButton = document.querySelector(".attachments-button");
+  const submitButton = document.querySelector("[js-contact-btn]");
+  const attachmentInput = document.getElementById("contact-attachments");
+  const fileInput = document.getElementById("fileInput");
+  attachmentsButton.addEventListener("click", function(e) {
+    e.preventDefault();
+    fileInput.click();
+  });
+  fileInput.addEventListener("change", function() {
+    const file = fileInput.files[0];
+    if (file.size > 10 * 1024 * 1024) {
+      alert("File size should not exceed 10MB.");
+      fileInput.value = "";
+      return;
+    }
+  });
+  document.addEventListener("ext-fileUpload-start", function(event) {
+    attachmentsButton.classList.add("loading");
+    submitButton.disabled = true;
+  });
+  document.addEventListener("ext-fileUploaded", function(event) {
+    attachmentInput.value = event.detail;
+    attachmentsButton.classList.remove("loading");
+    submitButton.disabled = false;
+  });
+}
+__name(initFileUpload, "initFileUpload");
+window.addEventListener("popstate", function(event) {
+  setActiveFromUrl();
+});
+document.querySelectorAll("[data-character-limit]").forEach(function(select) {
+  select.addEventListener("keyup", function(event) {
+    const charactersLimit = event.target.getAttribute("data-character-limit");
+    event.target.parentElement.querySelector(".characters-count .characters").innerHTML = charactersLimit - event.target.value.length;
+  });
+});
+document.querySelectorAll(".customer_order").forEach(function(orderNumber) {
+  orderNumber.addEventListener("click", function(event) {
+    const savedOrderNumberTextLength = event.target.textContent.length;
+    const orderNumberInput = document.querySelector(".order-number-field input");
+    const charactersLimit = orderNumberInput.getAttribute("data-character-limit");
+    orderNumberInput.parentElement.querySelector(".characters-count .characters").innerHTML = charactersLimit - savedOrderNumberTextLength;
+  });
+});
+const topicInput = document.querySelector("#topic");
+const emailInput = document.querySelector("#ContactForm-email");
+function toggleAdditionalTopicFields() {
+  const orderNumberInput = document.querySelector(".order-number-field");
+  const productSelect = document.querySelector("[data-all-products-input]");
+  const customSubjectLine = document.querySelector(".subject-line-field");
+  productSelect.classList.add("hidden");
+  customSubjectLine.classList.add("hidden");
+  orderNumberInput.classList.add("hidden");
+  switch (topicInput.value) {
+    case "order status":
+      orderNumberInput.classList.remove("hidden");
+      break;
+    case "sizing":
+    case "product":
+    case "ordering and shipping":
+      productSelect.classList.remove("hidden");
+      break;
+    case "feedback":
+      customSubjectLine.classList.remove("hidden");
+      break;
+  }
+}
+__name(toggleAdditionalTopicFields, "toggleAdditionalTopicFields");
+document.addEventListener("DOMContentLoaded", function() {
+  toggleAdditionalTopicFields();
+});
+toggleAdditionalTopicFields();
+emailInput.addEventListener("keydown", enableAttachmentsButton);
+topicInput.addEventListener("change", toggleAdditionalTopicFields);
+function enableAttachmentsButton(e) {
+  const attachmentsButton = document.querySelector(".attachments-button");
+  if (e.target.validity.valid) {
+    attachmentsButton.disabled = false;
+  } else {
+    attachmentsButton.disabled = true;
+  }
+}
+__name(enableAttachmentsButton, "enableAttachmentsButton");
+const contactForm = document.querySelector("#ContactForm");
+if (contactForm) {
+  contactForm.addEventListener("submit", function(event) {
+    localStorage.setItem("formHeight", this.offsetHeight);
+  });
+}

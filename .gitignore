@@ -2,5 +2,4 @@ config.yml
 node_modules/
 .env
 # config/settings_data.json
-.vscode/settings.json
 .idea
