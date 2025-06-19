@@ -27,8 +27,8 @@ export default defineConfig(({ mode }) => ({
     outDir: 'assets',
     emptyOutDir: false,
     cssCodeSplit: true,
-    sourcemap: false, // ❌ no sourcemap to avoid debugger offset
-    minify: false,    // ✅ readable output
+    sourcemap: false,
+    minify: mode === 'production', // ✅ minify in prod
     rollupOptions: {
       input: {
         ...jsEntries,
@@ -41,9 +41,9 @@ export default defineConfig(({ mode }) => ({
     },
   },
   esbuild: {
-    minify: false,           // ✅ readable output
+    minify: mode === 'production', // ✅ only minify in prod
     legalComments: 'none',
     keepNames: true,
-    sourcemap: false,        // ❌ prevent sourcemap from interfering
+    sourcemap: false,
   },
 }));
