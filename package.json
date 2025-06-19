@@ -10,7 +10,7 @@
     "themedeploy": "shopify theme push",
     "themeopen": "shopify theme open",
     "dev": "concurrently \"npm:theme\" \"vite build --watch --mode development\"",
-    "theme": "shopify theme dev --theme=122003062866",
+    "theme": "shopify theme dev",
     "lint": "eslint js/**/* && stylelint 'css/**/*.scss'",
     "lint:fix": "eslint js/**/* --fix && stylelint 'css/**/*.scss' --fix",
     "prettier": "prettier"

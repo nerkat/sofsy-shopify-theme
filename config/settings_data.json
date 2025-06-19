@@ -1,0 +1,988 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "colors_solid_button_labels": "#ffffff",
+    "colors_accent_1": "#000000",
+    "gradient_accent_1": "",
+    "colors_accent_2": "#000000",
+    "gradient_accent_2": "",
+    "colors_text": "#121212",
+    "colors_outline_button_labels": "#121212",
+    "colors_background_1": "#ffffff",
+    "gradient_background_1": "",
+    "colors_background_2": "#f3f3f3",
+    "gradient_background_2": "",
+    "type_header_font": "helvetica_n7",
+    "heading_scale": 100,
+    "type_body_font": "helvetica_n4",
+    "body_scale": 100,
+    "page_width": 1200,
+    "spacing_sections": 0,
+    "spacing_grid_horizontal": 16,
+    "spacing_grid_vertical": 16,
+    "buttons_border_thickness": 1,
+    "buttons_border_opacity": 100,
+    "buttons_radius": 0,
+    "buttons_shadow_opacity": 0,
+    "buttons_shadow_horizontal_offset": 0,
+    "buttons_shadow_vertical_offset": 4,
+    "buttons_shadow_blur": 5,
+    "variant_pills_border_thickness": 0,
+    "variant_pills_border_opacity": 0,
+    "variant_pills_radius": 0,
+    "variant_pills_shadow_opacity": 0,
+    "variant_pills_shadow_horizontal_offset": 0,
+    "variant_pills_shadow_vertical_offset": 4,
+    "variant_pills_shadow_blur": 5,
+    "inputs_border_thickness": 1,
+    "inputs_border_opacity": 55,
+    "inputs_radius": 0,
+    "inputs_shadow_opacity": 0,
+    "inputs_shadow_horizontal_offset": 0,
+    "inputs_shadow_vertical_offset": 4,
+    "inputs_shadow_blur": 5,
+    "card_style": "standard",
+    "card_image_padding": 0,
+    "card_text_alignment": "left",
+    "card_color_scheme": "background-2",
+    "card_border_thickness": 0,
+    "card_border_opacity": 10,
+    "card_corner_radius": 0,
+    "card_shadow_opacity": 0,
+    "card_shadow_horizontal_offset": 0,
+    "card_shadow_vertical_offset": 4,
+    "card_shadow_blur": 5,
+    "text_boxes_border_thickness": 0,
+    "text_boxes_border_opacity": 10,
+    "text_boxes_radius": 0,
+    "text_boxes_shadow_opacity": 0,
+    "text_boxes_shadow_horizontal_offset": 0,
+    "text_boxes_shadow_vertical_offset": 4,
+    "text_boxes_shadow_blur": 5,
+    "media_border_thickness": 1,
+    "media_border_opacity": 5,
+    "media_radius": 0,
+    "media_shadow_opacity": 0,
+    "media_shadow_horizontal_offset": 0,
+    "media_shadow_vertical_offset": 4,
+    "media_shadow_blur": 5,
+    "popup_border_thickness": 1,
+    "popup_border_opacity": 10,
+    "popup_corner_radius": 0,
+    "popup_shadow_opacity": 0,
+    "popup_shadow_horizontal_offset": 0,
+    "popup_shadow_vertical_offset": 4,
+    "popup_shadow_blur": 5,
+    "drawer_border_thickness": 1,
+    "drawer_border_opacity": 10,
+    "drawer_shadow_opacity": 0,
+    "drawer_shadow_horizontal_offset": 0,
+    "drawer_shadow_vertical_offset": 4,
+    "drawer_shadow_blur": 5,
+    "badge_position": "bottom left",
+    "badge_corner_radius": 40,
+    "sale_badge_color_scheme": "accent-2",
+    "sold_out_badge_color_scheme": "inverse",
+    "accent_icons": "text",
+    "social_twitter_link": "https://twitter.com/sofsy",
+    "social_facebook_link": "https://facebook.com/sofsy",
+    "social_pinterest_link": "https://pinterest.com/sofsy",
+    "social_instagram_link": "https://twitter.com/shopify",
+    "social_tiktok_link": "https://tiktok.com/@sofsy",
+    "social_tumblr_link": "",
+    "social_snapchat_link": "",
+    "social_youtube_link": "https://www.youtube.com/sofsy",
+    "social_vimeo_link": "",
+    "predictive_search_enabled": true,
+    "predictive_search_show_vendor": false,
+    "predictive_search_show_price": false,
+    "favicon": "https://cdn.shopify.com/s/files/1/1116/5398/files/sofsy_Social_Icon_3825e7e1-56aa-4c20-86ba-5eb7ff5d56da.jpg?v=1694864612",
+    "currency_code_enabled": true,
+    "random_shades": true,
+    "starting_hour": 0,
+    "ending_hour": 24,
+    "country_codes": "US:+1, CN:+86, GB:+44, DE:+49, JP:+81, FR:+33, AU:+61, IN:+91, KR:+82, BR:+55, IT:+39, NL:+31, ES:+34, MX:+52, AF:+93, AL:+355, DZ:+213, AD:+376, AO:+244, AG:+1-268, AR:+54, AM:+374, AT:+43, AZ:+994, BS:+1-242, BH:+973, BD:+880, BB:+1-246, BY:+375, BE:+32, BZ:+501, BJ:+229, BT:+975, BO:+591, BA:+387, BW:+267, BN:+673, BG:+359, BF:+226, BI:+257, CV:+238, KH:+855, CM:+237, CF:+236, TD:+235, CL:+56, CO:+57, KM:+269, CG:+242, CR:+506, HR:+385, CU:+53, CY:+357, CZ:+420, DK:+45, DJ:+253, DM:+1-767, DO:+1-809, TL:+670, EC:+593, EG:+20, SV:+503, GQ:+240, ER:+291, EE:+372, SZ:+268, ET:+251, FJ:+679, FI:+358, GA:+241, GM:+220, GE:+995, GH:+233, GR:+30, GD:+1-473, GT:+502, GN:+224, GW:+245, GY:+592, HT:+509, HN:+504, HU:+36, IS:+354, ID:+62, IR:+98, IQ:+964, IE:+353, IL:+972, JM:+1-876, JO:+962, KZ:+7, KE:+254, KI:+686, KW:+965, KG:+996, LA:+856, LV:+371, LB:+961, LS:+266, LR:+231, LY:+218, LI:+423, LT:+370, LU:+352, MG:+261, MW:+265, MY:+60, MV:+960, ML:+223, MT:+356, MH:+692, MR:+222, MU:+230, FM:+691, MD:+373, MC:+377, MN:+976, ME:+382, MA:+212, MZ:+258, MM:+95, NA:+264, NR:+674, NP:+977, NZ:+64, NI:+505, NE:+227, NG:+234, MK:+389, NO:+47, OM:+968, PK:+92, PW:+680, PA:+507, PG:+675, PY:+595, PE:+51, PH:+63, PL:+48, PT:+351, QA:+974, RO:+40, RU:+7, RW:+250, KN:+1-869, LC:+1-758, VC:+1-784, WS:+685, SM:+378, ST:+239, SA:+966, SN:+221, RS:+381, SC:+248, SL:+232, SG:+65, SK:+421, SI:+386, SB:+677, SO:+252, ZA:+27, LK:+94, SD:+249, SR:+597, SE:+46, CH:+41, SY:+963, TW:+886, TJ:+992, TZ:+255, TH:+66, TG:+228, TO:+676, TT:+1-868, TN:+216, TR:+90, TM:+993, TV:+688, UG:+256, UA:+380, AE:+971, UY:+598, UZ:+998, VU:+678, VE:+58, VN:+84, YE:+967, ZM:+260, ZW:+263",
+    "max_quantity": 15,
+    "checkout_logo_image": "shopify://shop_images/sofsy_Black_2000x1000_2x1_44820438-ffee-4c53-84d1-84a3d0bec9a7.png",
+    "checkout_logo_position": "left",
+    "checkout_logo_size": "small",
+    "checkout_body_background_color": "#ffffff",
+    "checkout_input_background_color_mode": "white",
+    "checkout_sidebar_background_color": "#ffffff",
+    "checkout_heading_font": "Helvetica Neue",
+    "checkout_body_font": "Helvetica Neue",
+    "checkout_accent_color": "#000000",
+    "checkout_button_color": "#000000",
+    "checkout_error_color": "#c41e2c",
+    "skin_picker_drawer_title": "<p>The Perfect Shade</p>",
+    "skin_picker_drawer_content": "<p>Not Rocket Science</p>",
+    "menu_color_scheme": "white_on_black",
+    "text_cart_header_size": "14",
+    "text_cart_header_weight": "400",
+    "text_cart_header_letter_spacing": "0.05em",
+    "cart_header_text": "Order Summary",
+    "cart_slider_item_text_weight": "700",
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {}
+      },
+      "header": {
+        "type": "header",
+        "blocks": {
+          "d68b5924-7f42-46ae-948d-79e51eceef2d": {
+            "type": "megaMenuTwoColumns",
+            "settings": {
+              "useMegamenu": true,
+              "handle": "HALLOWEEN",
+              "logo_image": "shopify://shop_images/sofsy_logo_figma_white.png",
+              "nav_item_color": "#ffffff",
+              "opened_dropdown_color": "#ffffff",
+              "img1": "shopify://shop_images/6a._The_Cindy-Rose-x2400.jpg",
+              "text1": "THE CINDY-ROSE",
+              "subtext1": "Mesh Garter Belt",
+              "text_color1": "#ffffff",
+              "url1": "shopify://products/the-cindy-rose-black",
+              "img2": "shopify://shop_images/sofsy-portia_73b23163-8277-45f4-82e0-68f8cf183bd6.jpg",
+              "text2": "THE PORTIA",
+              "subtext2": "Lace & Mesh Garter Belt",
+              "text_color2": "#ffffff",
+              "url2": "shopify://products/the-portia"
+            }
+          },
+          "mega_menu_three_columns_MQRNyf": {
+            "type": "megaMenuThreeColumns",
+            "disabled": true,
+            "settings": {
+              "useMegamenu": true,
+              "handle": "SPARKLE TIGHTS",
+              "logo_image": "shopify://shop_images/sofsy_logo_figma_white.png",
+              "nav_item_color": "#ffffff",
+              "opened_dropdown_color": "#ffffff",
+              "img1": "shopify://shop_images/ED3_2409_RD-GL53_PR43_S2.jpg",
+              "text1": "Cherry Rose",
+              "text_color1": "#ffffff",
+              "url1": "shopify://products/the-angel-vegas-cherry-rose-pink-red-sparkle-tights",
+              "img2": "shopify://shop_images/ED3_2409_BL-GL25_PR43_S2.jpg",
+              "text2": "Ice Blue",
+              "text_color2": "#ffffff",
+              "url2": "shopify://products/the-angel-vegas-let-it-glow-ice-light-blue-sparkle-tights",
+              "img3": "shopify://shop_images/ED3_2409_GN-GL20_PR43_S2.jpg",
+              "text3": "Poison Ivy Green",
+              "text_color3": "#ffffff",
+              "url3": "shopify://products/the-angel-vegas-poison-ivy-green-sparkle-tights"
+            }
+          },
+          "color_BWF63e": {
+            "type": "color",
+            "settings": {
+              "title": "Cocoa Skin Tone Sparkle",
+              "color_code": "#8d5524",
+              "is_bright_color": false
+            }
+          },
+          "color_C3e36D": {
+            "type": "color",
+            "settings": {
+              "title": "Blush Pink Sparkle",
+              "color_code": "#fdd1e1",
+              "is_bright_color": false
+            }
+          },
+          "color_efdMdc": {
+            "type": "color",
+            "settings": {
+              "title": "Blush Purple Sparkle",
+              "color_code": "#f3d8ff",
+              "is_bright_color": false
+            }
+          },
+          "color_piYKQ4": {
+            "type": "color",
+            "settings": {
+              "title": "Bright Yellow Sparkle",
+              "color_code": "#fff644",
+              "is_bright_color": false
+            }
+          },
+          "color_nYCya8": {
+            "type": "color",
+            "settings": {
+              "title": "Candy Red Sparkle",
+              "color_code": "#ff0800",
+              "is_bright_color": false
+            }
+          },
+          "color_VxHUna": {
+            "type": "color",
+            "settings": {
+              "title": "Caramello Skin Tone Sparkle",
+              "color_code": "#c68642",
+              "is_bright_color": false
+            }
+          },
+          "color_iRrdW8": {
+            "type": "color",
+            "settings": {
+              "title": "Champagne Skin Tone Sparkle",
+              "color_code": "#ffdbac",
+              "is_bright_color": false
+            }
+          },
+          "color_UWaEKB": {
+            "type": "color",
+            "settings": {
+              "title": "Cherry Rose Sparkle",
+              "color_code": "#ef0b6e",
+              "is_bright_color": false
+            }
+          },
+          "color_x9np4t": {
+            "type": "color",
+            "settings": {
+              "title": "Dark Poison Ivy Green Sparkle",
+              "color_code": "#7c9133",
+              "is_bright_color": false
+            }
+          },
+          "color_Fdmt86": {
+            "type": "color",
+            "settings": {
+              "title": "Electric Lavender Sparkle",
+              "color_code": "#d9a4fa",
+              "is_bright_color": false
+            }
+          },
+          "color_xLajwj": {
+            "type": "color",
+            "settings": {
+              "title": "Electric Pink Sparkle",
+              "color_code": "#ef2b7c",
+              "is_bright_color": false
+            }
+          },
+          "color_jrg3ke": {
+            "type": "color",
+            "settings": {
+              "title": "Mermaid Green Sparkle",
+              "color_code": "#009775",
+              "is_bright_color": false
+            }
+          },
+          "color_4LgDKD": {
+            "type": "color",
+            "settings": {
+              "title": "Honey Skin Tone Sparkle",
+              "color_code": "#f1c27d",
+              "is_bright_color": false
+            }
+          },
+          "color_QbQinq": {
+            "type": "color",
+            "settings": {
+              "title": "Let It Glow Ice Blue Sparkle",
+              "color_code": "#b8eff9",
+              "is_bright_color": false
+            }
+          },
+          "color_wJepnD": {
+            "type": "color",
+            "settings": {
+              "title": "Miss Argentina Green Sparkle",
+              "color_code": "#01d398",
+              "is_bright_color": false
+            }
+          },
+          "color_JFpKcK": {
+            "type": "color",
+            "settings": {
+              "title": "Poison Ivy Green Sparkle",
+              "color_code": "#aeeb46",
+              "is_bright_color": false
+            }
+          },
+          "color_YfReBn": {
+            "type": "color",
+            "settings": {
+              "title": "Royal Blue Sparkle",
+              "color_code": "#0033a0",
+              "is_bright_color": false
+            }
+          },
+          "color_LhDMUK": {
+            "type": "color",
+            "settings": {
+              "title": "Silver Sparkle",
+              "color_code": "#c1c3c5",
+              "is_bright_color": false
+            }
+          },
+          "color_cYkYWh": {
+            "type": "color",
+            "settings": {
+              "title": "Turquoise Sparkle",
+              "color_code": "#b3fcda",
+              "is_bright_color": false
+            }
+          },
+          "color_eGPyQk": {
+            "type": "color",
+            "settings": {
+              "title": "Concealing Black",
+              "color_code": "#000000",
+              "is_bright_color": false
+            }
+          },
+          "color_QmUDqe": {
+            "type": "color",
+            "settings": {
+              "title": "Concealing Tan Skin Tone",
+              "color_code": "#b6946e",
+              "is_bright_color": false
+            }
+          },
+          "color_dFXBTc": {
+            "type": "color",
+            "settings": {
+              "title": "Concealing Nude Skin Tone",
+              "color_code": "#ffdbac",
+              "is_bright_color": false
+            }
+          },
+          "color_XmGJTj": {
+            "type": "color",
+            "settings": {
+              "title": "Midnight Black",
+              "color_code": "#000000",
+              "is_bright_color": false
+            }
+          },
+          "color_Fb9ENR": {
+            "type": "color",
+            "settings": {
+              "title": "Cherry Red",
+              "color_code": "#aa1008",
+              "is_bright_color": false
+            }
+          },
+          "color_fKa6Uj": {
+            "type": "color",
+            "settings": {
+              "title": "Ice White",
+              "color_code": "#ffffff",
+              "is_bright_color": true
+            }
+          },
+          "color_tUc4Kb": {
+            "type": "color",
+            "settings": {
+              "title": "Black",
+              "color_code": "#000000",
+              "is_bright_color": false
+            }
+          },
+          "color_mhpgAU": {
+            "type": "color",
+            "settings": {
+              "title": "Natural",
+              "color_code": "#ffdbac",
+              "is_bright_color": false
+            }
+          },
+          "color_Mg7nnR": {
+            "type": "color",
+            "settings": {
+              "title": "Tan",
+              "color_code": "#cea682",
+              "is_bright_color": false
+            }
+          },
+          "color_dYTJUU": {
+            "type": "color",
+            "settings": {
+              "title": "Concealing Black",
+              "color_code": "#000000",
+              "is_bright_color": false
+            }
+          },
+          "color_cJtwrM": {
+            "type": "color",
+            "settings": {
+              "title": "Red",
+              "color_code": "#FE0000",
+              "is_bright_color": false
+            }
+          },
+          "color_nkTJjh": {
+            "type": "color",
+            "settings": {
+              "title": "White",
+              "color_code": "#ffffff",
+              "is_bright_color": true
+            }
+          },
+          "color_ztbQQ7": {
+            "type": "color",
+            "settings": {
+              "title": "Sparkly Black",
+              "color_code": "#000000",
+              "is_bright_color": false
+            }
+          },
+          "color_3znRKq": {
+            "type": "color",
+            "settings": {
+              "title": "Sparkly Silver",
+              "color_code": "#bbbbbb",
+              "is_bright_color": false
+            }
+          },
+          "color_BDqbhV": {
+            "type": "color",
+            "settings": {
+              "title": "Black Satin",
+              "color_code": "#000000",
+              "is_bright_color": false
+            }
+          },
+          "color_ANX4Hp": {
+            "type": "color",
+            "settings": {
+              "title": "Cream",
+              "color_code": "#FeFFEC",
+              "is_bright_color": true
+            }
+          },
+          "color_FePAgV": {
+            "type": "color",
+            "settings": {
+              "title": "Bordeaux",
+              "color_code": "#6E3143",
+              "is_bright_color": false
+            }
+          },
+          "color_RDtTWr": {
+            "type": "color",
+            "settings": {
+              "title": "Brown",
+              "color_code": "#8f6001",
+              "is_bright_color": false
+            }
+          },
+          "color_zfWidw": {
+            "type": "color",
+            "settings": {
+              "title": "Chocolate",
+              "color_code": "#956b5b",
+              "is_bright_color": false
+            }
+          },
+          "color_AAwEVn": {
+            "type": "color",
+            "settings": {
+              "title": "Navy Blue",
+              "color_code": "#000435",
+              "is_bright_color": false
+            }
+          }
+        },
+        "block_order": [
+          "d68b5924-7f42-46ae-948d-79e51eceef2d",
+          "mega_menu_three_columns_MQRNyf",
+          "color_BWF63e",
+          "color_C3e36D",
+          "color_efdMdc",
+          "color_piYKQ4",
+          "color_nYCya8",
+          "color_VxHUna",
+          "color_iRrdW8",
+          "color_UWaEKB",
+          "color_x9np4t",
+          "color_Fdmt86",
+          "color_xLajwj",
+          "color_jrg3ke",
+          "color_4LgDKD",
+          "color_QbQinq",
+          "color_wJepnD",
+          "color_JFpKcK",
+          "color_YfReBn",
+          "color_LhDMUK",
+          "color_cYkYWh",
+          "color_eGPyQk",
+          "color_QmUDqe",
+          "color_dFXBTc",
+          "color_XmGJTj",
+          "color_Fb9ENR",
+          "color_fKa6Uj",
+          "color_tUc4Kb",
+          "color_mhpgAU",
+          "color_Mg7nnR",
+          "color_dYTJUU",
+          "color_cJtwrM",
+          "color_nkTJjh",
+          "color_ztbQQ7",
+          "color_3znRKq",
+          "color_BDqbhV",
+          "color_ANX4Hp",
+          "color_FePAgV",
+          "color_RDtTWr",
+          "color_zfWidw",
+          "color_AAwEVn"
+        ],
+        "custom_css": [],
+        "settings": {
+          "menu_color_scheme": "white_on_black",
+          "mobile_color_scheme": "white_on_black",
+          "logo": "shopify://shop_images/sofsy_logo_figma_white.png",
+          "logo_dark": "shopify://shop_images/sofsy_Logo_Figma.png"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "blocks": {
+          "56eeb490-8914-48ab-9246-42242b0e050b": {
+            "type": "link_list",
+            "settings": {
+              "heading": "Assistance",
+              "url": "shopify://pages/assistance",
+              "menu": "footer"
+            }
+          },
+          "footer-0": {
+            "type": "link_list",
+            "settings": {
+              "heading": "Concierge",
+              "url": "shopify://pages/contact-us",
+              "menu": "page-concierge"
+            }
+          },
+          "footer-1": {
+            "type": "link_list",
+            "settings": {
+              "heading": "Legal",
+              "url": "shopify://pages/legal",
+              "menu": "legal"
+            }
+          },
+          "5f7ceb00-3a39-455e-8799-bee28453120b": {
+            "type": "link_list",
+            "settings": {
+              "heading": "Follow",
+              "url": "",
+              "menu": "social-media"
+            }
+          }
+        },
+        "block_order": [
+          "56eeb490-8914-48ab-9246-42242b0e050b",
+          "footer-0",
+          "footer-1",
+          "5f7ceb00-3a39-455e-8799-bee28453120b"
+        ],
+        "settings": {
+          "logo": "shopify://shop_images/logo_f549929f-8f01-4171-b5b3-54bfd9b7f52a.png",
+          "concierge": "consierge",
+          "newsletter_enable": true,
+          "newsletter_heading": "Newsletter",
+          "enable_country_selector": true,
+          "enable_language_selector": true
+        }
+      },
+      "main-password-header": {
+        "type": "main-password-header",
+        "settings": {
+          "logo_max_width": 100,
+          "color_scheme": "background-1"
+        }
+      },
+      "main-password-footer": {
+        "type": "main-password-footer",
+        "settings": {
+          "color_scheme": "background-1"
+        }
+      },
+      "cart-drawer": {
+        "type": "cart-drawer",
+        "settings": {
+          "header_title": "Order Summary",
+          "bonus_header_title": "Complimentary Products",
+          "remove_title": "Remove",
+          "select_button": "Select",
+          "change_title": "Change",
+          "open_with_url": true,
+          "background": "#ffffff",
+          "stage1_rate": 100,
+          "stage1_img": "shopify://shop_images/Delivery_Van_v20221120_2.jpg",
+          "stage1_text": "Complimentary Shipping",
+          "stage2_rate": 200,
+          "stage2_collection": "complementary-collection-1",
+          "stage3_rate": 300,
+          "stage3_collection": "complementary-collection-2",
+          "bonus_2_price": "45 USD",
+          "bonus_3_price": "50 USD",
+          "discount_icon": "shopify://shop_images/i_thick_grey.svg",
+          "discount_text": "<p>Indulge a little more; the exclusive privilege of our Indulgence Tiers awaits...</p>",
+          "free_shipping_icon": "shopify://shop_images/Final_Black_Tick_Thick2.svg",
+          "free_shipping_text": "You've qualified for Complimentary Shipping.",
+          "free_shipping_link_text": "",
+          "free_shipping_page": "delivery-returns"
+        }
+      },
+      "account-drawer": {
+        "type": "account-drawer",
+        "settings": {}
+      },
+      "sidebar": {
+        "type": "sidebar",
+        "settings": {}
+      },
+      "chat-button": {
+        "type": "chat-button",
+        "settings": {
+          "button_text": "CHAT"
+        }
+      },
+      "skin-picker": {
+        "type": "skin-picker",
+        "settings": {
+          "default_skin_video_enabled": false,
+          "default_skin_image": "shopify://shop_images/Placeholder_BW.png",
+          "light_skin_video_enabled": false,
+          "light_skin_image": "shopify://shop_images/SH2_2401_MN88_PR30_PR17_S3.jpg",
+          "medium_skin_video_enabled": false,
+          "medium_skin_image": "shopify://shop_images/SH2_2401_MN88_PR30_PR17_S2.jpg",
+          "dark_skin_video_enabled": false,
+          "dark_skin_image": "shopify://shop_images/SH3_2401_MN88_PR30_PR17_S1.jpg",
+          "popup_title": "<p>THE</p><p>PERFECT SHADE</p>",
+          "popup_vendor": "by sofsy",
+          "popup_content": "<p>Not rocket science, just <strong>sofsy </strong>setting the standard as it should have always been.</p>"
+        }
+      },
+      "sofsy-quick-navigation": {
+        "type": "sofsy-quick-navigation",
+        "settings": {
+          "quick_navigation": "",
+          "navigation_color": "color_black"
+        }
+      }
+    },
+    "content_for_index": [],
+    "blocks": {
+      "855628211100114053": {
+        "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507",
+        "disabled": true,
+        "settings": {}
+      },
+      "3915993389370480168": {
+        "type": "shopify://apps/wishlist-king/blocks/wishlist-link-floating/194f5011-a43c-4b22-b12e-eaf20dc4506a",
+        "disabled": true,
+        "settings": {
+          "button_style": "solid_accent_1",
+          "button_mode": "always_show",
+          "button_position": "bottom-end",
+          "button_offset_horizontal": 10,
+          "button_offset_vertical": 20,
+          "button_size": 56,
+          "button_border_width": 2,
+          "button_border_radius": 40,
+          "show_shadow": true,
+          "icon_size": 24,
+          "icon_stroke_width": 2,
+          "counter_style": "outline_accent_1",
+          "counter_mode": "always_show",
+          "counter_position": "bottom-end",
+          "counter_offset_vertical": -5,
+          "counter_offset_horizontal": 0,
+          "counter_size": 16,
+          "counter_border_width": 1
+        }
+      },
+      "13655089695959051254": {
+        "type": "shopify://apps/wishlist-king/blocks/code-access/194f5011-a43c-4b22-b12e-eaf20dc4506a",
+        "disabled": false,
+        "settings": {
+          "version": "main"
+        }
+      },
+      "2153490007123654574": {
+        "type": "shopify://apps/consentmo-gdpr/blocks/gdpr_cookie_consent/4fbe573f-a377-4fea-9801-3ee0858cae41",
+        "disabled": false,
+        "settings": {}
+      },
+      "6680288666557934739": {
+        "type": "shopify://apps/wishlist-king/blocks/wishlist-page/194f5011-a43c-4b22-b12e-eaf20dc4506a",
+        "disabled": false,
+        "settings": {
+          "column_width": "md",
+          "wishlist_empty_link": "shopify://collections/all",
+          "page_max_width": 1200,
+          "page_padding_top": 30,
+          "page_padding_bottom": 80,
+          "show_share_button": true,
+          "show_buy_all_button": false,
+          "show_clear_wishlist_button": false,
+          "add_to_cart_remove_from_wishlist": false,
+          "remove_button_style": "icon",
+          "product_options": "dropdowns",
+          "cta_button": "add_to_cart",
+          "cta_button_style": "solid_accent_1",
+          "alignment": "center",
+          "image_aspect_ratio": "2/3",
+          "image_object_fit": "contain",
+          "show_vendor": false,
+          "show_product_title": true,
+          "show_price": true,
+          "show_variant_input_label": false
+        }
+      },
+      "14327677521557774844": {
+        "type": "shopify://apps/simprosys-google-shopping-feed/blocks/core_settings_block/1f0b859e-9fa6-4007-97e8-4513aff5ff3b",
+        "disabled": false,
+        "settings": {}
+      },
+      "14197025361042770389": {
+        "type": "shopify://apps/swish-formerly-wishlist-king/blocks/app-settings-main/194f5011-a43c-4b22-b12e-eaf20dc4506a",
+        "disabled": false,
+        "settings": {
+          "theme_preset": "dawn",
+          "color_accent_1": "#000000",
+          "color_accent_2": "#000000",
+          "color_solid_button_label": "#ffffff",
+          "color_outline_button_label": "#000000",
+          "color_background_1": "#ffffff",
+          "color_background_2": "#ffffff",
+          "color_text": "#000000",
+          "button_min_height": 45,
+          "button_border_width": 1,
+          "button_border_radius": 0,
+          "input_min_height": 45,
+          "input_border_width": 1,
+          "input_border_radius": 0,
+          "shadow_opacity": 15,
+          "shadow_horizontal_offset": 0,
+          "shadow_vertical_offset": 2,
+          "shadow_blur": 4,
+          "font_text_scale": 100,
+          "access_mode": "REQUIRE_LOGIN_BEFORE_USE",
+          "wishlist_mode": "VARIANT",
+          "wishlist_path": "/apps/wishlist",
+          "money_show_currency_code": true
+        }
+      },
+      "4139971114690857691": {
+        "type": "shopify://apps/swish-formerly-wishlist-king/blocks/wishlist-button-collection/194f5011-a43c-4b22-b12e-eaf20dc4506a",
+        "disabled": true,
+        "settings": {
+          "button_style": "plain_accent_1",
+          "button_placement": "top-end",
+          "button_offset_horizontal": 0,
+          "button_offset_vertical": 0,
+          "button_background_opacity": 85,
+          "button_background_size": 34,
+          "button_background_border_radius": 24,
+          "button_border_width": 1,
+          "show_shadow": false,
+          "icon_size": 10,
+          "icon_stroke_width": 1,
+          "app_integration_preset": "none",
+          "product_link_selector": "",
+          "floating_reference_js": ""
+        }
+      }
+    }
+  },
+  "presets": {
+    "Default": {
+      "colors_solid_button_labels": "#ffffff",
+      "colors_accent_1": "#121212",
+      "gradient_accent_1": "",
+      "colors_accent_2": "#334fb4",
+      "gradient_accent_2": "",
+      "colors_text": "#121212",
+      "colors_outline_button_labels": "#121212",
+      "colors_background_1": "#ffffff",
+      "gradient_background_1": "",
+      "colors_background_2": "#f3f3f3",
+      "gradient_background_2": "",
+      "type_header_font": "assistant_n4",
+      "heading_scale": 100,
+      "type_body_font": "assistant_n4",
+      "body_scale": 100,
+      "page_width": 1200,
+      "spacing_sections": 0,
+      "spacing_grid_horizontal": 8,
+      "spacing_grid_vertical": 8,
+      "buttons_border_thickness": 1,
+      "buttons_border_opacity": 100,
+      "buttons_radius": 0,
+      "buttons_shadow_opacity": 0,
+      "buttons_shadow_horizontal_offset": 0,
+      "buttons_shadow_vertical_offset": 4,
+      "buttons_shadow_blur": 5,
+      "variant_pills_border_thickness": 1,
+      "variant_pills_border_opacity": 55,
+      "variant_pills_radius": 40,
+      "variant_pills_shadow_opacity": 0,
+      "variant_pills_shadow_horizontal_offset": 0,
+      "variant_pills_shadow_vertical_offset": 4,
+      "variant_pills_shadow_blur": 5,
+      "inputs_border_thickness": 1,
+      "inputs_border_opacity": 55,
+      "inputs_radius": 0,
+      "inputs_shadow_opacity": 0,
+      "inputs_shadow_horizontal_offset": 0,
+      "inputs_shadow_vertical_offset": 4,
+      "inputs_shadow_blur": 5,
+      "card_style": "standard",
+      "card_image_padding": 0,
+      "card_text_alignment": "left",
+      "card_color_scheme": "background-2",
+      "card_border_thickness": 0,
+      "card_border_opacity": 10,
+      "card_corner_radius": 0,
+      "card_shadow_opacity": 0,
+      "card_shadow_horizontal_offset": 0,
+      "card_shadow_vertical_offset": 4,
+      "card_shadow_blur": 5,
+      "text_boxes_border_thickness": 0,
+      "text_boxes_border_opacity": 10,
+      "text_boxes_radius": 0,
+      "text_boxes_shadow_opacity": 0,
+      "text_boxes_shadow_horizontal_offset": 0,
+      "text_boxes_shadow_vertical_offset": 4,
+      "text_boxes_shadow_blur": 5,
+      "media_border_thickness": 1,
+      "media_border_opacity": 5,
+      "media_radius": 0,
+      "media_shadow_opacity": 0,
+      "media_shadow_horizontal_offset": 0,
+      "media_shadow_vertical_offset": 4,
+      "media_shadow_blur": 5,
+      "popup_border_thickness": 1,
+      "popup_border_opacity": 10,
+      "popup_corner_radius": 0,
+      "popup_shadow_opacity": 0,
+      "popup_shadow_horizontal_offset": 0,
+      "popup_shadow_vertical_offset": 4,
+      "popup_shadow_blur": 5,
+      "drawer_border_thickness": 1,
+      "drawer_border_opacity": 10,
+      "drawer_shadow_opacity": 0,
+      "drawer_shadow_horizontal_offset": 0,
+      "drawer_shadow_vertical_offset": 4,
+      "drawer_shadow_blur": 5,
+      "badge_position": "bottom left",
+      "badge_corner_radius": 40,
+      "sale_badge_color_scheme": "accent-2",
+      "sold_out_badge_color_scheme": "inverse",
+      "accent_icons": "text",
+      "social_twitter_link": "",
+      "social_facebook_link": "",
+      "social_pinterest_link": "",
+      "social_instagram_link": "",
+      "social_tiktok_link": "",
+      "social_tumblr_link": "",
+      "social_snapchat_link": "",
+      "social_youtube_link": "",
+      "social_vimeo_link": "",
+      "predictive_search_enabled": true,
+      "predictive_search_show_vendor": false,
+      "predictive_search_show_price": false,
+      "currency_code_enabled": true,
+      "sections": {
+        "announcement-bar": {
+          "type": "announcement-bar",
+          "blocks": {
+            "announcement-bar-0": {
+              "type": "announcement",
+              "settings": {
+                "text": "Welcome to our store",
+                "color_scheme": "background-1",
+                "link": ""
+              }
+            }
+          },
+          "block_order": [
+            "announcement-bar-0"
+          ],
+          "settings": {}
+        },
+        "header": {
+          "type": "header",
+          "settings": {}
+        },
+        "footer": {
+          "type": "footer",
+          "blocks": {
+            "footer-0": {
+              "type": "link_list",
+              "settings": {
+                "heading": "Assistance",
+                "menu": "footer"
+              }
+            },
+            "e38f3d47-9677-43f9-a31f-65aa0ab6edf1": {
+              "type": "link_list",
+              "settings": {
+                "heading": "Concierge",
+                "menu": "communication"
+              }
+            },
+            "9ffd6a04-7d8f-45ce-94b8-cadfb3af1847": {
+              "type": "link_list",
+              "settings": {
+                "heading": "Legal",
+                "menu": "legal"
+              }
+            },
+            "37f3c910-b730-45c6-adb1-37a5435b8932": {
+              "type": "link_list",
+              "settings": {
+                "heading": "Follow",
+                "menu": "social-media"
+              }
+            }
+          },
+          "block_order": [
+            "footer-0",
+            "e38f3d47-9677-43f9-a31f-65aa0ab6edf1",
+            "9ffd6a04-7d8f-45ce-94b8-cadfb3af1847",
+            "37f3c910-b730-45c6-adb1-37a5435b8932"
+          ],
+          "settings": {
+            "logo": "shopify://shop_images/logo_f549929f-8f01-4171-b5b3-54bfd9b7f52a.png",
+            "concierge": "consierge",
+            "newsletter_enable": true,
+            "newsletter_heading": "Newsletter",
+            "enable_country_selector": true,
+            "enable_language_selector": true
+          }
+        },
+        "main-password-header": {
+          "type": "main-password-header",
+          "settings": {
+            "logo_max_width": 100,
+            "color_scheme": "background-1"
+          }
+        },
+        "main-password-footer": {
+          "type": "main-password-footer",
+          "settings": {
+            "color_scheme": "background-1"
+          }
+        }
+      }
+    }
+  },
+  "platform_customizations": {
+    "custom_css": []
+  }
+}
