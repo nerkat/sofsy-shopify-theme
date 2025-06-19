@@ -15791,7 +15791,6 @@ const _SofsyProductDetail = class _SofsyProductDetail {
       const bounds = swatchList.getBoundingClientRect();
       const clickY = e.clientY - bounds.top;
       const height = bounds.height;
-      debugger;
       const threshold = 35;
       if (clickY > height - threshold) {
         swatchList.classList.toggle("--show-all");

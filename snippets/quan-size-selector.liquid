@@ -36,6 +36,7 @@
             >
             <label
               for="size-selector-{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+              data-size="{{ value | escape }}"
               {% unless product.variants[forloop.index0].available %}
                 class="product-unavailable__label-mobile"
               {% endunless %}
