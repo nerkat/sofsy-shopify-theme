@@ -3,17 +3,17 @@
   "version": "1.1.1",
   "description": "## Changelog",
   "scripts": {
-    "dev": "concurrently \"npm:theme\" \"vite build --watch --mode development\"",
+    "start": "npm run dev",
     "build": "vite build --mode development",
     "build:prod": "vite build --mode production",
-    "theme": "theme watch --env=dev",
-    "start": "npm run dev",
+    "themeget": "shopify theme pull",
+    "themedeploy": "shopify theme push",
+    "themeopen": "shopify theme open",
+    "dev": "concurrently \"npm:theme\" \"vite build --watch --mode development\"",
+    "theme": "shopify theme dev --theme=122003062866",
     "lint": "eslint js/**/* && stylelint 'css/**/*.scss'",
     "lint:fix": "eslint js/**/* --fix && stylelint 'css/**/*.scss' --fix",
-    "prettier": "prettier",
-    "themeget": "theme get --env=dev",
-    "themedeploy": "theme deploy --env=dev",
-    "themeopen": "theme open --env=dev"
+    "prettier": "prettier"
   },
   "repository": {
     "type": "git",
