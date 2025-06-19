@@ -2654,6 +2654,20 @@ a.product__text {
           visibility: visible;
           pointer-events: all;
         }
+        .quan-size-selector .bottom-panel.sizeMode .size-selector {
+          display: initial;
+        }
+
+        .quan-size-selector .bottom-panel.sizeMode .quantity-selector {
+          display: none;
+        }
+        .quan-size-selector .bottom-panel.quantityMode .size-selector {
+          display: none;
+        }
+
+        .quan-size-selector .bottom-panel.quantityMode .quantity-selector {
+          display: flex;
+        }
 
 
         .quan-size-selector .bottom-panel .size-selector .size-selector-radios {

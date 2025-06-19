@@ -2635,6 +2635,26 @@ a.product__text {
         }
       }
 
+      &.sizeMode {
+        .size-selector {
+          display: initial;
+        }
+
+        .quantity-selector {
+          display: none;
+        }
+      }
+
+      &.quantityMode {
+        .size-selector {
+          display: none;
+        }
+
+        .quantity-selector {
+          display: flex;
+        }
+      }
+
       .size-selector {
 
 

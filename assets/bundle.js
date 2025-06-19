@@ -14941,8 +14941,15 @@ const _SofsyProductDetail = class _SofsyProductDetail {
         realButton.style.opacity = 0;
       }
     }, "handleStickyBuyButton"));
-    __publicField(this, "openQuanSizeSelectorPanel", /* @__PURE__ */ __name(() => {
+    __publicField(this, "openQuanSizeSelectorPanel", /* @__PURE__ */ __name((type) => {
       let bottomPanel = document.querySelector(".quan-size-selector .bottom-panel");
+      if (type === "sizeMode") {
+        bottomPanel.classList.add(type);
+        bottomPanel.classList.remove("quantityMode");
+      } else if (type === "quantityMode") {
+        bottomPanel.classList.remove("sizeMode");
+        bottomPanel.classList.add(type);
+      }
       bottomPanel.classList.add("open");
       document.body.classList.add("body-fixed");
     }, "openQuanSizeSelectorPanel"));
@@ -15789,10 +15796,8 @@ const _SofsyProductDetail = class _SofsyProductDetail {
     });
   }
   initBottomPanel() {
-    console.log("initBottomPanel");
     let quantityDropDown = document.querySelector(".drop-selector-quantity");
     let sizeDropDown = document.querySelector(".drop-selector-size");
-    let quanSizeSelector = document.querySelector(".quan-size-selector");
     let backdrop = document.querySelector(".quan-size-selector .panel-backdrop");
     let sizeRadios = document.querySelectorAll(".size-selector input");
     let sizeLabel = document.querySelectorAll(".size-selector label");
@@ -15803,7 +15808,7 @@ const _SofsyProductDetail = class _SofsyProductDetail {
     productFormButtons.addEventListener("click", (e) => {
       let button = productFormButtons.querySelector(".product-form__submit");
       if (button.hasAttribute("disabled")) {
-        this.openQuanSizeSelectorPanel();
+        this.openQuanSizeSelectorPanel("sizeMode");
       }
     });
     sizeLabel.forEach((label, index) => {
@@ -15812,6 +15817,16 @@ const _SofsyProductDetail = class _SofsyProductDetail {
           this.outOfStockTriggerMobile(label);
         }
       });
+    });
+    sizeDropDown.addEventListener("click", (e) => {
+      this.openQuanSizeSelectorPanel("sizeMode");
+      e.stopPropagation();
+      e.preventDefault();
+    });
+    quantityDropDown.addEventListener("click", (e) => {
+      this.openQuanSizeSelectorPanel("quantityMode");
+      e.stopPropagation();
+      e.preventDefault();
     });
     sizeRadios.forEach((radio, index) => {
       radio.addEventListener("change", (e) => {
@@ -15836,9 +15851,6 @@ const _SofsyProductDetail = class _SofsyProductDetail {
         quantityDropDown.querySelector(".drop-selector-quantity-price").innerHTML = e.target.dataset.price;
         quantityInput.value = e.target.value;
       });
-    });
-    quanSizeSelector.addEventListener("click", (e) => {
-      this.openQuanSizeSelectorPanel();
     });
     backdrop.addEventListener("click", (e) => {
       e.stopPropagation();

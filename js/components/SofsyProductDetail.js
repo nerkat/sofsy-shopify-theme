@@ -65,9 +65,17 @@ class SofsyProductDetail {
         }
     }
 
-    openQuanSizeSelectorPanel = () => {
+    openQuanSizeSelectorPanel = (type) => {
 
         let bottomPanel = document.querySelector('.quan-size-selector .bottom-panel');
+        if (type === 'sizeMode') {
+            bottomPanel.classList.add(type);
+            bottomPanel.classList.remove('quantityMode');
+        }
+        else if (type === 'quantityMode') {
+            bottomPanel.classList.remove('sizeMode');
+            bottomPanel.classList.add(type);
+        }
         bottomPanel.classList.add('open');
         document.body.classList.add('body-fixed');
     }
@@ -686,7 +694,7 @@ class SofsyProductDetail {
             const bounds = swatchList.getBoundingClientRect();
             const clickY = e.clientY - bounds.top;
             const height = bounds.height;
-  ;
+            ;
 
             const threshold = 35; // px from bottom
 
@@ -701,10 +709,8 @@ class SofsyProductDetail {
     }
 
     initBottomPanel() {
-        console.log('initBottomPanel');
         let quantityDropDown = document.querySelector('.drop-selector-quantity');
         let sizeDropDown = document.querySelector('.drop-selector-size');
-        let quanSizeSelector = document.querySelector('.quan-size-selector');
         let backdrop = document.querySelector('.quan-size-selector .panel-backdrop');
         let sizeRadios = document.querySelectorAll('.size-selector input');
         let sizeLabel = document.querySelectorAll('.size-selector label');
@@ -716,7 +722,7 @@ class SofsyProductDetail {
         productFormButtons.addEventListener('click', (e) => {
             let button = productFormButtons.querySelector('.product-form__submit');
             if (button.hasAttribute('disabled')) {
-                this.openQuanSizeSelectorPanel();
+                this.openQuanSizeSelectorPanel('sizeMode');
             }
         });
 
@@ -726,6 +732,18 @@ class SofsyProductDetail {
                     this.outOfStockTriggerMobile(label);
                 }
             });
+        });
+
+        sizeDropDown.addEventListener('click', (e) => {
+            this.openQuanSizeSelectorPanel('sizeMode');
+            e.stopPropagation();
+            e.preventDefault();
+        });
+
+        quantityDropDown.addEventListener('click', (e) => {
+            this.openQuanSizeSelectorPanel('quantityMode');
+            e.stopPropagation();
+            e.preventDefault();
         });
 
         sizeRadios.forEach((radio, index) => {
@@ -760,10 +778,6 @@ class SofsyProductDetail {
                 quantityDropDown.querySelector('.drop-selector-quantity-price').innerHTML = e.target.dataset.price;
                 quantityInput.value = e.target.value;
             });
-        });
-
-        quanSizeSelector.addEventListener('click', (e) => {
-            this.openQuanSizeSelectorPanel();
         });
 
         backdrop.addEventListener('click', (e) => {
