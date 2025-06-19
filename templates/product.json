@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -32,7 +41,7 @@
             "show_dynamic_checkout": false,
             "free_shipping_notice_text": "",
             "indulgence_text": "Indulgence Privilege",
-            "indulgence_icon": "shopify:\/\/shop_images\/i_thick_grey.svg",
+            "indulgence_icon": "shopify://shop_images/i_thick_grey.svg",
             "hover_text": "Our exclusive indulgence privilege awaits those who indulge a little more..."
           }
         },
@@ -55,8 +64,11 @@
           "type": "popup",
           "disabled": true,
           "settings": {
+            "hide_on_desktop": false,
             "text": "Client Review",
             "page": "test",
+            "text_content": "",
+            "show_text_content": false,
             "product_detail": false,
             "size_chart": false,
             "notify_me": false,
@@ -67,8 +79,11 @@
         "32eeb312-539b-4e4a-b4d3-cc44d7456b0d": {
           "type": "popup",
           "settings": {
+            "hide_on_desktop": false,
             "text": "Details",
             "page": "product-details",
+            "text_content": "",
+            "show_text_content": false,
             "product_detail": true,
             "size_chart": false,
             "notify_me": false,
@@ -79,8 +94,11 @@
         "08941978-fed6-47e1-a5ca-0b87d72d716a": {
           "type": "popup",
           "settings": {
+            "hide_on_desktop": false,
             "text": "Delivery & Returns",
             "page": "delivery-returns",
+            "text_content": "",
+            "show_text_content": false,
             "product_detail": false,
             "size_chart": false,
             "notify_me": false,
@@ -90,10 +108,12 @@
         },
         "popup_kLdmPG": {
           "type": "popup",
-          "disabled": true,
           "settings": {
+            "hide_on_desktop": false,
             "text": "Reviews",
             "page": "reviews",
+            "text_content": "",
+            "show_text_content": false,
             "product_detail": false,
             "size_chart": false,
             "notify_me": false,
@@ -104,8 +124,11 @@
         "1eb7c521-8b58-462d-82d1-c917e3fc24d1": {
           "type": "popup",
           "settings": {
+            "hide_on_desktop": false,
             "text": "View Size Guide",
             "page": "size-guide",
+            "text_content": "",
+            "show_text_content": false,
             "product_detail": false,
             "size_chart": true,
             "notify_me": false,
@@ -116,8 +139,11 @@
         "a8d3d5bb-1510-44bd-979d-249a2d6bc74d": {
           "type": "popup",
           "settings": {
+            "hide_on_desktop": false,
             "text": "Notify Me",
             "page": "",
+            "text_content": "",
+            "show_text_content": false,
             "product_detail": false,
             "size_chart": false,
             "notify_me": true,
@@ -126,7 +152,7 @@
           }
         },
         "wishlist_king_wishlist_button_block_aKLCDy": {
-          "type": "shopify:\/\/apps\/swish-formerly-wishlist-king\/blocks\/wishlist-button-block\/194f5011-a43c-4b22-b12e-eaf20dc4506a",
+          "type": "shopify://apps/swish-formerly-wishlist-king/blocks/wishlist-button-block/194f5011-a43c-4b22-b12e-eaf20dc4506a",
           "settings": {
             "button_style": "plain_accent_1",
             "button_alignment": "center",
@@ -161,15 +187,15 @@
         "wishlist_king_wishlist_button_block_aKLCDy"
       ],
       "custom_css": [
-        ".size-chart-buttons a[href=\"https:\/\/form.typeform.com\/to\/NlazxW0V\"]{display: none;}"
+        ".size-chart-buttons a[href=\"https://form.typeform.com/to/NlazxW0V\"]{display: none;}"
       ],
       "settings": {
         "zoom_level": 2.5,
-        "skin_picker_hover_text": "<p>*NOT ROCKET SCIENCE, JUST SOFSY DOING IT THE WAY IT SHOULD HAVE ALWAYS BEEN DONE.<\/p>",
+        "skin_picker_hover_text": "<p>*NOT ROCKET SCIENCE, JUST SOFSY DOING IT THE WAY IT SHOULD HAVE ALWAYS BEEN DONE.</p>",
         "mobile_thumbnails": "hide",
         "hide_variants": true,
         "enable_video_looping": true,
-        "link_fitting_room": "https:\/\/form.typeform.com\/to\/NlazxW0V"
+        "link_fitting_room": "https://form.typeform.com/to/NlazxW0V"
       }
     },
     "165538996235909cc9": {
@@ -178,6 +204,7 @@
     },
     "reviews_secondary_TyJaGU": {
       "type": "reviews-secondary",
+      "disabled": true,
       "settings": {}
     },
     "165538518351ecf37d": {
@@ -192,15 +219,15 @@
         "1655385183a86a1864-1": {
           "type": "text",
           "settings": {
-            "text": "<p>We believe a company should stand by its products.<br\/><br\/>Should your purchase not be to your liking, you can simply return this item to us at anytime within 30 days of receipt. Subject to <a href=\"https:\/\/www.sofsy.com\/pages\/assistance#returns\" target=\"_blank\" title=\"sofsy Promise - Exchanges & Returns Policy terms and conditions \">terms and conditions<\/a>.<\/p>"
+            "text": "<p>We believe a company should stand by its products.<br/><br/>Should your purchase not be to your liking, you can simply return this item to us at anytime within 30 days of receipt. Subject to <a href=\"https://www.sofsy.com/pages/assistance#returns\" target=\"_blank\" title=\"sofsy Promise - Exchanges & Returns Policy terms and conditions \">terms and conditions</a>.</p>"
           }
         },
         "e7ff01c9-08b0-4b0c-bd35-fa4c1bd221aa": {
           "type": "image",
           "settings": {
-            "content_image_1": "shopify:\/\/shop_images\/Mask_group_60453505-b187-46ef-8c39-2cb40eb69f2a.png",
+            "content_image_1": "shopify://shop_images/Mask_group_60453505-b187-46ef-8c39-2cb40eb69f2a.png",
             "content_image_text_1": "Mick May,Father",
-            "content_image_2": "shopify:\/\/shop_images\/Mask_group_1_34c9486c-6a1e-4594-a53a-602aa00c4a61.png",
+            "content_image_2": "shopify://shop_images/Mask_group_1_34c9486c-6a1e-4594-a53a-602aa00c4a61.png",
             "content_image_text_2": "Ben May,Son"
           }
         }
@@ -212,7 +239,7 @@
       ],
       "settings": {
         "color_scheme": "white_on_black",
-        "image": "shopify:\/\/shop_images\/nuo_OurPromise_2023-10-11.png",
+        "image": "shopify://shop_images/nuo_OurPromise_2023-10-11.png",
         "layout": "image_first",
         "text_alignment": "center",
         "heading_style": "simple",
@@ -255,7 +282,7 @@
         "text_V9jwjc": {
           "type": "text",
           "settings": {
-            "text": "<p><\/p><p><strong>Domestic Shipping <\/strong>We offer complimentary 2-business day shipping by <span style=\"text-decoration:underline\"><em>USPS Priority Mail<\/em><\/span> within the US for all orders over $100.<br\/><\/p><p><strong>Discreet & Secure <\/strong>Your order will arrive in discreet, unmarked packaging for complete privacy.<\/p><p><\/p>"
+            "text": "<p></p><p><strong>Domestic Shipping </strong>We offer complimentary 2-business day shipping by <span style=\"text-decoration:underline\"><em>USPS Priority Mail</em></span> within the US for all orders over $100.<br/></p><p><strong>Discreet & Secure </strong>Your order will arrive in discreet, unmarked packaging for complete privacy.</p><p></p>"
           }
         }
       },
@@ -265,11 +292,11 @@
       ],
       "disabled": true,
       "custom_css": [
-        "h2.sofsy-image-with-text__heading.heading-h1 {font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif !important; font-weight: 700 !important; font-size: 22px !important; \/* Adjust the size as needed *\/ line-height: 3 !important; \/* Optional: Adjust line height if necessary *\/ font-style: normal !important; \/* Ensures the text is not italic *\/}"
+        "h2.sofsy-image-with-text__heading.heading-h1 {font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif !important; font-weight: 700 !important; font-size: 22px !important; /* Adjust the size as needed */ line-height: 3 !important; /* Optional: Adjust line height if necessary */ font-style: normal !important; /* Ensures the text is not italic */}"
       ],
       "settings": {
         "color_scheme": "white_on_black",
-        "image": "shopify:\/\/shop_images\/sofsy_Sprinter.png",
+        "image": "shopify://shop_images/sofsy_Sprinter.png",
         "layout": "text_first",
         "text_alignment": "center",
         "heading_style": "simple",
@@ -289,7 +316,7 @@
         "template--14495582781522__e21192d7-3c73-4e2b-9c6d-539d57b169e8-168801508260e05bba-1": {
           "type": "text",
           "settings": {
-            "text": "<p><strong>At sofsy, every detail is crafted with intention.<\/strong><\/p><p><\/p><p>We believe each sofsy creation is a gift, deserving of a presentation which reflects the delicate balance of class and confidence it exudes. <\/p><p>And so, each product arrives to you in one of our signature gift boxes, hand-packaged just for you.<\/p>"
+            "text": "<p><strong>At sofsy, every detail is crafted with intention.</strong></p><p></p><p>We believe each sofsy creation is a gift, deserving of a presentation which reflects the delicate balance of class and confidence it exudes. </p><p>And so, each product arrives to you in one of our signature gift boxes, hand-packaged just for you.</p>"
           }
         }
       },
@@ -300,7 +327,7 @@
       "disabled": true,
       "settings": {
         "color_scheme": "white_on_black",
-        "image": "shopify:\/\/shop_images\/Packaging_Plain.jpg",
+        "image": "shopify://shop_images/Packaging_Plain.jpg",
         "layout": "text_first",
         "text_alignment": "center",
         "heading_style": "simple",
@@ -329,7 +356,7 @@
     "custom_liquid_hH3PnT": {
       "type": "custom-liquid",
       "settings": {
-        "custom_liquid": "<script>\n  window.addEventListener('load', function() {\n  var _learnq = window._learnq || [];\n  function addedToCart() {\n   fetch(`${window.location.origin}\/cart.js`)\n   .then(res => res.clone().json().then(data => {\n    var cart = {\n      total_price: data.total_price\/100,\n      $value: data.total_price\/100,\n      total_discount: data.total_discount,\n      original_total_price: data.original_total_price\/100,\n      items: data.items\n    }\n    if (item !== 'undefined') {\n      cart = Object.assign(cart, item)\n    }\n    if (klAjax) {\n       _learnq.push(['track', 'Added to Cart', cart]);\n       klAjax = false;\n      }\n   }))\n  };\n  (function (ns, fetch) {\n    ns.fetch = function() {\n      const response = fetch.apply(this, arguments);\n      response.then(res => {\n        if (`${window.location.origin}\/cart\/add.js`\n          .includes(res.url) && res.url !== '') {\n              addedToCart()\n        }\n      });\n      return response\n     }\n  }(window, window.fetch));\n  var klAjax = true;\n  var atcButtons = document.querySelectorAll(\"form[action*='\/cart\/add'] button[type='submit']\");\n  for (var i = 0; i < atcButtons.length; i++) { \n    atcButtons[i].addEventListener(\"click\", function() {\n      if (klAjax) {\n        _learnq.push(['track', 'Added to Cart', item]);\n        klAjax = false;\n      }\n    })\n  }\n  });\n<\/script>",
+        "custom_liquid": "<script>\n  window.addEventListener('load', function() {\n  var _learnq = window._learnq || [];\n  function addedToCart() {\n   fetch(`${window.location.origin}/cart.js`)\n   .then(res => res.clone().json().then(data => {\n    var cart = {\n      total_price: data.total_price/100,\n      $value: data.total_price/100,\n      total_discount: data.total_discount,\n      original_total_price: data.original_total_price/100,\n      items: data.items\n    }\n    if (item !== 'undefined') {\n      cart = Object.assign(cart, item)\n    }\n    if (klAjax) {\n       _learnq.push(['track', 'Added to Cart', cart]);\n       klAjax = false;\n      }\n   }))\n  };\n  (function (ns, fetch) {\n    ns.fetch = function() {\n      const response = fetch.apply(this, arguments);\n      response.then(res => {\n        if (`${window.location.origin}/cart/add.js`\n          .includes(res.url) && res.url !== '') {\n              addedToCart()\n        }\n      });\n      return response\n     }\n  }(window, window.fetch));\n  var klAjax = true;\n  var atcButtons = document.querySelectorAll(\"form[action*='/cart/add'] button[type='submit']\");\n  for (var i = 0; i < atcButtons.length; i++) { \n    atcButtons[i].addEventListener(\"click\", function() {\n      if (klAjax) {\n        _learnq.push(['track', 'Added to Cart', item]);\n        klAjax = false;\n      }\n    })\n  }\n  });\n</script>",
         "color_scheme": "background-1",
         "padding_top": 0,
         "padding_bottom": 0
