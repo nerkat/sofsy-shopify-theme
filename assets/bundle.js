@@ -9964,16 +9964,6 @@ function init$2() {
           window.closeSofsySkinPicker();
         }
       });
-      shadesSlider.querySelector(".save_button").addEventListener("click", function() {
-        const activeSlide = splideShadesSlider.Components.Pagination.items.filter((item) => {
-          return item.button.classList.contains("is-active");
-        });
-        if (activeSlide) {
-          const newSkin = activeSlide[0].button.getAttribute("data-skin");
-          setActiveSkinType(newSkin, false);
-          window.closeSofsySkinPicker();
-        }
-      });
     }
   }
 }
@@ -15266,30 +15256,30 @@ const _SofsyProductDetail = class _SofsyProductDetail {
         });
       });
     }, "scrollToTabs"));
-    __publicField(this, "hideOnScroll", /* @__PURE__ */ __name(() => {
-      const mobileTitle = document.querySelector(".product__title--mobile");
-      if (mobileTitle) {
-        const skinPicker = mobileTitle.querySelector(".sofsy-perfect-shade-picker");
-        const swatchScrollBtn = mobileTitle.querySelector("#swatchesScrollButton");
-        let factor = 100;
-        if (window.scrollY <= factor) {
-          skinPicker.classList.remove("hide");
-          swatchScrollBtn.classList.remove("hide");
-        } else {
-          skinPicker.classList.add("hide");
-          swatchScrollBtn.classList.add("hide");
-        }
-        window.addEventListener("scroll", () => {
-          if (window.scrollY <= factor) {
-            skinPicker.classList.remove("hide");
-            swatchScrollBtn.classList.remove("hide");
-          } else {
-            skinPicker.classList.add("hide");
-            swatchScrollBtn.classList.add("hide");
-          }
-        });
-      }
-    }, "hideOnScroll"));
+    // hideOnScroll = () => {
+    //     const mobileTitle = document.querySelector('.product__title--mobile');
+    //     if (mobileTitle) {
+    //         const skinPicker = mobileTitle.querySelector('.sofsy-perfect-shade-picker');
+    //         const swatchScrollBtn = mobileTitle.querySelector('#swatchesScrollButton');
+    //         let factor = 100;
+    //         if (window.scrollY <= factor) {
+    //             skinPicker.classList.remove('hide');
+    //             swatchScrollBtn.classList.remove('hide');
+    //         } else {
+    //             skinPicker.classList.add('hide');
+    //             swatchScrollBtn.classList.add('hide');
+    //         }
+    //         window.addEventListener('scroll', () => {
+    //             if (window.scrollY <= factor) {
+    //                 skinPicker.classList.remove('hide');
+    //                 swatchScrollBtn.classList.remove('hide');
+    //             } else {
+    //                 skinPicker.classList.add('hide');
+    //                 swatchScrollBtn.classList.add('hide');
+    //             }
+    //         });
+    //     }
+    // }
     __publicField(this, "scrollToTabs", /* @__PURE__ */ __name(() => {
       const swatchesScrollButton = document.querySelector("#swatchesScrollButton");
       if (swatchesScrollButton) {
@@ -15413,7 +15403,6 @@ const _SofsyProductDetail = class _SofsyProductDetail {
     this.notifyMeSendForm();
     this.swatchOnHover();
     this.mobileSizeMenu();
-    this.hideOnScroll();
     this.initIndulgenceNotice();
     this.initColorSwatchExpaned();
     this.initBottomPanel();
@@ -15625,7 +15614,6 @@ const _SofsyProductDetail = class _SofsyProductDetail {
         this.notifyMeButtonInit();
         this.notifyMeSendForm();
         this.scrollToTabs();
-        this.hideOnScroll();
         this.initIndulgenceNotice();
         this.initColorSwatchExpaned();
         this.initBottomPanel();

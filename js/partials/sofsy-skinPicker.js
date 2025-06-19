@@ -413,17 +413,17 @@ function init() {
                 }
             });
 
-            shadesSlider.querySelector('.save_button').addEventListener('click', function () {
-                const activeSlide = splideShadesSlider.Components.Pagination.items.filter(item => {
-                    return item.button.classList.contains('is-active')
-                })
+            // shadesSlider.querySelector('.save_button').addEventListener('click', function () {
+            //     const activeSlide = splideShadesSlider.Components.Pagination.items.filter(item => {
+            //         return item.button.classList.contains('is-active')
+            //     })
 
-                if (activeSlide) {
-                    const newSkin = activeSlide[0].button.getAttribute('data-skin');
-                    setActiveSkinType(newSkin, false);
-                    window.closeSofsySkinPicker();
-                }
-            });
+            //     if (activeSlide) {
+            //         const newSkin = activeSlide[0].button.getAttribute('data-skin');
+            //         setActiveSkinType(newSkin, false);
+            //         window.closeSofsySkinPicker();
+            //     }
+            // });
         }
     }
 
