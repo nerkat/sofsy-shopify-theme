@@ -693,6 +693,7 @@ class SofsyProductDetail {
                 swatchList.classList.toggle('--show-all');
                 this.isSwatchListExpanded = !this.isSwatchListExpanded;
                 e.preventDefault();
+                e.stopPropagation();
             }
 
         });

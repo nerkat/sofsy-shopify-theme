@@ -15796,6 +15796,7 @@ const _SofsyProductDetail = class _SofsyProductDetail {
         swatchList.classList.toggle("--show-all");
         this.isSwatchListExpanded = !this.isSwatchListExpanded;
         e.preventDefault();
+        e.stopPropagation();
       }
     });
   }
