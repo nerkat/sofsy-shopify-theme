@@ -16452,9 +16452,7 @@ function moveIndicatorTo(thumb) {
   const containerRect = scrollContainer.getBoundingClientRect();
   const offsetLeft = thumbRect.left - containerRect.left;
   const centerOffset = offsetLeft + thumb.offsetWidth / 2 - indicator.offsetWidth / 2;
-  setTimeout(() => {
-    indicator.style.transform = `translateX(${centerOffset}px)`;
-  }, 300);
+  indicator.style.transform = `translateX(${centerOffset}px)`;
 }
 __name(moveIndicatorTo, "moveIndicatorTo");
 const fadeInAnimation = /* @__PURE__ */ __name(() => {

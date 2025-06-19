@@ -129,10 +129,7 @@ function moveIndicatorTo(thumb) {
     // Center the indicator to the thumb
     const centerOffset = offsetLeft + (thumb.offsetWidth / 2) - (indicator.offsetWidth / 2);
 
-    setTimeout(() => {
-        indicator.style.transform = `translateX(${centerOffset}px)`;
-    }, 300);
-
+    indicator.style.transform = `translateX(${centerOffset}px)`;
 
 }
 
