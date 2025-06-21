@@ -24,7 +24,6 @@ function init() {
 }
 
 
-
 function onCarouselCellClick(element) {
   // Close the modal if it is open
   const modal = document.querySelector('.product-media-modal[open]');

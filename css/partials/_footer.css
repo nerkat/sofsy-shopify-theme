@@ -1132,3 +1132,7 @@ noscript .localization-selector.link {
   left: -100%;
   opacity: 0;
 }
+
+/* .button.button--secondary {
+  transform: scale(1.5);
+} */
