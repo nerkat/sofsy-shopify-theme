@@ -47,6 +47,7 @@
         },
         "contact_info_aYjmjg": {
           "type": "contact_info",
+          "disabled": true,
           "settings": {
             "title": "Contact Concierge",
             "sub_title": "",
@@ -238,6 +239,7 @@
         "1655385183a86a1864-1",
         "e7ff01c9-08b0-4b0c-bd35-fa4c1bd221aa"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "white_on_black",
         "image": "shopify://shop_images/nuo_OurPromise_2023-10-11.png",
