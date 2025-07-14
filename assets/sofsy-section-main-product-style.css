@@ -2622,7 +2622,7 @@ a.product__text {
     .quan-size-selector .panel-backdrop {
       background: hsla(0, 0%, 100%, .7);
       display: block;
-      height: 100svh;
+      height: 100dvh;
       left: 0;
       opacity: 0;
       position: fixed;
