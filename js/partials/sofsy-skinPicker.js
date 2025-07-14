@@ -11,7 +11,7 @@ document.addEventListener('click', function (event) {
         event.preventDefault();
 
         const activeItem = event.target;
-       
+
         var changeSkin = true;
 
         if (activeItem.matches('.mobile-skin-picker')) {
@@ -367,8 +367,10 @@ window.setActiveSkinImage = function () {
 }
 
 function init() {
+
+
     let activeSkin = localStorage.getItem('activeSkin');
-  
+
     if (activeSkin) {
         const items = document.querySelectorAll('[data-sofsyShadeItem][data-skin="' + activeSkin + '"]');
         items.forEach((item) => {
@@ -376,8 +378,8 @@ function init() {
         });
     } else activeSkin = 'default';
     /* Show/hide images */
-    // setActiveSlider(activeSkin);
-    setActiveSlider('medium');
+    setActiveSlider(activeSkin);
+    // setActiveSlider('medium');
 
     // Add/Remove default class to pickers
     setDefaultSkinType();
@@ -500,3 +502,4 @@ function getSkinTypeFromParam() {
 function getSkinTypes() {
     return ["dark", "medium", "light", null];
 }
+
