@@ -192,6 +192,7 @@
         ".size-chart-buttons a[href=\"https://form.typeform.com/to/NlazxW0V\"]{display: none;}"
       ],
       "settings": {
+        "enable_mobile_zoom": false,
         "zoom_level": 2.5,
         "skin_picker_hover_text": "<p>*NOT ROCKET SCIENCE, JUST SOFSY DOING IT THE WAY IT SHOULD HAVE ALWAYS BEEN DONE.</p>",
         "mobile_thumbnails": "hide",
