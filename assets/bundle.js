@@ -14942,23 +14942,16 @@ const _SofsyProductDetail = class _SofsyProductDetail {
       }
     }, "handleStickyBuyButton"));
     __publicField(this, "openQuanSizeSelectorPanel", /* @__PURE__ */ __name((type) => {
-      setTimeout(() => {
-        window.scrollTo(0, 0);
-      }, 100);
-      setTimeout(() => {
-        document.querySelector("html").classList.add("overflow-hidden");
-      }, 2e3);
-      setTimeout(() => {
-        let bottomPanel = document.querySelector(".quan-size-selector .bottom-panel");
-        if (type === "sizeMode") {
-          bottomPanel.classList.remove("quantityMode");
-          bottomPanel.classList.add(type);
-        } else if (type === "quantityMode") {
-          bottomPanel.classList.remove("sizeMode");
-          bottomPanel.classList.add(type);
-        }
-        bottomPanel.classList.add("open");
-      }, 1e3);
+      document.querySelector("html").classList.add("overflow-hidden");
+      let bottomPanel = document.querySelector(".quan-size-selector .bottom-panel");
+      if (type === "sizeMode") {
+        bottomPanel.classList.remove("quantityMode");
+        bottomPanel.classList.add(type);
+      } else if (type === "quantityMode") {
+        bottomPanel.classList.remove("sizeMode");
+        bottomPanel.classList.add(type);
+      }
+      bottomPanel.classList.add("open");
     }, "openQuanSizeSelectorPanel"));
     __publicField(this, "fadeAnimation", /* @__PURE__ */ __name((addClass) => {
       const gallery = document.querySelector(".product__media-wrapper");
