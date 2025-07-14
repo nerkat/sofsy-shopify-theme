@@ -2611,6 +2611,7 @@ a.product__text {
       transition: opacity .3s, visibility .3s;
       width: 100vw;
       pointer-events: none;
+      display: none;
     }
 
     .bottom-panel {
@@ -2624,6 +2625,7 @@ a.product__text {
       padding: 30px;
       transform: translateY(100%);
       transition: 300ms all linear;
+      display: none;
 
       &.open {
         transform: translateY(0);
