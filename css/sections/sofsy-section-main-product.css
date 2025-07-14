@@ -2625,15 +2625,7 @@ a.product__text {
       transform: translateY(100%);
       transition: 300ms all linear;
 
-      &.open {
-        transform: translateY(0);
-
-        &~.panel-backdrop {
-          opacity: 1;
-          visibility: visible;
-          pointer-events: all;
-        }
-      }
+     
 
       &.sizeMode {
         .size-selector {

@@ -2644,16 +2644,6 @@ a.product__text {
       transform: translateY(100%);
       transition: 300ms all linear;
     }
-
-      .quan-size-selector .bottom-panel.open {
-        transform: translateY(0);
-      }
-
-        .quan-size-selector .bottom-panel.open~.panel-backdrop {
-          opacity: 1;
-          visibility: visible;
-          pointer-events: all;
-        }
         .quan-size-selector .bottom-panel.sizeMode .size-selector {
           opacity: 1;
           transform: translateY(0);
