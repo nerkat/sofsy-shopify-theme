@@ -113,11 +113,13 @@
       </template>
     {% endif %}
   </div>
-  <button class="product__media-toggle quick-add-hidden" type="button" aria-haspopup="dialog" data-media-id="{{ media.id }}">
-    <span class="visually-hidden">
-      {{ 'products.product.media.open_media' | t: index: position }}
-    </span>
-  </button>
+  {% if section.settings.enable_mobile_zoom %}
+    <button class="product__media-toggle quick-add-hidden" type="button" aria-haspopup="dialog" data-media-id="{{ media.id }}">
+      <span class="visually-hidden">
+        {{ 'products.product.media.open_media' | t: index: position }}
+      </span>
+    </button>
+  {% endif %}
 </modal-opener>
 
 {%- if media.media_type != 'image' and media.media_type != 'video' -%}
