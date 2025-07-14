@@ -687,7 +687,7 @@ class SofsyProductDetail {
             if (children.some(child => child.offsetTop > firstRowTop)) {
                 swatchList.classList.add('--expandable');
             }
-        }, 100);
+        }, 300);
 
 
         swatchList.addEventListener('click', (e) => {

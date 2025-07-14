@@ -15781,7 +15781,7 @@ const _SofsyProductDetail = class _SofsyProductDetail {
       if (children.some((child) => child.offsetTop > firstRowTop)) {
         swatchList.classList.add("--expandable");
       }
-    }, 100);
+    }, 300);
     swatchList.addEventListener("click", (e) => {
       const bounds = swatchList.getBoundingClientRect();
       const clickY = e.clientY - bounds.top;
