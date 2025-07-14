@@ -1329,7 +1329,7 @@ var Timeline = /* @__PURE__ */ function(_Animation) {
     _createTweenType(2, arguments, this);
     return this;
   }, "fromTo");
-  _proto2.set = /* @__PURE__ */ __name(function set(targets, vars, position) {
+  _proto2.set = /* @__PURE__ */ __name(function set2(targets, vars, position) {
     vars.duration = 0;
     vars.parent = this;
     _inheritDefaults(vars).repeatDelay || (vars.repeat = 0);
@@ -2365,7 +2365,7 @@ var Tween = /* @__PURE__ */ function(_Animation2) {
   Tween2.fromTo = /* @__PURE__ */ __name(function fromTo(targets, fromVars, toVars) {
     return _createTweenType(2, arguments);
   }, "fromTo");
-  Tween2.set = /* @__PURE__ */ __name(function set(targets, vars) {
+  Tween2.set = /* @__PURE__ */ __name(function set2(targets, vars) {
     vars.duration = 0;
     vars.repeatDelay || (vars.repeat = 0);
     return new Tween2(targets, vars);
@@ -14942,7 +14942,8 @@ const _SofsyProductDetail = class _SofsyProductDetail {
       }
     }, "handleStickyBuyButton"));
     __publicField(this, "openQuanSizeSelectorPanel", /* @__PURE__ */ __name((type) => {
-      document.body.scrollTop = 0;
+      set;
+      window.scrollTo(0, 0);
       document.body.classList.add("body-fixed");
       let bottomPanel = document.querySelector(".quan-size-selector .bottom-panel");
       if (type === "sizeMode") {
