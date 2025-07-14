@@ -1,4 +1,5 @@
 /* eslint-disable max-len */
+
 /* eslint-disable require-jsdoc */
 class SofsyProductDetail {
     constructor() {
@@ -69,6 +70,7 @@ class SofsyProductDetail {
         window.scrollTo(0, 0);
 
         document.body.classList.add('body-fixed');
+        document.querySelector("html").classList.add('overflow-hidden');
 
         let bottomPanel = document.querySelector('.quan-size-selector .bottom-panel');
         if (type === 'sizeMode') {
