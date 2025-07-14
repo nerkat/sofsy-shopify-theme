@@ -796,7 +796,8 @@ class SofsyProductDetail {
         backdrop.addEventListener('click', (e) => {
             e.stopPropagation();
             document.querySelector('.bottom-panel').classList.remove('open');
-            document.body.classList.remove('body-fixed');
+            // document.body.classList.remove('body-fixed');
+            document.querySelector("html").classList.remove('overflow-hidden');
 
         });
     }
