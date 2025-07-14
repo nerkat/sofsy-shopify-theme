@@ -2628,10 +2628,7 @@ a.product__text {
       &.open {
         transform: translateY(0);
 
-        &~.panel-backdrop {
-          opacity: 1;
-          pointer-events: all;
-        }
+      
       }
 
       &.sizeMode {
