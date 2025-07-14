@@ -2625,21 +2625,7 @@ a.product__text {
         }
       }
 
-      &.sizeMode {
-        .size-selector {
-          opacity: 1;
-          transform: translateY(0);
-          position: relative;
-        }
-      }
-
-      &.quantityMode {
-        .quantity-selector {
-          opacity: 1;
-          transform: translateY(0);
-          position: relative;
-        }
-      }
+    
 
       .size-selector {
 
