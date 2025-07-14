@@ -77,7 +77,7 @@ class SofsyProductDetail {
             bottomPanel.classList.add(type);
         }
         bottomPanel.classList.add('open');
-        // document.body.classList.add('body-fixed');
+        document.body.classList.add('body-fixed');
     }
 
     fadeAnimation = (addClass) => {
