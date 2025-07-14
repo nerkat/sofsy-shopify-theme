@@ -77,7 +77,7 @@ class SofsyProductDetail {
             bottomPanel.classList.remove('sizeMode');
             bottomPanel.classList.add(type);
         }
-        // bottomPanel.classList.add('open');
+        bottomPanel.classList.add('open');
     }
 
     fadeAnimation = (addClass) => {
