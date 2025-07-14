@@ -1,7 +1,4 @@
 /* eslint-disable max-len */
-
-import { set } from "core-js/core/dict";
-
 /* eslint-disable require-jsdoc */
 class SofsyProductDetail {
     constructor() {
@@ -69,27 +66,20 @@ class SofsyProductDetail {
     }
 
     openQuanSizeSelectorPanel = (type) => {
-        setTimeout(() => {
-            window.scrollTo(0, 0);
-        }, 100);
+        window.scrollTo(0, 0);
 
-        setTimeout(() => {
-            document.body.classList.add('body-fixed');
-        }, 400);
+        document.body.classList.add('body-fixed');
 
-        setTimeout(() => {
-            let bottomPanel = document.querySelector('.quan-size-selector .bottom-panel');
-            if (type === 'sizeMode') {
-                bottomPanel.classList.remove('quantityMode');
-                bottomPanel.classList.add(type);
-            }
-            else if (type === 'quantityMode') {
-                bottomPanel.classList.remove('sizeMode');
-                bottomPanel.classList.add(type);
-            }
-
-            bottomPanel.classList.add('open');
-        }, 700);
+        let bottomPanel = document.querySelector('.quan-size-selector .bottom-panel');
+        if (type === 'sizeMode') {
+            bottomPanel.classList.remove('quantityMode');
+            bottomPanel.classList.add(type);
+        }
+        else if (type === 'quantityMode') {
+            bottomPanel.classList.remove('sizeMode');
+            bottomPanel.classList.add(type);
+        }
+        bottomPanel.classList.add('open');
     }
 
     fadeAnimation = (addClass) => {
