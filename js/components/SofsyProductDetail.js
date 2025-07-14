@@ -72,7 +72,9 @@ class SofsyProductDetail {
         }, 100);
 
         setTimeout(() => {
-            document.body.classList.add('body-fixed');
+            // document.body.classList.add('body-fixed');
+            document.querySelector("html").classList.add('overflow-hidden');
+
         }, 2000);
 
         setTimeout(() => {
