@@ -14944,7 +14944,13 @@ const _SofsyProductDetail = class _SofsyProductDetail {
     __publicField(this, "openQuanSizeSelectorPanel", /* @__PURE__ */ __name((type) => {
       document.body.classList.add("body-fixed");
       let bottomPanel = document.querySelector(".quan-size-selector .bottom-panel");
-      bottomPanel.classList.add("open");
+      if (type === "sizeMode") {
+        bottomPanel.classList.remove("quantityMode");
+        bottomPanel.classList.add(type);
+      } else if (type === "quantityMode") {
+        bottomPanel.classList.remove("sizeMode");
+        bottomPanel.classList.add(type);
+      }
     }, "openQuanSizeSelectorPanel"));
     __publicField(this, "fadeAnimation", /* @__PURE__ */ __name((addClass) => {
       const gallery = document.querySelector(".product__media-wrapper");
