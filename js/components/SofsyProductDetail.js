@@ -88,7 +88,7 @@ class SofsyProductDetail {
         }
 
         setTimeout(() => {
-            // bottomPanel.classList.add('open');
+            bottomPanel.classList.add('open');
         }, 700);
     }
 
