@@ -15860,6 +15860,7 @@ const _SofsyProductDetail = class _SofsyProductDetail {
       e.stopPropagation();
       document.querySelector(".bottom-panel").classList.remove("open");
       document.body.classList.remove("body-fixed");
+      document.querySelector("html").classList.remove("overflow-hidden");
     });
   }
   initMiniSizeInfo() {
