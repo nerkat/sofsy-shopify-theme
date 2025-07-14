@@ -73,7 +73,7 @@ class SofsyProductDetail {
 
         setTimeout(() => {
             document.body.classList.add('body-fixed');
-        }, 300);
+        }, 1000);
 
         setTimeout(() => {
             let bottomPanel = document.querySelector('.quan-size-selector .bottom-panel');
@@ -86,7 +86,7 @@ class SofsyProductDetail {
                 bottomPanel.classList.add(type);
             }
             bottomPanel.classList.add('open');
-        }, 500);
+        }, 2000);
     }
 
     fadeAnimation = (addClass) => {
