@@ -2626,7 +2626,13 @@ a.product__text {
       transition: 300ms all linear;
 
       &.open {
-       
+        transform: translateY(0);
+
+        &~.panel-backdrop {
+          opacity: 1;
+          visibility: visible;
+          pointer-events: all;
+        }
       }
 
       &.sizeMode {
