@@ -67,21 +67,26 @@ class SofsyProductDetail {
     }
 
     openQuanSizeSelectorPanel = (type) => {
-        window.scrollTo(0, 0);
+        setTimeout(() => {
+            window.scrollTo(0, 0);
+        }, 100);
 
-        document.body.classList.add('body-fixed');
-        document.querySelector("html").classList.add('overflow-hidden');
+        setTimeout(() => {
+            document.body.classList.add('body-fixed');
+        }, 300);
 
-        let bottomPanel = document.querySelector('.quan-size-selector .bottom-panel');
-        if (type === 'sizeMode') {
-            bottomPanel.classList.remove('quantityMode');
-            bottomPanel.classList.add(type);
-        }
-        else if (type === 'quantityMode') {
-            bottomPanel.classList.remove('sizeMode');
-            bottomPanel.classList.add(type);
-        }
-        bottomPanel.classList.add('open');
+        setTimeout(() => {
+            let bottomPanel = document.querySelector('.quan-size-selector .bottom-panel');
+            if (type === 'sizeMode') {
+                bottomPanel.classList.remove('quantityMode');
+                bottomPanel.classList.add(type);
+            }
+            else if (type === 'quantityMode') {
+                bottomPanel.classList.remove('sizeMode');
+                bottomPanel.classList.add(type);
+            }
+            bottomPanel.classList.add('open');
+        }, 500);
     }
 
     fadeAnimation = (addClass) => {
@@ -790,7 +795,7 @@ class SofsyProductDetail {
             e.stopPropagation();
             document.querySelector('.bottom-panel').classList.remove('open');
             document.body.classList.remove('body-fixed');
-            document.querySelector("html").classList.remove('overflow-hidden');
+
         });
     }
 
