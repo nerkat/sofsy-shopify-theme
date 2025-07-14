@@ -77,17 +77,17 @@ class SofsyProductDetail {
             document.body.classList.add('body-fixed');
         }, 400);
 
-        let bottomPanel = document.querySelector('.quan-size-selector .bottom-panel');
-        if (type === 'sizeMode') {
-            bottomPanel.classList.remove('quantityMode');
-            bottomPanel.classList.add(type);
-        }
-        else if (type === 'quantityMode') {
-            bottomPanel.classList.remove('sizeMode');
-            bottomPanel.classList.add(type);
-        }
-
         setTimeout(() => {
+            let bottomPanel = document.querySelector('.quan-size-selector .bottom-panel');
+            if (type === 'sizeMode') {
+                bottomPanel.classList.remove('quantityMode');
+                bottomPanel.classList.add(type);
+            }
+            else if (type === 'quantityMode') {
+                bottomPanel.classList.remove('sizeMode');
+                bottomPanel.classList.add(type);
+            }
+
             bottomPanel.classList.add('open');
         }, 700);
     }
