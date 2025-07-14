@@ -2603,13 +2603,13 @@ a.product__text {
     .panel-backdrop {
       background: hsla(0, 0%, 100%, .7);
       display: block;
-      height: 100svh;
+      height: 80svh;
       left: 0;
       opacity: 0;
       position: fixed;
       top: 0;
+      right: 0;
       transition: opacity .3s, visibility .3s;
-      width: 100vw;
       pointer-events: none;
     }
 
@@ -2628,7 +2628,10 @@ a.product__text {
       &.open {
         transform: translateY(0);
 
-   
+        &~.panel-backdrop {
+          opacity: 1;
+          pointer-events: all;
+        }
       }
 
       &.sizeMode {
