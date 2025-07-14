@@ -2602,7 +2602,7 @@ a.product__text {
 
     .panel-backdrop {
       background: hsla(0, 0%, 100%, .7);
-      display: block;
+      display: flex;
       bottom: 0;
       left: 0;
       opacity: 0;
