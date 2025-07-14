@@ -3121,6 +3121,7 @@ a.product__text {
       position: relative;
       margin-top: 20px;
       overflow-x: auto;
+      overflow-y: hidden;
       direction: ltr;
       padding-bottom: 13px;
 
