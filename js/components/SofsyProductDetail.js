@@ -66,6 +66,7 @@ class SofsyProductDetail {
     }
 
     openQuanSizeSelectorPanel = (type) => {
+        document.body.classList.add('body-fixed');
 
         let bottomPanel = document.querySelector('.quan-size-selector .bottom-panel');
         if (type === 'sizeMode') {
@@ -77,7 +78,6 @@ class SofsyProductDetail {
             bottomPanel.classList.add(type);
         }
         bottomPanel.classList.add('open');
-        document.body.classList.add('body-fixed');
     }
 
     fadeAnimation = (addClass) => {
