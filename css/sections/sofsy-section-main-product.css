@@ -2625,7 +2625,11 @@ a.product__text {
       transform: translateY(100%);
       transition: 300ms all linear;
 
-     
+      &.open {
+        transform: translateY(0);
+
+   
+      }
 
       &.sizeMode {
         .size-selector {
