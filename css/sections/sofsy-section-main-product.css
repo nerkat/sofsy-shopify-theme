@@ -3886,6 +3886,8 @@ a.product__text {
 }
 
 .sticky-button-container {
+  background-clip: padding-box;
+  border: 0.01px solid transparent;
   z-index: 1;
   position: fixed;
   bottom: 0;
