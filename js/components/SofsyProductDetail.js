@@ -66,6 +66,7 @@ class SofsyProductDetail {
     }
 
     openQuanSizeSelectorPanel = (type) => {
+        document.body.scrollTop = 0;
         document.body.classList.add('body-fixed');
 
         let bottomPanel = document.querySelector('.quan-size-selector .bottom-panel');
