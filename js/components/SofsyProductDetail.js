@@ -49,6 +49,9 @@ class SofsyProductDetail {
         window.addEventListener('load', this.handleStickyBuyButton);
         window.addEventListener('resize', this.handleStickyBuyButton);
 
+        document.addEventListener('sectionReloadFinished', () => {
+            this.handleStickyBuyButton();
+        });
     }
 
     handleStickyBuyButton = () => {
