@@ -47,11 +47,46 @@ const initMobileGallery = () => {
                     moveIndicatorTo(thumbnail);
                 };
                 thumbnail.addEventListener('click', (e) => {
-                    thumbnail.scrollIntoView({
-                        behavior: 'smooth',
-                        inline: 'center', // or 'start' / 'nearest'
-                        block: 'nearest'
-                    });
+                    //  for overflow slides; scroll to the thumbnail within its container
+                    const thumbnailContainer = thumbnail.closest('.thumbnail-vertical-slider');
+                    if (thumbnailContainer) {
+                        const containerRect = thumbnailContainer.getBoundingClientRect();
+                        const thumbnailRect = thumbnail.getBoundingClientRect();
+                        const targetScrollLeft = thumbnailContainer.scrollLeft + (thumbnailRect.left - containerRect.left) - (containerRect.width / 2) + (thumbnailRect.width / 2);
+                        
+                        // Clamp the target scroll position to valid bounds
+                        const maxScrollLeft = thumbnailContainer.scrollWidth - thumbnailContainer.clientWidth;
+                        const clampedTargetScrollLeft = Math.max(0, Math.min(targetScrollLeft, maxScrollLeft));
+                        
+                        // Only animate if there's actually a meaningful distance to scroll
+                        const currentScrollLeft = thumbnailContainer.scrollLeft;
+                        const distance = clampedTargetScrollLeft - currentScrollLeft;
+                        
+                        if (Math.abs(distance) < 5) {
+                            // Already close enough, no need to scroll
+                            return;
+                        }
+                        
+                        // Custom smooth scroll animation to avoid parent scrolling
+                        const duration = 300; // milliseconds
+                        const startTime = performance.now();
+                        
+                        function animateScroll(currentTime) {
+                            const elapsed = currentTime - startTime;
+                            const progress = Math.min(elapsed / duration, 1);
+                            
+                            // Easing function (ease-out)
+                            const easeProgress = 1 - Math.pow(1 - progress, 3);
+                            
+                            thumbnailContainer.scrollLeft = currentScrollLeft + (distance * easeProgress);
+                            
+                            if (progress < 1) {
+                                requestAnimationFrame(animateScroll);
+                            }
+                        }
+                        
+                        requestAnimationFrame(animateScroll);
+                    }
                 });
 
             })

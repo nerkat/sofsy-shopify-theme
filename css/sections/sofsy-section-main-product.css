@@ -3123,6 +3123,7 @@ a.product__text {
       overflow-y: hidden;
       direction: ltr;
       padding-bottom: 13px;
+      scroll-behavior: smooth;
 
       .thumb-indicator-wrapper {
         position: absolute;
