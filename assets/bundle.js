@@ -16469,11 +16469,11 @@ const initMobileGallery = /* @__PURE__ */ __name(() => {
   document.dispatchEvent(new CustomEvent("mobileGalleryLoaded"));
 }, "initMobileGallery");
 function moveIndicatorTo(thumb) {
-  const indicator = thumb.closest(".thumbnail-vertical-slider").querySelector(".thumb-indicator");
   const scrollContainer = thumb.closest(".thumbnail-vertical-slider");
+  const indicator = scrollContainer.querySelector(".thumb-indicator");
   const thumbRect = thumb.getBoundingClientRect();
   const containerRect = scrollContainer.getBoundingClientRect();
-  const offsetLeft = thumbRect.left - containerRect.left;
+  const offsetLeft = thumbRect.left - containerRect.left + scrollContainer.scrollLeft;
   const centerOffset = offsetLeft + thumb.offsetWidth / 2 - indicator.offsetWidth / 2;
   indicator.style.transform = `translateX(${centerOffset}px)`;
 }

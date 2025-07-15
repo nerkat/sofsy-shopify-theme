@@ -53,38 +53,38 @@ const initMobileGallery = () => {
                         const containerRect = thumbnailContainer.getBoundingClientRect();
                         const thumbnailRect = thumbnail.getBoundingClientRect();
                         const targetScrollLeft = thumbnailContainer.scrollLeft + (thumbnailRect.left - containerRect.left) - (containerRect.width / 2) + (thumbnailRect.width / 2);
-                        
+
                         // Clamp the target scroll position to valid bounds
                         const maxScrollLeft = thumbnailContainer.scrollWidth - thumbnailContainer.clientWidth;
                         const clampedTargetScrollLeft = Math.max(0, Math.min(targetScrollLeft, maxScrollLeft));
-                        
+
                         // Only animate if there's actually a meaningful distance to scroll
                         const currentScrollLeft = thumbnailContainer.scrollLeft;
                         const distance = clampedTargetScrollLeft - currentScrollLeft;
-                        
+
                         if (Math.abs(distance) < 5) {
                             // Already close enough, no need to scroll
                             return;
                         }
-                        
+
                         // Custom smooth scroll animation to avoid parent scrolling
                         const duration = 300; // milliseconds
                         const startTime = performance.now();
-                        
+
                         function animateScroll(currentTime) {
                             const elapsed = currentTime - startTime;
                             const progress = Math.min(elapsed / duration, 1);
-                            
+
                             // Easing function (ease-out)
                             const easeProgress = 1 - Math.pow(1 - progress, 3);
-                            
+
                             thumbnailContainer.scrollLeft = currentScrollLeft + (distance * easeProgress);
-                            
+
                             if (progress < 1) {
                                 requestAnimationFrame(animateScroll);
                             }
                         }
-                        
+
                         requestAnimationFrame(animateScroll);
                     }
                 });
@@ -155,18 +155,20 @@ const initMobileGallery = () => {
 }
 
 function moveIndicatorTo(thumb) {
-    const indicator = thumb.closest('.thumbnail-vertical-slider').querySelector('.thumb-indicator');
     const scrollContainer = thumb.closest('.thumbnail-vertical-slider');
-    // Use getBoundingClientRect to get the visible position of the thumb relative to the container
+    const indicator = scrollContainer.querySelector('.thumb-indicator');
+
     const thumbRect = thumb.getBoundingClientRect();
     const containerRect = scrollContainer.getBoundingClientRect();
-    const offsetLeft = thumbRect.left - containerRect.left;
+
+    const offsetLeft = thumbRect.left - containerRect.left + scrollContainer.scrollLeft;
+
     // Center the indicator to the thumb
     const centerOffset = offsetLeft + (thumb.offsetWidth / 2) - (indicator.offsetWidth / 2);
 
     indicator.style.transform = `translateX(${centerOffset}px)`;
-
 }
+
 
 const fadeInAnimation = () => {
     const gallery = document.querySelector('.product__media-wrapper');
