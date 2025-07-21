@@ -115,7 +115,7 @@ class SofsyProductDetail {
         this.mobileSizeMenu();
         // this.hideOnScroll();
         this.initIndulgenceNotice();
-        this.initColorSwatchExpaned();
+        // this.initColorSwatchExpaned();
         this.initBottomPanel();
         this.scrollToTabs();
         this.openSizeGuideFromLink();
@@ -458,7 +458,7 @@ class SofsyProductDetail {
                 this.scrollToTabs();
                 // this.hideOnScroll();
                 this.initIndulgenceNotice();
-                this.initColorSwatchExpaned();
+                // this.initColorSwatchExpaned();
                 this.initBottomPanel();
 
                 initTabs();

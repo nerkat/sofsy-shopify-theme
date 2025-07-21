@@ -2,6 +2,7 @@ import Splide, { DEFAULTS } from '@splidejs/splide'
 import '@splidejs/splide/css'
 
 const initMobileGallery = () => {
+    moveIndicatorTo();
     const elements = document.querySelectorAll('.main-mobile-slider');
     const defaultSliderIndex = window.sessionStorage.getItem('defaultSliderIndex') || 0
     let startIndex = parseInt(defaultSliderIndex, 10)
@@ -155,6 +156,10 @@ const initMobileGallery = () => {
 }
 
 function moveIndicatorTo(thumb) {
+    if (!thumb) {
+        // If no thumb is provided, find the first thumbnail
+        thumb = document.querySelector('.thumbnail-list-active .thumbnail-list__item');
+    }
     const scrollContainer = thumb.closest('.thumbnail-vertical-slider');
     const indicator = scrollContainer.querySelector('.thumb-indicator');
 
@@ -168,7 +173,6 @@ function moveIndicatorTo(thumb) {
 
     indicator.style.transform = `translateX(${centerOffset}px)`;
 }
-
 
 const fadeInAnimation = () => {
     const gallery = document.querySelector('.product__media-wrapper');

@@ -15414,7 +15414,6 @@ const _SofsyProductDetail = class _SofsyProductDetail {
     this.swatchOnHover();
     this.mobileSizeMenu();
     this.initIndulgenceNotice();
-    this.initColorSwatchExpaned();
     this.initBottomPanel();
     this.scrollToTabs();
     this.openSizeGuideFromLink();
@@ -15625,7 +15624,6 @@ const _SofsyProductDetail = class _SofsyProductDetail {
         this.notifyMeSendForm();
         this.scrollToTabs();
         this.initIndulgenceNotice();
-        this.initColorSwatchExpaned();
         this.initBottomPanel();
         initTabs();
         let slideToShow;
@@ -16353,6 +16351,7 @@ __name(_SofsyProductAndVideo, "SofsyProductAndVideo");
 let SofsyProductAndVideo = _SofsyProductAndVideo;
 new SofsyProductAndVideo();
 const initMobileGallery = /* @__PURE__ */ __name(() => {
+  moveIndicatorTo();
   const elements = document.querySelectorAll(".main-mobile-slider");
   const defaultSliderIndex = window.sessionStorage.getItem("defaultSliderIndex") || 0;
   let startIndex = parseInt(defaultSliderIndex, 10);
@@ -16469,6 +16468,9 @@ const initMobileGallery = /* @__PURE__ */ __name(() => {
   document.dispatchEvent(new CustomEvent("mobileGalleryLoaded"));
 }, "initMobileGallery");
 function moveIndicatorTo(thumb) {
+  if (!thumb) {
+    thumb = document.querySelector(".thumbnail-list-active .thumbnail-list__item");
+  }
   const scrollContainer = thumb.closest(".thumbnail-vertical-slider");
   const indicator = scrollContainer.querySelector(".thumb-indicator");
   const thumbRect = thumb.getBoundingClientRect();

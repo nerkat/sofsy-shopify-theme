@@ -476,7 +476,7 @@ window.addEventListener('resize', () => {
 
 
 function getSkinTypeFromParam() {
-    // the prama will look like this - 5t=0 or 5t=1 or 5t=2
+    // the params will look like this - 5t=01 or 5t=01 or 5t=02
     const urlParams = new URLSearchParams(window.location.search);
     let skinType = urlParams.get('5t');
     switch (skinType) {
