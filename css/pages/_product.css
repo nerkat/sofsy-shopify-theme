@@ -2,7 +2,7 @@
     background-color: #fff;
 }
 
-#main-product{
+#main-product {
     overflow: hidden;
 }
 
@@ -187,7 +187,8 @@
     }
 
     .main-mobile-slider {
-        height: calc(100svh - 200px);
+        width: 100%;
+        aspect-ratio: 2 / 3;
     }
 }
 
