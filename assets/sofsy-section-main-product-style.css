@@ -2714,6 +2714,8 @@ a.product__text {
           .quan-size-selector .bottom-panel .size-selector input:checked+label {
             background-color: #000;
             color: #fff;
+
+
           }
 
           .quan-size-selector .bottom-panel .size-selector input:disabled+label {
@@ -2734,7 +2736,7 @@ a.product__text {
 
         .quan-size-selector .bottom-panel .quantity-selector .quantity-selector-info {
           text-align: center;
-          margin: 35px 20px;
+          margin: 5px 20px 20px;
         }
 
         .quan-size-selector .bottom-panel .quantity-selector label {
@@ -2752,6 +2754,8 @@ a.product__text {
         }
 
           .quan-size-selector .bottom-panel .quantity-selector label .complementary {
+            opacity: 0;
+            transition: none;
             position: absolute;
             top: 15px;
             right: 15px;
@@ -2774,6 +2778,11 @@ a.product__text {
             background-color: #000;
             color: #fff;
           }
+
+            .quan-size-selector .bottom-panel .quantity-selector input:checked+label .complementary {
+              opacity: 1;
+              transition: opacity 0.3s ease-in-out;
+            }
 
   .product__title {
     display: none;

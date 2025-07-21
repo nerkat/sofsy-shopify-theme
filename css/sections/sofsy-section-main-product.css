@@ -2701,6 +2701,8 @@ a.product__text {
           &:checked+label {
             background-color: #000;
             color: #fff;
+
+
           }
 
           &:disabled+label {
@@ -2722,7 +2724,7 @@ a.product__text {
 
         .quantity-selector-info {
           text-align: center;
-          margin: 35px 20px;
+          margin: 5px 20px 20px;
         }
 
         label {
@@ -2739,6 +2741,8 @@ a.product__text {
           position: relative;
 
           .complementary {
+            opacity: 0;
+            transition: none;
             position: absolute;
             top: 15px;
             right: 15px;
@@ -2760,6 +2764,11 @@ a.product__text {
           &:checked+label {
             background-color: #000;
             color: #fff;
+
+            .complementary {
+              opacity: 1;
+              transition: opacity 0.3s ease-in-out;
+            }
           }
         }
       }
