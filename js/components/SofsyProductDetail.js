@@ -71,7 +71,7 @@ class SofsyProductDetail {
 
     openQuanSizeSelectorPanel = (type) => {
 
-        document.querySelector("html").classList.add('overflow-hidden');
+        document.querySelector("html").classList.add('overflow-hidden-mobile');
 
         let bottomPanel = document.querySelector('.quan-size-selector .bottom-panel');
         if (type === 'sizeMode') {
@@ -790,7 +790,7 @@ class SofsyProductDetail {
         backdrop.addEventListener('click', (e) => {
             e.stopPropagation();
             document.querySelector('.bottom-panel').classList.remove('open');
-            document.querySelector("html").classList.remove('overflow-hidden');
+            document.querySelector("html").classList.remove('overflow-hidden-mobile');
 
         });
     }
@@ -1014,7 +1014,7 @@ class SofsyProductDetail {
                 });
                 if (sizeMenu.classList.contains('active')) {
                     document.body.classList.remove("body-fixed");
-                    document.querySelector("html").classList.remove('overflow-hidden');
+                    document.querySelector("html").classList.remove('overflow-hidden-mobile');
                     sizeSelectorBtnOverlay.style.opacity = 0;
                     atcBtnText.style.opacity = 1;
                     sizeMenuContent.classList.remove("active");
@@ -1023,7 +1023,7 @@ class SofsyProductDetail {
                     }, 500);
                 } else {
                     document.body.classList.remove("body-fixed");
-                    document.querySelector("html").classList.add('overflow-hidden');
+                    document.querySelector("html").classList.add('overflow-hidden-mobile');
                     sizeSelectorBtnOverlay.style.opacity = 1;
                     atcBtnText.style.opacity = 0;
                     sizeMenu.classList.add('active');
@@ -1044,7 +1044,7 @@ class SofsyProductDetail {
             // click on size chooser overlay
             document.querySelector('.size-selector-menu').addEventListener('click', function () {
                 if (sizeMenu.classList.contains('active')) {
-                    document.querySelector("html").classList.remove('overflow-hidden');
+                    document.querySelector("html").classList.remove('overflow-hidden-mobile');
                     sizeSelectorBtnOverlay.style.opacity = 0;
                     atcBtnText.style.opacity = 1;
                     sizeMenuContent.classList.remove('active');
@@ -1053,7 +1053,7 @@ class SofsyProductDetail {
                         sizeMenu.classList.remove("active");
                     }, 500);
                 } else {
-                    document.querySelector("html").classList.add('overflow-hidden');
+                    document.querySelector("html").classList.add('overflow-hidden-mobile');
                     sizeMenu.classList.add('active');
                     document.body.classList.add('body-fixed');
                     setTimeout(() => {
@@ -1082,6 +1082,7 @@ class SofsyProductDetail {
                         this.outOfStockTriggerMobile(variant);
                         document.body.classList.remove('body-fixed');
                         document.querySelector('html').classList.remove('overflow-hidden');
+                        document.querySelector('html').classList.remove('overflow-hidden-mobile');
                         return;
                     }
                     let quantity = document.querySelector(".quantity__input").value;

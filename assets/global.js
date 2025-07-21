@@ -580,7 +580,7 @@ class ModalOpener extends HTMLElement {
     button.addEventListener('click', () => {
       const modal = document.querySelector(this.getAttribute('data-modal'));
       modal.setAttribute('open', true)
-      if(modal.querySelector('.product-popup-modal__content') != null) {
+      if (modal.querySelector('.product-popup-modal__content') != null) {
         modal.querySelector('.product-popup-modal__content').classList.add('--is-active')
       } else {
         modal.querySelector('.product-media-modal__dialog').classList.add('--is-active')
