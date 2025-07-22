@@ -3373,8 +3373,6 @@ a.product__text {
       grid-row-gap: 20px;
       grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
 
-
-
       &.--expandable {
         &:before {
           background: linear-gradient(0deg, #fff 26%, transparent 50%);
