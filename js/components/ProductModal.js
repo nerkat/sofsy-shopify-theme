@@ -197,11 +197,11 @@ if (!customElements.get('product-modal')) {
                 if (window.innerWidth >= 1025) {
                     element.addEventListener('mousemove', getVerticalPositionPercentage);
                 }
-                // Add event listeners for touch events
-                element.addEventListener('touchstart', handleTouchStart);
-                element.addEventListener('touchmove', scrollImageOnMobile);
-                element.addEventListener('touchend', handleTouchEnd);
-                element.addEventListener('touchcancel', handleTouchEnd);
+                // Drag handling for zoomed images disabled to allow native pinch/scroll
+                // element.addEventListener('touchstart', handleTouchStart);
+                // element.addEventListener('touchmove', scrollImageOnMobile);
+                // element.addEventListener('touchend', handleTouchEnd);
+                // element.addEventListener('touchcancel', handleTouchEnd);
             });
         }
 

@@ -16151,53 +16151,6 @@ function debounce(func, wait) {
   }, "executedFunction");
 }
 __name(debounce, "debounce");
-function scrollImageOnMobile(event) {
-  event.preventDefault();
-  const img = event.target;
-  const parentContainer = img.parentNode;
-  const rect = img.getBoundingClientRect();
-  const scaledWidth = rect.width;
-  const scaledHeight = rect.height;
-  const maxScrollX = (scaledWidth - parentContainer.offsetWidth) / 2;
-  const maxScrollY = (scaledHeight - parentContainer.offsetHeight) / 2;
-  const touchX = event.touches[0].clientX;
-  const touchY = event.touches[0].clientY;
-  const lastTouchX = img.dataset.lastTouchX ? parseFloat(img.dataset.lastTouchX) : touchX;
-  const lastTouchY = img.dataset.lastTouchY ? parseFloat(img.dataset.lastTouchY) : touchY;
-  const transX = img.dataset.transX ? parseFloat(img.dataset.transX) : 0;
-  const transY = img.dataset.transY ? parseFloat(img.dataset.transY) : 0;
-  const scaleAmount = window.zoomLevel;
-  let scrollX = transX + (touchX - lastTouchX);
-  let scrollY = transY + (touchY - lastTouchY);
-  if (scrollX < -maxScrollX) {
-    scrollX = -maxScrollX;
-  } else if (scrollX > maxScrollX) {
-    scrollX = maxScrollX;
-  }
-  if (scrollY < -maxScrollY) {
-    scrollY = -maxScrollY;
-  } else if (scrollY > maxScrollY) {
-    scrollY = maxScrollY;
-  }
-  img.style.transform = `translate3d(${scrollX}px, ${scrollY}px, 0px) scale(${scaleAmount})`;
-  img.dataset.lastTouchX = touchX;
-  img.dataset.lastTouchY = touchY;
-  img.dataset.transX = scrollX;
-  img.dataset.transY = scrollY;
-}
-__name(scrollImageOnMobile, "scrollImageOnMobile");
-function handleTouchStart(event) {
-  const img = event.target;
-  img.dataset.lastTouchX = event.touches[0].clientX;
-  img.dataset.lastTouchY = event.touches[0].clientY;
-}
-__name(handleTouchStart, "handleTouchStart");
-function handleTouchEnd(event) {
-  const img = event.target;
-  delete img.dataset.lastTouchX;
-  delete img.dataset.lastTouchY;
-}
-__name(handleTouchEnd, "handleTouchEnd");
 if (!customElements.get("product-modal")) {
   customElements.define("product-modal", (_e = class extends ModalDialog {
     constructor() {
@@ -16247,10 +16200,6 @@ if (!customElements.get("product-modal")) {
         if (window.innerWidth >= 1025) {
           element.addEventListener("mousemove", getVerticalPositionPercentage);
         }
-        element.addEventListener("touchstart", handleTouchStart);
-        element.addEventListener("touchmove", scrollImageOnMobile);
-        element.addEventListener("touchend", handleTouchEnd);
-        element.addEventListener("touchcancel", handleTouchEnd);
       });
     }
     initVideoSlide(element) {
