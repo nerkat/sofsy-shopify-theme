@@ -28,8 +28,8 @@
         class="search-modal__close-button modal__close-button link link--text focus-inset"
         aria-label="{{ 'accessibility.close' | t }}"
       >
-        <span class="small-hide">{% render 'icon-close' %}</span>
-        <span class="medium-hide large-up-hide">{% render 'icon-close-mobile' %}</span>
+        <span class="medium-hide large-up-hide">{% render 'icon-close' %}</span>
+        <span class="small-hide">{% render 'icon-close-mobile' %}</span>
       </button>
       <div
         class="search-modal__content{% if settings.inputs_shadow_vertical_offset != 0 and settings.inputs_shadow_vertical_offset < 0 %} search-modal__content-top{% else %} search-modal__content-bottom{% endif %}"
