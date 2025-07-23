@@ -505,7 +505,6 @@
                               </button>
                             </modal-opener>
 
-                  
                             <a href="{{ block.settings.page.url }}" class="product-popup-modal__button link no-js">
                               {{ block.settings.text }}
                             </a>
@@ -756,34 +755,34 @@
                           disabled
                         >
                         <div class="product-form__buttons main">
-                        <div class="sticky-button-container">
+                          <div class="sticky-button-container">
                             <button
-                            {% if hasOneSize == false %}
-                              disabled="disabled"
-                            {% endif %}
-                            type="submit"
-                            name="add"
-                            class="product-form__submit button button-add-to-cart button--full-width {% if block.settings.show_dynamic_checkout and product.selling_plan_groups == empty %}button--secondary{% else %}button--primary{% endif %}"
-                          >
-                            <div class="select-size-overlay">Select your size</div>
-                            <span class="sofsy-add-to-cart__price">
-                              <span>
-                                <span>{{ 'products.product.add_to_cart' | t }}</span>{% render 'icon-arrow' %}
+                              {% if hasOneSize == false %}
+                                disabled="disabled"
+                              {% endif %}
+                              type="submit"
+                              name="add"
+                              class="product-form__submit button button-add-to-cart button--full-width {% if block.settings.show_dynamic_checkout and product.selling_plan_groups == empty %}button--secondary{% else %}button--primary{% endif %}"
+                            >
+                              <div class="select-size-overlay">Select your size</div>
+                              <span class="sofsy-add-to-cart__price">
+                                <span>
+                                  <span>{{ 'products.product.add_to_cart' | t }}</span>{% render 'icon-arrow' %}
+                                </span>
                               </span>
-                            </span>
-                            <div class="loading-overlay__spinner hidden">
-                              <svg
-                                aria-hidden="true"
-                                focusable="false"
-                                role="presentation"
-                                class="spinner"
-                                viewBox="0 0 66 66"
-                                xmlns="http://www.w3.org/2000/svg"
-                              >
-                                <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
-                              </svg>
-                            </div>
-                          </button>
+                              <div class="loading-overlay__spinner hidden">
+                                <svg
+                                  aria-hidden="true"
+                                  focusable="false"
+                                  role="presentation"
+                                  class="spinner"
+                                  viewBox="0 0 66 66"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                >
+                                  <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                                </svg>
+                              </div>
+                            </button>
                           </div>
                           <button
                             {% if hasOneSize == false %}
@@ -1119,7 +1118,15 @@
                     </div>
                   {% elsif block.settings.text contains 'Reviews' %}
                     <div class="content-inner reviews-accordion-content">
-                      {% render 'reviews.io.secondary' %}
+                      <section
+                        class="reviews-secondary"
+                        data-reload-with-section-api="true"
+                        data-section="{{ section.id }}"
+                      >
+                        <div class="reviews-secondary-container">
+                          {% render 'reviews.io.secondary' %}
+                        </div>
+                      </section>
                     </div>
                   {% else %}
                     <div class="content-inner">
@@ -2287,7 +2294,8 @@
         }
       ]
     }
-  ],  "settings": [
+  ],
+  "settings": [
     {
       "type": "checkbox",
       "id": "enable_mobile_zoom",
