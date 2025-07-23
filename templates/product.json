@@ -109,6 +109,7 @@
         },
         "popup_kLdmPG": {
           "type": "popup",
+          "disabled": true,
           "settings": {
             "hide_on_desktop": false,
             "text": "Reviews",
