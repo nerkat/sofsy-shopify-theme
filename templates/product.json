@@ -109,7 +109,6 @@
         },
         "popup_kLdmPG": {
           "type": "popup",
-          "disabled": true,
           "settings": {
             "hide_on_desktop": false,
             "text": "Reviews",
@@ -208,6 +207,7 @@
     },
     "reviews_secondary_TyJaGU": {
       "type": "reviews-secondary",
+      "disabled": true,
       "settings": {}
     },
     "165538518351ecf37d": {
