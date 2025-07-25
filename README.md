@@ -1,89 +1,157 @@
-# sofsy
+# Overview of Complex Logic in the Sofsy Shopify Theme
 
-## Changelog
+This document lists and describes all significant locations in the `sofsy-shopify-theme` repository where complex or custom logic is implemented in Liquid, JavaScript, or through advanced metafield usage. This should help developers and maintainers quickly identify key logic areas for debugging, refactoring, or feature extension.
 
-8.9
+---
 
-- Collection page - feeding testing data, connecting filters and small fixes
-- Lookbook page - small fixes
-- Main navigation
-- Skinpicker in main navigation
-- Image quality set for product card based on the layout
-- Product page - animations and transitions
+## 1. Product Color Relationship Logic
 
-29.8
-- Refactor desktop navigation, so we can run animations freely
+**Files:**
+- `snippets/sofsy-color-swatches.liquid`
+- `snippets/sub-product-logic.liquid`
+- `sections/predictive-search.liquid`
+- `templates/search.fetch.liquid`
 
-## Changelog
+**Description:**  
+Implements the system where each product color is a separate product, but products are grouped as "families" via metafields:
+- Uses metafields like `sofsy_parent_product`, `sofsy_child_products`, and color-specific metafields to relate and display products.
+- Custom logic for swatch display, linking, and selection.
+- Handles parent/child URL redirection and dynamic search/collection filtering.
 
-23.8
-- Search form
-- Faq page
-- Ajax Cart v 1.0
-- Sizing Calculator now hidden on Product page, Until we have more requirements
-- Vimeo Videos Everywhere, fixed autoplay
-- Added some colors for testing, few fixes on color swatches
+---
 
-## Requirements
+## 2. Customer-Specific Logic & Security
 
-- Node.js and npm
-- Make GNU
+**File:**
+- `layout/theme.liquid`
 
-## Usage
+**Description:**  
+- Generates a secure HMAC hash for logged-in customers using `customer.id` and a secret key.
+- Stores and retrieves custom customer metafields (like `selected_skin`) to/from `localStorage` for personalized UI.
+- Example:
+  ```liquid
+  {% if customer %}
+    {% assign timestamp = 'now' | date: '%Y%m%d' %}
+    {% assign secretKey = 'sofsyCustomerQqNIGyVPXLt' | append: customer.id %}
+    {% assign hash = timestamp | append: customer.id | hmac_sha256: secretKey %}
+    ...
+    localStorage.setItem("activeSkin",'{{ customer.metafields.customer.selected_skin }}');
+  {% endif %}
+  ```
 
-1. Firstly, you will need to setup your development themekit environment. Create your `config.yml`
-    from `config.yml.sample` (if you do not have one already):
+---
 
-    ```sh
-    $ cp config.sample.yml config.yml
-    ```
-    and substitute the `<password>`,`<store-name>` and `<theme-id>` inside.
+## 3. Dynamic Theme Colors & CSS Variables
 
-2. Then, install required dependencies:
+**File:**
+- `layout/theme.liquid`
 
-    ```sh
-    $ make install
-    ```
+**Description:**  
+- Dynamically sets CSS custom properties for theme color palettes, gradients, and other visual settings using Liquid and theme settings.
+- Supports fallbacks and color objects with `.red`, `.green`, `.blue` properties.
 
-3. Finally, you can start by running:
+---
 
-    ```sh
-    $ make watch
-    ```
+## 4. Asset and Script Loading Based on Context
 
-    This will spin up the themekit with development environment and webpack watcher
+**File:**
+- `layout/theme.liquid`
 
-## Linting
+**Description:**  
+- Loads JS/CSS assets conditionally based on the template context (e.g., product page, homepage, 404).
+- Example:
+  ```liquid
+  {% if template contains 'product' %}
+    {{ 'sofsy-section-main-product-style.css' | asset_url | stylesheet_tag }}
+    ...
+  {% endif %}
+  ```
 
-To lint your js and css files run:
+---
 
-```sh
-$ make lint
-```
+## 5. Dynamic Body Classes and Data Attributes
 
-## Deployment
+**File:**
+- `layout/theme.liquid`
 
-You can build production files and zip everything by:
+**Description:**  
+- Builds `<body>` classes and data attributes based on user and page context (template name, customer status, collection, etc.).
 
-```sh
-$ make zip
-```
+---
 
+## 6. JavaScript Localization and UI Strings
 
-## Custom Features Documentation
+**File:**
+- `layout/theme.liquid`
 
-### Color swatches
+**Description:**  
+- Exposes translation strings and other UI-related constants to the global JS scope for use in scripts and UI components.
 
-There is a snippet sofsy-color-swatches.liquid that is includes in collection item and on product detail page.
+---
 
-It expects, that you have products that belong to one product line / family.
+## 7. Advanced Faceted Filtering UI
 
-#### Shopify admin requirements 
+**File:**
+- `snippets/facets.liquid`
 
-These products need to be tagged with "ProductLine:Product Line name" - for example for The rita, we need "ProductLine:The-Rita"
+**Description:**  
+- Implements advanced filtering UI for collections/search, including price range, sort order, and no-JS fallbacks.
 
-There has to be a smart collection with the same name (and collection handle) as the product Line - for example "The rita" in our case
+---
 
-This collection has to have a rule to include all products tagged with "ProductLine:The-Rita" as our product family example
+## 8. Dynamic Product Linking in Sections
 
-Product color names and hex codes are setup in Header Section. This generates style snippet with all the available colors that are displayed as swatches.
+**File:**
+- `sections/sofsy-perfect-match.liquid`
+
+**Description:**  
+- Dynamically links to other products based on section settings, with support for conditional styling and new-tab links.
+
+---
+
+## 9. Highly Dynamic Section Schemas
+
+**Files:**
+- `sections/featured-product.liquid`
+- `sections/product-recommendations.liquid`
+- `sections/custom-liquid.liquid`
+
+**Description:**  
+- Large, configurable settings objects for each section, enabling highly dynamic layouts, color schemes, video/image options, and more.
+- Some sections (like recommendations) include custom JavaScript for lazy loading and UI interactivity.
+
+---
+
+## 10. Miscellaneous Theme-Wide Logic
+
+**File:**
+- `layout/theme.liquid`
+
+**Description:**  
+- Implements the "Perfect Shade" and "Skin Picker" drawers.
+- Handles homepage-specific and 404-specific UI adjustments.
+- Redirects users away from the cart in certain conditions.
+
+---
+
+## 11. Predictive Search and Result Filtering
+
+**Files:**
+- `sections/predictive-search.liquid`
+- `templates/search.fetch.liquid`
+
+**Description:**  
+- Complex logic for searching, filtering, and grouping results by product family and parent/child status.
+- Dynamically renders UI elements and search results based on groupings and metafield data.
+
+---
+
+## How to Use This Document
+
+- Use section headers to jump to the logic area you’re working on.
+- Refer to file and line numbers for quick access.
+- If you’re adding new complex logic, please update this document!
+
+---
+
+_Last updated: 2025-07-25_
