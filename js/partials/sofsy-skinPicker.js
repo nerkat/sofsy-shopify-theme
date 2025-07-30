@@ -37,7 +37,6 @@ document.addEventListener('click', function (event) {
 }, false);
 
 function setActiveSkinType(activeSkin, shouldSetImage = true) {
-    debugger;
     // Set previous skin
     let previousActiveSkin = localStorage.getItem('activeSkin');
 
@@ -373,9 +372,12 @@ function init() {
     let activeSkin = localStorage.getItem('activeSkin');
 
     if (activeSkin) {
-        const items = document.querySelectorAll('[data-sofsyShadeItem][data-skin="' + activeSkin + '"]');
+        const items = document.querySelectorAll('[data-sofsyShadeItem]');
         items.forEach((item) => {
-            item.classList.add('sofsy-perfect-shade-picker__item-active');
+            item.classList.remove('sofsy-perfect-shade-picker__item-active');
+            if (item.getAttribute('data-skin') === activeSkin) {
+                item.classList.add('sofsy-perfect-shade-picker__item-active');
+            }
         });
     } else activeSkin = 'default';
     /* Show/hide images */
@@ -429,6 +431,7 @@ function init() {
             // });
         }
     }
+
 
 }
 
