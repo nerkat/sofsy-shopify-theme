@@ -39,7 +39,7 @@ header-drawer,
     &.--active {
         pointer-events: all;
         opacity: 1;
-        display: block;
+        display: block !important;
     }
 
     .sofsy-perfect-shade-picker__wrapper {

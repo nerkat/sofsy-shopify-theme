@@ -84,7 +84,7 @@ header-drawer,
 .skin-picker-menu-section.--active {
         pointer-events: all;
         opacity: 1;
-        display: block;
+        display: block !important;
     }
 
 .skin-picker-menu-section .sofsy-perfect-shade-picker__wrapper {
