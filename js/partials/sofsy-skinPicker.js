@@ -37,6 +37,7 @@ document.addEventListener('click', function (event) {
 }, false);
 
 function setActiveSkinType(activeSkin, shouldSetImage = true) {
+    debugger;
     // Set previous skin
     let previousActiveSkin = localStorage.getItem('activeSkin');
 
