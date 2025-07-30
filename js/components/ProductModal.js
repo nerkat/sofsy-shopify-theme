@@ -146,20 +146,20 @@ if (!customElements.get('product-modal')) {
             super();
             this.slider = null;
             // if screen width is bigger than 989px, reset 'transfrom' property of the image, on resieze & load
-            window.addEventListener('load', () => {
-                if (window.innerWidth > 989) {
-                    this.querySelectorAll('.product-media-modal__content .carousel-cell img').forEach((element) => {
-                        element.style.transform = 'none';
-                    });
-                }
-            });
-            window.addEventListener('resize', () => {
-                if (window.innerWidth > 989) {
-                    this.querySelectorAll('.product-media-modal__content .carousel-cell img').forEach((element) => {
-                        element.style.transform = 'none';
-                    });
-                }
-            });
+            // window.addEventListener('load', () => {
+            //     if (window.innerWidth > 989) {
+            //         this.querySelectorAll('.product-media-modal__content .carousel-cell img').forEach((element) => {
+            //             element.style.transform = 'none';
+            //         });
+            //     }
+            // });
+            // window.addEventListener('resize', () => {
+            //     if (window.innerWidth > 989) {
+            //         this.querySelectorAll('.product-media-modal__content .carousel-cell img').forEach((element) => {
+            //             element.style.transform = 'none';
+            //         });
+            //     }
+            // });
         }
 
         init(el, index) {

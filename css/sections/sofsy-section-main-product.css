@@ -3076,7 +3076,7 @@ a.product__text {
   .main-mobile-slider {
     display: none;
     opacity: 0;
-    touch-action: pan-y;
+    /* touch-action: pan-y; */
     position: absolute;
     transition: opacity .8s ease 0s;
 

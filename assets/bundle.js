@@ -16159,20 +16159,6 @@ if (!customElements.get("product-modal")) {
     constructor() {
       super();
       this.slider = null;
-      window.addEventListener("load", () => {
-        if (window.innerWidth > 989) {
-          this.querySelectorAll(".product-media-modal__content .carousel-cell img").forEach((element) => {
-            element.style.transform = "none";
-          });
-        }
-      });
-      window.addEventListener("resize", () => {
-        if (window.innerWidth > 989) {
-          this.querySelectorAll(".product-media-modal__content .carousel-cell img").forEach((element) => {
-            element.style.transform = "none";
-          });
-        }
-      });
     }
     init(el, index) {
       let showArrows = true;
