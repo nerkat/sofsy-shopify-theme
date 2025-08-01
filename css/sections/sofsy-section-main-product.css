@@ -3109,6 +3109,7 @@ a.product__text {
       opacity: 1;
       display: block;
       visibility: visible;
+      max-height: calc(100vh - 91px);
     }
 
     &:focus {
