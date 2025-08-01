@@ -208,7 +208,6 @@ header-drawer,
 
         .splide__arrow {
             svg {
-                transform: scale(1.2);
                 width: 1.2em;
                 height: 1.2em;
             }

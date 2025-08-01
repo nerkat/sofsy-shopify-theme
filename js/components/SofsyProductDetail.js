@@ -801,6 +801,7 @@ class SofsyProductDetail {
 
         backdrop.addEventListener('click', (e) => {
             e.stopPropagation();
+            e.preventDefault();
             document.querySelector('.bottom-panel').classList.remove('open');
             document.querySelector("html").classList.remove('overflow-hidden-mobile');
 
