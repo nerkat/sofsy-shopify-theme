@@ -2868,6 +2868,25 @@ const initFeaturedSlider = /* @__PURE__ */ __name(() => {
       pagination: false,
       arrows: true,
       arrowPath: "M1.0517 15L0.333984 14.1473L12.242 0L0.333984 -14.159328L1.0517 -15L13.6673 0L1.0517 15Z",
+      // Add options to prevent pinch zoom conflicts
+      dragMinThreshold: 10,
+      // Minimum drag threshold
+      flickPower: 600,
+      // Control flick sensitivity
+      flickMaxPages: 3,
+      // Limit flick distance
+      wheel: false,
+      // Disable wheel events
+      releaseWheel: false,
+      // Don't release wheel events
+      waitForTransition: false,
+      // Don't wait for transitions
+      updateOnMove: true,
+      // Update during move
+      trimSpace: false,
+      // Don't trim space
+      focus: "center",
+      // Focus behavior
       breakpoints: {
         988: {
           perPage: 2,
