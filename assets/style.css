@@ -6332,9 +6332,11 @@ aside.facets-wrapper:has(details[open]) + .sofsy-pan-wrapper-grd + .sofsy-pan-wr
     }
 
 .product .product-media-video video {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
+            width: 101%;
+            height: auto;
+            top: -1px;
+            position: absolute;
+            object-fit: cover;
         }
 
 .product .main-mobile-slider {
