@@ -15402,7 +15402,9 @@ const _SofsyProductDetail = class _SofsyProductDetail {
     window.addEventListener("resize", this.handleStickyBuyButton);
     document.addEventListener("sectionReloadFinished", () => {
       this.handleStickyBuyButton();
-      this.fixCssOnSwatchForIphone();
+      if (window.innerWidth <= 1024) {
+        this.fixCssOnSwatchForIphone();
+      }
     });
   }
   fixCssOnSwatchForIphone() {

@@ -51,11 +51,14 @@ class SofsyProductDetail {
 
         document.addEventListener('sectionReloadFinished', () => {
             this.handleStickyBuyButton();
-            this.fixCssOnSwatchForIphone();
+            if (window.innerWidth <= 1024) {
+                this.fixCssOnSwatchForIphone();
+            };
         });
     }
 
     fixCssOnSwatchForIphone() {
+
         setTimeout(() => {
             const el = document.querySelector('.color-swatch.--reset-list');
             el.style.display = 'none';
