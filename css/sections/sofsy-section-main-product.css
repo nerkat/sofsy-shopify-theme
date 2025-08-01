@@ -2612,6 +2612,7 @@ a.product__text {
       right: 0;
       transition: opacity .3s;
       pointer-events: none;
+      z-index: 1;
     }
 
     .bottom-panel {
