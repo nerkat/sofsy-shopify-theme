@@ -58,7 +58,6 @@ class SofsyProductDetail {
     }
 
     fixCssOnSwatchForIphone() {
-
         setTimeout(() => {
             const el = document.querySelector('.color-swatch.--reset-list');
             el.style.display = 'none';
