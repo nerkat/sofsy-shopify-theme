@@ -5353,15 +5353,20 @@ cart-items .cart__footer .cart__blocks {
     padding: 22px 45px 36px 45px;
 }
 
-.cart-wrapper .icon-close {
+.cart-wrapper>.icon-close {
         position: absolute;
         right: 10px;
-        top: 11.5px;
+        top: 13.5px;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
 
 @media screen and (min-width: 1025px) {
 
-.cart-wrapper .icon-close {
+.cart-wrapper>.icon-close {
             right: 23px
     }
         }
@@ -5614,50 +5619,50 @@ quantity-input .quantity__button {
     }
 
 .pp-indulgence-total__label {
-  align-items: center;
-  display: flex;
-  justify-content: space-between;
-  margin: 5px 0px 0px 0px;
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0px 0px 0px;
 }
 
 .pp-indulgence-total__label h3 {
-  align-items: center;
-  color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: normal;
-  margin: 0;
+    align-items: center;
+    color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: normal;
+    margin: 0;
 }
 
 .pp-indulgence-total__label h3:empty:before {
-  content: "\a0";
-  display: inline-block;
+    content: "\a0";
+    display: inline-block;
 }
 
 .pp-indulgence-total__label .pp-indulgence-total__icon {
-  align-items: center;
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
-  padding: 5px;
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    padding: 5px;
 }
 
 .pp-indulgence-total__label .pp-indulgence-total__icon img {
-  pointer-events: none;
+    pointer-events: none;
 }
 
 .pp-indulgence-info {
-  color: rgba(0, 0, 0, 0.5);
-  font-size: 12px;
-  line-height: normal;
-  opacity: 0;
-  padding: 2px 0 13px;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 12px;
+    line-height: normal;
+    opacity: 0;
+    padding: 2px 0 13px;
 }
 
 .pp-indulgence-info p {
-  margin: 0;
+    margin: 0;
 }
 
 .final-total {

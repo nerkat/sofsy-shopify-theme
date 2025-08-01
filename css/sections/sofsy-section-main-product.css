@@ -1559,12 +1559,6 @@ a.product__text {
   color: rgba(var(--color-foreground), 0.75);
 }
 
-.product-popup-modal__toggle .icon {
-  height: auto;
-  margin: 0;
-  width: 2.2rem;
-}
-
 .product__media-list .media>* {
   overflow: visible;
 }
@@ -2519,15 +2513,14 @@ a.product__text {
   }
 
   .product-popup-modal__toggle {
-    display: block;
-
-    .icon {
-      width: 14px;
-      right: 27px;
-      top: 9px;
-      padding: 0;
-      position: absolute;
-    }
+    position: absolute;
+    right: 10px;
+    top: 13.5px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
   .title-wrapper-with-link {
