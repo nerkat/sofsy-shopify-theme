@@ -1280,6 +1280,7 @@ a.product__text {
 
   &.product_detail {
 
+
     p {
       line-height: 16px;
       letter-spacing: 0.1em;
@@ -3924,5 +3925,17 @@ a.product__text {
 
   @media (--medium-and-up) {
     display: none;
+  }
+}
+
+.details-accordion-content {
+  font-size: 10px;
+
+  .product-definition-list__item p {
+    margin: 0;
+  }
+
+  p a {
+    color: #a4a4a4;
   }
 }

@@ -3897,3 +3897,15 @@ a.product__text {
     display: none
 }
   }
+
+.details-accordion-content {
+  font-size: 10px;
+}
+
+.details-accordion-content .product-definition-list__item p {
+    margin: 0;
+  }
+
+.details-accordion-content p a {
+    color: #a4a4a4;
+  }
