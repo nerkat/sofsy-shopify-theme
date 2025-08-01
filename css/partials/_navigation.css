@@ -743,6 +743,18 @@ nav.header__inline-menu {
 }
 
 
+.menu-opening {
+  .header__icon--summary {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 14px;
+    margin-right: -5px;
+  }
+}
+
 
 .search-modal__content {
 
