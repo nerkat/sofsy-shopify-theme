@@ -4442,8 +4442,6 @@ body.pre-load * {
   max-width: 1200px;
   /* Limits the widget width */
   box-sizing: border-box;
-  /* Includes padding in width calculations */
-  border-top: 1px solid rgba(0, 0, 0, 0.15);
 }
 
 #ReviewsSecondaryWidget .ElementsWidget__header {
