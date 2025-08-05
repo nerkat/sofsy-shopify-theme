@@ -747,7 +747,7 @@
                         {% endif %}
                         onsubmit="return false;"
                       >
-                        {% render 'quan-size-selector', product: product %}
+                        {% render 'quan-size-selector', product: product, variant: product.selected_or_first_available_variant %}
                         <input
                           type="hidden"
                           name="id"

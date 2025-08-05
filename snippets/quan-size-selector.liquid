@@ -91,6 +91,9 @@
         id="quantity-selector-1"
         name="quantity"
         value="1"
+        {% if variant.product.metafields.meta.pp_default_qty == 1 %}
+          checked
+        {% endif %}
         data-title="1 pair"
         data-price="{{ product.selected_or_first_available_variant.price | money_without_trailing_zeros }} USD"
       >
@@ -111,7 +114,9 @@
         type="radio"
         id="quantity-selector-2"
         name="quantity"
-        checked
+        {% if variant.product.metafields.meta.pp_default_qty == 2 or variant.product.metafields.meta.pp_default_qty == blank %}
+          checked
+        {% endif %}
         value="2"
         data-title="2 pairs"
         data-price="{{ priceObj.qty_02 | times: 2  }} USD"
@@ -138,6 +143,9 @@
         id="quantity-selector-3"
         name="quantity"
         value="3"
+        {% if variant.product.metafields.meta.pp_default_qty == 3 %}
+          checked
+        {% endif %}
         data-title="3 pairs"
         data-price="{{ priceObj.qty_03 | times: 3 }} USD"
       >
