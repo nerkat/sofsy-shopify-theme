@@ -6,8 +6,29 @@
 
 <div class="quan-size-selector">
   <div class="drop-selector drop-selector-quantity">
-    <span class="drop-selector-quantity-pairs">2 pairs</span>
-    <span class="drop-selector-quantity-price">{{ priceObj.qty_02 | times: 2 }} USD</span>
+    <span class="drop-selector-quantity-pairs">
+      {% if variant.product.metafields.meta.pp_default_qty == 2
+        or variant.product.metafields.meta.pp_default_qty == blank
+      %}
+        2 pairs
+      {% elsif variant.product.metafields.meta.pp_default_qty == 3 %}
+        3 pairs
+      {% else %}
+        1 pair
+      {% endif -%}
+    </span>
+    <span class="drop-selector-quantity-price">
+      {% if variant.product.metafields.meta.pp_default_qty == 2
+        or variant.product.metafields.meta.pp_default_qty == blank
+      %}
+        {{ priceObj.qty_02 | times: 2 }}
+      {% elsif variant.product.metafields.meta.pp_default_qty == 3 %}
+        {{ priceObj.qty_03 | times: 3 }}
+      {% else %}
+        {{ product.selected_or_first_available_variant.price | money_without_trailing_zeros }}
+      {% endif -%}
+      &nbsp;USD</span
+    >
     <div class="arrow">
       {% render 'icon-caret' %}
     </div>
@@ -114,7 +135,9 @@
         type="radio"
         id="quantity-selector-2"
         name="quantity"
-        {% if variant.product.metafields.meta.pp_default_qty == 2 or variant.product.metafields.meta.pp_default_qty == blank %}
+        {% if variant.product.metafields.meta.pp_default_qty == 2
+          or variant.product.metafields.meta.pp_default_qty == blank
+        %}
           checked
         {% endif %}
         value="2"
