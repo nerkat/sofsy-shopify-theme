@@ -591,7 +591,7 @@ button.facets__button {
 .mobile-facets__inner {
   max-width: 540px;
   padding: 60px 20px 50px 20px;
-  background-color: rgb(var(--color-background));
+  background-color: white;
   width: 100%;
   margin-left: auto;
   height: 100dvh;
@@ -599,7 +599,7 @@ button.facets__button {
   pointer-events: all;
   display: flex;
   flex-direction: column;
-  border-color: rgba(var(--color-foreground), var(--drawer-border-opacity));
+  border-color: transparent;
   border-style: solid;
   border-width: 0 0 0 var(--drawer-border-width);
   filter: drop-shadow(var(--drawer-shadow-horizontal-offset) var(--drawer-shadow-vertical-offset) var(--drawer-shadow-blur-radius) rgba(var(--color-shadow), var(--drawer-shadow-opacity)));
