@@ -3069,6 +3069,7 @@ a.product__text {
 
   .product {
     margin-top: 0;
+    ;
   }
 
   slider-component,
@@ -3108,8 +3109,7 @@ a.product__text {
 
       .main-mobile-slider .product__media img {
           object-fit: contain;
-          object-position: top center;
-          min-width: calc(100vw + 2px) !important
+          object-position: top left
       }
         }
 

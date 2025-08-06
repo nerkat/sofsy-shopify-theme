@@ -2265,7 +2265,7 @@ input[type="checkbox"] {
 
 .global-media-settings {
 	position: relative;
-	overflow: visible !important;
+	/* overflow: visible !important; */
 	background-color: rgb(var(--color-background));
 }
 
