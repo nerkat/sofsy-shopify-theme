@@ -3022,6 +3022,8 @@ nav.header__inline-menu {
     width: auto;
   }
 
+
+
   .header__icons {
     margin: 0px;
     gap: 2rem;
@@ -3195,6 +3197,17 @@ nav.header__inline-menu {
         [data-dark-color-scheme] [data-menu-open] .header__icons cart-toggle .mobile-cart .st3 {
           stroke: var(--color-background) !important;
         }
+
+.mobile-skin-picker {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+
+.mobile-skin-picker {
+    display: flex
+}
+  }
 
 .chat-button {
     bottom: 22px;

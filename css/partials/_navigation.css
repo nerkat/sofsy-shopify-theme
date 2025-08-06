@@ -2007,6 +2007,8 @@ nav.header__inline-menu {
     width: auto;
   }
 
+
+
   .header__icons {
     margin: 0px;
     gap: 2rem;
@@ -2196,5 +2198,13 @@ nav.header__inline-menu {
         }
       }
     }
+  }
+}
+
+.mobile-skin-picker {
+  display: none;
+
+  @media (--tablet) {
+    display: flex;
   }
 }

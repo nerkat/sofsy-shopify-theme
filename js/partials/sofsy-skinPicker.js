@@ -7,7 +7,6 @@ import '@splidejs/splide/css';
 
 document.addEventListener('click', function (event) {
     if (event.target.matches('.sofsy-perfect-shade-picker__item')) {
-
         event.preventDefault();
 
         const activeItem = event.target;
@@ -29,6 +28,7 @@ document.addEventListener('click', function (event) {
             } else {
                 activeSkin = 'default';
             }
+
             setActiveSkinType(activeSkin);
         }
 

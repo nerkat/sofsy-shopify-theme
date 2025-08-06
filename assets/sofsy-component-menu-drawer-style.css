@@ -873,7 +873,7 @@ summary .icon-minus {
 
 @media screen and (min-aspect-ratio: 8 / 5) {
     .sofsy-perfect-shade-picker--header {
-        display: none;
+        display: none;  
     }
 }
 
