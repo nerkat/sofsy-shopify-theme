@@ -130,7 +130,7 @@ if (!customElements.get("product-form")) {
             // Handle sold out message for the product
             handleSoldOutMessage() {
                 // Attach an event listener to each variant radio input
-                document.querySelectorAll("variant-radios input").forEach((input) => {
+                document.querySelectorAll(".product__info-container variant-radios input").forEach((input) => {
                     input.addEventListener("change", () => {
                         // Retrieve the variant information from the variant radios
                         let radios = document.querySelector('variant-radios');
@@ -143,12 +143,13 @@ if (!customElements.get("product-form")) {
                             }
                         });
 
-
                         // If a variant is selected, update the product form and the price
                         if (selectedVariant && selectedVariant.available) {
                             this.dataset.id = selectedVariant.id;
                             document.querySelector('#product_form_id').classList.add('size-selected');
-                            document.querySelector('#product_form_id .product-form__submit').disabled = false;
+                            document.querySelectorAll('#product_form_id .product-form__submit').forEach((button) => {
+                                button.disabled = false;
+                            });
 
                             window.initProdcutPageSwatches();
                         }
@@ -174,9 +175,17 @@ if (!customElements.get("product-form")) {
                 if (selectedVariant && selectedVariant.available) {
                     this.dataset.id = selectedVariant.id;
                     document.querySelector('#product_form_id').classList.add('size-selected');
-                    document.querySelector('#product_form_id .product-form__submit').disabled = false;
 
-                    window.initProdcutPageSwatches();
+                    document.querySelectorAll('#product_form_id .product-form__submit').forEach((button) => {
+                        button.disabled = false;
+                    });
+
+                    try {
+                        window.initProdcutPageSwatches();
+                    }
+                    catch (e) {
+                        console.error("Error initializing product page swatches:", e);
+                    }
                 }
                 if (selectedVariant && !selectedVariant.available) {
                     radios.selectFirstAvailableVariant();
