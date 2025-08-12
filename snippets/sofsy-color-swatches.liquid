@@ -48,7 +48,7 @@
           <p class="color-swatch__label mobile">More Colours</p>
         </div>
       {% endif %}
-      <ul class="color-swatch --reset-list">
+      <ul class="color-swatch --reset-list" style="display: flex;">
         {% comment %}
           {% for child_product in child_products %}
             {% assign color_code = child_product.metafields.meta.sofsy_colour_code.value %}
@@ -90,7 +90,8 @@
           {% if color_swatch %}
             <li
               class="
-                color-swatch__item color-swatch__item--{{ child_product.title | handleize }} {% if color_code == current_product_color_code %} selected{% endif %}"
+                                                color-swatch__item color-swatch__item--{{ child_product.title | handleize }} {% if color_code == current_product_color_code %} selected{% endif %}
+              "
             >
               <a
                 href="{{ child_product.url }}?parent={{ parent_product.handle }}"

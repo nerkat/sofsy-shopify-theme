@@ -62,7 +62,7 @@ class SofsyProductDetail {
     fixCssOnSwatchForIphone() {
         setTimeout(() => {
             const el = document.querySelector('.color-swatch.--reset-list');
-            el.style.display = 'none';
+            el.style.display = 'flex';
             el.offsetHeight; // force reflow
             el.style.display = 'grid';
             console.log('fixed css on swatch for iphone');

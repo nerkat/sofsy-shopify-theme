@@ -15412,7 +15412,7 @@ const _SofsyProductDetail = class _SofsyProductDetail {
   fixCssOnSwatchForIphone() {
     setTimeout(() => {
       const el = document.querySelector(".color-swatch.--reset-list");
-      el.style.display = "none";
+      el.style.display = "flex";
       el.offsetHeight;
       el.style.display = "grid";
       console.log("fixed css on swatch for iphone");

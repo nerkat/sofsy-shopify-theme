@@ -3360,12 +3360,13 @@ a.product__text {
     }
 
     .color-swatch {
+      display: flex;
       border: 0;
       overflow: hidden;
       padding-bottom: 0;
       transition: all .3s ease-in-out;
       margin: 0 20px;
-      display: grid;
+      display: grid !important;
       grid-column-gap: 20px;
       grid-row-gap: 20px;
       grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
