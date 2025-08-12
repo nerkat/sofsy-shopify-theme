@@ -55,7 +55,7 @@ class SofsyProductDetail {
             };
             setTimeout(() => {
                 this.handleStickyBuyButton();
-            }, 0);
+            }, 10);
         });
     }
 
