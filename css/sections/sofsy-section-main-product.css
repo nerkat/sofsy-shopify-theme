@@ -3418,7 +3418,7 @@ a.product__text {
 
     .color-swatch__item {
 
-      &:first-of-type {
+      &.selected {
         &:before {
           border-bottom: 1px solid #000;
           content: "";

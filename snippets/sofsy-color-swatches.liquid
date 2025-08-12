@@ -49,43 +49,48 @@
         </div>
       {% endif %}
       <ul class="color-swatch --reset-list">
-        {% for child_product in child_products %}
-          {% assign color_code = child_product.metafields.meta.sofsy_colour_code.value %}
-          {% assign color_swatch = child_product.metafields.meta.sofsy_filter_colour_swatch.value %}
-          {% assign color_bright_code = child_product.metafields.meta.sofsy_colour_swatch_bright_colour.value %}
-          {% if color_code == current_product_color_code and color_code != blank %}
-            <li
-              class="color-swatch__item color-swatch__item--{{ child_product.title | handleize }}"
-            >
-              <a
-                href="{{ child_product.url }}?parent={{ parent_product.handle }}"
-                data-product-url="{{ child_product.url }}?parent={{ parent_product.handle }}"
-                aria-label="View {{ color_name }}"
+        {% comment %}
+          {% for child_product in child_products %}
+            {% assign color_code = child_product.metafields.meta.sofsy_colour_code.value %}
+            {% assign color_swatch = child_product.metafields.meta.sofsy_filter_colour_swatch.value %}
+            {% assign color_bright_code = child_product.metafields.meta.sofsy_colour_swatch_bright_colour.value %}
+            {% if color_code == current_product_color_code and color_code != blank %}
+              <li
+                class="color-swatch__item color-swatch__item--{{ child_product.title | handleize }}"
               >
-                {{ color_name }} | {{ color_code }}
-              </a>
-              <style>
-                .color-swatch__item--{{ child_product.title | handleize }} a:after {
-                  background-color: {{ color_swatch }} !important;
-                  {% if color_bright_code %}
-                    border: 1px solid {{ color_bright_code }};
-                  {% endif %}
-                }
-              </style>
-            </li>
-          {% endif %}
-        {% endfor %}
+                <a
+                  href="{{ child_product.url }}?parent={{ parent_product.handle }}"
+                  data-product-url="{{ child_product.url }}?parent={{ parent_product.handle }}"
+                  aria-label="View {{ color_name }}"
+                >
+                  {{ color_name }} | {{ color_code }}
+                </a>
+                <style>
+                  .color-swatch__item--{{ child_product.title | handleize }} a:after {
+                    background-color: {{ color_swatch }} !important;
+                    {% if color_bright_code %}
+                      border: 1px solid {{ color_bright_code }};
+                    {% endif %}
+                  }
+                </style>
+              </li>
+            {% endif %}
+          {% endfor %}
+        {% endcomment %}
         {% for child_product in child_products %}
           {% assign color_swatch = child_product.metafields.meta.sofsy_filter_colour_swatch.value %}
           {% assign color_name = child_product.metafields.meta.sofsy_colour_display_name.value %}
           {% assign color_code = child_product.metafields.meta.sofsy_colour_code.value %}
           {% assign color_bright_code = child_product.metafields.meta.sofsy_colour_swatch_bright_colour.value %}
-          {% if color_code == current_product_color_code %}
-            {% continue %}
-          {% endif %}
+          {% comment %}
+            {% if color_code == current_product_color_code %}
+              {% continue %}
+            {% endif %}
+          {% endcomment %}
           {% if color_swatch %}
             <li
-              class="color-swatch__item color-swatch__item--{{ child_product.title | handleize }}"
+              class="
+                color-swatch__item color-swatch__item--{{ child_product.title | handleize }} {% if color_code == current_product_color_code %} selected{% endif %}"
             >
               <a
                 href="{{ child_product.url }}?parent={{ parent_product.handle }}"
