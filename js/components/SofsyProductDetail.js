@@ -62,11 +62,11 @@ class SofsyProductDetail {
     fixCssOnSwatchForIphone() {
         setTimeout(() => {
             const el = document.querySelector('.color-swatch.--reset-list');
-            el.style.display = 'flex';
+            el.style.setProperty('display', 'none', 'important');
             el.offsetHeight; // force reflow
-            el.style.display = 'grid';
+            el.style.setProperty('display', 'grid', 'important');
             console.log('fixed css on swatch for iphone');
-        }, 1);
+        }, 10);
 
     }
 
@@ -771,7 +771,7 @@ class SofsyProductDetail {
 
         sizeRadios.forEach((radio, index) => {
             radio.addEventListener('change', (e) => {
-                
+
                 this.initMiniSizeInfo();
                 sizeDropDown.querySelector('span').innerHTML = e.target.value;
 

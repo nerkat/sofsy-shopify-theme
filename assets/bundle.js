@@ -15412,11 +15412,11 @@ const _SofsyProductDetail = class _SofsyProductDetail {
   fixCssOnSwatchForIphone() {
     setTimeout(() => {
       const el = document.querySelector(".color-swatch.--reset-list");
-      el.style.display = "flex";
+      el.style.setProperty("display", "none", "important");
       el.offsetHeight;
-      el.style.display = "grid";
+      el.style.setProperty("display", "grid", "important");
       console.log("fixed css on swatch for iphone");
-    }, 1);
+    }, 10);
   }
   initAll() {
     window.sessionStorage.getItem("defaultSliderIndex") !== null ? window.sessionStorage.removeItem("defaultSliderIndex") : null;
