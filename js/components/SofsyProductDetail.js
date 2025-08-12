@@ -50,10 +50,12 @@ class SofsyProductDetail {
         window.addEventListener('resize', this.handleStickyBuyButton);
 
         document.addEventListener('sectionReloadFinished', () => {
-            this.handleStickyBuyButton();
             if (window.innerWidth <= 1024) {
                 this.fixCssOnSwatchForIphone();
             };
+            setTimeout(() => {
+                this.handleStickyBuyButton();
+            }, 0);
         });
     }
 
