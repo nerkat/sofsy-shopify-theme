@@ -771,6 +771,7 @@ class SofsyProductDetail {
 
         sizeRadios.forEach((radio, index) => {
             radio.addEventListener('change', (e) => {
+                
                 this.initMiniSizeInfo();
                 sizeDropDown.querySelector('span').innerHTML = e.target.value;
 

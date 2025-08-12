@@ -2157,12 +2157,25 @@ a.product__text {
   padding: 20px;
   font-weight: 700;
   display: flex;
+  opacity: 0;
   align-items: center;
   justify-content: space-between;
   position: absolute;
   top: -2px;
   transition: opacity 0.1s cubic-bezier(0.25, 0.1, 0.25, 1) 0s;
   animation: show-from-bottom 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) 0s;
+}
+
+@media screen and (--tablet) {
+  #product_form_id .select-size-overlay {
+    opacity: 1;
+
+  }
+
+  #product_form_id .sofsy-add-to-cart__price {
+    opacity: 0;
+
+  }
 }
 
 @media (--medium-and-up) {
@@ -2180,17 +2193,7 @@ a.product__text {
   }
 }
 
-@media screen and (--tablet) {
-  #product_form_id .select-size-overlay {
-    opacity: 1;
 
-  }
-
-  #product_form_id .sofsy-add-to-cart__price {
-    opacity: 0;
-
-  }
-}
 
 #product_form_id .product-form__submit:disabled {
   cursor: pointer;
