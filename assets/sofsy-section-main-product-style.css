@@ -2197,7 +2197,6 @@ a.product__text {
   padding: 20px;
   font-weight: 700;
   display: flex;
-  opacity: 0;
   align-items: center;
   justify-content: space-between;
   position: absolute;
@@ -2209,12 +2208,12 @@ a.product__text {
 @media screen and (max-width: 1024px) {
   #product_form_id .select-size-overlay {
     opacity: 1;
-
+    animation: none;
   }
 
   #product_form_id .sofsy-add-to-cart__price {
     opacity: 0;
-
+    animation: none;
   }
 }
 
@@ -3359,7 +3358,9 @@ a.product__text {
       display: grid !important;
       grid-column-gap: 20px;
       grid-row-gap: 20px;
-      grid-template-columns: repeat(5, 1fr);      /* fallback iphone*/
+      /* fallback iphone*/
+      grid-template-columns: repeat(5, 1fr);
+      /* fallback iphone*/
       grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
     }
 
