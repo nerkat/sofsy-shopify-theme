@@ -492,6 +492,126 @@
               "color_code": "#000435",
               "is_bright_color": false
             }
+          },
+          "color_BFRcYb": {
+            "type": "color",
+            "settings": {
+              "title": "Camel",
+              "color_code": "#B6946E",
+              "is_bright_color": false
+            }
+          },
+          "color_6ehntH": {
+            "type": "color",
+            "settings": {
+              "title": "Baby Blue Raindrops",
+              "color_code": "#ADD8E6",
+              "is_bright_color": true
+            }
+          },
+          "color_EeE4kx": {
+            "type": "color",
+            "settings": {
+              "title": "Barely Black with Black Seam",
+              "color_code": "#3f3f3f",
+              "is_bright_color": false
+            }
+          },
+          "color_g3rQRL": {
+            "type": "color",
+            "settings": {
+              "title": "Black Raindrops",
+              "color_code": "#000000",
+              "is_bright_color": false
+            }
+          },
+          "color_rwFajN": {
+            "type": "color",
+            "settings": {
+              "title": "Black with Black Seam",
+              "color_code": "#000000",
+              "is_bright_color": false
+            }
+          },
+          "color_bKcwr3": {
+            "type": "color",
+            "settings": {
+              "title": "Cream Raindrops",
+              "color_code": "#fffbea",
+              "is_bright_color": true
+            }
+          },
+          "color_GA4egM": {
+            "type": "color",
+            "settings": {
+              "title": "Natural with Black Seam",
+              "color_code": "#ffdbac",
+              "is_bright_color": false
+            }
+          },
+          "color_wXCbj6": {
+            "type": "color",
+            "settings": {
+              "title": "Natural with Natural Seam",
+              "color_code": "#ffdbac",
+              "is_bright_color": false
+            }
+          },
+          "color_GpKnrA": {
+            "type": "color",
+            "settings": {
+              "title": "Navy Blue Raindrops",
+              "color_code": "#000435",
+              "is_bright_color": false
+            }
+          },
+          "color_xWXTyH": {
+            "type": "color",
+            "settings": {
+              "title": "Red with Red Seam",
+              "color_code": "#FE0000",
+              "is_bright_color": false
+            }
+          },
+          "color_zwR9Yk": {
+            "type": "color",
+            "settings": {
+              "title": "Silver Raindrops",
+              "color_code": "#C0C0C0",
+              "is_bright_color": false
+            }
+          },
+          "color_G67cbE": {
+            "type": "color",
+            "settings": {
+              "title": "Tan with Tan Seam",
+              "color_code": "#CEA682",
+              "is_bright_color": false
+            }
+          },
+          "color_MiaTEi": {
+            "type": "color",
+            "settings": {
+              "title": "Tan Raindrops",
+              "color_code": "#cea682",
+              "is_bright_color": false
+            }
+          },
+          "color_fnWcxE": {
+            "type": "color",
+            "settings": {
+              "title": "Grey",
+              "color_code": "#5C5351",
+              "is_bright_color": false
+            }
+          },
+          "color_wrgaiW": {
+            "type": "color",
+            "settings": {
+              "title": "Dark Grey Raindrops",
+              "color_code": "#383838",
+              "is_bright_color": false
+            }
           }
         },
         "block_order": [
@@ -535,7 +655,22 @@
           "color_FePAgV",
           "color_RDtTWr",
           "color_zfWidw",
-          "color_AAwEVn"
+          "color_AAwEVn",
+          "color_BFRcYb",
+          "color_6ehntH",
+          "color_EeE4kx",
+          "color_g3rQRL",
+          "color_rwFajN",
+          "color_bKcwr3",
+          "color_GA4egM",
+          "color_wXCbj6",
+          "color_GpKnrA",
+          "color_xWXTyH",
+          "color_zwR9Yk",
+          "color_G67cbE",
+          "color_MiaTEi",
+          "color_fnWcxE",
+          "color_wrgaiW"
         ],
         "custom_css": [],
         "settings": {
