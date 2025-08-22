@@ -23,12 +23,12 @@
           "type": "slide",
           "settings": {
             "color_scheme": "white_on_black",
-            "video": "shopify:\/\/files\/videos\/Win_SkinToneAngelVegas_FinalCut_Style11_031024.mp4",
-            "video_mobile": "shopify:\/\/files\/videos\/A+ Video.mp4",
+            "video": "shopify://files/videos/Win_SkinToneAngelVegas_FinalCut_Style11_031024.mp4",
+            "video_mobile": "shopify://files/videos/A+ Video.mp4",
             "heading": "Champagne Shimmer",
             "subheading": "Sparkle Tights",
             "button_label": "See More",
-            "link": "shopify:\/\/products\/the-angel-vegas-champagne-nude-skin-tone-sparkle-tights"
+            "link": "shopify://products/the-angel-vegas-champagne-nude-skin-tone-sparkle-tights"
           }
         }
       },
@@ -37,7 +37,7 @@
       ],
       "custom_css": [
         ".button--secondary {background-color: white !important; color: black !important; border: 1px solid white !important; box-shadow: none !important; font-weight: 700; transition: all 0.35s ease-in-out; text-transform: uppercase;}",
-        ".button--secondary:hover {background-color: #f7f7f7 !important; \/* Subtle grey tone for hover *\/ color: black !important; border-color: #f7f7f7 !important;}"
+        ".button--secondary:hover {background-color: #f7f7f7 !important; /* Subtle grey tone for hover */ color: black !important; border-color: #f7f7f7 !important;}"
       ],
       "settings": {
         "thumb_color_scheme": "black_on_white",
@@ -80,7 +80,7 @@
           "settings": {
             "color_scheme": "white_on_black",
             "collection": "the-angel-vegas",
-            "video": "https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/823b9e530876430a92c7222976c014b6.mp4",
+            "video": "https://cdn.shopify.com/videos/c/o/v/823b9e530876430a92c7222976c014b6.mp4",
             "full_width": false
           }
         },
@@ -88,7 +88,7 @@
           "type": "featured_collection",
           "settings": {
             "color_scheme": "white_on_black",
-            "collection": "the-lola-belle-1",
+            "collection": "the-lola-belle-collection",
             "video": "",
             "full_width": false
           }
