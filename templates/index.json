@@ -23,8 +23,8 @@
           "type": "slide",
           "settings": {
             "color_scheme": "white_on_black",
-            "image": "shopify://shop_images/Olivia-fixed-desktop.jpg",
-            "image_mobile": "shopify://shop_images/Olivia-fixed-mobile.jpg",
+            "image": "shopify://shop_images/Main_Banner_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/Main_Banner_Mobile.jpg",
             "heading": "A Weapon of Mass Seduction",
             "subheading": "Fishnet Stockings",
             "button_label": "Reveal More",
