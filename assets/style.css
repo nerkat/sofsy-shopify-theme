@@ -3198,7 +3198,9 @@ nav.header__inline-menu {
           stroke: var(--color-background) !important;
         }
 
-/* display: none; */
+.mobile-skin-picker {
+  display: none;
+}
 
 @media (max-width: 1024px) {
 
