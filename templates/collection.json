@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "banner": {
@@ -12,7 +21,7 @@
     "product-grid": {
       "type": "main-collection-product-grid",
       "settings": {
-        "show_skin_card": false,
+        "show_skin_card": true,
         "products_per_page": 24,
         "columns_desktop": 3,
         "hide_price": true,
@@ -34,7 +43,7 @@
         "1656235628b2f54174-1": {
           "type": "text",
           "settings": {
-            "text": "<p><strong>At sofsy, every detail is crafted with intention.<\/strong><\/p><p>We believe each sofsy creation is a gift, deserving of a presentation which reflects the delicate balance of class and confidence it exudes.<\/p><p>And so, each product arrives to you in one of our signature gift boxes, hand-packaged just for you.<\/p>"
+            "text": "<p><strong>At sofsy, every detail is crafted with intention.</strong></p><p>We believe each sofsy creation is a gift, deserving of a presentation which reflects the delicate balance of class and confidence it exudes.</p><p>And so, each product arrives to you in one of our signature gift boxes, hand-packaged just for you.</p>"
           }
         }
       },
@@ -44,7 +53,7 @@
       ],
       "settings": {
         "color_scheme": "white_on_black",
-        "image": "shopify:\/\/shop_images\/Packaging_Plain.jpg",
+        "image": "shopify://shop_images/Packaging_Plain.jpg",
         "layout": "text_first",
         "text_alignment": "right",
         "heading_style": "bordered",
@@ -64,15 +73,15 @@
         "16562357574320915f-1": {
           "type": "text",
           "settings": {
-            "text": "<p>We believe a company should stand by its products.<br\/><br\/>Should your purchase not be to your liking, you can simply return this item to us at anytime within 30 days of receipt. Subject to terms and conditions.<\/p>"
+            "text": "<p>We believe a company should stand by its products.<br/><br/>Should your purchase not be to your liking, you can simply return this item to us at anytime within 30 days of receipt. Subject to terms and conditions.</p>"
           }
         },
         "99c1d858-1985-4a9c-b980-5208b9ca9598": {
           "type": "image",
           "settings": {
-            "content_image_1": "shopify:\/\/shop_images\/Mask_group_60453505-b187-46ef-8c39-2cb40eb69f2a.png",
+            "content_image_1": "shopify://shop_images/Mask_group_60453505-b187-46ef-8c39-2cb40eb69f2a.png",
             "content_image_text_1": "Mick May,Father",
-            "content_image_2": "shopify:\/\/shop_images\/Mask_group_1_34c9486c-6a1e-4594-a53a-602aa00c4a61.png",
+            "content_image_2": "shopify://shop_images/Mask_group_1_34c9486c-6a1e-4594-a53a-602aa00c4a61.png",
             "content_image_text_2": "Ben May,Son"
           }
         }
@@ -84,7 +93,7 @@
       ],
       "settings": {
         "color_scheme": "white_on_black",
-        "image": "shopify:\/\/shop_images\/nuo_OurPromise_2023-10-11.png",
+        "image": "shopify://shop_images/nuo_OurPromise_2023-10-11.png",
         "layout": "image_first",
         "text_alignment": "center",
         "heading_style": "simple",
