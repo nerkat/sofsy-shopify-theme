@@ -21,7 +21,7 @@
     "product-grid": {
       "type": "main-collection-product-grid",
       "settings": {
-        "show_skin_card": true,
+        "show_skin_card": false,
         "products_per_page": 24,
         "columns_desktop": 3,
         "hide_price": true,
