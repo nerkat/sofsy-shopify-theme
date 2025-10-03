@@ -3576,7 +3576,7 @@ a.product__text {
 @media screen and (max-aspect-ratio: 8 / 5) {
 
   .sliderDesktop .splide__track {
-    margin-left: 20%;
+    /* margin-left: 20%; */
   }
 
   .thumbnail-vertical-slider {
