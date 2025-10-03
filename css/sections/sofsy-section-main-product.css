@@ -122,10 +122,9 @@
 @media screen and (--medium-and-up) {
   .product--large:not(.product--no-media) .product__media-wrapper {
     flex: initial;
-    max-height: 100%;
-    max-width: 950px;
-    min-width: 550px;
-    width: 85%;
+    aspect-ratio: 2 / 3;
+    width: auto;
+    height: auto;
   }
 
   .product--large:not(.product--no-media) .product__info-wrapper {
@@ -3600,10 +3599,6 @@ a.product__text {
 
 @media screen and (max-aspect-ratio: 8 / 5) {
 
-  .sliderDesktop .splide__track {
-    /* margin-left: 20%; */
-  }
-
   .thumbnail-vertical-slider {
     right: -20% !important;
   }
@@ -3619,9 +3614,9 @@ a.product__text {
   .grid__item--perfect-shade {
     width: 20%;
 
-    @media screen and (max-aspect-ratio: 8 / 5) {
+    /* @media screen and (max-aspect-ratio: 8 / 5) {
       display: none !important;
-    }
+    } */
   }
 
   .modal-opener-list {
