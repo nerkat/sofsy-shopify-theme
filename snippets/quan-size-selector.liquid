@@ -7,15 +7,27 @@
 <div class="quan-size-selector">
   <div class="drop-selector drop-selector-quantity">
     <span class="drop-selector-quantity-pairs">
-      {% if variant.product.metafields.meta.pp_default_qty == 2
-        or variant.product.metafields.meta.pp_default_qty == blank
-      %}
-        2 pairs
-      {% elsif variant.product.metafields.meta.pp_default_qty == 3 %}
-        3 pairs
+      {% if variant.product.metafields.sofsy.pair %}
+        {% if variant.product.metafields.meta.pp_default_qty == 2
+          or variant.product.metafields.meta.pp_default_qty == blank
+        %}
+          2 pairs
+        {% elsif variant.product.metafields.meta.pp_default_qty == 3 %}
+          3 pairs
+        {% else %}
+          1 pair
+        {% endif -%}
       {% else %}
-        1 pair
-      {% endif -%}
+        {% if variant.product.metafields.meta.pp_default_qty == 2
+          or variant.product.metafields.meta.pp_default_qty == blank
+        %}
+          2 items
+        {% elsif variant.product.metafields.meta.pp_default_qty == 3 %}
+          3 items
+        {% else %}
+          1 item
+        {% endif -%}
+      {% endif %}
     </span>
     <span class="drop-selector-quantity-price">
       {% if variant.product.metafields.meta.pp_default_qty == 2
@@ -115,11 +127,18 @@
         {% if variant.product.metafields.meta.pp_default_qty == 1 %}
           checked
         {% endif %}
-        data-title="1 pair"
+        data-title="1 {% if variant.product.metafields.sofsy.pair %}pair{% else %}item{% endif -%}"
         data-price="{{ product.selected_or_first_available_variant.price | money_without_trailing_zeros }} USD"
       >
       <label for="quantity-selector-1">
-        <strong>1 pair</strong>
+        <strong
+          >1
+          {% if variant.product.metafields.sofsy.pair %}
+            pair
+          {% else %}
+            item
+          {% endif -%}
+        </strong>
         <span class="quantity-price">
           <span class="total">
             {{- product.selected_or_first_available_variant.price | money_without_trailing_zeros -}}
@@ -127,8 +146,13 @@
           >
           <span class="per">
             {{- product.selected_or_first_available_variant.price | money_without_trailing_zeros -}}
-            &nbsp;USD / pair</span
-          >
+            &nbsp;USD /
+            {% if variant.product.metafields.sofsy.pair %}
+              pair
+            {% else %}
+              item
+            {% endif -%}
+          </span>
         </span>
       </label>
       <input
@@ -141,12 +165,19 @@
           checked
         {% endif %}
         value="2"
-        data-title="2 pairs"
+        data-title="2 {% if variant.product.metafields.sofsy.pair %}pairs{% else %}items{% endif -%}"
         data-price="{{ priceObj.qty_02 | times: 2  }} USD"
       >
       <label for="quantity-selector-2">
         {% assign qty_02_total = priceObj.qty_02 | times: 2 %}
-        <strong>2 pairs</strong>
+        <strong
+          >2
+          {% if variant.product.metafields.sofsy.pair %}
+            pairs
+          {% else %}
+            items
+          {% endif -%}
+        </strong>
         {% if qty_02_total > 100 %}
           <span class="complementary">Complementary Delivery</span>
         {% endif %}
@@ -169,12 +200,19 @@
         {% if variant.product.metafields.meta.pp_default_qty == 3 %}
           checked
         {% endif %}
-        data-title="3 pairs"
+        data-title="3 {% if variant.product.metafields.sofsy.pair %}pairs{% else %}items{% endif -%}"
         data-price="{{ priceObj.qty_03 | times: 3 }} USD"
       >
       <label for="quantity-selector-3">
         {% assign qty_03_total = priceObj.qty_03 | times: 3 %}
-        <strong>3 pairs</strong>
+        <strong
+          >3
+          {% if variant.product.metafields.sofsy.pair %}
+            pairs
+          {% else %}
+            items
+          {% endif -%}
+        </strong>
         {% if qty_03_total > 100 %}
           <span class="complementary">Complementary Delivery</span>
         {% endif %}
