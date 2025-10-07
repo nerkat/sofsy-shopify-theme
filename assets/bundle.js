@@ -9774,11 +9774,12 @@ function getRandomSkinTypes(products) {
       let skin = null;
       const localstorageKey = productId + "_skin";
       const previousSkin = localStorage.getItem(localstorageKey);
-      if (previousSkin) {
-        const previousSkinArray = previousSkin.split("|");
-        const optionsWithoutPrevSkin = availableOptions.filter((option) => !previousSkinArray.includes(option));
+      if (previousSkin && previousSkin !== "default") {
+        const optionsWithoutPrevSkin = availableOptions.filter((option) => option !== previousSkin);
         if (optionsWithoutPrevSkin.length > 0) {
           skin = optionsWithoutPrevSkin[Math.floor(Math.random() * optionsWithoutPrevSkin.length)];
+        } else {
+          skin = availableOptions[Math.floor(Math.random() * availableOptions.length)];
         }
       } else {
         skin = availableOptions[Math.floor(Math.random() * availableOptions.length)];
@@ -9800,6 +9801,7 @@ window.getRandomSkinTypes = getRandomSkinTypes;
 function setActiveSlider(activeSkin, previousSkin = null) {
   const availableOptions = ["light", "medium", "dark"];
   let randomSkin = availableOptions[Math.floor(Math.random() * availableOptions.length)];
+  const originalActiveSkin = activeSkin;
   if (activeSkin === "default" || activeSkin === "null") {
     activeSkin = randomSkin;
   }
@@ -9849,7 +9851,7 @@ function setActiveSlider(activeSkin, previousSkin = null) {
       slider.classList.remove("--is-active");
     }
   });
-  if (useRandomShades && activeSkin === "default") {
+  if (useRandomShades && originalActiveSkin === "default") {
     const productGroups = document.querySelectorAll("[data-imagesGroupForSkin]");
     const productTypes = getRandomSkinTypes(productGroups);
     productGroups.forEach((group, i) => {
@@ -9857,24 +9859,11 @@ function setActiveSlider(activeSkin, previousSkin = null) {
       const productId = group.getAttribute("data-product");
       const localstorageKey = productId + "_skin";
       let groupSkin = productTypes[productId] || "default";
-      let groupSkinArray = [];
-      const previousGroupSkin = localStorage.getItem(localstorageKey);
-      if (previousGroupSkin) {
-        groupSkinArray = previousGroupSkin.split("|");
-      }
-      if (previousSkin && previousGroupSkin) {
-        groupSkin = groupSkinArray.slice(-1);
-      } else {
-        if (groupSkinArray.length > 1) {
-          groupSkinArray.shift();
-        }
-        groupSkinArray.push(groupSkin);
-      }
-      if (groupSkin) {
-        localStorage.setItem(localstorageKey, groupSkinArray.join("|"));
+      if (groupSkin !== "default") {
+        localStorage.setItem(localstorageKey, groupSkin);
         productCards.forEach((slider) => {
           const skin = slider.getAttribute("data-imageSkin");
-          if (skin.includes(groupSkin)) {
+          if (skin && skin.includes(groupSkin)) {
             slider.classList.add("--is-active");
           } else {
             slider.classList.remove("--is-active");

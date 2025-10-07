@@ -154,12 +154,14 @@ function getRandomSkinTypes(products) {
             // Get the skin type for this product from local storage, if it exists
             const localstorageKey = productId + '_skin';
             const previousSkin = localStorage.getItem(localstorageKey);
-            // If the product has a previous skin type, remove it from the available skin types and randomly select a new one
-            if (previousSkin) {
-                const previousSkinArray = previousSkin.split('|');
-                const optionsWithoutPrevSkin = availableOptions.filter((option) => !previousSkinArray.includes(option));
+            // If the product has a previous skin type, try to avoid using the same one
+            if (previousSkin && previousSkin !== 'default') {
+                const optionsWithoutPrevSkin = availableOptions.filter((option) => option !== previousSkin);
                 if (optionsWithoutPrevSkin.length > 0) {
                     skin = optionsWithoutPrevSkin[Math.floor(Math.random() * optionsWithoutPrevSkin.length)];
+                } else {
+                    // If no other options available, use any available option
+                    skin = availableOptions[Math.floor(Math.random() * availableOptions.length)];
                 }
             }
             // If the product does not have a previous skin type, randomly select one from the available skin types
@@ -192,6 +194,9 @@ function setActiveSlider(activeSkin, previousSkin = null) {
     // create random skin from the available options: light, medium, dark
     const availableOptions = ['light', 'medium', 'dark'];
     let randomSkin = availableOptions[Math.floor(Math.random() * availableOptions.length)];
+
+    // Store the original activeSkin value before modification
+    const originalActiveSkin = activeSkin;
 
     if (activeSkin === 'default' || activeSkin === "null") {
         activeSkin = randomSkin;
@@ -273,8 +278,8 @@ function setActiveSlider(activeSkin, previousSkin = null) {
         }
     });
 
-    // Check if random skin types should be used and the active skin is set to 'default'
-    if (useRandomShades && activeSkin === 'default') {
+    // Check if random skin types should be used and the original active skin was 'default'
+    if (useRandomShades && originalActiveSkin === 'default') {
         // Get all the product groups that have a data-imagesGroupForSkin attribute
         const productGroups = document.querySelectorAll('[data-imagesGroupForSkin]');
         // Generate random skin types for each product group
@@ -287,28 +292,15 @@ function setActiveSlider(activeSkin, previousSkin = null) {
             // Get the skin type for this group and save it to local storage
             const localstorageKey = productId + '_skin';
             let groupSkin = productTypes[productId] || 'default';
-            let groupSkinArray = [];
-            const previousGroupSkin = localStorage.getItem(localstorageKey);
-
-            if (previousGroupSkin) {
-                groupSkinArray = previousGroupSkin.split('|');
-            }
-            // Check if previous skin from skinSelector is set and if previous skin for product is set
-            if (previousSkin && previousGroupSkin) {
-                groupSkin = groupSkinArray.slice(-1);
-            } else {
-                if (groupSkinArray.length > 1) {
-                    groupSkinArray.shift();
-                }
-                groupSkinArray.push(groupSkin);
-            }
-            if (groupSkin) {
-                localStorage.setItem(localstorageKey, groupSkinArray.join('|'));
+            
+            // Simply store the new skin type - no need for complex array logic
+            if (groupSkin && groupSkin !== 'default') {
+                localStorage.setItem(localstorageKey, groupSkin);
                 // Update the active state of the skin picker images based on the selected skin type for this group
                 productCards.forEach((slider) => {
                     const skin = slider.getAttribute('data-imageSkin');
 
-                    if (skin.includes(groupSkin)) {
+                    if (skin && skin.includes(groupSkin)) {
                         slider.classList.add('--is-active');
                     } else {
                         slider.classList.remove('--is-active');
