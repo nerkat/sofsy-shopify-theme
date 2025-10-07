@@ -152,7 +152,7 @@ function getRandomSkinTypes(products) {
             // Initialize a variable to store the randomly generated skin type for this product
             let skin = null;
             // Get the skin type for this product from local storage, if it exists
-            const localstorageKey = productId + '_skin';
+            const localstorageKey = productId + '_skinColor';
             const previousSkin = localStorage.getItem(localstorageKey);
             // If the product has a previous skin type, try to avoid using the same one
             if (previousSkin && previousSkin !== 'default') {
@@ -290,7 +290,7 @@ function setActiveSlider(activeSkin, previousSkin = null) {
             const productCards = group.querySelectorAll('.skinPickerImage_card');
             const productId = group.getAttribute('data-product');
             // Get the skin type for this group and save it to local storage
-            const localstorageKey = productId + '_skin';
+            const localstorageKey = productId + '_skinColor';
             let groupSkin = productTypes[productId] || 'default';
             
             // Simply store the new skin type - no need for complex array logic
