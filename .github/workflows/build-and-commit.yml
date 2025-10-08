@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - staging
       
 
 jobs:
@@ -34,6 +35,6 @@ jobs:
           git add .
           git diff --cached --quiet || git commit -m "chore: build output [skip ci]"
           git remote set-url origin https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git
-          git push origin main
+          git push origin ${{ github.ref_name }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

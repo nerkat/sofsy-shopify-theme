@@ -28,7 +28,8 @@ header-drawer,
     padding: 0;
     pointer-events: none;
 
-    .shade-picker-logo, .logoText {
+    .shade-picker-logo,
+    .logoText {
         position: absolute;
         top: 1rem;
         left: 2rem;
@@ -80,11 +81,12 @@ header-drawer,
     }
 
     .sofsy-perfect-shade-picker__gallerySlider {
-        opacity:0;
+        opacity: 0;
 
         &.is-initialized {
             height: 100svh;
-            display: block!important; /* override inline style - fixes page loading issues */
+            display: block !important;
+            /* override inline style - fixes page loading issues */
             opacity: 1;
         }
 
@@ -217,7 +219,7 @@ header-drawer,
             left: 1rem;
             top: 45%;
             transform: translateY(-45%) scale(3);
-            padding: 0!important;
+            padding: 0 !important;
 
             svg {
                 transform: rotate(180deg);
@@ -228,7 +230,7 @@ header-drawer,
             top: 45%;
             right: 1rem;
             transform: translateY(-45%) scale(3);
-            padding: 0!important;
+            padding: 0 !important;
         }
 
         .sofsy-perfect-shade-picker__more-info {
@@ -252,7 +254,9 @@ header-drawer,
                 padding: 0;
                 right: auto;
                 color: inherit;
-                button, a {
+
+                button,
+                a {
                     text-decoration: none;
                 }
             }
@@ -413,7 +417,7 @@ header-drawer,
 .menu-drawer__inner-container {
     position: relative;
     height: 100%;
-    overflow-x: hidden; 
+    overflow-x: hidden;
     overflow-y: scroll;
 }
 
@@ -867,10 +871,8 @@ summary .icon-minus {
         display: none;
     }
 
-    .template-collection {
-        .sofsy-perfect-shade-picker--header {
-            display: none;
-        }
+    .sofsy-perfect-shade-picker--header {
+        display: none;
     }
 }
 
