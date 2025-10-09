@@ -65,27 +65,6 @@
         "collection": "client-adored"
       }
     },
-    "sofsy_featured_collection_Tjagxa": {
-      "type": "sofsy-featured-collection",
-      "settings": {
-        "title": "Tights",
-        "collection": "tights-child-only"
-      }
-    },
-    "sofsy_featured_collection_7AANCi": {
-      "type": "sofsy-featured-collection",
-      "settings": {
-        "title": "Thigh Highs",
-        "collection": "thigh-highs-child-only"
-      }
-    },
-    "sofsy_featured_collection_3eynD4": {
-      "type": "sofsy-featured-collection",
-      "settings": {
-        "title": "Garter Belts",
-        "collection": "garter-belts"
-      }
-    },
     "sofsy_collection_list_T7AtRN": {
       "type": "sofsy-collection-list",
       "blocks": {
@@ -135,6 +114,27 @@
         "featured_collection_ekkhrh"
       ],
       "settings": {}
+    },
+    "sofsy_featured_collection_Tjagxa": {
+      "type": "sofsy-featured-collection",
+      "settings": {
+        "title": "Tights",
+        "collection": "tights-child-only"
+      }
+    },
+    "sofsy_featured_collection_7AANCi": {
+      "type": "sofsy-featured-collection",
+      "settings": {
+        "title": "Thigh Highs",
+        "collection": "thigh-highs-child-only"
+      }
+    },
+    "sofsy_featured_collection_3eynD4": {
+      "type": "sofsy-featured-collection",
+      "settings": {
+        "title": "Garter Belts",
+        "collection": "garter-belts"
+      }
     },
     "16517621550f4d9a47": {
       "type": "sofsy-collection-list",
@@ -284,10 +284,10 @@
     "22d82145-ddb2-4bb7-a84e-b644df4a2a39",
     "1651760415e4d009f3",
     "sofsy_featured_collection_tk98ye",
+    "sofsy_collection_list_T7AtRN",
     "sofsy_featured_collection_Tjagxa",
     "sofsy_featured_collection_7AANCi",
     "sofsy_featured_collection_3eynD4",
-    "sofsy_collection_list_T7AtRN",
     "16517621550f4d9a47",
     "sofsy_featured_collection_Ba8H4j",
     "sofsy_featured_collection_taEBUR",
