@@ -33,6 +33,7 @@
         },
         "slide_GFWr6A": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "color_scheme": "white_on_black",
             "image": "shopify://shop_images/sofsy.com_Main_Banner.png",
