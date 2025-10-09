@@ -21,6 +21,7 @@
       "blocks": {
         "1651760415644305a3-0": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "color_scheme": "white_on_black",
             "image": "shopify://shop_images/Main_Banner_Desktop_2025_10_01.jpg",
@@ -33,7 +34,6 @@
         },
         "slide_GFWr6A": {
           "type": "slide",
-          "disabled": true,
           "settings": {
             "color_scheme": "white_on_black",
             "image": "shopify://shop_images/sofsy.com_Main_Banner.png",
@@ -54,7 +54,7 @@
         ".button--secondary:hover {background-color: #f7f7f7 !important; /* Subtle grey tone for hover */ color: black !important; border-color: #f7f7f7 !important;}"
       ],
       "settings": {
-        "thumb_color_scheme": "black_on_white",
+        "thumb_color_scheme": "white_on_black",
         "accessibility_info": "Champagne Shimmer - The Angel-Vegas - Sparkly Tights by sofsy"
       }
     },
