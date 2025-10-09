@@ -91,6 +91,7 @@
       "blocks": {
         "featured_collection_j6G7A6": {
           "type": "featured_collection",
+          "disabled": true,
           "settings": {
             "color_scheme": "white_on_black",
             "collection": "the-angel-vegas",
@@ -109,7 +110,6 @@
         },
         "featured_collection_CCTmej": {
           "type": "featured_collection",
-          "disabled": true,
           "settings": {
             "color_scheme": "white_on_black",
             "collection": "garter-belts",
