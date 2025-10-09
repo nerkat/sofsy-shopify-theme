@@ -30,10 +30,23 @@
             "button_label": "Reveal More",
             "link": "shopify://products/the-olivia-capri-black"
           }
+        },
+        "slide_GFWr6A": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "white_on_black",
+            "image": "shopify://shop_images/sofsy.com_Main_Banner.png",
+            "image_mobile": "shopify://shop_images/sofsy.com_Main_Banner_Mobile.png",
+            "heading": "Effortless Elegance",
+            "subheading": "Suspender Tights",
+            "button_label": "Reveal More",
+            "link": "shopify://products/the-lola-belle-ice-white"
+          }
         }
       },
       "block_order": [
-        "1651760415644305a3-0"
+        "1651760415644305a3-0",
+        "slide_GFWr6A"
       ],
       "custom_css": [
         ".button--secondary {background-color: white !important; color: black !important; border: 1px solid white !important; box-shadow: none !important; font-weight: 700; transition: all 0.35s ease-in-out; text-transform: uppercase;}",
