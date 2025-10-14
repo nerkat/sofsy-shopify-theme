@@ -122,8 +122,7 @@
 @media screen and (--medium-and-up) {
   .product--large:not(.product--no-media) .product__media-wrapper {
     flex: initial;
-    aspect-ratio: 2 / 3;
-    width: auto;
+    flex: 1;
     height: auto;
   }
 
@@ -133,6 +132,7 @@
     min-width: auto;
     min-width: 456px;
     width: 59.4%;
+    flex: 0.3;
     position: relative;
   }
 
