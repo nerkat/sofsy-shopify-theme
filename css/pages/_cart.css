@@ -46,6 +46,16 @@ cart-items {
             max-height: 100%;
             max-width: 100%;
         }
+
+        .skinPickerImage.skinPickerImage_card {
+            display: none;
+            width: 100%;
+            position: initial;
+
+            &.--is-active {
+                display: block;
+            }
+        }
     }
 
     .cart-item__name:not([href]) {
