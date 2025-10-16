@@ -215,7 +215,7 @@ cart-items {
             justify-content: flex-end;
             flex-direction: column;
             gap: 5px;
-            margin-bottom: 3px;
+            margin-bottom: 4px;
 
             .product-option {
                 font-size: 10px;
