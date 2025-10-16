@@ -6623,7 +6623,7 @@ function toggleHoverClasses() {
         const currentSubmenu = document.querySelector('.sofsy-drawer-navigation-child-menu[data-handle="' + handle + '"]');
         if (currentSubmenu) {
           currentSubmenu.classList.add("--active");
-          document.querySelector(".menu-drawer").scroll(0, 0);
+          document.querySelector(".menu-drawer__inner-container").scroll(0, 0);
         }
       }
       scrollToActiveChildMenu();
