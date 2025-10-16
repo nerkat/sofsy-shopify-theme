@@ -147,16 +147,14 @@
                   {% render 'sofsy-color-swatches-count', product: product %}
                 </div>
 
-                {% comment %}
-                  <div class="product-reviews-summary">
-                    <!-- Wrap stars and review count in a clickable element -->
-                    <div class="stars-reviews-clickable">
-                      <!-- Star Ratings -->
-                      <div class="ruk_rating_snippet" data-sku="{{ product.variants.first.sku }}"></div>
-                    </div>
+                <div class="product-reviews-summary">
+                  <!-- Wrap stars and review count in a clickable element -->
+                  <div class="stars-reviews-clickable">
+                    <!-- Star Ratings -->
+                    <div class="ruk_rating_snippet" data-sku="{{ product.variants.first.sku }}"></div>
                   </div>
-                {% endcomment %}
-                {% comment %} {% render 'reviews.io.rating' %} {% endcomment %}
+                </div>
+                {% render 'reviews.io.rating' %}
 
                 <!-- Badge -->
                 <div class="sofsy-product__badge">
