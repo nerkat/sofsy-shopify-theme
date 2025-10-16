@@ -48,24 +48,22 @@
   {%- endif -%}
 
   <div class="product product--large product--thumbnail_vertical_slider grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
-    {% comment %}
-      <div class="grid__item--perfect-shade">
-        <div id="drawer-perfect-shade" class="sofsy-menu-drawer__perfect-shade visibility-hidden pointer-events-none">
-          <p class="sofsy-menu-drawer__perfect-shade-title">
-            The<br>
-            Perfect Shade
-          </p>
-          <p class="sofsy-menu-drawer__perfect-shade-subtitle">
-            Discover the perfect sofsy<br>
-            hue for your complexion&hellip;
-          </p>
-          {% render 'sofsy-skin-picker' %}
-        </div>
-        <div class="perfect-shade__hover-text">
-          {{ section.settings.skin_picker_hover_text }}
-        </div>
+    <div class="grid__item--perfect-shade">
+      <div id="drawer-perfect-shade" class="sofsy-menu-drawer__perfect-shade">
+        <p class="sofsy-menu-drawer__perfect-shade-title">
+          The<br>
+          Perfect Shade
+        </p>
+        <p class="sofsy-menu-drawer__perfect-shade-subtitle">
+          Discover the perfect sofsy<br>
+          hue for your complexion&hellip;
+        </p>
+        {% render 'sofsy-skin-picker' %}
       </div>
-    {% endcomment %}
+      <div class="perfect-shade__hover-text">
+        {{ section.settings.skin_picker_hover_text }}
+      </div>
+    </div>
     <div class="grid__item product__media-wrapper no-opacity">
       <div id="GalleryStatus-{{ section.id }}" class="visually-hidden" role="status"></div>
 
