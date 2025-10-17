@@ -56,6 +56,8 @@ class SofsyProductDetail {
             setTimeout(() => {
                 this.handleStickyBuyButton();
             }, 10);
+            // Re-init media wrapper aspect observer after dynamic section reloads
+            this.initMediaWrapperAspectObserver();
         });
     }
 
@@ -154,6 +156,52 @@ class SofsyProductDetail {
         });
 
         this.updateProductQuantitySelector();
+
+        // Initialize media wrapper aspect observer
+        this.initMediaWrapperAspectObserver();
+    }
+
+    // Toggle 'is-tall' based on media wrapper aspect ratio (< 2/3) using window resize
+    initMediaWrapperAspectObserver = () => {
+
+        try {
+            // Clean up any previous observers/listeners (sections can be reloaded)
+            if (this._mediaWrapperRO) {
+                // legacy clean-up if previously using ResizeObserver
+                try { this._mediaWrapperRO.disconnect(); } catch (_) { }
+                this._mediaWrapperRO = null;
+            }
+            if (this._mediaWrapperResizeHandler) {
+                window.removeEventListener('resize', this._mediaWrapperResizeHandler);
+                this._mediaWrapperResizeHandler = null;
+            }
+
+            // Prefer the more specific selector when available
+            const el = document.querySelector('.grid__item.product__media-wrapper') ||
+                document.querySelector('.product__media-wrapper');
+
+            if (!el) return;
+
+            const check = () => {
+                const rect = el.getBoundingClientRect();
+                const width = rect?.width || 0;
+                const height = rect?.height || 0;
+                if (!width || !height) return;
+                document.body.classList.toggle('is-tall', width / height < 2 / 3);
+            };
+
+            // Save and attach handler so we can remove it on subsequent inits
+            this._mediaWrapperResizeHandler = () => {
+                check();
+            };
+            window.addEventListener('resize', this._mediaWrapperResizeHandler);
+
+            // Run once immediately
+            check();
+        } catch (e) {
+            // Silently ignore to avoid breaking PDP
+            console.warn('initMediaWrapperAspectObserver error:', e);
+        }
     }
 
     init() {

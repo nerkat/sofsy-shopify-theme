@@ -3572,13 +3572,6 @@ a.product__text {
     }
 }
 
-@media screen and (max-aspect-ratio: 8 / 5) {
-
-  .thumbnail-vertical-slider {
-    right: -20% !important;
-  }
-}
-
 @media screen and (max-width: 1024px) {
   .splide__track:not(.sofsy-featured-collection-products) {
     margin-left: 0%;
@@ -3609,12 +3602,6 @@ a.product__text {
 .onesize {
   font-size: 10px;
   width: max-content;
-}
-
-@media screen and (max-width: 1439px) {
-    .product .grid__item--perfect-shade {
-      display: none !important;
-    }
 }
 
 #swatch-scroll-anchor {
@@ -3897,4 +3884,17 @@ a.product__text {
 
 .details-accordion-content p a {
     color: #a4a4a4;
+  }
+
+body.is-tall .grid__item--perfect-shade {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+body.is-tall .product__media {
+    overflow: visible;
+  }
+
+body.is-tall .sofsy-perfect-shade-picker--underLogo {
+    display: flex;
   }

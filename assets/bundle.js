@@ -14955,6 +14955,38 @@ const _SofsyProductDetail = class _SofsyProductDetail {
         }, 300);
       }
     }, "fadeAnimation"));
+    // Toggle 'is-tall' based on media wrapper aspect ratio (< 2/3) using window resize
+    __publicField(this, "initMediaWrapperAspectObserver", /* @__PURE__ */ __name(() => {
+      try {
+        if (this._mediaWrapperRO) {
+          try {
+            this._mediaWrapperRO.disconnect();
+          } catch (_) {
+          }
+          this._mediaWrapperRO = null;
+        }
+        if (this._mediaWrapperResizeHandler) {
+          window.removeEventListener("resize", this._mediaWrapperResizeHandler);
+          this._mediaWrapperResizeHandler = null;
+        }
+        const el = document.querySelector(".grid__item.product__media-wrapper") || document.querySelector(".product__media-wrapper");
+        if (!el) return;
+        const check2 = /* @__PURE__ */ __name(() => {
+          const rect = el.getBoundingClientRect();
+          const width = (rect == null ? void 0 : rect.width) || 0;
+          const height = (rect == null ? void 0 : rect.height) || 0;
+          if (!width || !height) return;
+          document.body.classList.toggle("is-tall", width / height < 2 / 3);
+        }, "check");
+        this._mediaWrapperResizeHandler = () => {
+          check2();
+        };
+        window.addEventListener("resize", this._mediaWrapperResizeHandler);
+        check2();
+      } catch (e) {
+        console.warn("initMediaWrapperAspectObserver error:", e);
+      }
+    }, "initMediaWrapperAspectObserver"));
     __publicField(this, "isSwatchListExpanded", false);
     __publicField(this, "reselectSizeAfterLoad", /* @__PURE__ */ __name(() => {
       let selectedSize = localStorage.getItem("selectedSize");
@@ -15396,6 +15428,7 @@ const _SofsyProductDetail = class _SofsyProductDetail {
       setTimeout(() => {
         this.handleStickyBuyButton();
       }, 10);
+      this.initMediaWrapperAspectObserver();
     });
   }
   fixCssOnSwatchForIphone() {
@@ -15436,6 +15469,7 @@ const _SofsyProductDetail = class _SofsyProductDetail {
       this.openSizeGuideFromLink();
     });
     this.updateProductQuantitySelector();
+    this.initMediaWrapperAspectObserver();
   }
   init() {
     let activeSkinType = localStorage.getItem("activeSkin");
