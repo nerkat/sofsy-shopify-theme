@@ -529,15 +529,17 @@
       {{ 'product-contact-infos-styles.css' | asset_url | stylesheet_tag }}
     {% endif %}
 
-    {% comment %} <script>
-      // IIFE to set the activeSkin localStorage item to tan
-      (function () {
-        const activeSkin = localStorage.getItem('activeSkin');
-        if (activeSkin !== 'tan') {
-          localStorage.setItem('activeSkin', 'tan');
-        }
-      })();
-    </script> {% endcomment %}
+    {% comment %}
+      <script>
+        // IIFE to set the activeSkin localStorage item to tan
+        (function () {
+          const activeSkin = localStorage.getItem('activeSkin');
+          if (activeSkin !== 'tan') {
+            localStorage.setItem('activeSkin', 'tan');
+          }
+        })();
+      </script>
+    {% endcomment %}
   </head>
 
   <body
@@ -879,5 +881,10 @@
         });
       });
     </script>
+
+    {% comment %}  safari ios 26 glass bug fix {% endcomment %}
+    <div class="veil" aria-hidden="true">
+      <div class="veil-overlay"></div>
+    </div>
   </body>
 </html>

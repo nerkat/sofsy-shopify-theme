@@ -2776,7 +2776,7 @@ a.product__text {
 
   .sofsy-product__badge {
     margin: 0;
-    min-height: 10px;
+    min-height: 23px;
     ;
   }
 
@@ -3805,29 +3805,36 @@ a.product__text {
 /* Center-align reviews widget for mobile */
 @media screen and (max-width: 1024px) {
   .product-reviews-summary {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    /* Center-align on mobile */
-    margin-top: 15px;
-    gap: 4px;
-    /* Space between stars and review count */
-    min-height: 60px;
-    /* 7Dec fixed height, so when ratings disappear on colour variant change, nothing moves around */
+
+    position: absolute;
+    right: 30px;
+    top: -2px;
+
+    .ruk-rating-snippet-count {
+      font-size: 10px;
+      margin-top: -7px;
+    }
+
+    .ruk_rating_snippet i {
+      font-size: 10px;
+    }
   }
 
   .product-reviews-summary .ruk_rating_snippet {
     display: block;
     text-align: center;
-    /* Center-align text inside the widget */
+
+    i {
+      font-size: 10px;
+    }
+
+    span {
+      display: block;
+      font-size: 8px;
+      margin-top: -7px;
+    }
   }
 
-  .product-reviews-summary .ruk_rating_snippet span {
-    display: block;
-    /* Force the review count to break to the next line */
-    margin-top: 5px;
-    /* Add spacing between stars and text */
-  }
 }
 
 /* Remove brackets and underline review count */
