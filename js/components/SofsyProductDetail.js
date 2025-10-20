@@ -59,6 +59,8 @@ class SofsyProductDetail {
             // Re-init media wrapper aspect observer after dynamic section reloads
             this.initMediaWrapperAspectObserver();
         });
+
+        this.initReviewsIoRatings();
     }
 
     fixCssOnSwatchForIphone() {
@@ -159,6 +161,82 @@ class SofsyProductDetail {
 
         // Initialize media wrapper aspect observer
         this.initMediaWrapperAspectObserver();
+    }
+
+    initReviewsIoRatings() {
+        setTimeout(() => {
+            document.body.classList.remove('pre-load');
+            // init reviews after reloading the section
+            eval(document.getElementById('reviewsScript')?.innerHTML);
+        }, 500);
+        setTimeout(function () {
+            var _document$getElementC;
+            // Init secondary reviews after reloading the section
+            eval((_document$getElementC = document.getElementById('reviewsSecondaryScript')) === null || _document$getElementC === void 0 ? void 0 : _document$getElementC.innerHTML);
+        }, 500);
+        // Add rating snippet reinitialization
+        setTimeout(function () {
+            // Clear existing rating snippets and add fade-out class
+            const ratingSnippets = document.querySelectorAll('.ruk_rating_snippet');
+            ratingSnippets.forEach(snippet => {
+                snippet.classList.add('no-opacity');
+                snippet.innerHTML = '';
+            });
+
+            // Reinitialize rating snippet
+            if (typeof ratingSnippet === 'function') {
+                ratingSnippet("ruk_rating_snippet", {
+                    store: "sofsy.com",
+                    mode: "stars_only",
+                    color: "#000000",
+                    linebreak: false,
+                    text: "Reviews",
+                    singularText: "Review",
+                    lang: "en",
+                    usePolaris: false,
+                    showEmptyStars: false,
+                    removeBrackets: true
+                });
+
+                // Remove no-opacity class with the same timing
+                setTimeout(() => {
+                    ratingSnippets.forEach(snippet => {
+                        snippet.classList.remove('no-opacity');
+                    });
+
+                    // Reinitialize click event for reviews scroll
+                    const starsReviewsClickable = document.querySelector('.stars-reviews-clickable');
+
+                    if (starsReviewsClickable) {
+                        // Remove any existing click listeners to prevent duplicates
+                        const newStarsReviewsClickable = starsReviewsClickable.cloneNode(true);
+                        starsReviewsClickable.parentNode.replaceChild(newStarsReviewsClickable, starsReviewsClickable);
+
+                        // Add new click listener
+                        newStarsReviewsClickable.addEventListener('click', function (e) {
+
+                            e.preventDefault();
+
+                            if (window.innerWidth <= 1024) {
+                                // get .reviews-accordion-content parent and add 'accordion-content--active' class
+                                const reviewsAccordionToggle = document.querySelector('.reviews-accordion-content').parentElement.previousElementSibling;
+                                // get pre-sibling anchor and add 'accordion-content--active' class
+                                if (reviewsAccordionToggle && !reviewsAccordionToggle.classList.contains('active')) {
+                                    reviewsAccordionToggle.click();
+                                }
+
+                                setTimeout(() => {
+                                    reviewsAccordionToggle.scrollIntoView({ behavior: 'smooth' });
+                                }, 350);
+                            }
+                            else {
+                                document.querySelector('.modal-opener-reviews').click();
+                            }
+                        });
+                    }
+                }, 300);
+            }
+        }, 500);
     }
 
     // Toggle 'is-tall' based on media wrapper aspect ratio (< 2/3) using window resize
@@ -547,66 +625,9 @@ class SofsyProductDetail {
                 }
 
 
-                window.initProdcutPageSwatches();
+                window.initProductPageSwatches();
 
-                setTimeout(() => {
-                    document.body.classList.remove('pre-load');
-                    // init reviews after reloading the section
-                    eval(document.getElementById('reviewsScript')?.innerHTML);
-                }, 500);
-                setTimeout(function () {
-                    var _document$getElementC;
-                    // Init secondary reviews after reloading the section
-                    eval((_document$getElementC = document.getElementById('reviewsSecondaryScript')) === null || _document$getElementC === void 0 ? void 0 : _document$getElementC.innerHTML);
-                }, 500);
-                // Add rating snippet reinitialization
-                setTimeout(function () {
-                    // Clear existing rating snippets and add fade-out class
-                    const ratingSnippets = document.querySelectorAll('.ruk_rating_snippet');
-                    ratingSnippets.forEach(snippet => {
-                        snippet.classList.add('no-opacity');
-                        snippet.innerHTML = '';
-                    });
-
-                    // Reinitialize rating snippet
-                    if (typeof ratingSnippet === 'function') {
-                        ratingSnippet("ruk_rating_snippet", {
-                            store: "sofsy.com",
-                            mode: "stars_only",
-                            color: "#000000",
-                            linebreak: false,
-                            text: "Reviews",
-                            singularText: "Review",
-                            lang: "en",
-                            usePolaris: false,
-                            showEmptyStars: false,
-                            removeBrackets: true
-                        });
-
-                        // Remove no-opacity class with the same timing
-                        setTimeout(() => {
-                            ratingSnippets.forEach(snippet => {
-                                snippet.classList.remove('no-opacity');
-                            });
-
-                            // Reinitialize click event for reviews scroll
-                            const starsReviewsClickable = document.querySelector('.stars-reviews-clickable');
-                            const reviewsSection = document.querySelector('#ReviewsSecondaryWidget');
-
-                            if (starsReviewsClickable && reviewsSection) {
-                                // Remove any existing click listeners to prevent duplicates
-                                const newStarsReviewsClickable = starsReviewsClickable.cloneNode(true);
-                                starsReviewsClickable.parentNode.replaceChild(newStarsReviewsClickable, starsReviewsClickable);
-
-                                // Add new click listener
-                                newStarsReviewsClickable.addEventListener('click', function (e) {
-                                    e.preventDefault();
-                                    reviewsSection.scrollIntoView({ behavior: 'smooth' });
-                                });
-                            }
-                        }, 300);
-                    }
-                }, 500);
+                this.initReviewsIoRatings();
             }
 
 
