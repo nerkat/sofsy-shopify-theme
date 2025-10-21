@@ -37,7 +37,10 @@
             {% for i in (1..3) %}
               {% assign skinMetafield = 'sofsy_skin' | append: i | append: '_gallery_images_f' %}
               {% if item.product.metafields.meta[skinMetafield] != blank %}
-                <span class="skinPickerImage skinPickerImage_card" data-imageSkin="{{ skinTypes[i] }}">
+                <span
+                  class="skinPickerImage skinPickerImage_card {% if forloop.first %}--is-active{% endif %}"
+                  data-imageSkin="{{ skinTypes[i] }}"
+                >
                   {% assign defaultMediaSkin = defaultMediaSkin | append: '|' | append: skinTypes[i] %}
                   {% assign skinVideoMetafield = 'sofsy_skin' | append: i | append: '_video' %}
                   {% assign video = null %}

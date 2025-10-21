@@ -899,7 +899,8 @@ class SofsyProductDetail {
         const activeVariantId = urlParams.get('variant');
 
         document.querySelectorAll('variant-radios input').forEach((item, index) => {
-            if (activeVariantId && item.dataset.variantId == activeVariantId) {
+            // Only change selection and dispatch change if the target is not already selected
+            if (activeVariantId && item.dataset.variantId == activeVariantId && !item.checked) {
                 item.checked = true;
                 var event = new Event('change', {
                     bubbles: true,
@@ -1371,7 +1372,7 @@ class SofsyProductDetail {
 
     updateProductQuantitySelector = function () {
 
-        this.reselectSizeAfterPageLoad();
+        // Do not reselect size here to avoid recursive 'change' -> 'sizeChanged' loops
 
         const selectedVariant = this.getSelectedVariant();
 

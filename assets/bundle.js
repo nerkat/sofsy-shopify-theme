@@ -9873,6 +9873,11 @@ function setActiveSlider(activeSkin, previousSkin = null) {
     });
     return;
   }
+  updateAllSkinPickerImages(activeSkin);
+}
+__name(setActiveSlider, "setActiveSlider");
+let splideShadesSlider = null;
+function updateAllSkinPickerImages(activeSkin) {
   const allProductCards = document.querySelectorAll(".skinPickerImage_card");
   allProductCards.forEach((slider) => {
     const skin = slider.getAttribute("data-imageSkin");
@@ -9883,8 +9888,7 @@ function setActiveSlider(activeSkin, previousSkin = null) {
     }
   });
 }
-__name(setActiveSlider, "setActiveSlider");
-let splideShadesSlider = null;
+__name(updateAllSkinPickerImages, "updateAllSkinPickerImages");
 window.setActiveSkinImage = function() {
   if (splideShadesSlider) {
     let activeSkin = localStorage.getItem("activeSkin");
@@ -9988,6 +9992,9 @@ document.addEventListener("sectionReloadFinished", () => {
 let resizeTimer;
 window.addEventListener("resize", () => {
   clearTimeout(resizeTimer);
+});
+document.addEventListener("cartChanged", () => {
+  updateAllSkinPickerImages(localStorage.getItem("activeSkin"));
 });
 function getSkinTypeFromParam() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -15347,7 +15354,6 @@ const _SofsyProductDetail = class _SofsyProductDetail {
       });
     }, "openSizeGuideFromLink"));
     __publicField(this, "updateProductQuantitySelector", /* @__PURE__ */ __name(function() {
-      this.reselectSizeAfterPageLoad();
       const selectedVariant = this.getSelectedVariant();
       if (selectedVariant === null) return;
       let quantitySelector = document.querySelector(".quantity__input");
@@ -15932,7 +15938,7 @@ const _SofsyProductDetail = class _SofsyProductDetail {
     const urlParams = new URLSearchParams(queryString);
     const activeVariantId = urlParams.get("variant");
     document.querySelectorAll("variant-radios input").forEach((item, index) => {
-      if (activeVariantId && item.dataset.variantId == activeVariantId) {
+      if (activeVariantId && item.dataset.variantId == activeVariantId && !item.checked) {
         item.checked = true;
         var event = new Event("change", {
           bubbles: true,

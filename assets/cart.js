@@ -305,117 +305,117 @@ class CartItems extends HTMLElement {
     return result;
   }
 
-/*
+  /*
+    checkCartFromApiAndUpdateTimeline() {
+      return new Promise(() => {
+        // fetch data from API
+        fetch(cartUpdateUrl, { ...fetchConfig() })
+          .then((response) => response.json())
+          .then((response) => {
+  
+            // get timeline data from actual html
+            const timeline = this.querySelector(".cart_timeline");
+            const maximumRate = timeline.dataset.rateThree;
+            const newTotalPrice = response.total_price / 100;
+            const bonusTwoId = parseInt(timeline.dataset.bonusTwoId);
+            const bonusThreeId = parseInt(timeline.dataset.bonusThreeId);
+            const rateTwo = parseInt(timeline.dataset.rateTwo);
+            const rateThree = parseInt(timeline.dataset.rateThree);
+  
+            const newBonusPercentage = Math.floor(
+              newTotalPrice / (maximumRate / 100)
+            );
+  
+            const productsToAdd = [];
+            const productsToRemove = [];
+  
+            // are bonuses updated?
+            const isBonusTwoUpdated = this.shouldChangeBonus(newTotalPrice, response.items, bonusTwoId, rateTwo);
+            const isBonusThreeUpdated = this.shouldChangeBonus(newTotalPrice, response.items, bonusThreeId, rateThree);
+  
+            // proces bonus changes
+            if (isBonusTwoUpdated !== 'none') {
+              if (isBonusTwoUpdated === 'add') {
+                productsToAdd.push(bonusTwoId);
+              } else {
+                productsToRemove.push(bonusTwoId);
+              }
+            }
+            if (isBonusThreeUpdated !== 'none') {
+              if (isBonusThreeUpdated === 'add') {
+                productsToAdd.push(bonusThreeId);
+              } else {
+                productsToRemove.push(bonusThreeId);
+              }
+            }
+  
+            // add missing bonuses
+            if (productsToAdd.length > 0) {
+              this.addProducts(productsToAdd, '1');
+            }
+  
+            // remove bonuses if needed
+            if (productsToRemove.length > 0) {
+              this.updateQuantityMultiItems(productsToRemove, [0], ["minus"], [], false, true);
+            }
+  
+            // if yes we update Timeline too.
+            if (productsToAdd.length > 0 || productsToRemove.length > 0) {
+              timeline.dataset.cartTotal = newTotalPrice;
+              timeline.dataset.bonusPercentage = newBonusPercentage;
+              this.handleTimeLineUpdate(this.querySelector(".cart_timeline"));
+            }
+          })
+          .catch((error) => {
+            // if something goes wrong we call function again with delay
+            this.checkCartFromApiAndUpdateTimeline(cartUpdateDelay);
+          });
+      });
+    }
+  */
+
   checkCartFromApiAndUpdateTimeline() {
     return new Promise(() => {
-      // fetch data from API
       fetch(cartUpdateUrl, { ...fetchConfig() })
         .then((response) => response.json())
-        .then((response) => {
-
-          // get timeline data from actual html
+        .then(async (response) => {  // Make this async to handle the sequence
           const timeline = this.querySelector(".cart_timeline");
-          const maximumRate = timeline.dataset.rateThree;
-          const newTotalPrice = response.total_price / 100;
           const bonusTwoId = parseInt(timeline.dataset.bonusTwoId);
-          const bonusThreeId = parseInt(timeline.dataset.bonusThreeId);
           const rateTwo = parseInt(timeline.dataset.rateTwo);
-          const rateThree = parseInt(timeline.dataset.rateThree);
 
-          const newBonusPercentage = Math.floor(
-            newTotalPrice / (maximumRate / 100)
+          // 1. Calculate real total WITHOUT bonus items first
+          const itemTotal = response.items.reduce((acc, item) => {
+            // Only count non-bonus items
+            if (!item.properties || (!item.properties._isBonusTwo && !item.properties._isBonusThree)) {
+              acc += item.final_line_price / 100;
+            }
+            return acc;
+          }, 0);
+
+          // 2. Immediately remove bonus if below threshold
+          if (itemTotal < rateTwo) {
+            const bonusExists = document.querySelector(`div[data-cartItem-id="${bonusTwoId}"]`);
+            if (bonusExists) {
+              await this.updateQuantityMultiItems([bonusTwoId], [0], ["minus"], [], false, true);
+            }
+          }
+
+          // 3. Update display with correct total
+          timeline.dataset.cartTotal = itemTotal;
+          timeline.dataset.bonusPercentage = Math.floor(
+            itemTotal / (timeline.dataset.rateThree / 100)
           );
 
-          const productsToAdd = [];
-          const productsToRemove = [];
-
-          // are bonuses updated?
-          const isBonusTwoUpdated = this.shouldChangeBonus(newTotalPrice, response.items, bonusTwoId, rateTwo);
-          const isBonusThreeUpdated = this.shouldChangeBonus(newTotalPrice, response.items, bonusThreeId, rateThree);
-
-          // proces bonus changes
-          if (isBonusTwoUpdated !== 'none') {
-            if (isBonusTwoUpdated === 'add') {
-              productsToAdd.push(bonusTwoId);
-            } else {
-              productsToRemove.push(bonusTwoId);
-            }
-          }
-          if (isBonusThreeUpdated !== 'none') {
-            if (isBonusThreeUpdated === 'add') {
-              productsToAdd.push(bonusThreeId);
-            } else {
-              productsToRemove.push(bonusThreeId);
-            }
-          }
-
-          // add missing bonuses
-          if (productsToAdd.length > 0) {
-            this.addProducts(productsToAdd, '1');
-          }
-
-          // remove bonuses if needed
-          if (productsToRemove.length > 0) {
-            this.updateQuantityMultiItems(productsToRemove, [0], ["minus"], [], false, true);
-          }
-
-          // if yes we update Timeline too.
-          if (productsToAdd.length > 0 || productsToRemove.length > 0) {
-            timeline.dataset.cartTotal = newTotalPrice;
-            timeline.dataset.bonusPercentage = newBonusPercentage;
-            this.handleTimeLineUpdate(this.querySelector(".cart_timeline"));
-          }
+          this.handleTimeLineUpdate(this.querySelector(".cart_timeline"));
         })
         .catch((error) => {
-          // if something goes wrong we call function again with delay
-          this.checkCartFromApiAndUpdateTimeline(cartUpdateDelay);
+          console.error("Error in cart update:", error);
+          setTimeout(() => {
+            this.checkCartFromApiAndUpdateTimeline();
+          }, 3000);
         });
     });
   }
-*/
-
-checkCartFromApiAndUpdateTimeline() {
-  return new Promise(() => {
-    fetch(cartUpdateUrl, { ...fetchConfig() })
-      .then((response) => response.json())
-      .then(async (response) => {  // Make this async to handle the sequence
-        const timeline = this.querySelector(".cart_timeline");
-        const bonusTwoId = parseInt(timeline.dataset.bonusTwoId);
-        const rateTwo = parseInt(timeline.dataset.rateTwo);
-
-        // 1. Calculate real total WITHOUT bonus items first
-        const itemTotal = response.items.reduce((acc, item) => {
-          // Only count non-bonus items
-          if (!item.properties || (!item.properties._isBonusTwo && !item.properties._isBonusThree)) {
-            acc += item.final_line_price / 100;
-          }
-          return acc;
-        }, 0);
-
-        // 2. Immediately remove bonus if below threshold
-        if (itemTotal < rateTwo) {
-          const bonusExists = document.querySelector(`div[data-cartItem-id="${bonusTwoId}"]`);
-          if (bonusExists) {
-            await this.updateQuantityMultiItems([bonusTwoId], [0], ["minus"], [], false, true);
-          }
-        }
-
-        // 3. Update display with correct total
-        timeline.dataset.cartTotal = itemTotal;
-        timeline.dataset.bonusPercentage = Math.floor(
-          itemTotal / (timeline.dataset.rateThree / 100)
-        );
-        
-        this.handleTimeLineUpdate(this.querySelector(".cart_timeline"));
-      })
-      .catch((error) => {
-        console.error("Error in cart update:", error);
-        setTimeout(() => {
-          this.checkCartFromApiAndUpdateTimeline();
-        }, 3000);
-      });
-  });
-}  
 
   updateBagCount() {
     let item_count = Array.from(
