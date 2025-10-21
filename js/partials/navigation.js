@@ -230,7 +230,7 @@ function toggleHoverClasses() {
                 if (currentSubmenu) {
                     // Add --active to the current submenu
                     currentSubmenu.classList.add('--active');
-                    document.querySelector('.menu-drawer').scroll(0, 0)
+                    document.querySelector('.menu-drawer__inner-container').scroll(0, 0)
                 }
             }
 

@@ -49,7 +49,7 @@
 
   <div class="product product--large product--thumbnail_vertical_slider grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
     <div class="grid__item--perfect-shade">
-      <div id="drawer-perfect-shade" class="sofsy-menu-drawer__perfect-shade visibility-hidden pointer-events-none">
+      <div id="drawer-perfect-shade" class="sofsy-menu-drawer__perfect-shade">
         <p class="sofsy-menu-drawer__perfect-shade-title">
           The<br>
           Perfect Shade
@@ -147,16 +147,14 @@
                   {% render 'sofsy-color-swatches-count', product: product %}
                 </div>
 
-                {% comment %}
-                  <div class="product-reviews-summary">
-                    <!-- Wrap stars and review count in a clickable element -->
-                    <div class="stars-reviews-clickable">
-                      <!-- Star Ratings -->
-                      <div class="ruk_rating_snippet" data-sku="{{ product.variants.first.sku }}"></div>
-                    </div>
+                <div class="product-reviews-summary">
+                  <!-- Wrap stars and review count in a clickable element -->
+                  <div class="stars-reviews-clickable">
+                    <!-- Star Ratings -->
+                    <div class="ruk_rating_snippet" data-sku="{{ product.variants.first.sku }}"></div>
                   </div>
-                {% endcomment %}
-                {% comment %} {% render 'reviews.io.rating' %} {% endcomment %}
+                </div>
+                {% render 'reviews.io.rating' %}
 
                 <!-- Badge -->
                 <div class="sofsy-product__badge">
@@ -285,7 +283,32 @@
                           {% if option.name == 'Color' %}
                             {% continue %}
                           {% endif %}
-                          <fieldset class="js product-form__input onesize">{{ option.values | first }}</fieldset>
+                          <fieldset class="js product-form__input onesize">
+                            <input
+                              type="radio"
+                              id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+                              name="{{ option.name }}"
+                              value="{{ option.values | first | escape }}"
+                              form="{{ product_form_id }}"
+                              data-variant-id="{{ product.variants[forloop.index0].id }}"
+                              {% unless product.variants[forloop.index0].available %}
+                                disabled="disabled"
+                              {% endunless %}
+                            >
+                            <label
+                              for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
+                              {% if option.name == 'Size' %}
+                                data-size="{{ option.values | first }}"
+                              {% endif %}
+                              {% unless product.variants[forloop.index0].available %}
+                                class="product-unavailable__label"
+                              {% endunless %}
+                            >
+                              <span>
+                                {{ option.values | first }}
+                              </span>
+                            </label>
+                          </fieldset>
                         {% else %}
                           <fieldset class="js product-form__input">
                             {%- for value in option.values -%}
@@ -642,12 +665,17 @@
 
                       <form
                         id="product_form_id"
-                        {% comment %} {% if hasOneSize %}
-                          class="size-selected"
-                        {% endif %} {% endcomment %}
+                        {% comment %}
+                          {% if hasOneSize %}
+                            class="size-selected"
+                          {% endif %}
+                        {% endcomment %}
                         onsubmit="return false;"
                       >
-                        {% render 'quan-size-selector', product: product, variant: product.selected_or_first_available_variant %}
+                        {% render 'quan-size-selector',
+                          product: product,
+                          variant: product.selected_or_first_available_variant
+                        %}
                         <input
                           type="hidden"
                           name="id"
@@ -1058,7 +1086,7 @@
                       >
                         <button
                           id="ProductPopup-{{ block.id }}"
-                          class="product-popup-modal__button link"
+                          class="product-popup-modal__button link  modal-opener-{{ block.settings.text | handleize }}"
                           type="button"
                           aria-haspopup="dialog"
                           data-content-id="{{ block.id }}"

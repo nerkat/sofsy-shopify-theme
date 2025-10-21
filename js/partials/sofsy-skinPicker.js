@@ -292,7 +292,7 @@ function setActiveSlider(activeSkin, previousSkin = null) {
             // Get the skin type for this group and save it to local storage
             const localstorageKey = productId + '_skinColor';
             let groupSkin = productTypes[productId] || 'default';
-            
+
             // Simply store the new skin type - no need for complex array logic
             if (groupSkin && groupSkin !== 'default') {
                 localStorage.setItem(localstorageKey, groupSkin);
@@ -311,6 +311,14 @@ function setActiveSlider(activeSkin, previousSkin = null) {
         return;
     }
 
+    updateAllSkinPickerImages(activeSkin);
+
+}
+
+let splideShadesSlider = null;
+
+function updateAllSkinPickerImages(activeSkin) {
+
     // If random skin types should not be used or the active skin is not set to 'default', update all skin picker images with the active skin
     const allProductCards = document.querySelectorAll('.skinPickerImage_card');
     allProductCards.forEach((slider) => {
@@ -322,8 +330,6 @@ function setActiveSlider(activeSkin, previousSkin = null) {
         }
     });
 }
-
-let splideShadesSlider = null;
 
 window.setActiveSkinImage = function () {
 
@@ -468,6 +474,10 @@ let resizeTimer;
 
 window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
+});
+
+document.addEventListener('cartChanged', () => {
+    updateAllSkinPickerImages(localStorage.getItem('activeSkin'));
 });
 
 

@@ -56,7 +56,11 @@ class SofsyProductDetail {
             setTimeout(() => {
                 this.handleStickyBuyButton();
             }, 10);
+            // Re-init media wrapper aspect observer after dynamic section reloads
+            this.initMediaWrapperAspectObserver();
         });
+
+        this.initReviewsIoRatings();
     }
 
     fixCssOnSwatchForIphone() {
@@ -154,6 +158,128 @@ class SofsyProductDetail {
         });
 
         this.updateProductQuantitySelector();
+
+        // Initialize media wrapper aspect observer
+        this.initMediaWrapperAspectObserver();
+    }
+
+    initReviewsIoRatings() {
+        setTimeout(() => {
+            document.body.classList.remove('pre-load');
+            // init reviews after reloading the section
+            eval(document.getElementById('reviewsScript')?.innerHTML);
+        }, 500);
+        setTimeout(function () {
+            var _document$getElementC;
+            // Init secondary reviews after reloading the section
+            eval((_document$getElementC = document.getElementById('reviewsSecondaryScript')) === null || _document$getElementC === void 0 ? void 0 : _document$getElementC.innerHTML);
+        }, 500);
+        // Add rating snippet reinitialization
+        setTimeout(function () {
+            // Clear existing rating snippets and add fade-out class
+            const ratingSnippets = document.querySelectorAll('.ruk_rating_snippet');
+            ratingSnippets.forEach(snippet => {
+                snippet.classList.add('no-opacity');
+                snippet.innerHTML = '';
+            });
+
+            // Reinitialize rating snippet
+            if (typeof ratingSnippet === 'function') {
+                ratingSnippet("ruk_rating_snippet", {
+                    store: "sofsy.com",
+                    mode: "stars_only",
+                    color: "#000000",
+                    linebreak: false,
+                    text: "Reviews",
+                    singularText: "Review",
+                    lang: "en",
+                    usePolaris: false,
+                    showEmptyStars: false,
+                    removeBrackets: true
+                });
+
+                // Remove no-opacity class with the same timing
+                setTimeout(() => {
+                    ratingSnippets.forEach(snippet => {
+                        snippet.classList.remove('no-opacity');
+                    });
+
+                    // Reinitialize click event for reviews scroll
+                    const starsReviewsClickable = document.querySelector('.stars-reviews-clickable');
+
+                    if (starsReviewsClickable) {
+                        // Remove any existing click listeners to prevent duplicates
+                        const newStarsReviewsClickable = starsReviewsClickable.cloneNode(true);
+                        starsReviewsClickable.parentNode.replaceChild(newStarsReviewsClickable, starsReviewsClickable);
+
+                        // Add new click listener
+                        newStarsReviewsClickable.addEventListener('click', function (e) {
+
+                            e.preventDefault();
+
+                            if (window.innerWidth <= 1024) {
+                                // get .reviews-accordion-content parent and add 'accordion-content--active' class
+                                const reviewsAccordionToggle = document.querySelector('.reviews-accordion-content').parentElement.previousElementSibling;
+                                // get pre-sibling anchor and add 'accordion-content--active' class
+                                if (reviewsAccordionToggle && !reviewsAccordionToggle.classList.contains('active')) {
+                                    reviewsAccordionToggle.click();
+                                }
+
+                                setTimeout(() => {
+                                    reviewsAccordionToggle.scrollIntoView({ behavior: 'smooth' });
+                                }, 350);
+                            }
+                            else {
+                                document.querySelector('.modal-opener-reviews').click();
+                            }
+                        });
+                    }
+                }, 300);
+            }
+        }, 500);
+    }
+
+    // Toggle 'is-tall' based on media wrapper aspect ratio (< 2/3) using window resize
+    initMediaWrapperAspectObserver = () => {
+
+        try {
+            // Clean up any previous observers/listeners (sections can be reloaded)
+            if (this._mediaWrapperRO) {
+                // legacy clean-up if previously using ResizeObserver
+                try { this._mediaWrapperRO.disconnect(); } catch (_) { }
+                this._mediaWrapperRO = null;
+            }
+            if (this._mediaWrapperResizeHandler) {
+                window.removeEventListener('resize', this._mediaWrapperResizeHandler);
+                this._mediaWrapperResizeHandler = null;
+            }
+
+            // Prefer the more specific selector when available
+            const el = document.querySelector('.grid__item.product__media-wrapper') ||
+                document.querySelector('.product__media-wrapper');
+
+            if (!el) return;
+
+            const check = () => {
+                const rect = el.getBoundingClientRect();
+                const width = rect?.width || 0;
+                const height = rect?.height || 0;
+                if (!width || !height) return;
+                document.body.classList.toggle('is-tall', width / height < 2 / 3);
+            };
+
+            // Save and attach handler so we can remove it on subsequent inits
+            this._mediaWrapperResizeHandler = () => {
+                check();
+            };
+            window.addEventListener('resize', this._mediaWrapperResizeHandler);
+
+            // Run once immediately
+            check();
+        } catch (e) {
+            // Silently ignore to avoid breaking PDP
+            console.warn('initMediaWrapperAspectObserver error:', e);
+        }
     }
 
     init() {
@@ -499,66 +625,9 @@ class SofsyProductDetail {
                 }
 
 
-                window.initProdcutPageSwatches();
+                window.initProductPageSwatches();
 
-                setTimeout(() => {
-                    document.body.classList.remove('pre-load');
-                    // init reviews after reloading the section
-                    eval(document.getElementById('reviewsScript')?.innerHTML);
-                }, 500);
-                setTimeout(function () {
-                    var _document$getElementC;
-                    // Init secondary reviews after reloading the section
-                    eval((_document$getElementC = document.getElementById('reviewsSecondaryScript')) === null || _document$getElementC === void 0 ? void 0 : _document$getElementC.innerHTML);
-                }, 500);
-                // Add rating snippet reinitialization
-                setTimeout(function () {
-                    // Clear existing rating snippets and add fade-out class
-                    const ratingSnippets = document.querySelectorAll('.ruk_rating_snippet');
-                    ratingSnippets.forEach(snippet => {
-                        snippet.classList.add('no-opacity');
-                        snippet.innerHTML = '';
-                    });
-
-                    // Reinitialize rating snippet
-                    if (typeof ratingSnippet === 'function') {
-                        ratingSnippet("ruk_rating_snippet", {
-                            store: "sofsy.com",
-                            mode: "stars_only",
-                            color: "#000000",
-                            linebreak: false,
-                            text: "Reviews",
-                            singularText: "Review",
-                            lang: "en",
-                            usePolaris: false,
-                            showEmptyStars: false,
-                            removeBrackets: true
-                        });
-
-                        // Remove no-opacity class with the same timing
-                        setTimeout(() => {
-                            ratingSnippets.forEach(snippet => {
-                                snippet.classList.remove('no-opacity');
-                            });
-
-                            // Reinitialize click event for reviews scroll
-                            const starsReviewsClickable = document.querySelector('.stars-reviews-clickable');
-                            const reviewsSection = document.querySelector('#ReviewsSecondaryWidget');
-
-                            if (starsReviewsClickable && reviewsSection) {
-                                // Remove any existing click listeners to prevent duplicates
-                                const newStarsReviewsClickable = starsReviewsClickable.cloneNode(true);
-                                starsReviewsClickable.parentNode.replaceChild(newStarsReviewsClickable, starsReviewsClickable);
-
-                                // Add new click listener
-                                newStarsReviewsClickable.addEventListener('click', function (e) {
-                                    e.preventDefault();
-                                    reviewsSection.scrollIntoView({ behavior: 'smooth' });
-                                });
-                            }
-                        }, 300);
-                    }
-                }, 500);
+                this.initReviewsIoRatings();
             }
 
 
@@ -830,7 +899,8 @@ class SofsyProductDetail {
         const activeVariantId = urlParams.get('variant');
 
         document.querySelectorAll('variant-radios input').forEach((item, index) => {
-            if (activeVariantId && item.dataset.variantId == activeVariantId) {
+            // Only change selection and dispatch change if the target is not already selected
+            if (activeVariantId && item.dataset.variantId == activeVariantId && !item.checked) {
                 item.checked = true;
                 var event = new Event('change', {
                     bubbles: true,
@@ -1302,7 +1372,7 @@ class SofsyProductDetail {
 
     updateProductQuantitySelector = function () {
 
-        this.reselectSizeAfterPageLoad();
+        // Do not reselect size here to avoid recursive 'change' -> 'sizeChanged' loops
 
         const selectedVariant = this.getSelectedVariant();
 

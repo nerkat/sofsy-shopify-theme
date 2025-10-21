@@ -15,13 +15,74 @@
             tabindex="-1"
           ></a>
           <div class="cart-item__image-container gradient global-media-settings">
-            <img
-              src="{{ item.image | image_url: width: 300 }}"
-              class="cart-item__image"
-              alt="{{ item.image.alt | escape }}"
-              width="150"
-              height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
-            >
+            {% comment %}
+              <img
+                src="{{ item.image | image_url: width: 300 }}"
+                class="cart-item__image"
+                alt="{{ item.image.alt | escape }}"
+                width="150"
+                height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
+              >
+            {% endcomment %}
+
+            {% assign skinTypes = 'default,dark,medium,light' | split: ',' %}
+            {% assign defaultMediaSkin = 'default' %}
+
+            {% for i in (1..3) %}
+              {% assign skinMetafield = 'sofsy_skin' | append: i | append: '_gallery_images_f' %}
+              {% if item.product.metafields.meta[skinMetafield] == blank %}
+                {% assign defaultMediaSkin = defaultMediaSkin | append: '|' | append: skinTypes[i] %}
+              {% endif %}
+            {% endfor %}
+            {% for i in (1..3) %}
+              {% assign skinMetafield = 'sofsy_skin' | append: i | append: '_gallery_images_f' %}
+              {% if item.product.metafields.meta[skinMetafield] != blank %}
+                <span
+                  class="skinPickerImage skinPickerImage_card {% if forloop.first %}--is-active{% endif %}"
+                  data-imageSkin="{{ skinTypes[i] }}"
+                >
+                  {% assign defaultMediaSkin = defaultMediaSkin | append: '|' | append: skinTypes[i] %}
+                  {% assign skinVideoMetafield = 'sofsy_skin' | append: i | append: '_video' %}
+                  {% assign video = null %}
+
+                  {% if item.product.metafields.media.featuredvideo.value == true %}
+                    {% if item.product.metafields.meta[skinVideoMetafield] != blank %}
+                      {% assign video = item.product.metafields.meta[skinVideoMetafield].value %}
+                    {% elsif video == null %}
+                      {% assign video = defaultVideo %}
+                    {% endif %}
+                  {% endif %}
+
+                  {% if video != null %}
+                    {% echo video
+                      | media_tag:
+                        image_size: '2048x',
+                        autoplay: true,
+                        loop: true,
+                        controls: false,
+                        muted: true,
+                        playsinline: true,
+                        preload: 'none',
+                        poster: ''
+                    %}
+
+                  {% else %}
+                    {% assign index = 0 %}
+                    {% for media in item.product.metafields.meta[skinMetafield].value %}
+                      {% render 'card-product-image', image: media, image_sizes: image_sizes %}
+                      {% assign index = index | plus: 1 %}
+
+                      {% unless show_secondary_image %}
+                        {% break %}
+                      {% endunless %}
+                      {% if show_secondary_image and index == 1 %}
+                        {% break %}
+                      {% endif %}
+                    {% endfor %}
+                  {% endif %}
+                </span>
+              {% endif %}
+            {% endfor %}
           </div>
         {% endif %}
       </div>
@@ -230,25 +291,25 @@
               </a>
             </cart-remove-button>
           {% endif %}
-          <div class="product-price">
+          <div>
             {% if isBonus == false %}
               {% if isBonus == false %}
-  <div class="product-price">
-    {% if item.original_price != item.final_price %}
-      <!-- Display original price with the same class used for complimentary items -->
-      <span class="product-price-compare">
-        {{ item.original_price | money_with_currency }}
-      </span>
-    {% endif %}
-    <!-- Display final price -->
-    <span class="product-option">
-      {{ item.final_price | money_with_currency }}
-      {% if item.product.metafields.sofsy.pair %}
-        <span>/pair</span>
-      {% endif %}
-    </span>
-  </div>
-{% endif %}
+                <div class="product-price">
+                  {% if item.original_price != item.final_price %}
+                    <!-- Display original price with the same class used for complimentary items -->
+                    <span class="product-price-compare">
+                      {{ item.original_price | money_with_currency }}
+                    </span>
+                  {% endif %}
+                  <!-- Display final price -->
+                  <span class="product-option">
+                    {{ item.final_price | money_with_currency }}
+                    {% if item.product.metafields.sofsy.pair %}
+                      <span>/pair</span>
+                    {% endif %}
+                  </span>
+                </div>
+              {% endif %}
             {% else %}
               <span class="product-price-compare">
                 {% if is_bonus_2 %}
