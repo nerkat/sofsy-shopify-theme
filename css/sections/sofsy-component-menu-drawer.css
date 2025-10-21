@@ -151,6 +151,10 @@ header-drawer,
                 margin: 0 2.5px;
                 width: 10px;
                 height: 10px;
+
+                &:last-child {
+                    display: none;
+                }
             }
         }
 
@@ -159,6 +163,8 @@ header-drawer,
             margin: 0;
             width: 10px;
             height: 10px;
+
+
         }
 
         li:nth-child(1) .splide__pagination__page {

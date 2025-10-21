@@ -3797,8 +3797,11 @@ a.product__text {
 
     .product-reviews-summary .ruk_rating_snippet span {
       display: block;
-      font-size: 8px;
+      font-size: 10px;
       margin-top: -7px;
+      text-align: right;
+      padding-right: 2px;
+      text-decoration: none;
     }
 
 }

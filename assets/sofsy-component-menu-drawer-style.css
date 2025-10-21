@@ -200,11 +200,17 @@ header-drawer,
                 height: 10px;
             }
 
+.skin-picker-menu-section .sofsy-perfect-shade-picker__gallerySlider .splide__pagination li:last-child {
+                    display: none;
+                }
+
 .skin-picker-menu-section .sofsy-perfect-shade-picker__gallerySlider .splide__pagination__page {
             opacity: 1;
             margin: 0;
             width: 10px;
             height: 10px;
+
+
         }
 
 .skin-picker-menu-section .sofsy-perfect-shade-picker__gallerySlider li:nth-child(1) .splide__pagination__page {

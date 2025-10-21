@@ -3077,6 +3077,7 @@ nav.header__inline-menu {
       margin: auto;
       padding: 10px;
       width: 70px;
+      justify-content: center;
       transform: translateY(-10px);
     }
 
