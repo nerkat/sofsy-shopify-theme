@@ -15,13 +15,15 @@
             tabindex="-1"
           ></a>
           <div class="cart-item__image-container gradient global-media-settings">
-            {% comment %} <img
-              src="{{ item.image | image_url: width: 300 }}"
-              class="cart-item__image"
-              alt="{{ item.image.alt | escape }}"
-              width="150"
-              height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
-            > {% endcomment %}
+            {% comment %}
+              <img
+                src="{{ item.image | image_url: width: 300 }}"
+                class="cart-item__image"
+                alt="{{ item.image.alt | escape }}"
+                width="150"
+                height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
+              >
+            {% endcomment %}
 
             {% assign skinTypes = 'default,dark,medium,light' | split: ',' %}
             {% assign defaultMediaSkin = 'default' %}
@@ -286,6 +288,7 @@
               </a>
             </cart-remove-button>
           {% endif %}
+          <div>
             {% if isBonus == false %}
               {% if isBonus == false %}
                 <div class="product-price">
