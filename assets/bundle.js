@@ -16453,6 +16453,10 @@ const initMobileGallery = /* @__PURE__ */ __name(() => {
     slider.mount();
     const root = slider.root;
     let pinching = false;
+    let scaleActive = false;
+    let activeTouches = 0;
+    let reenableTimer = null;
+    const vv = window.visualViewport;
     const disableDrag = /* @__PURE__ */ __name(() => {
       var _a2, _b2;
       return (_b2 = (_a2 = slider.Components) == null ? void 0 : _a2.Drag) == null ? void 0 : _b2.disable(true);
@@ -16461,17 +16465,33 @@ const initMobileGallery = /* @__PURE__ */ __name(() => {
       var _a2, _b2;
       return (_b2 = (_a2 = slider.Components) == null ? void 0 : _a2.Drag) == null ? void 0 : _b2.disable(false);
     }, "enableDrag");
+    function scheduleEnable() {
+      clearTimeout(reenableTimer);
+      reenableTimer = setTimeout(/* @__PURE__ */ __name(function tryEnable() {
+        const scale = vv ? vv.scale || 1 : 1;
+        const scaleOk = Math.abs(scale - 1) < 0.01;
+        if (!scaleActive && activeTouches <= 1 && scaleOk) {
+          enableDrag();
+          pinching = false;
+        } else {
+          reenableTimer = setTimeout(tryEnable, 120);
+        }
+      }, "tryEnable"), 120);
+    }
+    __name(scheduleEnable, "scheduleEnable");
     function onTouchStartOrMove(e) {
-      if (e.touches && e.touches.length > 1) {
+      if (!e.touches) return;
+      activeTouches = e.touches.length;
+      if (activeTouches > 1) {
         pinching = true;
         disableDrag();
       }
     }
     __name(onTouchStartOrMove, "onTouchStartOrMove");
     function onTouchEndOrCancel(e) {
-      if (!e.touches || e.touches.length <= 1) {
-        if (pinching) enableDrag();
-        pinching = false;
+      activeTouches = e.touches ? e.touches.length : 0;
+      if (pinching) {
+        scheduleEnable();
       }
     }
     __name(onTouchEndOrCancel, "onTouchEndOrCancel");
@@ -16479,8 +16499,18 @@ const initMobileGallery = /* @__PURE__ */ __name(() => {
     root.addEventListener("touchmove", onTouchStartOrMove, { passive: true });
     root.addEventListener("touchend", onTouchEndOrCancel, { passive: true });
     root.addEventListener("touchcancel", onTouchEndOrCancel, { passive: true });
-    root.addEventListener("gesturestart", disableDrag, { passive: true });
-    root.addEventListener("gestureend", enableDrag, { passive: true });
+    root.addEventListener("gesturestart", () => {
+      scaleActive = true;
+      pinching = true;
+      disableDrag();
+    }, { passive: true });
+    root.addEventListener("gesturechange", (e) => {
+      scaleActive = Math.abs((e.scale || 1) - 1) > 0.02;
+    }, { passive: true });
+    root.addEventListener("gestureend", () => {
+      scaleActive = false;
+      scheduleEnable();
+    }, { passive: true });
   });
   setTimeout(function() {
     const toggler = document.querySelector(".product-extra-infos__main h3");
