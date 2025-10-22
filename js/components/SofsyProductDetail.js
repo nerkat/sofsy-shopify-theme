@@ -625,7 +625,7 @@ class SofsyProductDetail {
                 }
 
 
-                window.initProductPageSwatches();
+                window.initProdcutPageSwatches();
 
                 this.initReviewsIoRatings();
             }

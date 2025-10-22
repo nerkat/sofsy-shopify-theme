@@ -15741,7 +15741,7 @@ const _SofsyProductDetail = class _SofsyProductDetail {
             if (slideToShow.complete) ;
           });
         }
-        window.initProductPageSwatches();
+        window.initProdcutPageSwatches();
         this.initReviewsIoRatings();
       }
       __name(handleResponse, "handleResponse");
