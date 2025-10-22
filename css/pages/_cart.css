@@ -126,10 +126,10 @@ cart-items {
                 align-items: center;
                 padding-bottom: 3px;
 
-                .custom-select {
+                /* .custom-select {
                     position: relative;
                     top: 2px;
-                }
+                } */
             }
 
             a {

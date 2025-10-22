@@ -4884,12 +4884,12 @@ cart-items .cart-items .item-details .cart-item__info-container {
                 justify-content: space-between;
                 align-items: center;
                 padding-bottom: 3px;
-            }
 
-cart-items .cart-items .item-details .cart-item__info-container .custom-select {
+                /* .custom-select {
                     position: relative;
                     top: 2px;
-                }
+                } */
+            }
 
 cart-items .cart-items .item-details a {
                 font-size: 10px;
