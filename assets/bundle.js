@@ -16374,6 +16374,8 @@ const initMobileGallery = /* @__PURE__ */ __name(() => {
       drag: true,
       rewind: false,
       rewindByDrag: false,
+      // Make touch drags less sensitive to avoid collisions with pinch gestures
+      dragMinThreshold: { touch: 10, mouse: 0 },
       arrowPath: "M1.24796 20.2188L0.466675 19.3713L8.90411 10.2188L0.466675 1.06625L1.24796 0.21875L10.4667 10.2188L1.24796 20.2188Z"
     });
     slider.on("ready", () => {
@@ -16449,6 +16451,36 @@ const initMobileGallery = /* @__PURE__ */ __name(() => {
       }
     });
     slider.mount();
+    const root = slider.root;
+    let pinching = false;
+    const disableDrag = /* @__PURE__ */ __name(() => {
+      var _a2, _b2;
+      return (_b2 = (_a2 = slider.Components) == null ? void 0 : _a2.Drag) == null ? void 0 : _b2.disable(true);
+    }, "disableDrag");
+    const enableDrag = /* @__PURE__ */ __name(() => {
+      var _a2, _b2;
+      return (_b2 = (_a2 = slider.Components) == null ? void 0 : _a2.Drag) == null ? void 0 : _b2.disable(false);
+    }, "enableDrag");
+    function onTouchStartOrMove(e) {
+      if (e.touches && e.touches.length > 1) {
+        pinching = true;
+        disableDrag();
+      }
+    }
+    __name(onTouchStartOrMove, "onTouchStartOrMove");
+    function onTouchEndOrCancel(e) {
+      if (!e.touches || e.touches.length <= 1) {
+        if (pinching) enableDrag();
+        pinching = false;
+      }
+    }
+    __name(onTouchEndOrCancel, "onTouchEndOrCancel");
+    root.addEventListener("touchstart", onTouchStartOrMove, { passive: true });
+    root.addEventListener("touchmove", onTouchStartOrMove, { passive: true });
+    root.addEventListener("touchend", onTouchEndOrCancel, { passive: true });
+    root.addEventListener("touchcancel", onTouchEndOrCancel, { passive: true });
+    root.addEventListener("gesturestart", disableDrag, { passive: true });
+    root.addEventListener("gestureend", enableDrag, { passive: true });
   });
   setTimeout(function() {
     const toggler = document.querySelector(".product-extra-infos__main h3");

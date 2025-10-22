@@ -29,6 +29,17 @@ section {
     overflow: hidden;
 }
 
+/* Pinch/scroll hardening for iOS: contain overscroll and prefer direct taps over double-tap zoom */
+.product__media-list,
+.product__media {
+    overscroll-behavior: contain;
+}
+
+.product__media img,
+.main-mobile-slider img {
+    touch-action: manipulation;
+}
+
 @keyframes fade-in {
     0% {
         opacity: 0;
