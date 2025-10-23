@@ -17,7 +17,7 @@ const initMobileGallery = () => {
         const slider = new Splide(element, {
             pagination: false,
             arrows: true,
-            type: 'loop',
+            type: 'slide',
             destroy: destroy,
             start: startIndex,
             perPage: 1,
