@@ -15439,13 +15439,12 @@ const _SofsyProductDetail = class _SofsyProductDetail {
     this.initReviewsIoRatings();
   }
   fixCssOnSwatchForIphone() {
+    const el = document.querySelector(".color-swatch.--reset-list");
+    el.style.setProperty("display", "flex", "important");
+    el.offsetHeight;
     setTimeout(() => {
-      const el = document.querySelector(".color-swatch.--reset-list");
-      el.style.setProperty("display", "none", "important");
-      el.offsetHeight;
       el.style.setProperty("display", "grid", "important");
-      console.log("fixed css on swatch for iphone");
-    }, 10);
+    }, 3);
   }
   initAll() {
     window.sessionStorage.getItem("defaultSliderIndex") !== null ? window.sessionStorage.removeItem("defaultSliderIndex") : null;
