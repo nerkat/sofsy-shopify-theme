@@ -88,11 +88,7 @@
             {% endif %}
           {% endcomment %}
           {% if color_swatch %}
-            <li
-              class="
-                                                color-swatch__item color-swatch__item--{{ child_product.title | handleize }} {% if color_code == current_product_color_code %} selected{% endif %}
-              "
-            >
+            <li class="color-swatch__item color-swatch__item--{{ child_product.title | handleize }} {% if color_code == current_product_color_code %} selected{% endif %}">
               <a
                 href="{{ child_product.url }}?parent={{ parent_product.handle }}"
                 data-product-url="{{ child_product.url }}?parent={{ parent_product.handle }}"

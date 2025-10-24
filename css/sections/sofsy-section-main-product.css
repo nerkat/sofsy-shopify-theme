@@ -3371,6 +3371,7 @@ a.product__text {
       grid-template-columns: repeat(5, 1fr);
       /* fallback iphone*/
       grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      
 
       &.--expandable {
         max-height: 120px;

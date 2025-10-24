@@ -17,13 +17,15 @@ const initMobileGallery = () => {
         const slider = new Splide(element, {
             pagination: false,
             arrows: true,
-            type: 'loop',
+            type: 'slide',
             destroy: destroy,
             start: startIndex,
             perPage: 1,
             drag: true,
             rewind: false,
             rewindByDrag: false,
+            // Make touch drags less sensitive to avoid collisions with pinch gestures
+            dragMinThreshold: { touch: 10, mouse: 0 },
             arrowPath: 'M1.24796 20.2188L0.466675 19.3713L8.90411 10.2188L0.466675 1.06625L1.24796 0.21875L10.4667 10.2188L1.24796 20.2188Z'
         })
 
@@ -127,6 +129,68 @@ const initMobileGallery = () => {
 
 
         slider.mount()
+
+        // Disable slider dragging during multi-touch (pinch) and keep it off
+        // until page scaling has settled to avoid twitch during pinch-out.
+        const root = slider.root;
+        let pinching = false;
+        let scaleActive = false;
+        let activeTouches = 0;
+        let reenableTimer = null;
+        const vv = window.visualViewport;
+
+        const disableDrag = () => slider.Components?.Drag?.disable(true);
+        const enableDrag = () => slider.Components?.Drag?.disable(false);
+
+        function scheduleEnable() {
+            clearTimeout(reenableTimer);
+            reenableTimer = setTimeout(function tryEnable() {
+                const scale = vv ? (vv.scale || 1) : 1;
+                const scaleOk = Math.abs(scale - 1) < 0.01;
+                if (!scaleActive && activeTouches <= 1 && scaleOk) {
+                    enableDrag();
+                    pinching = false;
+                } else {
+                    reenableTimer = setTimeout(tryEnable, 120);
+                }
+            }, 120);
+        }
+
+        function onTouchStartOrMove(e) {
+            if (!e.touches) return;
+            activeTouches = e.touches.length;
+            if (activeTouches > 1) {
+                pinching = true;
+                disableDrag();
+            }
+        }
+
+        function onTouchEndOrCancel(e) {
+            activeTouches = e.touches ? e.touches.length : 0;
+            if (pinching) {
+                // Don’t immediately re-enable; wait for page scale to settle
+                scheduleEnable();
+            }
+        }
+
+        root.addEventListener('touchstart', onTouchStartOrMove, { passive: true });
+        root.addEventListener('touchmove', onTouchStartOrMove, { passive: true });
+        root.addEventListener('touchend', onTouchEndOrCancel, { passive: true });
+        root.addEventListener('touchcancel', onTouchEndOrCancel, { passive: true });
+        // iOS gesture events (Safari/Chrome on iOS)
+        root.addEventListener('gesturestart', () => {
+            scaleActive = true;
+            pinching = true;
+            disableDrag();
+        }, { passive: true });
+        root.addEventListener('gesturechange', (e) => {
+            // keep disabled while scale deviates from 1
+            scaleActive = Math.abs((e.scale || 1) - 1) > 0.02;
+        }, { passive: true });
+        root.addEventListener('gestureend', () => {
+            scaleActive = false;
+            scheduleEnable();
+        }, { passive: true });
     })
 
     setTimeout(function () {
