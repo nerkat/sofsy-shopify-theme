@@ -477,7 +477,9 @@ window.addEventListener('resize', () => {
 });
 
 document.addEventListener('cartChanged', () => {
-    updateAllSkinPickerImages(localStorage.getItem('activeSkin'));
+    const active = localStorage.getItem('activeSkin') || 'default';
+    // Apply after the next paint so DOM injected by the cart render is settled
+    requestAnimationFrame(() => updateAllSkinPickerImages(active));
 });
 
 

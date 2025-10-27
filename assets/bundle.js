@@ -9994,7 +9994,8 @@ window.addEventListener("resize", () => {
   clearTimeout(resizeTimer);
 });
 document.addEventListener("cartChanged", () => {
-  updateAllSkinPickerImages(localStorage.getItem("activeSkin"));
+  const active = localStorage.getItem("activeSkin") || "default";
+  requestAnimationFrame(() => updateAllSkinPickerImages(active));
 });
 function getSkinTypeFromParam() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -14994,7 +14995,6 @@ const _SofsyProductDetail = class _SofsyProductDetail {
         console.warn("initMediaWrapperAspectObserver error:", e);
       }
     }, "initMediaWrapperAspectObserver"));
-    __publicField(this, "isSwatchListExpanded", false);
     __publicField(this, "reselectSizeAfterLoad", /* @__PURE__ */ __name(() => {
       let selectedSize = localStorage.getItem("selectedSize");
       let selectedIndex = null;
@@ -15831,31 +15831,6 @@ const _SofsyProductDetail = class _SofsyProductDetail {
     }, "handleInteraction");
     this.indulgenceIcon.addEventListener("mouseenter", handleInteraction);
     this.indulgenceIcon.addEventListener("touchstart", handleInteraction);
-  }
-  initColorSwatchExpaned() {
-    let swatchList = document.querySelector(".color-swatch.--reset-list");
-    if (this.isSwatchListExpanded) {
-      swatchList.classList.add("--show-all");
-    }
-    const children = Array.from(swatchList.children);
-    const firstRowTop = children[0].offsetTop;
-    setTimeout(() => {
-      if (children.some((child) => child.offsetTop > firstRowTop)) {
-        swatchList.classList.add("--expandable");
-      }
-    }, 300);
-    swatchList.addEventListener("click", (e) => {
-      const bounds = swatchList.getBoundingClientRect();
-      const clickY = e.clientY - bounds.top;
-      const height = bounds.height;
-      const threshold = 35;
-      if (clickY > height - threshold) {
-        swatchList.classList.toggle("--show-all");
-        this.isSwatchListExpanded = !this.isSwatchListExpanded;
-        e.preventDefault();
-        e.stopPropagation();
-      }
-    });
   }
   initBottomPanel() {
     let quantityDropDown = document.querySelector(".drop-selector-quantity");
