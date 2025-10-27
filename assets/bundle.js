@@ -9887,6 +9887,7 @@ function updateAllSkinPickerImages(activeSkin) {
       slider.classList.remove("--is-active");
     }
   });
+  pruneHiddenImages();
 }
 __name(updateAllSkinPickerImages, "updateAllSkinPickerImages");
 window.setActiveSkinImage = function() {
@@ -10023,6 +10024,39 @@ function getSkinTypes() {
   return ["dark", "medium", "light", null];
 }
 __name(getSkinTypes, "getSkinTypes");
+function inertImg(img) {
+  if (!img) return;
+  if (!img.dataset.src) img.dataset.src = img.getAttribute("src") || "";
+  if (!img.dataset.srcset) img.dataset.srcset = img.getAttribute("srcset") || "";
+  img.removeAttribute("srcset");
+  img.removeAttribute("src");
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.style.willChange = "auto";
+}
+__name(inertImg, "inertImg");
+function activateImg(img) {
+  if (!img) return;
+  if (img.dataset.srcset) img.setAttribute("srcset", img.dataset.srcset);
+  if (img.dataset.src) img.setAttribute("src", img.dataset.src);
+  img.decoding = "async";
+}
+__name(activateImg, "activateImg");
+function pruneHiddenImages(root = document) {
+  const cards = root.querySelectorAll(".skinPickerImage_card");
+  cards.forEach((card) => {
+    const imgs = card.querySelectorAll("img");
+    const active = card.classList.contains("--is-active");
+    imgs.forEach((img) => active ? activateImg(img) : inertImg(img));
+  });
+  const media = root.querySelectorAll(".product__media-item");
+  media.forEach((block) => {
+    const imgs = block.querySelectorAll("img");
+    const active = block.classList.contains("is-active");
+    imgs.forEach((img) => active ? activateImg(img) : inertImg(img));
+  });
+}
+__name(pruneHiddenImages, "pruneHiddenImages");
 document.addEventListener("DOMContentLoaded", function(event) {
   let filterLinks = document.querySelectorAll(".sofsy-product-type-nav__item a");
   let urlParams = new URLSearchParams(window.location.search);

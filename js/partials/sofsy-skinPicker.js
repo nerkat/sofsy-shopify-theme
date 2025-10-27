@@ -329,6 +329,9 @@ function updateAllSkinPickerImages(activeSkin) {
             slider.classList.remove('--is-active');
         }
     });
+    
+    pruneHiddenImages();
+
 }
 
 window.setActiveSkinImage = function () {
@@ -511,3 +514,39 @@ function getSkinTypes() {
     return ["dark", "medium", "light", null];
 }
 
+function inertImg(img) {
+    if (!img) return;
+    if (!img.dataset.src) img.dataset.src = img.getAttribute('src') || '';
+    if (!img.dataset.srcset) img.dataset.srcset = img.getAttribute('srcset') || '';
+    img.removeAttribute('srcset');
+    img.removeAttribute('src');
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.style.willChange = 'auto';
+}
+
+function activateImg(img) {
+    if (!img) return;
+    // restore sources
+    if (img.dataset.srcset) img.setAttribute('srcset', img.dataset.srcset);
+    if (img.dataset.src) img.setAttribute('src', img.dataset.src);
+    img.decoding = 'async';
+}
+
+function pruneHiddenImages(root = document) {
+    // All cards grouped by your per-skin container class
+    const cards = root.querySelectorAll('.skinPickerImage_card');
+    cards.forEach(card => {
+        const imgs = card.querySelectorAll('img');
+        const active = card.classList.contains('--is-active');
+        imgs.forEach(img => active ? activateImg(img) : inertImg(img));
+    });
+
+    // Do the same for product media blocks if they contain <img>
+    const media = root.querySelectorAll('.product__media-item');
+    media.forEach(block => {
+        const imgs = block.querySelectorAll('img');
+        const active = block.classList.contains('is-active');
+        imgs.forEach(img => active ? activateImg(img) : inertImg(img));
+    });
+}
