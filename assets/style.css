@@ -4109,6 +4109,30 @@ body.pre-load * {
                 }
 }
 
+.slider-active ~ .slider, 
+.slider-component-active ~ .slider, 
+.thumbnail-list-active ~ .thumbnail-list,
+.product__media-item:not(.is-active),
+.skinPickerImage_card:not(.--is-active) {
+  display: none !important;
+}
+
+/* default hidden */
+
+.skinPickerImage_card{ opacity:0; pointer-events:none; transition:opacity .18s ease; }
+
+/* cross-fade target */
+
+.skinPickerImage_card.--is-active{ opacity:1; pointer-events:auto; }
+
+/* when deactivating, we add this to run the fade-out */
+
+.skinPickerImage_card.--fading-out{ opacity:0; pointer-events:none; }
+
+/* optional: avoid stacking contexts explosions */
+
+.skinPickerImage_card img{ will-change: opacity; }
+
 /* Write your styles here */
 
 .sofsy-featured-collection__heading {

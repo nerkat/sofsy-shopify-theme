@@ -137,7 +137,6 @@ class SofsyProductDetail {
         this.mobileSizeMenu();
         // this.hideOnScroll();
         this.initIndulgenceNotice();
-        // this.initColorSwatchExpaned();
         this.initBottomPanel();
         this.scrollToTabs();
         this.openSizeGuideFromLink();
@@ -602,7 +601,6 @@ class SofsyProductDetail {
                 this.scrollToTabs();
                 // this.hideOnScroll();
                 this.initIndulgenceNotice();
-                // this.initColorSwatchExpaned();
                 this.initBottomPanel();
 
                 initTabs();
@@ -760,45 +758,7 @@ class SofsyProductDetail {
 
     }
 
-    isSwatchListExpanded = false;
 
-    initColorSwatchExpaned() {
-
-        let swatchList = document.querySelector('.color-swatch.--reset-list');
-
-        if (this.isSwatchListExpanded) {
-            swatchList.classList.add('--show-all');
-        }
-
-        const children = Array.from(swatchList.children);
-
-        const firstRowTop = children[0].offsetTop;
-
-        // give time to calculate the offsetTop
-        setTimeout(() => {
-            if (children.some(child => child.offsetTop > firstRowTop)) {
-                swatchList.classList.add('--expandable');
-            }
-        }, 300);
-
-
-        swatchList.addEventListener('click', (e) => {
-            const bounds = swatchList.getBoundingClientRect();
-            const clickY = e.clientY - bounds.top;
-            const height = bounds.height;
-            ;
-
-            const threshold = 35; // px from bottom
-
-            if (clickY > height - threshold) {
-                swatchList.classList.toggle('--show-all');
-                this.isSwatchListExpanded = !this.isSwatchListExpanded;
-                e.preventDefault();
-                e.stopPropagation();
-            }
-
-        });
-    }
 
     initBottomPanel() {
         let quantityDropDown = document.querySelector('.drop-selector-quantity');
