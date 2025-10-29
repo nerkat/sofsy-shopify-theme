@@ -289,7 +289,7 @@
     {%- if main_menu != blank -%}
       {% assign maxItems = 0 %}
       <ul class="parent mega-menu-parent">
-        {% for link in linklists['main-menu'].links %}
+        {% for link in linklists['main-menu'].links  limit:4  %}
           {% unless link.title contains 'Secondary - ' %}
             {%- liquid
               if link.levels <= 0
