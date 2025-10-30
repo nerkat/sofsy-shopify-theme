@@ -1938,30 +1938,6 @@ nav.header__inline-menu {
   }
 } */
 
-.veil {
-  display: none;
-}
-
-@supports (-webkit-touch-callout: none) {
-  .veil {
-    position: sticky;
-    top: 0;
-    z-index: 10000;
-    display: block;
-    pointer-events: none;
-  }
-
-  .veil-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    backdrop-filter: blur(1px);
-  }
-}
-
 .menu-opening .header__icon--summary {
     width: 30px;
     height: 30px;
@@ -4109,9 +4085,9 @@ body.pre-load * {
                 }
 }
 
-.slider-active ~ .slider, 
-.slider-component-active ~ .slider, 
-.thumbnail-list-active ~ .thumbnail-list,
+.slider-active~.slider,
+.slider-component-active~.slider,
+.thumbnail-list-active~.thumbnail-list,
 .product__media-item:not(.is-active),
 .skinPickerImage_card:not(.--is-active) {
   display: none !important;
@@ -4119,19 +4095,31 @@ body.pre-load * {
 
 /* default hidden */
 
-.skinPickerImage_card{ opacity:0; pointer-events:none; transition:opacity .18s ease; }
+.skinPickerImage_card {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease;
+}
 
 /* cross-fade target */
 
-.skinPickerImage_card.--is-active{ opacity:1; pointer-events:auto; }
+.skinPickerImage_card.--is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
 
 /* when deactivating, we add this to run the fade-out */
 
-.skinPickerImage_card.--fading-out{ opacity:0; pointer-events:none; }
+.skinPickerImage_card.--fading-out {
+  opacity: 0;
+  pointer-events: none;
+}
 
 /* optional: avoid stacking contexts explosions */
 
-.skinPickerImage_card img{ will-change: opacity; }
+.skinPickerImage_card img {
+  will-change: opacity;
+}
 
 /* Write your styles here */
 
