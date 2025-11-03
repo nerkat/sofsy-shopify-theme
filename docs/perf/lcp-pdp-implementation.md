@@ -219,6 +219,8 @@ Use the preview theme for all testing:
 1. **Skin Picker Default State:** On first load, the default skin image is shown. Subsequent skin changes are optimized.
 2. **No Preload:** Intentionally not preloading LCP image to avoid competing bandwidth with critical CSS/JS.
 3. **Fixed Breakpoints:** Optimized for 992px breakpoint; may need adjustment for other layouts.
+4. **Image Dimensions:** Uses intrinsic dimensions from media object. CSS constraints handle any oversized images.
+5. **Selector Performance:** querySelector runs during skin changes (not hot path); performance impact is minimal.
 
 ## Future Optimizations
 
