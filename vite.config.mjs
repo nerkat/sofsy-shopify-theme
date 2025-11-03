@@ -37,6 +37,29 @@ export default defineConfig(({ mode }) => ({
       output: {
         entryFileNames: '[name].js',
         assetFileNames: '[name].[ext]',
+        // Manual chunks for feature-sliced architecture
+        manualChunks: (id) => {
+          // Cart core - tiny sitewide event bus
+          if (id.includes('features/cart/core')) {
+            return 'cart-core';
+          }
+          // Cart bonus timeline
+          if (id.includes('features/cart/bonusTimeline')) {
+            return 'cart-bonus';
+          }
+          // Skin picker
+          if (id.includes('features/skinPicker')) {
+            return 'skin-picker';
+          }
+          // PDP gallery
+          if (id.includes('features/gallery')) {
+            return 'pdp-gallery';
+          }
+          // Shared utilities
+          if (id.includes('shared/utils')) {
+            return 'shared';
+          }
+        },
       },
     },
   },

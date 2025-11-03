@@ -29,5 +29,8 @@ import sofsyFormInputs from "./components/sofsyFormInputs"
 import sofsySlideshow from "./components/SofsySlideshow"
 import featuredCollection from "./sections/featured-collection"
 
+// Import feature-sliced bootstrap (deferred, no behavior change unless flags are set)
+// This will lazy-load features only when needed, improving performance
+import "../assets/app-bootstrap.js"
 
 // console.log('%c\n\n\n\n\n\n\n\n\n\n\n\n🚀 Live Reload!!! 🚀\n🚀 Live Reload!!! 🚀\n🚀 Live Reload!!! 🚀\n🚀 Live Reload!!! 🚀\n\n\n\n\n\n\n\n\n\n\n\n', 'color: green; font-weight: bold;');
