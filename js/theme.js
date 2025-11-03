@@ -15,6 +15,7 @@ import "./partials/animationLoad"
 import "./partials/sofsy-reviewsDrawer"
 import "./partials/gorgiasChatOverrides"
 import "./partials/wishlist"
+import "./partials/third-party-gating"
 
 import collection from "./components/collection"
 import "./components/ProductNotification"

@@ -1,0 +1,114 @@
+/**
+ * Third-Party Facades Styles
+ * Minimal styles for chat and review facades
+ */
+
+/* Chat Facade - Lightweight button to trigger real chat */
+.ChatFacade {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #000;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  z-index: 9999;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hide chat button on mobile devices */
+@media (--tablet) {
+  .ChatFacade {
+    display: none;
+  }
+}
+
+.ChatFacade:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Chat icon using Unicode instead of emoji for better screen reader support */
+.ChatFacade::before {
+  content: '\1F4AC'; /* Speech bubble Unicode */
+  speak: none; /* Prevent screen readers from announcing */
+}
+
+.ChatFacade[data-loading="true"]::before {
+  content: '\231B'; /* Hourglass Unicode */
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Reviews Facade - Skeleton placeholder for reviews widget */
+.ReviewsFacade {
+  min-height: 200px;
+  padding: 20px;
+  background: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  position: relative;
+}
+
+.ReviewsFacade__skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ReviewsFacade__header {
+  height: 40px;
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+.ReviewsFacade__item {
+  height: 80px;
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+.ReviewsFacade__item:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.ReviewsFacade__item:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.ReviewsFacade[data-loading="true"]::after {
+  content: 'Loading reviews...';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  color: #666;
+}
+
+/* Hidden state for when real widgets load */
+.ChatFacade.loaded,
+.ReviewsFacade.loaded {
+  display: none;
+}
