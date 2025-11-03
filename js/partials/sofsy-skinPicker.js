@@ -239,12 +239,17 @@ function setActiveSlider(activeSkin, previousSkin = null) {
     // Loop through each element and check its data-imageSkin attribute
     allSliderSliders.forEach((sliderSlider) => {
         const skin = sliderSlider.getAttribute('data-imageSkin');
+        // Protect LCP image element from being hidden
+        const hasLcpImage = sliderSlider.querySelector('#pdp-lcp-image, [data-lcp="true"]');
+        
         // If the attribute includes the activeSkin, add class "is-active"
         if (skin.includes(activeSkin)) {
             sliderSlider.classList.add('is-active');
         } else {
-            // Otherwise, remove class "is-active"
-            sliderSlider.classList.remove('is-active');
+            // Don't remove is-active from LCP image container to keep it visible
+            if (!hasLcpImage) {
+                sliderSlider.classList.remove('is-active');
+            }
         }
     });
 
@@ -516,6 +521,9 @@ function getSkinTypes() {
 
 function inertImg(img) {
     if (!img) return;
+    // Never touch the LCP image
+    if (img.id === 'pdp-lcp-image' || img.hasAttribute('data-lcp')) return;
+    
     if (!img.dataset.src) img.dataset.src = img.getAttribute('src') || '';
     if (!img.dataset.srcset) img.dataset.srcset = img.getAttribute('srcset') || '';
     img.removeAttribute('srcset');
@@ -527,6 +535,9 @@ function inertImg(img) {
 
 function activateImg(img) {
     if (!img) return;
+    // Never touch the LCP image
+    if (img.id === 'pdp-lcp-image' || img.hasAttribute('data-lcp')) return;
+    
     // restore sources
     if (img.dataset.srcset) img.setAttribute('srcset', img.dataset.srcset);
     if (img.dataset.src) img.setAttribute('src', img.dataset.src);
