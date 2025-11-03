@@ -16,7 +16,7 @@
 <div class="sofsy-footer-logotype">
   {%- if section.settings.logo != blank -%}
     <img
-      src="{{ section.settings.logo | image_url: '250x250' }}"
+      src="{{ section.settings.logo | image_url: width: '250' }}"
       class="footer__logo"
       width="{{ section.settings.logo.width }}"
       alt="{{ section.settings.logo.alt | default: shop.name | escape }}"
