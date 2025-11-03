@@ -4150,7 +4150,7 @@ body.pre-load * {
 
 /* Hide chat button on mobile devices */
 
-@media (max-width: 749px) {
+@media (max-width: 1024px) {
   .ChatFacade {
     display: none;
   }

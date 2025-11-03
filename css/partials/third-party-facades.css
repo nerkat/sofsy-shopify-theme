@@ -25,7 +25,7 @@
 }
 
 /* Hide chat button on mobile devices */
-@media (--small) {
+@media (--tablet) {
   .ChatFacade {
     display: none;
   }
