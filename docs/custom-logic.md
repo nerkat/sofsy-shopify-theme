@@ -26,6 +26,7 @@ A skin tone selection system that filters products and images based on the user'
 
 ### Files Involved:
 - **JavaScript**: `assets/sofsy-skinPicker-script.js`
+- **JavaScript Source**: `js/partials/sofsy-skinPicker.js`
 - **Liquid Sections**: 
   - `sections/skin-picker.liquid`
   - `snippets/sofsy-skin-picker.liquid`
@@ -48,6 +49,128 @@ A skin tone selection system that filters products and images based on the user'
    - Queries all `.skinPickerImage` elements
    - Checks `data-imageSkin` attribute (pipe-separated values)
    - Shows/hides images based on selected skin tone or "all"
+
+### Code Reference:
+
+**File:** `js/partials/sofsy-skinPicker.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/js/partials/sofsy-skinPicker.js#L8-L37))
+
+```javascript
+// Event handler for skin picker clicks (Lines 8-37)
+document.addEventListener('click', function (event) {
+    if (event.target.matches('.sofsy-perfect-shade-picker__item')) {
+        event.preventDefault();
+        const activeItem = event.target;
+        var changeSkin = true;
+
+        // Mobile responsiveness check
+        if (activeItem.matches('.mobile-skin-picker')) {
+            if (window.innerWidth < 989) {
+                changeSkin = false;
+            }
+        }
+
+        if (changeSkin) {
+            let activeSkin = '';
+            /* Get Active Skin Color and set to local storage */
+            if (!activeItem.classList.contains('sofsy-perfect-shade-picker__item-active')) {
+                activeSkin = activeItem.getAttribute('data-skin');
+            } else {
+                activeSkin = 'default';
+            }
+            setActiveSkinType(activeSkin);
+        }
+        return false;
+    }
+}, false);
+```
+
+**File:** `js/partials/sofsy-skinPicker.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/js/partials/sofsy-skinPicker.js#L39-L85))
+
+```javascript
+// Set active skin type and sync with backend (Lines 39-85)
+function setActiveSkinType(activeSkin, shouldSetImage = true) {
+    // Set previous skin
+    let previousActiveSkin = localStorage.getItem('activeSkin');
+    
+    localStorage.setItem('activeSkin', activeSkin);
+    
+    // Set active image in drawer
+    if (shouldSetImage) {
+        window.setActiveSkinImage();
+    }
+
+    /* Remove All Active Skins Picker Options */
+    var items = document.querySelectorAll('.sofsy-perfect-shade-picker__item-active');
+    items.forEach((item) => {
+        item.classList.remove('sofsy-perfect-shade-picker__item-active');
+    });
+
+    /* Make all selected Skins active */
+    var items = document.querySelectorAll('[data-sofsyShadeItem][data-skin*="' + activeSkin + '"]');
+    items.forEach((item) => {
+        item.classList.add('sofsy-perfect-shade-picker__item-active');
+    });
+
+    /* Change Customer's metafield */
+    if (typeof customerHash !== 'undefined') {
+        fetch('https://us-central1-sofsy-skin-picker-custom-app.cloudfunctions.net/ShopifyChangeUserMetafield', {
+            method: 'POST',
+            mode: 'cors',
+            body: JSON.stringify({ request: customerHash + '|' + activeSkin }),
+        })
+            .then((response) => response.json())
+            .then((data) => {
+                console.log('Success:', data);
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+            });
+    }
+
+    /* Show/hide images */
+    setActiveSlider(activeSkin, previousActiveSkin);
+    document.dispatchEvent(new Event('skinPickerChange'));
+    setDefaultSkinType();
+}
+```
+
+**File:** `snippets/skin-picker-menu.liquid` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/snippets/skin-picker-menu.liquid#L1-L43))
+
+```liquid
+<!-- Renders skin tone picker with gallery slider (Lines 1-43) -->
+{% assign skinTypes = 'dark,medium,light,default' | split: ',' %}
+{% capture gallery %}
+    {% for skin in skinTypes %}
+      {% if skin == 'default' %}
+        <div class="image splide__slide" data-skin="{{ skin }}" data-index="{{ forloop.index }}">
+          {% if section.settings.default_skin_video_enabled == false %}
+            <img src="{{ section.settings.default_skin_image | image_url: width: 800 }}" />
+          {% else %}
+            {{ section.settings.default_skin_video | video_tag: autoplay: true, loop: true, muted: true }}
+          {% endif %}
+        </div>
+      {% endif %}
+      {% if skin == 'light' %}
+        <div class="image splide__slide" data-skin="{{ skin }}" data-index="{{ forloop.index }}">
+          <!-- ... similar structure for light skin -->
+        </div>
+      {% endif %}
+      <!-- ... similar blocks for medium and dark -->
+    {% endfor %}
+{% endcapture %}
+
+<div class="sofsy-perfect-shade-picker__gallerySlider splide" style="display: none;">
+  <img class="shade-picker-logo" src="..." width="80" height="30">
+  <div class="splide__track">
+    <div class="splide__list">
+      {{ gallery }}
+    </div>
+    <div class="sofsy-perfect-shade-picker__more-info confirm_button">
+      <button>{{ 'skin-picker.confirm' | t }}</button>
+    </div>
+  </div>
+</div>
+```
 
 ### Liquid ↔ JS Interaction:
 
@@ -147,6 +270,160 @@ A progressive reward system that displays a visual timeline in the cart, automat
    - Replaces current bonus with new selection
    - Updates timeline item image and text
 
+### Code Reference:
+
+**File:** `assets/cart.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/assets/cart.js#L1-L5))
+
+```javascript
+// Cart update configuration (Lines 1-5)
+const cartUpdateUrl = '/cart.json';
+/* 10Jan
+const cartUpdateDelay = 10000;
+*/
+const cartUpdateDelay = 3000; // Poll cart API every 3 seconds
+```
+
+**File:** `assets/cart.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/assets/cart.js#L372-L406))
+
+```javascript
+// Update timeline to determine which bonuses to add/remove (Lines 372-406)
+updateTimeline(state) {
+  const cartTimeline = document.getElementsByClassName("cart_timeline")[0];
+  let variantsId = JSON.parse(cartTimeline.dataset.cartVariants);
+  let bonusTwoId = parseInt(cartTimeline.dataset.bonusTwoId);
+  let rateTwo = parseInt(cartTimeline.dataset.rateTwo);
+  let bonusThreeId = parseInt(cartTimeline.dataset.bonusThreeId);
+  let rateThree = parseInt(cartTimeline.dataset.rateThree);
+  let total = parseInt(cartTimeline.dataset.cartTotal);
+  let bonuses = [];
+
+  if (state == "minus") {
+    // if total is under the second set rate AND if the bonus is in cart > remove it
+    if (total < rateTwo && variantsId.includes(bonusTwoId)) {
+      bonuses.push(bonusTwoId);
+    }
+    // if total is under the third set rate AND if the bonus is in cart > remove it
+    if (total < rateThree && variantsId.includes(bonusThreeId)) {
+      bonuses.push(bonusThreeId);
+    }
+  }
+  else {
+    // if total has passed the second set rate AND if the bonus is not yet in cart > add it
+    if (total >= rateTwo && !variantsId.includes(bonusTwoId)) {
+      bonuses.push(bonusTwoId);
+    }
+    // if total has passed the third set rate AND if the bonus is not yet in cart > add it
+    if (total >= rateThree && !variantsId.includes(bonusThreeId)) {
+      bonuses.push(bonusThreeId);
+    }
+  }
+  return bonuses;
+}
+```
+
+**File:** `assets/cart.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/assets/cart.js#L209-L236))
+
+```javascript
+// Add bonus products with special properties (Lines 209-236)
+addProducts(variantsId, quantity, isTimelineUpdate) {
+  return new Promise((resolve, reject) => {
+    if (!quantity) {
+      quantity = 1;
+    }
+    const cart_timeline_dataset = document.getElementsByClassName("cart_timeline")[0].dataset
+    const bonusTwoId = parseInt(cart_timeline_dataset.bonusTwoId);
+    const bonusThreeId = parseInt(cart_timeline_dataset.bonusThreeId);
+
+    let items = [];
+    let attributes = {};
+
+    variantsId.forEach(function (id, index) {
+      let properties = {};
+      if (id == bonusTwoId) {
+        properties['_isBonusTwo'] = true;
+        attributes['_bonusTwoId'] = id;
+      }
+      if (id == bonusThreeId) {
+        properties['_isBonusThree'] = true;
+        attributes['_bonusThreeId'] = id;
+      }
+      items[index] = { quantity: quantity, id: id, properties: properties };
+    });
+    // ... continues with fetch request
+  });
+}
+```
+
+**File:** `assets/cart.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/assets/cart.js#L408-L427))
+
+```javascript
+// Handle timeline visual updates with animation (Lines 408-427)
+handleTimeLineUpdate(newHtml) {
+  const timeline = document.querySelector(".black_timeline");
+  const activeTimeline = timeline.querySelector(".cart_timeline_line.active");
+  const parsedNewDom = new DOMParser().parseFromString(newHtml, "text/html");
+  const newTimeline = parsedNewDom.querySelector(".black_timeline");
+  if (timeline === null) return;
+  if (newTimeline === null) return;
+  
+  const bonusPercentage = newTimeline.querySelector('.cart_timeline').dataset.bonusPercentage;
+  timeline.style.width = `calc(${bonusPercentage}%)`;
+  activeTimeline.style.width = `calc(${Math.min(bonusPercentage, 98)}%)`;
+  
+  // Update all timeline data attributes
+  timeline.querySelector('.cart_timeline').setAttribute("data-cart-total", newTimeline.querySelector('.cart_timeline').dataset.cartTotal);
+  timeline.querySelector('.cart_timeline').setAttribute("data-bonus-percentage", bonusPercentage);
+  timeline.querySelector('.cart_timeline').setAttribute("data-cart-variants", newTimeline.querySelector('.cart_timeline').dataset.cartVariants);
+  timeline.querySelector('.cart_timeline').setAttribute("data-bonus-two-id", newTimeline.querySelector('.cart_timeline').dataset.bonusTwoId);
+  timeline.querySelector('.cart_timeline').setAttribute("data-bonus-three-id", newTimeline.querySelector('.cart_timeline').dataset.bonusThreeId);
+}
+```
+
+**File:** `sections/cart-drawer.liquid` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/sections/cart-drawer.liquid#L39-L83))
+
+```liquid
+<!-- Timeline element with data attributes (Lines 39-83) -->
+<div id="cart_timeline">
+  {% assign bonusPercentage = cart.total_price | divided_by: section.settings.stage3_rate %}
+  
+  <div class="black_timeline" data-width="width: calc({{bonusPercentage}}%);" 
+       style="width: calc({{bonusPercentage}}%);">
+    {%- assign bonusTwoId = cart.attributes._bonusTwoId 
+        | default: section.settings.stage2_collection.products.first.selected_or_first_available_variant.id 
+        | times: 1 
+    -%}
+    {%- assign bonusThreeId = cart.attributes._bonusThreeId 
+        | default: section.settings.stage3_collection.products.first.selected_or_first_available_variant.id 
+        | times: 1 
+    -%}
+    
+    {% assign total = cart.total_price | divided_by: 100 %}
+    
+    <div class="cart_timeline"
+         data-cart-variants="[{{ cart.items | map: 'id'| uniq  | join: ', '}}]"
+         data-cart-total="{{ total }}"
+         data-rate-two="{{ section.settings.stage2_rate }}"
+         data-rate-three="{{ section.settings.stage3_rate }}"
+         data-bonus-two-id="{{ bonusTwoId }}"
+         data-bonus-three-id="{{ bonusThreeId }}"
+         data-bonus-percentage="{{bonusPercentage}}">
+      
+      <div class="cart_timeline_item active">
+        <span class="cart_timeline_item_rate">{{ cart.currency.symbol }}0</span>
+      </div>
+      
+      <div class="cart_timeline_item active {% if total >= section.settings.stage2_rate %}active{% endif %}">
+        <span class="cart_timeline_item_rate">{{- cart.currency.symbol -}}{{- section.settings.stage2_rate -}}</span>
+        <div class="cart_timeline_item_img">
+          <img src="{{ section.settings.stage2_img | img_url: '120x120' }}" height="42px">
+        </div>
+        <span class="cart_timeline_item_text">{{ section.settings.stage2_text }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
 ### Liquid ↔ JS Interaction:
 
 **Liquid renders timeline structure:**
@@ -218,7 +495,9 @@ An interactive FAQ system with real-time search, smooth scrolling navigation, gr
 
 ### Files Involved:
 - **JavaScript**: `assets/sofsy-faqs-script.js`
-- **Liquid Sections**: FAQ sections with group structure
+- **JavaScript Source**: `js/sections/sofsy-faqs.js`
+- **Liquid Sections**: `sections/sofsy-faqs.liquid`
+- **CSS**: `assets/sofsy-section-faqs-style.css`
 - **HTML Structure**: 
   - `.faqs-groups`: Desktop navigation
   - `.faqs-groups-mobile-dropdown`: Mobile navigation
@@ -254,6 +533,181 @@ An interactive FAQ system with real-time search, smooth scrolling navigation, gr
    - Reads `?sec=` query parameter
    - Auto-scrolls to specified section on page load
    - Handles browser back/forward navigation
+
+### Code Reference:
+
+**File:** `js/sections/sofsy-faqs.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/js/sections/sofsy-faqs.js#L1-L34))
+
+```javascript
+// Scroll-based active state tracking (Lines 1-34)
+const faqGroupsMenu = document.querySelector(".faqs-groups");
+const faqGroupsMenuMobile = document.querySelector(".faqs-groups-mobile-dropdown");
+const faqContent = document.querySelector(".sofsy-faqs");
+const faqGroups = document.querySelectorAll('.sofsy-faqs > .group');
+const sideNavLinks = document.querySelectorAll('.faqs-groups p a');
+
+let currentActiveIndex = 0;
+
+faqContent.onscroll = () => {
+  faqGroups.forEach((v, i) => {
+    let rect = v.getBoundingClientRect();
+    // Check if the element is more than halfway visible
+    if (rect.top < faqContent.clientHeight / 2 && rect.bottom > faqContent.clientHeight / 2) {
+      currentActiveIndex = i;
+      sideNavLinks.forEach(v => v.classList.remove('active'));
+      sideNavLinks[i].classList.add('active');
+      const sectionTitle = document.querySelector('.faqs-section-title');
+      if (sectionTitle) sectionTitle.textContent = sideNavLinks[i].textContent;
+    }
+  });
+
+  // Special check for the last item
+  const lastItem = faqGroups[faqGroups.length - 1];
+  const lastItemRect = lastItem.getBoundingClientRect();
+  if (lastItemRect.bottom <= faqContent.clientHeight) {
+    currentActiveIndex = faqGroups.length - 1;
+    sideNavLinks.forEach(v => v.classList.remove('active'));
+    sideNavLinks[currentActiveIndex].classList.add('active');
+    const sectionTitle = document.querySelector('.faqs-section-title');
+    if (sectionTitle) sectionTitle.textContent = sideNavLinks[currentActiveIndex].textContent;
+  }
+};
+```
+
+**File:** `js/sections/sofsy-faqs.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/js/sections/sofsy-faqs.js#L40-L62))
+
+```javascript
+// Smooth scrolling navigation (Lines 40-62)
+// Observe each FAQ group
+faqGroups.forEach(group => {
+  // Smooth scrolling on click for each link
+  sideNavLinks.forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      const targetId = link.dataset.group;
+      const targetSection = document.getElementById(targetId);
+
+      const sectionTitle = document.querySelector('.faqs-section-title');
+      if (sectionTitle) sectionTitle.textContent = link.textContent;
+
+      faqContent.scroll({
+        behavior: 'smooth',
+        top: targetSection.offsetTop - 20,
+      });
+    });
+    if (link.classList.contains('active')) {
+      const sectionTitle = document.querySelector('.faqs-section-title');
+      if (sectionTitle) sectionTitle.textContent = link.textContent;
+    }
+  });
+});
+```
+
+**File:** `js/sections/sofsy-faqs.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/js/sections/sofsy-faqs.js#L69-L84))
+
+```javascript
+// Group filtering function (Lines 69-84)
+const filterFaqs = (group) => {
+  faqGroupsMenu.querySelectorAll(`[data-group]`).forEach((element) => {
+    element.classList.remove("active");
+  });
+  faqGroupsMenu
+    .querySelector(`[data-group="${group}"]`)
+    .classList.add("active");
+
+  faqContent.querySelectorAll(`[data-group]`).forEach((element) => {
+    if (element.dataset.group != group) {
+      element.classList.add("hidden");
+    } else {
+      element.classList.remove("hidden");
+    }
+  });
+};
+```
+
+**File:** `js/sections/sofsy-faqs.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/js/sections/sofsy-faqs.js#L86-L108))
+
+```javascript
+// Debounced search with 700ms delay (Lines 86-108)
+const debounce = function (fn, d) {
+  let timer;
+  return function () {
+    let context = this;
+    let args = arguments;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      fn.apply(context, args);
+    }, d);
+  };
+};
+
+const searchFaqs = (term) => {
+  faqContent.querySelectorAll(`[data-group]`).forEach((element) => {
+    element.querySelectorAll(".question").forEach(questionElement => {
+      if (questionElement.textContent.toLowerCase().includes(term)) {
+        questionElement.classList.remove("hidden");
+      } else {
+        questionElement.classList.add("hidden");
+      }
+    })
+  });
+};
+```
+
+**File:** `js/sections/sofsy-faqs.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/js/sections/sofsy-faqs.js#L110-L127))
+
+```javascript
+// URL parameter handling for deep linking (Lines 110-127)
+const setActiveFromUrl = function () {
+  // get 'sec' param from the url
+  let urlParams = new URLSearchParams(window.location.search);
+  let anchor = urlParams.get('sec');
+
+  // for each 'a' tag with 'data-group' attribute
+  document.querySelectorAll('.faqs-groups a[data-group]').forEach(function (el) {
+    // if the 'data-group' attribute value is equal to the anchor
+    if (el.getAttribute('data-group').toLocaleLowerCase() == anchor) {
+      el.click();
+      // scroll html tag to the top
+      document.documentElement.scrollTop = 0;
+    }
+  });
+}
+```
+
+**File:** `sections/sofsy-faqs.liquid` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/sections/sofsy-faqs.liquid#L28-L60))
+
+```liquid
+<!-- FAQ structure with search and navigation (Lines 28-60) -->
+{% assign faq_groups = section.settings.groups | split: ',' %}
+{% assign active_group = faq_groups[0] %}
+
+<div class="faqs-header">
+  <div class="faqs-header-heading">
+    <h2 class="h3">{{ page.title }}</h2>
+  </div>
+  <div class="faqs-header-search rich-text__blocks">
+    {% if template.suffix == 'legal' %}
+      <h2 class="faqs-section-title h3"></h2>
+    {% else %}
+      <input
+        type="search"
+        name=""
+        id="FaqsSearchInput"
+        class="search-input"
+        placeholder="{{ "sections.faqs.search_placeholder" | t }}"
+      >
+    {% endif %}
+    <select name="" id="faq-mobile-drowdown" class="faqs-groups-mobile-dropdown custom-select">
+      {% for group in faq_groups %}
+        <option value="{{group | handleize}}" data-group="{{group | handleize}}" class="dropdown-item">
+          {{ group }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+</div>
+```
 
 ### Liquid ↔ JS Interaction:
 
