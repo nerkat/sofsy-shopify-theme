@@ -15,72 +15,70 @@
 
 
 const inputCheck = (input) => {
-	if (input.type === "search" || !input.required) return;
+    if (input.type === 'search' || !input.required) return;
 
-	let inputParentElement = input.id === "RegisterForm-phone" ? document.querySelector(".phone-fields") : input.parentNode;
+    const inputParentElement = input.id === 'RegisterForm-phone' ? document.querySelector('.phone-fields') : input.parentNode;
 
-	if (input.value === "") {
-		inputParentElement.classList.add("field--with-error");
-	} else if (input.type === "email" && input.value !== "") {
-		// Regular expression for email validation
-		let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-		if (!regex.test(input.value)) {
-			inputParentElement.classList.add("field--with-error", "field--invalid-email");
-		} else {
-			inputParentElement.classList.remove("field--with-error", "field--invalid-email");
-		}
-
-	} else {
-		inputParentElement.classList.remove("field--with-error");
-	}
-}
+    if (input.value === '') {
+        inputParentElement.classList.add('field--with-error');
+    } else if (input.type === 'email' && input.value !== '') {
+        // Regular expression for email validation
+        const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!regex.test(input.value)) {
+            inputParentElement.classList.add('field--with-error', 'field--invalid-email');
+        } else {
+            inputParentElement.classList.remove('field--with-error', 'field--invalid-email');
+        }
+    } else {
+        inputParentElement.classList.remove('field--with-error');
+    }
+};
 
 const checkLabel = (input) => {
-	if (input.value === "") {
-		input.parentNode.classList.remove("field--filled")
-	} else {
-		input.parentNode.classList.add("field--filled")
-	}
-}
+    if (input.value === '') {
+        input.parentNode.classList.remove('field--filled');
+    } else {
+        input.parentNode.classList.add('field--filled');
+    }
+};
 
 const checkInputs = () => {
-	const inputs = document.querySelectorAll("input.field__input")
-	inputs.forEach((input) => {
-		inputCheck(input)
-		checkLabel(input)
-	})
-}
+    const inputs = document.querySelectorAll('input.field__input');
+    inputs.forEach((input) => {
+        inputCheck(input);
+        checkLabel(input);
+    });
+};
 
 const formEmailInput = document.querySelector('#ContactForm-email');
 
 if (formEmailInput?.value !== '') {
-	formEmailInput?.addEventListener('blur', function() {
-		inputCheck(this);
-		checkLabel(this);
-	});
+    formEmailInput?.addEventListener('blur', function() {
+        inputCheck(this);
+        checkLabel(this);
+    });
 }
 
 // Remove hidden inputs from the form before submission
 const removeHiddenInputsFromForm = () => {
-	const hiddenInputs = document.querySelectorAll(".sofsy-contact-container .field.hidden");
-	hiddenInputs.forEach((input) => {
-		input.parentNode.removeChild(input);
-	});
-}
+    const hiddenInputs = document.querySelectorAll('.sofsy-contact-container .field.hidden');
+    hiddenInputs.forEach((input) => {
+        input.parentNode.removeChild(input);
+    });
+};
 
 const initContactFormFields = () => {
+    const button = document.querySelector('.sofsy-contact-container button[type=\'submit\']');
+    if (button === null) return;
+    button.addEventListener('click', (e) => {
+        checkInputs();
+        const errors = document.querySelectorAll('.sofsy-contact-container .field--with-error:not(.hidden)');
+        if (errors.length === 0) {
+            removeHiddenInputsFromForm();
+        } else {
+            e.preventDefault();
+        }
+    });
+};
 
-	const button = document.querySelector(".sofsy-contact-container button[type='submit']")
-	if (button === null) return
-	button.addEventListener("click", e => {
-		checkInputs();
-		const errors = document.querySelectorAll(".sofsy-contact-container .field--with-error:not(.hidden)")
-		if (errors.length === 0) {
-			removeHiddenInputsFromForm();
-		} else {
-			e.preventDefault()
-		}
-	})
-}
-
-initContactFormFields()
+initContactFormFields();

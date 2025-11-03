@@ -12,54 +12,49 @@ class SofsySizeQuiz {
     }
 
     init(containerEl) {
-        
         const sizeQuiz = () => {
-
             let data = sizeChartDataWomen;
-    
+
 
             const sizeQuizButton = document.querySelector('.sofsy-size-quiz__button');
             const sizeQuizResult = document.getElementById('sofsy-size-quiz-result');
 
-            sizeQuizButton.addEventListener('click', event => {
+            sizeQuizButton.addEventListener('click', (event) => {
                 event.preventDefault();
                 calculateRecommendation();
             });
 
             const changeGender = () => {
                 const genderOptions = document.querySelectorAll('[data-quiz-gender]');
-    
+
                 genderOptions.forEach((item, index) => {
-                    item.addEventListener('click', event => {
+                    item.addEventListener('click', (event) => {
                         event.preventDefault();
-    
+
                         const thisGender = event.target.dataset.quizGender;
-    
+
                         toggleGender(thisGender);
-                        
                     });
                 });
-    
+
                 const toggleGender = (gender) => {
                     if (gender !== 'men') {
-                        data = sizeChartDataWomen
+                        data = sizeChartDataWomen;
                     } else {
-                        data = sizeChartDataMen
+                        data = sizeChartDataMen;
                     }
-
                 };
             };
 
             const calculateRecommendation = (units) => {
-
                 const inputHeightElm = document.getElementById('sofsy-size-quiz-height');
                 const inputWeightElm = document.getElementById('sofsy-size-quiz-weight');
 
                 const inputHeight = inputHeightElm.value;
                 const inputWeight = inputWeightElm.value;
 
-                const resultWeight = data.find(({ weight_metric }) => weight_metric >= inputWeight );
-                const resultHeight = data.find(({ height_metric }) => height_metric >= inputHeight );
+                const resultWeight = data.find(({weight_metric}) => weight_metric >= inputWeight );
+                const resultHeight = data.find(({height_metric}) => height_metric >= inputHeight );
 
                 if (resultWeight !== undefined && resultHeight !== undefined) {
                     if (resultWeight.size === resultHeight.size) {
@@ -79,10 +74,9 @@ class SofsySizeQuiz {
             };
 
             changeGender();
-        }
+        };
 
         sizeQuiz();
-        
     }
 }
 

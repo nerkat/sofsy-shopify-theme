@@ -5,13 +5,13 @@ import '@splidejs/splide/css';
 /* When select new skin */
 
 
-document.addEventListener('click', function (event) {
+document.addEventListener('click', function(event) {
     if (event.target.matches('.sofsy-perfect-shade-picker__item')) {
         event.preventDefault();
 
         const activeItem = event.target;
 
-        var changeSkin = true;
+        let changeSkin = true;
 
         if (activeItem.matches('.mobile-skin-picker')) {
             if (window.innerWidth < 989) {
@@ -38,7 +38,7 @@ document.addEventListener('click', function (event) {
 
 function setActiveSkinType(activeSkin, shouldSetImage = true) {
     // Set previous skin
-    let previousActiveSkin = localStorage.getItem('activeSkin');
+    const previousActiveSkin = localStorage.getItem('activeSkin');
 
     localStorage.setItem('activeSkin', activeSkin);
     // Set active image in drawer
@@ -63,7 +63,7 @@ function setActiveSkinType(activeSkin, shouldSetImage = true) {
         fetch('https://us-central1-sofsy-skin-picker-custom-app.cloudfunctions.net/ShopifyChangeUserMetafield', {
             method: 'POST',
             mode: 'cors',
-            body: JSON.stringify({ request: customerHash + '|' + activeSkin }),
+            body: JSON.stringify({request: customerHash + '|' + activeSkin}),
         })
             .then((response) => response.json())
             .then((data) => {
@@ -193,12 +193,12 @@ window.getRandomSkinTypes = getRandomSkinTypes;
 function setActiveSlider(activeSkin, previousSkin = null) {
     // create random skin from the available options: light, medium, dark
     const availableOptions = ['light', 'medium', 'dark'];
-    let randomSkin = availableOptions[Math.floor(Math.random() * availableOptions.length)];
+    const randomSkin = availableOptions[Math.floor(Math.random() * availableOptions.length)];
 
     // Store the original activeSkin value before modification
     const originalActiveSkin = activeSkin;
 
-    if (activeSkin === 'default' || activeSkin === "null") {
+    if (activeSkin === 'default' || activeSkin === 'null') {
         activeSkin = randomSkin;
     }
     // set the active skin to local storage
@@ -241,7 +241,7 @@ function setActiveSlider(activeSkin, previousSkin = null) {
         const skin = sliderSlider.getAttribute('data-imageSkin');
         // Protect LCP image element from being hidden
         const hasLcpImage = sliderSlider.querySelector('#pdp-lcp-image, [data-lcp="true"]');
-        
+
         // If the attribute includes the activeSkin, add class "is-active"
         if (skin.includes(activeSkin)) {
             sliderSlider.classList.add('is-active');
@@ -296,7 +296,7 @@ function setActiveSlider(activeSkin, previousSkin = null) {
             const productId = group.getAttribute('data-product');
             // Get the skin type for this group and save it to local storage
             const localstorageKey = productId + '_skinColor';
-            let groupSkin = productTypes[productId] || 'default';
+            const groupSkin = productTypes[productId] || 'default';
 
             // Simply store the new skin type - no need for complex array logic
             if (groupSkin && groupSkin !== 'default') {
@@ -317,13 +317,11 @@ function setActiveSlider(activeSkin, previousSkin = null) {
     }
 
     updateAllSkinPickerImages(activeSkin);
-
 }
 
 let splideShadesSlider = null;
 
 function updateAllSkinPickerImages(activeSkin) {
-
     // If random skin types should not be used or the active skin is not set to 'default', update all skin picker images with the active skin
     const allProductCards = document.querySelectorAll('.skinPickerImage_card');
     allProductCards.forEach((slider) => {
@@ -334,13 +332,11 @@ function updateAllSkinPickerImages(activeSkin) {
             slider.classList.remove('--is-active');
         }
     });
-    
-    pruneHiddenImages();
 
+    pruneHiddenImages();
 }
 
-window.setActiveSkinImage = function () {
-
+window.setActiveSkinImage = function() {
     if (splideShadesSlider) {
         let activeSkin = localStorage.getItem('activeSkin');
         if (activeSkin) {
@@ -349,32 +345,30 @@ window.setActiveSkinImage = function () {
                 item.classList.add('sofsy-perfect-shade-picker__item-active');
             });
         } else activeSkin = 'default';
-        const activeSlide = Array.from(splideShadesSlider.root.querySelectorAll('.splide__slide')).find(slide => {
+        const activeSlide = Array.from(splideShadesSlider.root.querySelectorAll('.splide__slide')).find((slide) => {
             const imageElement = slide.querySelector('.image img');
             const dataSkin = slide.getAttribute('data-skin');
             return dataSkin === activeSkin && !slide.classList.contains('splide__slide--clone');
         });
         const dots = splideShadesSlider.Components.Pagination.items;
-        const activeDot = Array.from(dots).findIndex(item => {
+        const activeDot = Array.from(dots).findIndex((item) => {
             return item.button.dataset.skin === activeSkin;
         });
 
         if (window.innerWidth > 989) {
             if (activeSlide) {
                 const index = activeSlide.querySelector('img').getAttribute('data-index');
-                splideShadesSlider.go(Number(index) - 1)
+                splideShadesSlider.go(Number(index) - 1);
             }
         } else {
             if (activeDot) {
-                splideShadesSlider.go(activeDot)
+                splideShadesSlider.go(activeDot);
             }
         }
     }
-}
+};
 
 function init() {
-
-
     let activeSkin = localStorage.getItem('activeSkin');
 
     if (activeSkin) {
@@ -397,25 +391,25 @@ function init() {
         const shadesSlider = document.querySelector('.sofsy-perfect-shade-picker__gallerySlider');
         if (shadesSlider) {
             splideShadesSlider = new Splide(shadesSlider, {
-                "type": "fade",
-                "rewind": true,
-                "wrapAround": true,
-                "pagination": true,
-                "arrowPath": 'M1.34752 10L0.923767 9.57625L5.50002 5L0.923767 0.423749L1.34752 0L6.34752 5L1.34752 10Z'
+                'type': 'fade',
+                'rewind': true,
+                'wrapAround': true,
+                'pagination': true,
+                'arrowPath': 'M1.34752 10L0.923767 9.57625L5.50002 5L0.923767 0.423749L1.34752 0L6.34752 5L1.34752 10Z',
             });
             splideShadesSlider.mount();
             // change svg container viewBox to match the arrow path
-            splideShadesSlider.Components.Arrows.arrows.next.querySelector('svg').setAttribute("viewBox", "-10 -10 30 30");
-            splideShadesSlider.Components.Arrows.arrows.prev.querySelector('svg').setAttribute("viewBox", "-10 -10 30 30");
-            const skinTypes = getSkinTypes()
+            splideShadesSlider.Components.Arrows.arrows.next.querySelector('svg').setAttribute('viewBox', '-10 -10 30 30');
+            splideShadesSlider.Components.Arrows.arrows.prev.querySelector('svg').setAttribute('viewBox', '-10 -10 30 30');
+            const skinTypes = getSkinTypes();
             splideShadesSlider.Components.Pagination.items.forEach((slide, i) => {
-                slide.button.setAttribute('data-skin', skinTypes[i])
-            })
+                slide.button.setAttribute('data-skin', skinTypes[i]);
+            });
             window.setActiveSkinImage();
-            shadesSlider.querySelector('.confirm_button').addEventListener('click', function () {
-                const activeSlide = splideShadesSlider.Components.Pagination.items.filter(item => {
-                    return item.button.classList.contains('is-active')
-                })
+            shadesSlider.querySelector('.confirm_button').addEventListener('click', function() {
+                const activeSlide = splideShadesSlider.Components.Pagination.items.filter((item) => {
+                    return item.button.classList.contains('is-active');
+                });
 
                 if (activeSlide) {
                     const newSkin = activeSlide[0].button.getAttribute('data-skin');
@@ -437,12 +431,10 @@ function init() {
             // });
         }
     }
-
-
 }
 
 /* Set active skin from localStorage */
-onload = (function () {
+onload = (function() {
     init();
 })();
 
@@ -451,17 +443,17 @@ document.addEventListener('facetFilters:change', () => {
     init();
 });
 
-document.addEventListener("DOMContentLoaded", function (event) {
+document.addEventListener('DOMContentLoaded', function(event) {
     setDefaultSkinType();
     // get element with attribute 'data-perfect-shade-popup' on click open popup with class 'sofsy-perfect-shade-picker__popup'
     const perfectShadePopup = document.querySelector('.sofsy-perfect-shade-picker__popup');
     const perfectShadePopupOpen = document.querySelector('[data-perfect-shade-popup]');
     // on click for perfectShadePopupOpen - toggle opacity for perfectShadePopup
-    perfectShadePopupOpen.addEventListener('click', function () {
+    perfectShadePopupOpen.addEventListener('click', function() {
         // if opacity is 0 - set 1, else set 0
         if (perfectShadePopup.style.opacity == 0) {
             perfectShadePopup.style.opacity = 1;
-            setTimeout(function () {
+            setTimeout(function() {
                 perfectShadePopup.style.opacity = 0;
             }, 3000);
         } else {
@@ -470,8 +462,6 @@ document.addEventListener("DOMContentLoaded", function (event) {
     });
 
     getSkinTypeFromParam();
-
-
 });
 
 document.addEventListener('sectionReloadFinished', () => {
@@ -496,18 +486,18 @@ function getSkinTypeFromParam() {
     const urlParams = new URLSearchParams(window.location.search);
     let skinType = urlParams.get('5t');
     switch (skinType) {
-        case '03':
-            skinType = 'light';
-            break;
-        case '02':
-            skinType = 'medium';
-            break;
-        case '01':
-            skinType = 'dark';
-            break;
-        default:
-            skinType = null;
-            break;
+    case '03':
+        skinType = 'light';
+        break;
+    case '02':
+        skinType = 'medium';
+        break;
+    case '01':
+        skinType = 'dark';
+        break;
+    default:
+        skinType = null;
+        break;
     }
 
     if (skinType) {
@@ -516,14 +506,14 @@ function getSkinTypeFromParam() {
 }
 
 function getSkinTypes() {
-    return ["dark", "medium", "light", null];
+    return ['dark', 'medium', 'light', null];
 }
 
 function inertImg(img) {
     if (!img) return;
     // Never touch the LCP image
     if (img.id === 'pdp-lcp-image' || img.hasAttribute('data-lcp')) return;
-    
+
     if (!img.dataset.src) img.dataset.src = img.getAttribute('src') || '';
     if (!img.dataset.srcset) img.dataset.srcset = img.getAttribute('srcset') || '';
     img.removeAttribute('srcset');
@@ -537,7 +527,7 @@ function activateImg(img) {
     if (!img) return;
     // Never touch the LCP image
     if (img.id === 'pdp-lcp-image' || img.hasAttribute('data-lcp')) return;
-    
+
     // restore sources
     if (img.dataset.srcset) img.setAttribute('srcset', img.dataset.srcset);
     if (img.dataset.src) img.setAttribute('src', img.dataset.src);
@@ -547,17 +537,17 @@ function activateImg(img) {
 function pruneHiddenImages(root = document) {
     // All cards grouped by your per-skin container class
     const cards = root.querySelectorAll('.skinPickerImage_card');
-    cards.forEach(card => {
+    cards.forEach((card) => {
         const imgs = card.querySelectorAll('img');
         const active = card.classList.contains('--is-active');
-        imgs.forEach(img => active ? activateImg(img) : inertImg(img));
+        imgs.forEach((img) => active ? activateImg(img) : inertImg(img));
     });
 
     // Do the same for product media blocks if they contain <img>
     const media = root.querySelectorAll('.product__media-item');
-    media.forEach(block => {
+    media.forEach((block) => {
         const imgs = block.querySelectorAll('img');
         const active = block.classList.contains('is-active');
-        imgs.forEach(img => active ? activateImg(img) : inertImg(img));
+        imgs.forEach((img) => active ? activateImg(img) : inertImg(img));
     });
 }

@@ -52,7 +52,7 @@ customElements.define('localization-form', LocalizationForm);
 
 const newsletterInput = document.getElementById('NewsletterForm--footer');
 const newsletterButton = document.getElementById('Subscribe--footer');
-const privacyCheckbox = document.querySelector('.privacy-checkbox')
+const privacyCheckbox = document.querySelector('.privacy-checkbox');
 const checkbox = document.querySelector('#privacyPolicyCheckbox');
 const checkbox_error = document.querySelector('.checkbox-error');
 
@@ -99,10 +99,9 @@ function validateNewsletterForm(inlineValidation) {
             newsletterForm.classList.remove('--email-is-valid');
         }
     }
-
 }
 
-newsletterInput.addEventListener('keypress', function (e) {
+newsletterInput.addEventListener('keypress', function(e) {
     if (e.key === 'Enter') {
         validateNewsletterForm();
         validateCheckbox();
@@ -113,13 +112,13 @@ newsletterInput.addEventListener('keypress', function (e) {
     }
 });
 
-newsletterInput.addEventListener('blur', function () {
+newsletterInput.addEventListener('blur', function() {
     validateNewsletterForm();
 });
 
 newsletterInput.addEventListener('input', (event) => {
-     // if input is empty, remove error class and change label text back to default
-     if (newsletterInput.value === '') {
+    // if input is empty, remove error class and change label text back to default
+    if (newsletterInput.value === '') {
         newsletterInput.classList.remove('field__input--error');
         const label = document.querySelector('.footer__newsletter .field__label');
         label.innerHTML = newsletterLabel;
@@ -127,8 +126,8 @@ newsletterInput.addEventListener('input', (event) => {
     validateNewsletterForm(true);
 });
 
-newsletterButton?.addEventListener('click', function (event) {
-    event.preventDefault()
+newsletterButton?.addEventListener('click', function(event) {
+    event.preventDefault();
     validateNewsletterForm();
     validateCheckbox();
 
@@ -138,36 +137,35 @@ newsletterButton?.addEventListener('click', function (event) {
         const form = document.querySelector('#ContactFooter');
         const formData = new FormData(form);
 
-          fetch('/contact#ContactFooter', {
-            method: "POST",
+        fetch('/contact#ContactFooter', {
+            method: 'POST',
             body: formData,
             headers: {
-              "X-Requested-With": "XMLHttpRequest" // This header can be useful for backend logic
-            }
-          })
-          .then(response => response.text()) // Use .text() if the response is HTML
-          .then(data => {
+                'X-Requested-With': 'XMLHttpRequest', // This header can be useful for backend logic
+            },
+        })
+            .then((response) => response.text()) // Use .text() if the response is HTML
+            .then((data) => {
             // Parse HTML response and display messages accordingly
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(data, "text/html");
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(data, 'text/html');
 
-            const errorElement = doc.querySelector(".newsletter-form__message--error");
-            const successElement = doc.querySelector(".newsletter-form__message--success");
+                const errorElement = doc.querySelector('.newsletter-form__message--error');
+                const successElement = doc.querySelector('.newsletter-form__message--success');
 
-            if (errorElement) {
-              document.getElementById("ContactFooter-error").style.opacity = 1;
-            } else if (successElement) {
-              document.getElementById("ContactFooter-success").style.opacity = 1;
-            }
-          })
-          .catch(error => {
-            console.error("Error:", error);
-          });
+                if (errorElement) {
+                    document.getElementById('ContactFooter-error').style.opacity = 1;
+                } else if (successElement) {
+                    document.getElementById('ContactFooter-success').style.opacity = 1;
+                }
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+            });
     }
-
 });
 
-checkbox.addEventListener('change', validateCheckbox)
+checkbox.addEventListener('change', validateCheckbox);
 
 function validateCheckbox() {
     const newsletterCheckbox = document.getElementById('NewsletterPrivacPolicyCheckbox');
@@ -176,8 +174,7 @@ function validateCheckbox() {
         newsletterCheckbox.classList.add('error');
         checkbox_error.style.display = 'block';
         return false;
-    }
-    else {
+    } else {
         newsletterCheckbox.classList.remove('error');
         checkbox_error.style.display = 'none';
         return true;
