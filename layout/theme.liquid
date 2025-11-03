@@ -17,10 +17,11 @@
 
   {%- comment -%}
   FB Pixel queue buffer - preserves events before real library loads
+  The actual FB Pixel script loads via third-party-gating.js after interaction/idle
   {%- endcomment -%}
   <script type="text/javascript">
     (function(w){
-      if (w.fbq) return; // preserve if already present
+      if (w.fbq) return; // already initialized, preserve existing instance
       const q = [];
       function fbq(){ q.push(arguments); }
       fbq.q = q; 

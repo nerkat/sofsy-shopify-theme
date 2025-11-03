@@ -60,9 +60,11 @@ export function hasConsent(category) {
   // Check if consent state exists in window
   const consentState = window.__consentState || {};
   
-  // If no consent system is active, assume consent is given (permissive default)
+  // If no consent system is active, default to permissive mode
+  // This ensures functionality is not broken when consent management is not yet implemented
+  // To change this behavior, set window.__consentRequiredByDefault = true
   if (Object.keys(consentState).length === 0) {
-    return true;
+    return !window.__consentRequiredByDefault;
   }
   
   return !!consentState[category];

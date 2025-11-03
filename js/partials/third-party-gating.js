@@ -5,6 +5,18 @@
 
 import {loadScript, onFirstInteraction, onIdle, hasConsent} from './third-party-loader';
 
+// Configuration constants
+const GORGIAS_INIT_DELAY = 500; // ms to wait for Gorgias to initialize before opening
+const REVIEWS_CONFIG = {
+  store: 'sofsy.com',
+  widget: 'polaris',
+  options: {
+    types: 'product_review,questions',
+    lang: 'en',
+    per_page: 15
+  }
+};
+
 /**
  * Initialize Gorgias Chat Facade
  * Loads real chat script on click or after idle period
@@ -29,12 +41,12 @@ function initGorgiasFacade() {
         btn.classList.add('loaded');
         // If user clicked, try to open chat immediately
         if (btn.hasAttribute('data-user-clicked')) {
-          // Wait a bit for Gorgias to initialize, then try to open
+          // Wait for Gorgias to initialize, then try to open
           setTimeout(() => {
             if (window.GorgiasChat && window.GorgiasChat.open) {
               window.GorgiasChat.open();
             }
-          }, 500);
+          }, GORGIAS_INIT_DELAY);
         }
       })
       .catch(err => {
@@ -82,24 +94,23 @@ function initReviewsLazyLoad() {
           el.innerHTML = '<div id="ReviewsWidget"></div>';
           
           // Get product data from element attributes
-          const store = el.getAttribute('data-store') || 'sofsy.com';
           const sku = el.getAttribute('data-sku') || '';
           
-          // Initialize widget (configuration from snippets/reviews.io.liquid)
-          try {
-            new window.ReviewsWidget('#ReviewsWidget', {
-              store: store,
-              widget: 'polaris',
-              options: {
-                types: 'product_review,questions',
-                lang: 'en',
-                per_page: 15,
-                product_review: {
-                  sku: sku,
-                  enable_rich_snippets: true
-                }
+          // Merge base config with product-specific data
+          const widgetConfig = {
+            ...REVIEWS_CONFIG,
+            options: {
+              ...REVIEWS_CONFIG.options,
+              product_review: {
+                sku: sku,
+                enable_rich_snippets: true
               }
-            });
+            }
+          };
+          
+          // Initialize widget
+          try {
+            new window.ReviewsWidget('#ReviewsWidget', widgetConfig);
             el.classList.add('loaded');
           } catch (err) {
             console.error('Failed to initialize Reviews.io widget:', err);

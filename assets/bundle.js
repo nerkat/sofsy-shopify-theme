@@ -10724,11 +10724,21 @@ __name(onFirstInteraction, "onFirstInteraction");
 function hasConsent(category) {
   const consentState = window.__consentState || {};
   if (Object.keys(consentState).length === 0) {
-    return true;
+    return !window.__consentRequiredByDefault;
   }
   return !!consentState[category];
 }
 __name(hasConsent, "hasConsent");
+const GORGIAS_INIT_DELAY = 500;
+const REVIEWS_CONFIG = {
+  store: "sofsy.com",
+  widget: "polaris",
+  options: {
+    types: "product_review,questions",
+    lang: "en",
+    per_page: 15
+  }
+};
 function initGorgiasFacade() {
   const btn = document.querySelector('.ChatFacade[data-facade="gorgias"]');
   if (!btn) return;
@@ -10747,7 +10757,7 @@ function initGorgiasFacade() {
           if (window.GorgiasChat && window.GorgiasChat.open) {
             window.GorgiasChat.open();
           }
-        }, 500);
+        }, GORGIAS_INIT_DELAY);
       }
     }).catch((err) => {
       console.error("Failed to load Gorgias chat:", err);
@@ -10776,22 +10786,19 @@ function initReviewsLazyLoad() {
     loadScript("https://widget.reviews.io/polaris/build.js", { id: "reviews-io-script" }).then(() => {
       if (window.ReviewsWidget) {
         el.innerHTML = '<div id="ReviewsWidget"></div>';
-        const store = el.getAttribute("data-store") || "sofsy.com";
         const sku = el.getAttribute("data-sku") || "";
-        try {
-          new window.ReviewsWidget("#ReviewsWidget", {
-            store,
-            widget: "polaris",
-            options: {
-              types: "product_review,questions",
-              lang: "en",
-              per_page: 15,
-              product_review: {
-                sku,
-                enable_rich_snippets: true
-              }
+        const widgetConfig = {
+          ...REVIEWS_CONFIG,
+          options: {
+            ...REVIEWS_CONFIG.options,
+            product_review: {
+              sku,
+              enable_rich_snippets: true
             }
-          });
+          }
+        };
+        try {
+          new window.ReviewsWidget("#ReviewsWidget", widgetConfig);
           el.classList.add("loaded");
         } catch (err) {
           console.error("Failed to initialize Reviews.io widget:", err);

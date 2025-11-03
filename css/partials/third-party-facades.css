@@ -29,12 +29,14 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
+/* Chat icon using Unicode instead of emoji for better screen reader support */
 .ChatFacade::before {
-  content: '💬';
+  content: '\1F4AC'; /* Speech bubble Unicode */
+  speak: none; /* Prevent screen readers from announcing */
 }
 
 .ChatFacade[data-loading="true"]::before {
-  content: '⏳';
+  content: '\231B'; /* Hourglass Unicode */
   animation: pulse 1s infinite;
 }
 
