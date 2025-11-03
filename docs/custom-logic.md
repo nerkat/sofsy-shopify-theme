@@ -1423,52 +1423,88 @@ splide.on("moved", index => {
 ## Product Detail Custom Scripts
 
 ### Description:
-Custom product page behavior including skin picker integration and product information management.
+Custom product page behavior including variant management, cart integration, and dynamic UI updates.
 
 ### Files Involved:
 - **JavaScript**: `assets/sofsy-productDetail-script.js`
+- **JavaScript Source**: `js/components/SofsyProductDetail.js`
 
 ### Logic Flow:
 
 1. **Product Info Initialization**:
    - Queries all `.product__info-wrapper` elements
    - Initializes for each product info section
+   - Manages variant selection and quantity updates
 
-2. **Skin Picker Integration**:
-   - Checks localStorage for `activeSkin` value
-   - Logs status if no skin selection found
-   - Integrates with skin picker system
+2. **Cart Integration**:
+   - Listens to `cartChanged` events
+   - Updates product quantity selectors
+   - Integrates with price progression
 
-### Liquid ↔ JS Interaction:
+3. **Size Selection**:
+   - Listens to `sizeChanged` events
+   - Re-selects size after page load
+   - Handles mobile-specific tab selection
 
-**Liquid renders product structure:**
-```liquid
-<div class="product__info-wrapper">
-  <!-- Product details -->
-</div>
-```
+4. **Inventory Management**:
+   - Displays inventory messages
+   - Handles maximum quantity events
 
-**JavaScript initializes:**
+### Code Reference:
+
+**File:** `js/components/SofsyProductDetail.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/js/components/SofsyProductDetail.js#L4-L39))
+
 ```javascript
-class ProductDetail {
-  initAll() {
-    this.productInfoElm = document.querySelectorAll(".product__info-wrapper");
-    this.productInfoElm.forEach(element => this.init(element));
-  }
-  
-  init(element) {
-    if (!localStorage.getItem("activeSkin")) {
-      console.log("Hello"); // Placeholder logic
+// Product detail initialization and event handling (Lines 4-39)
+class SofsyProductDetail {
+    constructor() {
+        // if not product page - return
+        if (!document.getElementById('json-variants')) return;
+
+        // if mobile, call 'SelectFirstTabOnMobile' method
+        if (window.innerWidth <= 1024) {
+            this.SelectFirstTabOnMobile();
+        }
+
+        this.initAll();
+        this.scrollToTabs();
+        
+        // on 'cartChanged' event
+        document.addEventListener('cartChanged', () => {
+            this.updateProductQuantitySelector();
+            window.initProductPriceProgression();
+        });
+        
+        // on 'sizeChanged' event
+        document.addEventListener('sizeChanged', () => {
+            this.updateProductQuantitySelector();
+            window.initProductPriceProgression();
+        });
+
+        // on 'onDocumentLoaded' event
+        this.reselectSizeAfterPageLoad();
+
+        document.addEventListener('maxQtyEvent', (event) => {
+            console.log(event)
+            if (event.detail.type === 'plus') {
+                if (event.detail.prevQty == event.detail.maxQty) {
+                    this.displayInventoryMessage(event.detail.maxQty);
+                }
+            }
+        });
     }
-  }
+    // ... additional methods
 }
 ```
 
 ### Notes & Improvements:
 
 **Current Implementation:**
-- Basic product info wrapper selection
-- Placeholder for skin picker interaction
+- Manages product variants and sizes
+- Integrates with cart updates
+- Mobile-responsive tab selection
+- Inventory message display
+- Event-driven architecture
 
 **Potential Improvements:**
 - Complete skin picker integration
@@ -1692,6 +1728,97 @@ Custom sidebar functionality (minimal implementation in codebase).
 - Recently viewed products
 - Newsletter signup
 - Social media links
+
+---
+
+## Additional Custom Features
+
+### Customer-Only Collection Redirect
+
+**Description:** Restricts access to specific collections marked as "customer_only" by redirecting non-logged-in users to the login page.
+
+**File:** `snippets/customer-only-collection-redirect-script.liquid` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/snippets/customer-only-collection-redirect-script.liquid#L1-L7))
+
+**Code Reference:**
+```liquid
+{% comment %} block access to collections marked as customer_only {% endcomment %}
+<script>
+  {% assign collectionType = collection.metafields.meta.collection_type %}
+  {% if collectionType == 'customer_only' and customer == null %}
+    window.location = '/account/login';
+  {% endif %}
+</script>
+```
+
+**Logic:** Checks collection metafield for `collection_type = 'customer_only'` and redirects to login if no customer is authenticated.
+
+---
+
+### Disable Best Sellers Sorting
+
+**Description:** Prevents users from sorting collections by "best-selling" by automatically removing the sort parameter from the URL.
+
+**File:** `snippets/disable-best-sellers-script.liquid` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/snippets/disable-best-sellers-script.liquid#L1-L7))
+
+**Code Reference:**
+```liquid
+{% comment %} block access to '?sort_by=best-selling' {% endcomment %}
+<script>
+if (window.location.href.includes("sort_by=best-selling")) {
+  var newUrl = window.location.href.replace("sort_by=best-selling", "");
+  window.location.replace(newUrl);
+}
+</script>
+```
+
+**Logic:** Checks URL for `sort_by=best-selling` parameter and removes it, effectively preventing this sorting option.
+
+---
+
+### Customer HMAC Authentication
+
+**Description:** Generates HMAC (Hash-based Message Authentication Code) for secure customer authentication and verification.
+
+**File:** `snippets/customer-hmac.liquid` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/snippets/customer-hmac.liquid#L1-L18))
+
+**Code Reference:**
+```liquid
+{% assign timestamp = 'now' | date: '%Y%m%d' %}
+{% assign secretKey = 'sofsyCustomerSImdn4701' %}
+{% assign hmacString = timestamp | append: "/" | append:shop.permanent_domain | append: "/" | append: shop.name  %}
+{% if customer %}
+  {% assign secretKey = secretKey | append: customer.id %}
+  {% assign hmacString = hmacString | append: "/" | append: customer.id  %}
+{% endif %}
+{% assign customerHmac = hmacString | hmac_sha256: secretKey %}
+
+{% if showInputs %}
+  <input type="hidden" name="hmac" value="{{ customerHmac }}" />
+  <input type="hidden" name="timestamp" value="{{ timestamp }}" />
+{% else %}
+  <script type="text/javascript">
+    const customerHmac = '{{ customerHmac }}';
+    const customerTimestamp = '{{ timestamp }}';
+  </script>
+{% endif %}
+```
+
+**Logic:**
+- Generates HMAC signature using shop domain, name, customer ID, and timestamp
+- Can output as hidden form inputs or JavaScript variables
+- Used for secure verification in skin picker and other customer-specific features
+
+**Security Note:** The HMAC is used to verify customer authenticity when syncing data with external services like the Google Cloud Functions for skin picker metafield updates.
+
+---
+
+### GTM Customer Events (Storefront)
+
+**Description:** Google Tag Manager integration for tracking customer events on the storefront.
+
+**File:** `snippets/gtm-customer-events-storefront.liquid`
+
+**Purpose:** Tracks customer behavior and events for analytics purposes using Google Tag Manager.
 
 ---
 
