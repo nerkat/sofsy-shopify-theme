@@ -47,8 +47,8 @@
           srcset="{{ srcset }}"
           src="{{ media | image_url: width: 1946 }}"
         sizes="(min-width: 992px) 640px, 90vw"
-        width="973"
-        height="{{ 973 | divided_by: media.preview_image.aspect_ratio | ceil }}"
+        width="{{ media.preview_image.width }}"
+        height="{{ media.preview_image.height }}"
         alt="{{ media.preview_image.alt | escape }}"
         loading="lazy"
       >
@@ -63,8 +63,8 @@
           srcset="{{ srcset }}"
           src="{{ media | image_url: width: 1946 }}"
         sizes="(min-width: 992px) 640px, 90vw"
-        width="973"
-        height="{{ 973 | divided_by: media.preview_image.aspect_ratio | ceil }}"
+        width="{{ media.preview_image.width }}"
+        height="{{ media.preview_image.height }}"
         alt="{{ media.preview_image.alt | escape }}"
         {% if is_lcp_image %}{% else %}loading="lazy"{% endif %}
       >
@@ -93,8 +93,8 @@
           srcset="{{ srcset }}"
           src="{{ media | image_url: width: 1946 }}"
         sizes="(min-width: 992px) 640px, 90vw"
-        width="973"
-        height="{{ 973 | divided_by: media.preview_image.aspect_ratio | ceil }}"
+        width="{{ media.preview_image.width }}"
+        height="{{ media.preview_image.height }}"
         alt="{{ media.preview_image.alt | escape }}"
         {% if is_lcp_image %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}
       >
