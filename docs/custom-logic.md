@@ -768,6 +768,7 @@ Integration with Google Drive for file uploads through contact forms. Files are 
 
 ### Files Involved:
 - **JavaScript**: `assets/drive-attachment-script.js`
+- **JavaScript Source**: `js/sections/drive-attachment.js`
 - **Contact Form Integration**: Used in contact forms for order inquiries
 
 ### Logic Flow:
@@ -797,6 +798,103 @@ Integration with Google Drive for file uploads through contact forms. Files are 
    - Stores Google Drive link in hidden `#contact-attachments` field
    - Form submission includes the Drive link
    - Upload button shows loading state during upload
+
+### Code Reference:
+
+**File:** `js/sections/drive-attachment.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/js/sections/drive-attachment.js#L1-L19))
+
+```javascript
+// File upload initialization (Lines 1-19)
+const url = 'https://us-central1-sofsy-skin-picker-custom-app.cloudfunctions.net/app/upload'; // firebase
+
+document.addEventListener("DOMContentLoaded", function () {
+  // Trigger upload button when file is selected
+  document.getElementById('fileInput').addEventListener('change', function () {
+    document.getElementById('uploadButton').click();
+  });
+
+  document.getElementById('fileUploadForm-app-ext').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var fileInput = document.getElementById('fileInput').files[0]; // Get the file
+    var emailInput = document.getElementById('ContactForm-email').value;
+    if (fileInput && emailInput) {
+      uploadFile(fileInput, emailInput);
+    } else {
+      document.getElementById('responseMessage').innerHTML = 'Please select a file.';
+    }
+  });
+});
+```
+
+**File:** `js/sections/drive-attachment.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/js/sections/drive-attachment.js#L21-L62))
+
+```javascript
+// Upload file with HMAC signature (Lines 21-62)
+function uploadFile(file, email) {
+  // Dispatch start event for UI feedback
+  var event = new CustomEvent('ext-fileUpload-start', {});
+  document.dispatchEvent(event);
+
+  var secretKey = 'YOUR_SECRET_KEY';  // WARNING: Should be moved to backend
+  var timestamp = Math.floor(Date.now() / 1000);
+
+  // Create HMAC signature from file content
+  createHmacSignatureFromFile(file, secretKey, timestamp)
+    .then(function (signature) {
+      const headers = {
+        'x-timestamp': timestamp,
+        'x-signature': signature
+      };
+
+      var formData = new FormData();
+      formData.append('file', file);
+      formData.append('email', email);
+
+      fetch(url, {
+        method: 'POST',
+        body: formData,
+        headers,
+      })
+        .then(function (response) {
+          return response.json();
+        })
+        .then(function (data) {
+          // fire custom event with the data.webViewLink
+          var event = new CustomEvent('ext-fileUploaded', { detail: data.webViewLink });
+          document.dispatchEvent(event);
+          document.getElementById('responseMessage').innerHTML = data.message + ': ' + data.webViewLink;
+        })
+        .catch(function (error) {
+          var event = new CustomEvent('ext-fileUploaded-fail', { detail: data.error });
+          document.dispatchEvent(event);
+          console.error('Error:', error);
+        });
+    });
+}
+```
+
+**File:** `js/sections/drive-attachment.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/js/sections/drive-attachment.js#L64-L79))
+
+```javascript
+// Create HMAC signature from file (Lines 64-79)
+function createHmacSignatureFromFile(file, secretKey, timestamp) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = function (event) {
+      const fileContent = event.target.result.split(',')[1];
+      // Generate HMAC-SHA256 signature
+      const hmac = CryptoJS.HmacSHA256(timestamp.toString() + fileContent, secretKey);
+      const signature = hmac.toString(CryptoJS.enc.Hex);
+
+      resolve(signature);
+    };
+    reader.onerror = function (event) {
+      reject(event.target.error);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+```
 
 ### Liquid ↔ JS Interaction:
 
@@ -868,6 +966,7 @@ A dynamic contact form that shows/hides fields based on selected topic, includes
 
 ### Files Involved:
 - **JavaScript**: `assets/sofsy-contact-page-script.js`
+- **JavaScript Source**: `js/sections/sofsy-contact-page.js`
 - **Liquid Sections**: Contact form sections with topic selection
 
 ### Logic Flow:
@@ -903,6 +1002,145 @@ A dynamic contact form that shows/hides fields based on selected topic, includes
 6. **Order Number Autocomplete**:
    - Clicking customer order fills order number field
    - Updates character count automatically
+
+### Code Reference:
+
+**File:** `js/sections/sofsy-contact-page.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/js/sections/sofsy-contact-page.js#L1-L27))
+
+```javascript
+// URL hash handling for pre-selecting topics (Lines 1-27)
+function setActiveFromUrl() {
+    var hash = window.location.hash.replace('#', '');
+    var select = document.querySelector('select#topic');
+    const order = document.querySelector('#ContactForm-order-number');
+
+    if (!select || !order) return;
+
+    select.selectedIndex = 0;
+    for (var i = 0; i < select.options.length; i++) {
+        if (select.options[i].value == hash) {
+            select.selectedIndex = i;
+            break;
+        }
+    }
+
+    const productSelect = document.querySelector('[data-all-products-input]');
+    if (hash == 'careers') {
+        productSelect.classList.add('hidden');
+        order.setAttribute('placeholder', 'Subject')
+        order.nextElementSibling.textContent = 'Subject'
+    } else {
+        productSelect.classList.remove('hidden');
+        order.setAttribute('placeholder', 'Order Number')
+        order.nextElementSibling.textContent = 'Order Number'
+    }
+}
+```
+
+**File:** `js/sections/sofsy-contact-page.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/js/sections/sofsy-contact-page.js#L45-L89))
+
+```javascript
+// File upload integration with custom events (Lines 45-89)
+function initFileUpload() {
+    const attachmentsButton = document.querySelector('.attachments-button');
+    const submitButton = document.querySelector('[js-contact-btn]');
+    const attachmentInput = document.getElementById('contact-attachments');
+    const fileInput = document.getElementById('fileInput');
+
+    attachmentsButton.addEventListener('click', function (e) {
+        e.preventDefault();
+        // click fileInput
+        fileInput.click();
+    });
+
+    // register to 'change' event on file input
+    fileInput.addEventListener('change', function () {
+        const file = fileInput.files[0];
+        if (file.size > 10 * 1024 * 1024) { // Check if the file size is more than 10MB
+            alert("File size should not exceed 10MB.");
+            fileInput.value = ''; // Reset the file input
+            return;
+        }
+    });
+
+    // register to 'ext-fileUpload-start' event
+    document.addEventListener('ext-fileUpload-start', function (event) {
+        // show loading spinner
+        attachmentsButton.classList.add('loading');
+        // disable submit button
+        submitButton.disabled = true;
+    });
+
+    // register to 'ext-fileUploaded' event
+    document.addEventListener('ext-fileUploaded', function (event) {
+        // update the attachment input value with Drive link
+        attachmentInput.value = event.detail;
+        // hide loading spinner
+        attachmentsButton.classList.remove('loading');
+        // enable submit button
+        submitButton.disabled = false;
+    });
+}
+```
+
+**File:** `js/sections/sofsy-contact-page.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/js/sections/sofsy-contact-page.js#L97-L103))
+
+```javascript
+// Character counting for text inputs (Lines 97-103)
+// for all textareas, update character count on keyup
+document.querySelectorAll('[data-character-limit]').forEach(function (select) {
+    select.addEventListener('keyup', function (event) {
+        const charactersLimit = event.target.getAttribute('data-character-limit');
+        event.target.parentElement.querySelector('.characters-count .characters').innerHTML = charactersLimit - event.target.value.length;
+    });
+});
+```
+
+**File:** `js/sections/sofsy-contact-page.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/js/sections/sofsy-contact-page.js#L118-L140))
+
+```javascript
+// Dynamic field toggling based on topic selection (Lines 118-140)
+function toggleAdditionalTopicFields() {
+    const orderNumberInput = document.querySelector('.order-number-field');
+    const productSelect = document.querySelector('[data-all-products-input]');
+    const customSubjectLine = document.querySelector('.subject-line-field');
+
+    // Hide all additional fields first
+    productSelect.classList.add('hidden');
+    customSubjectLine.classList.add('hidden');
+    orderNumberInput.classList.add('hidden');
+
+    // Show relevant field based on topic
+    switch (topicInput.value) {
+        case 'order status':
+            orderNumberInput.classList.remove('hidden');
+            break;
+        case 'sizing':
+        case 'product':
+        case 'ordering and shipping':
+            productSelect.classList.remove('hidden');
+            break;
+        case 'feedback':
+            customSubjectLine.classList.remove('hidden');
+            break;
+    }
+}
+```
+
+**File:** `js/sections/sofsy-contact-page.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/js/sections/sofsy-contact-page.js#L152-L160))
+
+```javascript
+// Email validation for enabling attachments (Lines 152-160)
+function enableAttachmentsButton(e) {
+    const attachmentsButton = document.querySelector('.attachments-button');
+    if (e.target.validity.valid) {
+        attachmentsButton.disabled = false;
+    }
+    else {
+        attachmentsButton.disabled = true;
+    }
+}
+```
 
 ### Liquid ↔ JS Interaction:
 
@@ -993,6 +1231,7 @@ An interactive product carousel using Splide.js with responsive breakpoints, cus
 
 ### Files Involved:
 - **JavaScript**: `assets/featured-collection-script.js`
+- **JavaScript Source**: `js/sections/featured-collection.js`
 - **Library**: Splide.js (bundled)
 - **Liquid Sections**: Featured collection sections
 
@@ -1031,6 +1270,85 @@ An interactive product carousel using Splide.js with responsive breakpoints, cus
    - Updates current slide number on `moved` event
    - Calculates total slides (excluding clones)
    - Updates visibility of navigation buttons
+
+### Code Reference:
+
+**File:** `js/sections/featured-collection.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/js/sections/featured-collection.js#L6-L43))
+
+```javascript
+// Initialize Featured Collection Slider (Lines 6-43)
+const initFeaturedSlider = () => {
+  var containers = document.querySelectorAll('.sofsy-featured-collection');
+  if (!containers) return;
+  containers.forEach(function (container) {
+    const sliderElement = container.querySelector('.splide')
+    const splide = new Splide(sliderElement, {
+      speed: 800, // Set the animation speed to 800ms
+      easing: 'cubic-bezier(.42,0,.58,1)', // Set the easing function
+      drag: true, // Enable dragging to slide
+      type: 'loop',
+      perPage: 3,
+      perMove: 1,
+      gap: 20,
+      pagination: false,
+      arrows: true,
+      arrowPath: 'M1.0517 15L0.333984 14.1473L12.242 0L0.333984 -14.159328L1.0517 -15L13.6673 0L1.0517 15Z',
+      // Add options to prevent pinch zoom conflicts
+      dragMinThreshold: 10, // Minimum drag threshold
+      flickPower: 600, // Control flick sensitivity
+      flickMaxPages: 3, // Limit flick distance
+      wheel: false, // Disable wheel events
+      releaseWheel: false, // Don't release wheel events
+      waitForTransition: false, // Don't wait for transitions
+      updateOnMove: true, // Update during move
+      trimSpace: false, // Don't trim space
+      focus: 'center', // Focus behavior
+      breakpoints: {
+        988: {
+          perPage: 2,
+          arrowPath: 'M0.390642 9.43746L0 9.04682L4.21872 4.82811L0 0.609392L0.390642 0.21875L5 4.82811L0.390642 9.43746Z',
+        },
+        768: {
+          perPage: 1,
+          arrowPath: 'M0.390642 9.43746L0 9.04682L4.21872 4.82811L0 0.609392L0.390642 0.21875L5 4.82811L0.390642 9.43746Z',
+        }
+      }
+    }).mount()
+    // ... continues with pagination setup
+  });
+}
+```
+
+**File:** `js/sections/featured-collection.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/js/sections/featured-collection.js#L45-L67))
+
+```javascript
+// Custom navigation and pagination (Lines 45-67)
+const pagingPrev = container.querySelector('.slider-paging-prev')
+const pagingNext = container.querySelector('.slider-paging-next')
+const pagingCurrent = container.querySelector('.slider-paging-current')
+const pagingTotal = container.querySelector('.slider-paging-total')
+
+// Calculate total slides excluding clones
+pagingTotal.innerHTML = sliderElement.querySelectorAll('.splide__slide:not(.splide__slide--clone)').length;
+
+const updatePaging = () => {
+  if (splide.index === 0) {
+    pagingPrev.classList.add('visibility-hidden');
+  } else {
+    pagingPrev.classList.remove('visibility-hidden');
+  }
+}
+
+updatePaging();
+
+// Event listeners for custom navigation
+pagingPrev.addEventListener('click', () => splide.go('<'))
+pagingNext.addEventListener('click', () => splide.go('>'))
+splide.on('moved', newIndex => {
+  pagingCurrent.innerHTML = newIndex + 1
+  updatePaging();
+});
+```
 
 ### Liquid ↔ JS Interaction:
 
@@ -1173,7 +1491,8 @@ A simple cookies consent bar that appears after a delay and stores user preferen
 
 ### Files Involved:
 - **JavaScript**: `assets/cookies-bar-script.js`
-- **Liquid Sections**: Cookies bar section
+- **Liquid Sections**: `snippets/cookies-bar.liquid`
+- **CSS**: `assets/cookies-bar-styles.css`
 
 ### Logic Flow:
 
@@ -1190,6 +1509,107 @@ A simple cookies consent bar that appears after a delay and stores user preferen
    - Uses sessionStorage (clears on browser close)
    - Key: `cookiesSettingsSaved`
    - Value: `true`
+
+### Code Reference:
+
+**File:** `assets/cookies-bar-script.js` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/assets/cookies-bar-script.js#L1-L26))
+
+```javascript
+// Cookies consent bar logic (Lines 1-26)
+const cookies_bar = document.querySelector('.cookies-bar-container')
+const cookies_popup = document.querySelector('.cookies-popup-container')
+const cookiesSettingsSaved = window.sessionStorage.getItem('cookiesSettingsSaved')
+
+function openCookiesBar() {
+    cookies_bar.classList.toggle('active')
+}
+
+function closeCookiesBar() {
+    cookies_bar.classList.remove('active')
+    cookies_popup.classList.remove('active')
+    window.sessionStorage.setItem('cookiesSettingsSaved', true)
+}
+
+function openCookiesPopup() {
+    cookies_popup.classList.add('active')
+}
+
+function closeCookiesPopup() {
+    cookies_popup.classList.remove('active')
+}
+
+// Auto-show bar after 3 seconds if not already saved
+if(!cookiesSettingsSaved) {    
+    setTimeout(() => {
+        openCookiesBar()
+    }, 3000)
+}
+```
+
+**File:** `snippets/cookies-bar.liquid` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/snippets/cookies-bar.liquid#L3-L14))
+
+```liquid
+<!-- Cookies bar HTML structure (Lines 3-14) -->
+<div class="cookies-bar-container">
+    <div class="cookies-bar">
+        <span class="cookies-text">{{ 'general.cookies.text' | t }}</span>
+        <div class="cookies-bar__bottom">
+            <div class="cookies-bar__settings">
+                <button onclick="openCookiesPopup()" class="button button--secondary">
+                  {{ 'general.cookies.cookies_settings' | t }}
+                </button>
+                <button onclick="closeCookiesBar()" class="button button--secondary">
+                  {{ 'general.cookies.reject_all' | t }}
+                </button>
+            </div>
+            <button onclick="closeCookiesBar()" class="button button--primary">
+              {{ 'general.cookies.accept' | t }}
+            </button>
+        </div>
+    </div>
+</div>
+```
+
+**File:** `snippets/cookies-bar.liquid` ([View on GitHub](https://github.com/nerkat/sofsy-shopify-theme/blob/5f4f875964ee23d21aa2d26d63c2288af6be384e/snippets/cookies-bar.liquid#L16-L84))
+
+```liquid
+<!-- Cookies settings popup (Lines 16-84) -->
+<div class="cookies-popup-container">
+    <div class="cookies-popup">
+        <div class="cookies-popup__header">
+            <img src="{{ settings.logo | img_url: '150x150'}}" width="70px" height="30px">
+        </div>
+        <div class="cookies-popup__body">
+            {{ pages['cookies'].content }}
+            <div class="accordion content-container">
+                <details id="Details">
+                    <summary id="Summary">
+                        {% render 'icon-plus' %}
+                        <h3 class="accordion__title h4">
+                            {{ 'general.cookies.preferences.title_1' | t }}
+                        </h3>
+                        <span>{{ 'general.cookies.preferences.always_active' | t }}</span>
+                    </summary>
+                    <div class="accordion__content rte">
+                        {{ 'general.cookies.preferences.content_1' | t }}
+                    </div>
+                </details>
+                <!-- Additional details sections for cookie preferences -->
+            </div>
+        </div>
+        <div class="cookies-popup__bottom">
+            <button onclick="closeCookiesPopup()" class="button button--secondary">
+              {{ 'general.cookies.reject_all' | t }}
+            </button>
+            <button onclick="closeCookiesPopup()" class="button button--secondary">
+              {{ 'general.cookies.confirm' | t }}
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="{{ 'cookies-bar-script.js' | asset_url }}" defer></script>
+```
 
 ### Liquid ↔ JS Interaction:
 
