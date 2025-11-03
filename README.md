@@ -155,3 +155,7 @@ Implements the system where each product color is a separate product, but produc
 ---
 
 _Last updated: 2025-07-25_
+## Related Documentation
+
+- **[Custom Logic Documentation](docs/custom-logic.md)** - Detailed documentation of all custom features and logic
+- **[PDP Performance Action Report](docs/perf/pdp-action-report.md)** - Comprehensive performance optimization guide for Product Detail Pages
