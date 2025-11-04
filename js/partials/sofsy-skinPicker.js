@@ -241,7 +241,7 @@ function setActiveSlider(activeSkin, previousSkin = null) {
         const skin = sliderSlider.getAttribute('data-imageSkin');
         // Protect LCP image element from being hidden
         const hasLcpImage = sliderSlider.querySelector('#pdp-lcp-image, [data-lcp="true"]');
-        
+
         // If the attribute includes the activeSkin, add class "is-active"
         if (skin.includes(activeSkin)) {
             sliderSlider.classList.add('is-active');
@@ -323,19 +323,25 @@ function setActiveSlider(activeSkin, previousSkin = null) {
 let splideShadesSlider = null;
 
 function updateAllSkinPickerImages(activeSkin) {
+    // add activeSkin as a class to the body and remove previous skin class
+    const previousSkinClass = Array.from(document.body.classList).find(cls => cls.startsWith('skin-'));
+    if (previousSkinClass) {
+        document.body.classList.remove(previousSkinClass);
+    }
+    document.body.classList.add(`skin-${activeSkin}`);
 
     // If random skin types should not be used or the active skin is not set to 'default', update all skin picker images with the active skin
-    const allProductCards = document.querySelectorAll('.skinPickerImage_card');
-    allProductCards.forEach((slider) => {
-        const skin = slider.getAttribute('data-imageSkin');
-        if (skin.includes(activeSkin)) {
-            slider.classList.add('--is-active');
-        } else {
-            slider.classList.remove('--is-active');
-        }
-    });
-    
-    pruneHiddenImages();
+    // const allProductCards = document.querySelectorAll('.skinPickerImage_card');
+    // allProductCards.forEach((slider) => {
+    //     const skin = slider.getAttribute('data-imageSkin');
+    //     if (skin.includes(activeSkin)) {
+    //         slider.classList.add('--is-active');
+    //     } else {
+    //         slider.classList.remove('--is-active');
+    //     }
+    // });
+
+    // pruneHiddenImages();
 
 }
 
@@ -523,7 +529,7 @@ function inertImg(img) {
     if (!img) return;
     // Never touch the LCP image
     if (img.id === 'pdp-lcp-image' || img.hasAttribute('data-lcp')) return;
-    
+
     if (!img.dataset.src) img.dataset.src = img.getAttribute('src') || '';
     if (!img.dataset.srcset) img.dataset.srcset = img.getAttribute('srcset') || '';
     img.removeAttribute('srcset');
@@ -537,7 +543,7 @@ function activateImg(img) {
     if (!img) return;
     // Never touch the LCP image
     if (img.id === 'pdp-lcp-image' || img.hasAttribute('data-lcp')) return;
-    
+
     // restore sources
     if (img.dataset.srcset) img.setAttribute('srcset', img.dataset.srcset);
     if (img.dataset.src) img.setAttribute('src', img.dataset.src);

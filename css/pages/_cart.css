@@ -48,13 +48,12 @@ cart-items {
         }
 
         .skinPickerImage.skinPickerImage_card {
+            opacity: 0;
             display: none;
             width: 100%;
             position: initial;
 
-            &.--is-active {
-                display: block;
-            }
+          
         }
     }
 
