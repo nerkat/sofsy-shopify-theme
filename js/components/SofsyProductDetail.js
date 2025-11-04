@@ -1203,31 +1203,26 @@ class SofsyProductDetail {
                 const email = emailInput.value;
                 const variantId = variantInput.value;
 
-                const formData = new URLSearchParams({
-                    a: "VMQtQt",
-                    email: email,
-                    variant: variantId,
-                    platform: "shopify"
-                });
-
-                fetch("https://a.klaviyo.com/onsite/components/back-in-stock/subscribe", {
-                    method: "POST",
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
+                $.ajax({
+                    type: "POST",
+                    url: "https://a.klaviyo.com/onsite/components/back-in-stock/subscribe",
+                    data: {
+                        a: "VMQtQt",
+                        email: email,
+                        variant: variantId,
+                        platform: "shopify"
                     },
-                    body: formData.toString()
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success === true) {
-                        successMessage.style.display = 'block';
-                        notifyMeForm.style.display = 'none';
-                    } else {
+                    success: function (response) {
+                        if (response.success === true) {
+                            successMessage.style.display = 'block';
+                            notifyMeForm.style.display = 'none';
+                        } else {
+                            errorMessage.style.display = 'block';
+                        }
+                    },
+                    error: function () {
                         errorMessage.style.display = 'block';
                     }
-                })
-                .catch(error => {
-                    errorMessage.style.display = 'block';
                 });
             });
         }
