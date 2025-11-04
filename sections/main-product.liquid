@@ -1126,7 +1126,7 @@
         {% if product.media.size == 1 %}
           {% assign has_single_skin_img = true %}
         {% endif %}
-        <div
+        {% comment %} <div
           class="product-media-modal__content gradient carousel --is-active splide"
           role="document"
           data-has-single-skin-img="{{ has_single_skin_img }}"
@@ -1178,7 +1178,7 @@
               {%- endfor -%}
             </div>
           </div>
-        </div>
+        </div> {% endcomment %}
         {% for i in (1..3) %}
           {% assign skinCount = 0 %}
           {% assign skinMetafield = 'sofsy_skin' | append: i | append: '_gallery_images_f' %}
