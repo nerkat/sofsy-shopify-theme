@@ -1,12 +1,12 @@
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 function setActiveFromUrl() {
-  var hash = window.location.hash.replace("#", "");
-  var select = document.querySelector("select#topic");
+  const hash = window.location.hash.replace("#", "");
+  const select = document.querySelector("select#topic");
   const order = document.querySelector("#ContactForm-order-number");
   if (!select || !order) return;
   select.selectedIndex = 0;
-  for (var i = 0; i < select.options.length; i++) {
+  for (let i = 0; i < select.options.length; i++) {
     if (select.options[i].value == hash) {
       select.selectedIndex = i;
       break;
@@ -27,7 +27,7 @@ __name(setActiveFromUrl, "setActiveFromUrl");
 document.addEventListener("DOMContentLoaded", function() {
   initFileUpload();
   setActiveFromUrl();
-  var savedFormHeight = localStorage.getItem("formHeight");
+  const savedFormHeight = localStorage.getItem("formHeight");
   if (savedFormHeight) {
     const contactForm2 = document.querySelector("#ContactForm");
     if (contactForm2) {

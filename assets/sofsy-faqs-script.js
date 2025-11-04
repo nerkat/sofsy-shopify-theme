@@ -10,7 +10,7 @@ const sideNavLinks = document.querySelectorAll(".faqs-groups p a");
 let currentActiveIndex = 0;
 faqContent.onscroll = () => {
   faqGroups.forEach((v, i) => {
-    let rect = v.getBoundingClientRect();
+    const rect = v.getBoundingClientRect();
     if (rect.top < faqContent.clientHeight / 2 && rect.bottom > faqContent.clientHeight / 2) {
       currentActiveIndex = i;
       sideNavLinks.forEach((v2) => v2.classList.remove("active"));
@@ -49,7 +49,7 @@ faqGroups.forEach((group) => {
   });
 });
 faqGroupsMenuMobile.addEventListener("change", (event) => {
-  let group = event.target.value;
+  const group = event.target.value;
   filterFaqs(group);
 });
 const filterFaqs = /* @__PURE__ */ __name((group) => {
@@ -68,8 +68,8 @@ const filterFaqs = /* @__PURE__ */ __name((group) => {
 const debounce = /* @__PURE__ */ __name(function(fn, d) {
   let timer;
   return function() {
-    let context = this;
-    let args = arguments;
+    const context = this;
+    const args = arguments;
     clearTimeout(timer);
     timer = setTimeout(() => {
       fn.apply(context, args);
@@ -88,8 +88,8 @@ const searchFaqs = /* @__PURE__ */ __name((term) => {
   });
 }, "searchFaqs");
 const setActiveFromUrl = /* @__PURE__ */ __name(function() {
-  let urlParams = new URLSearchParams(window.location.search);
-  let anchor = urlParams.get("sec");
+  const urlParams = new URLSearchParams(window.location.search);
+  const anchor = urlParams.get("sec");
   document.querySelectorAll(".faqs-groups a[data-group]").forEach(function(el) {
     if (el.getAttribute("data-group").toLocaleLowerCase() == anchor) {
       el.click();
@@ -101,7 +101,7 @@ const faqSearchInput = document.querySelector("#FaqsSearchInput");
 if (faqSearchInput) {
   faqSearchInput.addEventListener("keydown", debounce((event) => {
     event.preventDefault();
-    let term = event.target.value;
+    const term = event.target.value;
     searchFaqs(term.toLowerCase());
   }, 700));
 }
