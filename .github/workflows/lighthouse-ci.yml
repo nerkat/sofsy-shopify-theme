@@ -9,6 +9,9 @@ on:
 jobs:
   lighthouse-ci:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
