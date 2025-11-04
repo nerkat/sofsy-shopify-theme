@@ -3,3 +3,7 @@ node_modules/
 .env
 # config/settings_data.json
 .idea
+
+# Lighthouse CI
+.lighthouseci/
+lhci-report-*.html
