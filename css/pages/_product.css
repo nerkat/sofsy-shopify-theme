@@ -13,11 +13,20 @@
 .product__media-wrapper slider-component {
     display: flex;
     flex-direction: row;
+    /* Reserve space so absolutely-positioned sliders don't collapse the layout */
+    position: relative;
+    min-height: calc(100svh + 3px);
 }
 
 .sliderDesktop {
     margin-bottom: 5px;
-    display: none;
+    /* Stack all sliders on top of each other so only opacity changes, not layout */
+    position: absolute !important;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .25s ease;
 
     .splide__track {
         width: 100%;
@@ -28,7 +37,9 @@
     }
 
     &.slider-component-active {
-        display: block;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
     }
 }
 

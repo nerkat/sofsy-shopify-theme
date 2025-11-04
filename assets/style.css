@@ -6381,11 +6381,20 @@ aside.facets-wrapper:has(details[open]) + .sofsy-pan-wrapper-grd + .sofsy-pan-wr
 .product__media-wrapper slider-component {
     display: flex;
     flex-direction: row;
+    /* Reserve space so absolutely-positioned sliders don't collapse the layout */
+    position: relative;
+    min-height: calc(100svh + 3px);
 }
 
 .sliderDesktop {
     margin-bottom: 5px;
-    display: none;
+    /* Stack all sliders on top of each other so only opacity changes, not layout */
+    position: absolute !important;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .25s ease;
 }
 
 .sliderDesktop .splide__track {
@@ -6397,7 +6406,9 @@ aside.facets-wrapper:has(details[open]) + .sofsy-pan-wrapper-grd + .sofsy-pan-wr
     }
 
 .sliderDesktop.slider-component-active {
-        display: block;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
     }
 
 .main-mobile-slider .skinPickerImage deferred-media {
