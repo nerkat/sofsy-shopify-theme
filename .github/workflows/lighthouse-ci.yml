@@ -1,0 +1,78 @@
+name: Lighthouse CI - Staging Performance Tests
+
+on:
+  push:
+    branches:
+      - staging
+  workflow_dispatch:
+
+jobs:
+  lighthouse-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Lighthouse CI
+        run: npm install -g @lhci/cli@0.13.x
+
+      - name: Run Lighthouse CI
+        run: lhci autorun
+        env:
+          LHCI_GITHUB_APP_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload Lighthouse Reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: |
+            .lighthouseci/
+            lhci-report-*.html
+          retention-days: 30
+
+      - name: Comment PR with Results
+        uses: actions/github-script@v7
+        if: github.event_name == 'push'
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            
+            // Read manifest to get report paths
+            const manifestPath = '.lighthouseci/manifest.json';
+            if (!fs.existsSync(manifestPath)) {
+              console.log('No manifest found');
+              return;
+            }
+            
+            const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+            
+            let comment = '## 🚨 Lighthouse CI Results\n\n';
+            comment += `**Branch:** ${context.ref}\n`;
+            comment += `**Commit:** ${context.sha.substring(0, 7)}\n\n`;
+            comment += '### Performance Scores\n\n';
+            
+            for (const result of manifest) {
+              const report = JSON.parse(fs.readFileSync(result.jsonPath, 'utf8'));
+              const url = result.url;
+              const score = Math.round(report.categories.performance.score * 100);
+              
+              let emoji = '🔴';
+              if (score >= 90) emoji = '🟢';
+              else if (score >= 50) emoji = '🟡';
+              
+              comment += `${emoji} **${url}**: ${score}/100\n`;
+              comment += `- LCP: ${report.audits['largest-contentful-paint'].displayValue}\n`;
+              comment += `- TBT: ${report.audits['total-blocking-time'].displayValue}\n`;
+              comment += `- CLS: ${report.audits['cumulative-layout-shift'].displayValue}\n\n`;
+            }
+            
+            comment += '\n📊 [View detailed reports in artifacts](https://github.com/' + context.repo.owner + '/' + context.repo.repo + '/actions/runs/' + context.runId + ')';
+            
+            console.log(comment);

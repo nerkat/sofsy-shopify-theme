@@ -1,0 +1,53 @@
+{
+  "ci": {
+    "collect": {
+      "url": [
+        "https://sofsy.com/?preview_theme_id=128335183954",
+        "https://sofsy.com/products/the-lola-belle-black/?preview_theme_id=128335183954",
+        "https://sofsy.com/collections/all/?preview_theme_id=128335183954"
+      ],
+      "numberOfRuns": 3,
+      "settings": {
+        "chromeFlags": "--no-sandbox --disable-gpu",
+        "preset": "desktop",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "cpuSlowdownMultiplier": 1
+        }
+      }
+    },
+    "assert": {
+      "preset": "lighthouse:no-pwa",
+      "assertions": {
+        "categories:performance": ["error", {"minScore": 0.5}],
+        "categories:accessibility": ["warn", {"minScore": 0.9}],
+        "categories:best-practices": ["warn", {"minScore": 0.9}],
+        "categories:seo": ["warn", {"minScore": 0.9}],
+        "first-contentful-paint": ["warn", {"maxNumericValue": 3000}],
+        "largest-contentful-paint": ["error", {"maxNumericValue": 4000}],
+        "total-blocking-time": ["error", {"maxNumericValue": 500}],
+        "cumulative-layout-shift": ["warn", {"maxNumericValue": 0.1}],
+        "speed-index": ["warn", {"maxNumericValue": 4000}],
+        "interactive": ["warn", {"maxNumericValue": 5000}],
+        "max-potential-fid": ["warn", {"maxNumericValue": 200}],
+        "render-blocking-resources": ["warn", {"maxNumericValue": 500}],
+        "unused-javascript": ["warn", {"maxNumericValue": 200000}],
+        "unused-css-rules": ["warn", {"maxNumericValue": 50000}],
+        "uses-optimized-images": "off",
+        "uses-text-compression": ["warn", {"maxNumericValue": 0}],
+        "uses-responsive-images": "off",
+        "offscreen-images": "off",
+        "total-byte-weight": ["warn", {"maxNumericValue": 3000000}],
+        "dom-size": ["warn", {"maxNumericValue": 1500}],
+        "bootup-time": ["warn", {"maxNumericValue": 4000}],
+        "mainthread-work-breakdown": ["warn", {"maxNumericValue": 4000}],
+        "font-display": ["warn", {"maxNumericValue": 0}],
+        "third-party-summary": ["warn", {"maxNumericValue": 2000}]
+      }
+    },
+    "upload": {
+      "target": "temporary-public-storage"
+    }
+  }
+}
