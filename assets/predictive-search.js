@@ -1,6 +1,14 @@
 class PredictiveSearch extends HTMLElement {
   constructor() {
     super();
+
+    window.addEventListener('load', () => {
+      this.initAllLogic();
+    });
+
+  }
+
+  initAllLogic() {
     this.cachedResults = {};
     this.input = this.querySelector('input[type="search"]');
     this.predictiveSearchResults = this.querySelector('[data-predictive-search]');
