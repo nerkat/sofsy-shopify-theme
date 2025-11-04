@@ -517,11 +517,6 @@
       >
     {%- endif -%}
     {% render 'halo-popup' %}
-    <script
-      src="https://code.jquery.com/jquery-3.6.1.min.js"
-      integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ="
-      crossorigin="anonymous"
-    ></script>
     <script src="{{ 'custom.js' | asset_url }}"></script>
 
     <script>
@@ -531,7 +526,6 @@
       }
     </script>
 
-    {{ 'jquery.min.js' | asset_url | script_tag }}
     {% render 'customer-hmac' %}
     {% if template contains 'product' %}
       {{ 'sofsy-section-main-product-style.css' | asset_url | stylesheet_tag }}
@@ -729,11 +723,6 @@
     {%- if settings.predictive_search_enabled -%}
       <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
-    <script
-      defer
-      type="text/javascript"
-      src="https://code.jquery.com/jquery-1.7.1.min.js"
-    ></script>
 
     {% comment %}
       This was added by Ben
