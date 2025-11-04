@@ -9911,6 +9911,7 @@ function setGroupSkinClass(group, shade) {
   if (shade && SKIN_CLASSES.includes(`skin-${shade}`)) {
     group.classList.add(`skin-${shade}`);
   }
+  updateAllSkinPickerImages("random");
 }
 __name(setGroupSkinClass, "setGroupSkinClass");
 function setActiveSlider(activeSkin, previousSkin = null) {

@@ -198,6 +198,9 @@ function setGroupSkinClass(group, shade) {
     if (shade && SKIN_CLASSES.includes(`skin-${shade}`)) {
         group.classList.add(`skin-${shade}`);
     }
+    
+    updateAllSkinPickerImages('random');
+
 }
 
 // Function to set the active slider
@@ -328,19 +331,6 @@ function updateAllSkinPickerImages(activeSkin) {
         document.body.classList.remove(previousSkinClass);
     }
     document.body.classList.add(`skin-${activeSkin}`);
-
-    // If random skin types should not be used or the active skin is not set to 'default', update all skin picker images with the active skin
-    // const allProductCards = document.querySelectorAll('.skinPickerImage_card');
-    // allProductCards.forEach((slider) => {
-    //     const skin = slider.getAttribute('data-imageSkin');
-    //     if (skin.includes(activeSkin)) {
-    //         slider.classList.add('--is-active');
-    //     } else {
-    //         slider.classList.remove('--is-active');
-    //     }
-    // });
-
-    // pruneHiddenImages();
 
 }
 

@@ -26,21 +26,10 @@ body.skin-medium .skinPickerImage_card[data-imageskin="medium"] {
 }
 
 
-[data-imagesgroupforskin].skin-dark .skinPickerImage_card[data-imageskin="dark"],
-[data-imagesgroupforskin].skin-light .skinPickerImage_card[data-imageskin="light"],
-[data-imagesgroupforskin].skin-medium .skinPickerImage_card[data-imageskin="medium"] {
+body.skin-random [data-imagesgroupforskin].skin-dark .skinPickerImage_card[data-imageskin="dark"],
+body.skin-random [data-imagesgroupforskin].skin-light .skinPickerImage_card[data-imageskin="light"],
+body.skin-random [data-imagesgroupforskin].skin-medium .skinPickerImage_card[data-imageskin="medium"] {
   opacity: 1 !important;
   pointer-events: all;
-  display: initial !important;
-}
-
-[data-imagesgroupforskin].skin-dark .skinPickerImage_card[data-imageskin="medium"],
-[data-imagesgroupforskin].skin-dark .skinPickerImage_card[data-imageskin="light"],
-[data-imagesgroupforskin].skin-light .skinPickerImage_card[data-imageskin="dark"],
-[data-imagesgroupforskin].skin-light .skinPickerImage_card[data-imageskin="medium"],
-[data-imagesgroupforskin].skin-medium .skinPickerImage_card[data-imageskin="dark"],
-[data-imagesgroupforskin].skin-medium .skinPickerImage_card[data-imageskin="light"] {
-  opacity: 0 !important;
-  pointer-events: none;
   display: initial !important;
 }
