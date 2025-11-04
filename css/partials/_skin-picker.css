@@ -1,32 +1,29 @@
 .slider-active~.slider,
 .slider-component-active~.slider,
 .thumbnail-list-active~.thumbnail-list,
-.product__media-item:not(.is-active),
-.skinPickerImage_card:not(.--is-active) {
+.product__media-item:not(.is-active) {
   display: none !important;
 }
 
-
-/* default hidden */
-.skinPickerImage_card {
+/* Default: hide all skin picker images */
+.skinPickerImage {
   opacity: 0;
   pointer-events: none;
   transition: opacity .18s ease;
+  display: none !important;
 }
 
-/* cross-fade target */
-.skinPickerImage_card.--is-active {
+/* Parent class approach: show matching skin images when parent has active-skin-* class */
+.active-skin-dark .skinPickerImage[data-imageSkin*="dark"],
+.active-skin-medium .skinPickerImage[data-imageSkin*="medium"],
+.active-skin-light .skinPickerImage[data-imageSkin*="light"],
+.active-skin-default .skinPickerImage[data-imageSkin*="default"] {
   opacity: 1;
   pointer-events: auto;
+  display: block !important;
 }
 
-/* when deactivating, we add this to run the fade-out */
-.skinPickerImage_card.--fading-out {
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* optional: avoid stacking contexts explosions */
-.skinPickerImage_card img {
-  will-change: opacity;
+/* Optimize image rendering */
+.skinPickerImage img {
+  will-change: auto;
 }

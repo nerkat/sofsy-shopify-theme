@@ -1,6 +1,6 @@
 /* eslint-disable require-jsdoc */
 
-import { waitForElm } from './waitForElm.js';
+import {waitForElm} from './waitForElm.js';
 
 function openSofsySkinPicker() {
     const thisElements = document.querySelectorAll('.sofsy-perfect-shade-picker--header');
@@ -16,7 +16,7 @@ function openSofsySkinPicker() {
         }
 
         // Toggle class also in the header
-        thisElements.forEach(thisElement => {
+        thisElements.forEach((thisElement) => {
             thisElement.classList.toggle('--active');
         });
 
@@ -33,7 +33,7 @@ function openSofsySkinPicker() {
 
         const header = document.querySelector('.header.--animate-fadein');
         if (header) {
-            setTimeout(function () {
+            setTimeout(function() {
                 header.classList.remove('--animate-fadein');
                 document.querySelector('#drawer-toggle .header__icon').classList.remove('--is-active');
                 document.querySelector('body').classList.remove('drawer-menu-opened', 'menu-open');
@@ -41,8 +41,8 @@ function openSofsySkinPicker() {
         }
     }
 
-    document.body.addEventListener('click', function (event) {
-        const thisElement = event.target.closest('.sofsy-perfect-shade-picker__item') || event.target.closest('.sofsy-perfect-shade-picker.mobile-skin-picker') || event.target.matches('.sofsy-perfect-shade-picker.mobile-skin-picker')
+    document.body.addEventListener('click', function(event) {
+        const thisElement = event.target.closest('.sofsy-perfect-shade-picker__item') || event.target.closest('.sofsy-perfect-shade-picker.mobile-skin-picker') || event.target.matches('.sofsy-perfect-shade-picker.mobile-skin-picker');
         if (!thisElement) return;
         event.preventDefault();
         let openPopup = true;
@@ -53,27 +53,26 @@ function openSofsySkinPicker() {
             showSofySkinPicker();
 
             // Scroll to top using gsap
-            gsap.to(window, { duration: 1, scrollTo: 0 });
+            gsap.to(window, {duration: 1, scrollTo: 0});
         }
     });
 }
 
 function closeSofsySkinPicker() {
-
     const skinPickerMenu = document.querySelector('.skin-picker-menu-section');
     if (skinPickerMenu) {
         skinPickerMenu.classList.toggle('--active');
     }
 
     document.querySelector('body').classList.remove('drawer-skinPicker-opened', 'drawer-skinPicker-withOpenMenu');
-    document.querySelector("html").classList.remove('overflow-hidden');
+    document.querySelector('html').classList.remove('overflow-hidden');
     document.querySelector('.header').removeAttribute('data-menu-open');
 }
 
 window.closeSofsySkinPicker = closeSofsySkinPicker;
 
 function accordionMenu() {
-    document.addEventListener('click', function (event) {
+    document.addEventListener('click', function(event) {
         if (!event.target.classList.contains('accordion-toggle')) return;
 
         event.preventDefault();
@@ -137,8 +136,7 @@ function toggleHoverClasses() {
 
     let activeItem = null;
     parentItemA.forEach((item) => {
-        item.addEventListener('mouseover', function (event) {
-
+        item.addEventListener('mouseover', function(event) {
             if (item === activeItem) {
                 return;
             }
@@ -148,7 +146,7 @@ function toggleHoverClasses() {
             header.querySelector('.header-overlay').style.minHeight = '0px';
 
             // Add active class to header in case a submenu is opened so we can play some animations
-            let colunmHeight = 0
+            let colunmHeight = 0;
             if (item.closest('.parent__item').classList.value.includes('parent__item--has-submenu') && !item.closest('.parent__item').querySelector('.child').classList.value.includes('megaMenu')) {
                 header.classList.add('--active-submenu');
 
@@ -159,14 +157,13 @@ function toggleHoverClasses() {
                         if (item.children.length > columnMaxChildren.children.length) {
                             columnMaxChildren = item;
                         }
-                    }
-                    else {
+                    } else {
                         columnMaxChildren = item;
                     }
-                })
+                });
 
                 columnMaxChildren.querySelectorAll('.child__item').forEach((item) => {
-                    colunmHeight = colunmHeight + item.offsetHeight
+                    colunmHeight = colunmHeight + item.offsetHeight;
                 });
                 const headerOverlayOffset = 80;
                 let calcultedHeight = colunmHeight + headerOverlayOffset;
@@ -189,7 +186,7 @@ function toggleHoverClasses() {
             let timeoutLength = 125;
 
             menuColumns.forEach((item) => {
-                setTimeout(function () {
+                setTimeout(function() {
                     item.classList.add('--visible');
                 }, timeoutLength);
                 timeoutLength = timeoutLength + 125;
@@ -197,12 +194,12 @@ function toggleHoverClasses() {
         });
     });
 
-    document.querySelector('header').addEventListener('mouseleave', function (event) {
+    document.querySelector('header').addEventListener('mouseleave', function(event) {
         activeItem = null;
     });
 
     mobileParentItemA.forEach((item) => {
-        item.addEventListener('click', function (event) {
+        item.addEventListener('click', function(event) {
             event.preventDefault();
             // Check if parent item already has --active class
             const isActive = item.closest('.parent__item').classList.contains('--active');
@@ -214,13 +211,13 @@ function toggleHoverClasses() {
                     activeParent.classList.remove('--active-parent');
                 }
                 const itemParents = document.querySelectorAll('.sofsy-drawer-navigation-parents .parent__item');
-                itemParents.forEach(parent => {
+                itemParents.forEach((parent) => {
                     parent.classList.remove('--active');
                 });
 
                 // Remove --active from other submenus
                 const allSubmenus = document.querySelectorAll('.sofsy-drawer-navigation-child-menu.--active');
-                allSubmenus.forEach(submenu => {
+                allSubmenus.forEach((submenu) => {
                     submenu.classList.remove('--active');
                 });
 
@@ -230,7 +227,7 @@ function toggleHoverClasses() {
                 if (currentSubmenu) {
                     // Add --active to the current submenu
                     currentSubmenu.classList.add('--active');
-                    document.querySelector('.menu-drawer__inner-container').scroll(0, 0)
+                    document.querySelector('.menu-drawer__inner-container').scroll(0, 0);
                 }
             }
 
@@ -253,7 +250,7 @@ function toggleHoverClasses() {
             const offsetLeft = index * width;
             childrenContainer.scrollTo({
                 left: offsetLeft,
-                behavior: 'smooth'
+                behavior: 'smooth',
             });
         }
     }
@@ -327,7 +324,7 @@ function toggleHoverClasses() {
                     if (prevNextChildMenu) {
                         const handle = prevNextChildMenu.getAttribute('data-handle');
                         const allSubmenus = document.querySelectorAll('.sofsy-drawer-navigation-child-menu.--active');
-                        allSubmenus.forEach(submenu => {
+                        allSubmenus.forEach((submenu) => {
                             submenu.classList.remove('--active');
                         });
                         mobileParentItemA.forEach((item) => {
@@ -358,15 +355,14 @@ function toggleHoverClasses() {
             document.querySelector('.headerLogoText'),
             document.querySelector('.account-link'),
             document.querySelector('.header__menu-item--search'),
-            document.querySelector('cart-toggle')
+            document.querySelector('cart-toggle'),
         ];
         if (handle && handle != 'inherit') {
-            logo.querySelector(".origin-logos").style.opacity = 0;
-            logo.querySelector(".header__heading-" + handle) ? logo.querySelector(".header__heading-" + handle).style.opacity = 1 : null;
-        }
-        else {
-            logo.querySelector(".origin-logos").style.opacity = 1;
-            logo.querySelectorAll(".megaMenuLogo").forEach(el => el.style.opacity = 0);
+            logo.querySelector('.origin-logos').style.opacity = 0;
+            logo.querySelector('.header__heading-' + handle) ? logo.querySelector('.header__heading-' + handle).style.opacity = 1 : null;
+        } else {
+            logo.querySelector('.origin-logos').style.opacity = 1;
+            logo.querySelectorAll('.megaMenuLogo').forEach((el) => el.style.opacity = 0);
         }
 
         let classToAdd = '';
@@ -374,12 +370,12 @@ function toggleHoverClasses() {
 
 
         if (add == true) {
-            classToAdd ? dropdownLinks.forEach(el => el.classList.add(classToAdd)) : null;
-            colorOnHover != '' ? parentItemA.forEach(el => el.setAttribute('style', `color: ${colorOnHover} !important`)) : null;
-            headerElements.forEach(el => el != null ? el.setAttribute('style', `color:${colorOnHover} !important; border-bottom-color:${colorOnHover} !important`) : null);
+            classToAdd ? dropdownLinks.forEach((el) => el.classList.add(classToAdd)) : null;
+            colorOnHover != '' ? parentItemA.forEach((el) => el.setAttribute('style', `color: ${colorOnHover} !important`)) : null;
+            headerElements.forEach((el) => el != null ? el.setAttribute('style', `color:${colorOnHover} !important; border-bottom-color:${colorOnHover} !important`) : null);
         } else {
-            colorOnHover != '' ? parentItemA.forEach(el => el.removeAttribute('style')) : null;
-            headerElements.forEach(el => el != null ? el.removeAttribute('style') : null);
+            colorOnHover != '' ? parentItemA.forEach((el) => el.removeAttribute('style')) : null;
+            headerElements.forEach((el) => el != null ? el.removeAttribute('style') : null);
         }
     }
 
@@ -388,16 +384,16 @@ function toggleHoverClasses() {
     });
 
     function changeHoverClasses(item) {
-        item.addEventListener('mouseover', function (event) {
+        item.addEventListener('mouseover', function(event) {
             item.classList.remove('--item-out');
             item.classList.add('--item-hover');
         });
 
-        item.addEventListener('mouseleave', function (event) {
+        item.addEventListener('mouseleave', function(event) {
             item.classList.add('--item-out');
             item.classList.remove('--item-hover');
 
-            setTimeout(function () {
+            setTimeout(function() {
                 item.classList.remove('--item-out');
             }, 300);
         });
@@ -407,8 +403,8 @@ function toggleHoverClasses() {
         header.classList.remove('--active-submenu');
         allMenuItemsLinks.forEach((item) => {
             item.classList.remove('--active');
-            const parentItemLink = item.querySelector('.parent__item--a')
-            parentItemLink ? toggleActiveClasses('initial', parentItemLink, false) : null
+            const parentItemLink = item.querySelector('.parent__item--a');
+            parentItemLink ? toggleActiveClasses('initial', parentItemLink, false) : null;
         });
         menuColumns.forEach((item) => {
             item.classList.remove('--visible');
@@ -442,38 +438,38 @@ function toggleHoverClasses() {
                 clearTimeout(this.timeoutID);
             },
         };
-        headerOverlay.addEventListener('mouseleave', function (event) {
+        headerOverlay.addEventListener('mouseleave', function(event) {
             menuTimeout.setup();
         });
 
-        header.addEventListener('mouseleave', function (event) {
+        header.addEventListener('mouseleave', function(event) {
             menuTimeout.setup();
         });
 
-        parent.addEventListener('mouseleave', function (event) {
+        parent.addEventListener('mouseleave', function(event) {
             menuTimeout.setup();
         });
 
-        headerOverlay.addEventListener('mouseover', function (event) {
+        headerOverlay.addEventListener('mouseover', function(event) {
             menuTimeout.cancel();
         });
 
         // Reset timeout
 
-        header.addEventListener('mouseover', function (event) {
+        header.addEventListener('mouseover', function(event) {
             menuTimeout.cancel();
         });
 
-        parent.addEventListener('mouseover', function (event) {
+        parent.addEventListener('mouseover', function(event) {
             menuTimeout.cancel();
         });
 
-        child.addEventListener('mouseover', function (event) {
+        child.addEventListener('mouseover', function(event) {
             menuTimeout.cancel();
         });
 
         childItems.forEach((item) => {
-            item.addEventListener('mouseover', function (event) {
+            item.addEventListener('mouseover', function(event) {
                 menuTimeout.cancel();
             });
         });
@@ -483,7 +479,7 @@ function toggleHoverClasses() {
         const mainMenuSkinPicker = document.querySelector('.main-menu__skin-picker');
 
         if (mainMenuSkinPicker) {
-            mainMenuSkinPicker.addEventListener('mouseover', function (event) {
+            mainMenuSkinPicker.addEventListener('mouseover', function(event) {
                 menuTimeout.cancel();
             });
         }
@@ -513,18 +509,17 @@ function setWidth(boxWidth, childMenu) {
 function setChildMenuWidth() {
     const parentMenu = document.querySelector('.parent');
     const childMenu = document.querySelectorAll('.child');
-    let boxWidth = parentMenu.offsetWidth;
+    const boxWidth = parentMenu.offsetWidth;
     // as long as the width id bigger than 20 (sometimes on mac we get 4 instead of 0 as a starting point), we can set the width of the child menu
     if (boxWidth > 20) {
         setWidth(boxWidth, childMenu);
     }
     // if the width is smaller than 20, we have to wait for the width to be set
     else {
-        setTimeout(function () {
+        setTimeout(function() {
             setChildMenuWidth();
         }, 100);
     }
-
 }
 
 // Mobile nav
@@ -548,7 +543,7 @@ function animateDrawerMenuItems() {
         if (isOpened !== true) {
             let timeoutLength = 450;
             allMenuItems.forEach((item) => {
-                setTimeout(function () {
+                setTimeout(function() {
                     item.classList.add('--animate-reveal');
                 }, timeoutLength);
                 timeoutLength = timeoutLength + 50;
@@ -563,11 +558,11 @@ function animateDrawerMenuItems() {
             header.setAttribute('data-menu-open', '');
 
             // Add support classes to body
-            document.querySelector("html").classList.add('overflow-hidden');
+            document.querySelector('html').classList.add('overflow-hidden');
             body.classList.add('drawer-menu-opened');
             body.classList.add('menu-open');
         } else {
-            setTimeout(function () {
+            setTimeout(function() {
                 mainMenuToggle.classList.remove('--is-active');
 
                 // Fade out Drawer
@@ -578,11 +573,11 @@ function animateDrawerMenuItems() {
 
                 // Remove support classes to body
 
-                document.querySelector("html").classList.remove('overflow-hidden');
+                document.querySelector('html').classList.remove('overflow-hidden');
                 body.classList.remove('drawer-menu-opened');
                 body.classList.remove('menu-open');
 
-                setTimeout(function () {
+                setTimeout(function() {
                     header.classList.remove('--animate-fadein');
                     header.classList.remove('--animate-fadeout');
                 }, 550);
@@ -598,7 +593,7 @@ function animateDrawerMenuItems() {
         const searchSuggestions = document.querySelector('.predictive-search-suggestions');
 
         mainMenuItemsChildren.forEach((item) => {
-            item.addEventListener('click', function (event) {
+            item.addEventListener('click', function(event) {
                 event.stopPropagation();
             });
         });
@@ -614,7 +609,7 @@ function animateDrawerMenuItems() {
 
             headerLogo.classList.add('--is-hidden');
 
-            setTimeout(function () {
+            setTimeout(function() {
                 // Reveal back arrow
 
                 backArrow.classList.add('--is-active');
@@ -626,7 +621,7 @@ function animateDrawerMenuItems() {
             hideSecondaryMenuItems();
             // Activate submenu of clicked item
 
-            setTimeout(function () {
+            setTimeout(function() {
                 thisItem.classList.toggle('--is-active');
             }, 350);
         }
@@ -651,7 +646,7 @@ function animateDrawerMenuItems() {
             let timeoutLength = 250;
 
             allMenuItems.forEach((item) => {
-                setTimeout(function () {
+                setTimeout(function() {
                     item.classList.remove('--is-hidden');
                 }, timeoutLength);
 
@@ -660,20 +655,20 @@ function animateDrawerMenuItems() {
 
             backArrow.classList.remove('--is-active');
 
-            setTimeout(function () {
+            setTimeout(function() {
                 headerLogo.classList.remove('--is-hidden');
             }, 350);
         }
 
         mainMenuItemsPrimary.forEach((item) => {
-            item.addEventListener('click', function (event) {
+            item.addEventListener('click', function(event) {
                 openSlideInSubmenu(item);
             });
         });
 
         // Go back to level 1, reverse animations
 
-        backArrow.addEventListener('click', function (event) {
+        backArrow.addEventListener('click', function(event) {
             // Clear search
 
             closeSlideInSubmenu();
@@ -683,19 +678,17 @@ function animateDrawerMenuItems() {
             searchSuggestions.classList.remove('--is-active');
             document.querySelector('#predictive-search-results-list').classList.remove('--is-active');
             document.querySelector('predictive-search').setAttribute('open', false);
-
-
         });
 
         // Display search suggestions on search input focus
 
-        searchInput.addEventListener('focus', function (event) {
+        searchInput.addEventListener('focus', function(event) {
             // Hide main menu items and reveal back arrow
             hideMainMenuItems();
             hideSecondaryMenuItems();
 
             // Display suggestions
-            setTimeout(function () {
+            setTimeout(function() {
                 searchSuggestions.classList.add('--is-active');
             }, 350);
         });
@@ -703,7 +696,7 @@ function animateDrawerMenuItems() {
 
     function openSubmenu() {
         mainMenuItemsSecondary.forEach((item) => {
-            item.addEventListener('click', function (event) {
+            item.addEventListener('click', function(event) {
                 item.classList.toggle('--is-active');
             });
         });
@@ -712,7 +705,7 @@ function animateDrawerMenuItems() {
     openSubmenu();
     slideInSubmenu();
 
-    mainMenuToggle.addEventListener('click', function (event) {
+    mainMenuToggle.addEventListener('click', function(event) {
         if (body.classList.contains('drawer-skinPicker-opened')) {
             closeSofsySkinPicker();
             return;
@@ -730,27 +723,27 @@ function saveParentNavigationReferer() {
     const childItems = document.querySelectorAll('.child__item--a');
 
     parentItems.forEach((item) => {
-        item.addEventListener('click', function (event) {
+        item.addEventListener('click', function(event) {
             // if item contains data attribute has-children set to true return
             if (item.dataset.hasChildren !== 'true') return;
             event.preventDefault();
             const itemTitle = item.querySelector('span').innerHTML;
-            sessionStorage.setItem("navigationReferer", itemTitle);
+            sessionStorage.setItem('navigationReferer', itemTitle);
         });
     });
 
     childItems.forEach((item) => {
-        item.addEventListener('click', function (event) {
+        item.addEventListener('click', function(event) {
             const parentItem = item.closest('.parent__item');
             const itemTitle = parentItem.querySelector('span').innerHTML;
-            sessionStorage.setItem("navigationReferer", itemTitle);
+            sessionStorage.setItem('navigationReferer', itemTitle);
         });
     });
 }
 
 function hideNavigationBreadcrumb() {
-    if (window.location.href.indexOf("collections/accessories") > -1) {
-        const navigationReferer = sessionStorage.getItem("navigationReferer");
+    if (window.location.href.indexOf('collections/accessories') > -1) {
+        const navigationReferer = sessionStorage.getItem('navigationReferer');
         const hosieryItem = document.querySelector('.parent__item--hosiery');
         const lingerieItem = document.querySelector('.parent__item--lingerie');
 
@@ -770,7 +763,7 @@ addEventListener('resize', (event) => {
     setChildMenuWidth();
 });
 
-window.addEventListener('load', function (event) {
+window.addEventListener('load', function(event) {
     hideNavigationBreadcrumb();
 });
 

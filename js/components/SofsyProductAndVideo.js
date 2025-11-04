@@ -5,7 +5,7 @@ class SofsyProductAndVideo {
     constructor() {
         this.initAll();
     }
-    
+
     initAll() {
         this.productInfoElm = [...document.querySelectorAll('.sofsy-product-and-video')];
         this.productInfoElm.forEach((el) => this.init(el));
@@ -16,9 +16,8 @@ class SofsyProductAndVideo {
             const videoElm = document.querySelectorAll('.sofsy-product-and-video__video iframe');
 
             videoElm.forEach((item) => {
-                
                 let videoTag = item.getAttribute('src');
-                
+
                 if (videoTag === '') {
                     videoTag = item.getAttribute('data-video');
                 } else {
@@ -32,15 +31,12 @@ class SofsyProductAndVideo {
                 item.setAttribute('src', '');
 
                 item.setAttribute('src', videoTag);
-
             });
-
         };
 
         setTimeout(() => {
             autoplayVimeo();
         }, '500');
-        
     }
 }
 

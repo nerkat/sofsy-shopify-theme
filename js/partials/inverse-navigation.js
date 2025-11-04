@@ -37,13 +37,13 @@ const inverseNavigation = () => {
                 bodyElement.classList.add('not-index');
             }
         }
-    }
+    };
     document.addEventListener('scroll', (event) => {
         isElementInViewport(trackedElements);
         setNavigationState();
     });
-    
+
     isElementInViewport(trackedElements);
-}
+};
 
 inverseNavigation();

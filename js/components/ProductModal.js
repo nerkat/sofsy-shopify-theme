@@ -68,7 +68,7 @@ function debounce(func, wait) {
         clearTimeout(timeout);
         timeout = setTimeout(later, wait);
     };
-};
+}
 
 function scrollImageOnMobile(event) {
     event.preventDefault();
@@ -95,7 +95,7 @@ function scrollImageOnMobile(event) {
     const lastTouchY = img.dataset.lastTouchY ? parseFloat(img.dataset.lastTouchY) : touchY;
     const transX = img.dataset.transX ? parseFloat(img.dataset.transX) : 0;
     const transY = img.dataset.transY ? parseFloat(img.dataset.transY) : 0;
-    const scaleAmount = window.zoomLevel
+    const scaleAmount = window.zoomLevel;
 
     // Calculate the scroll amounts based on touch movement and the stored drag data
     let scrollX = transX + (touchX - lastTouchX);
@@ -166,11 +166,11 @@ if (!customElements.get('product-modal')) {
             let showArrows = true;
             let destroy = true;
 
-            if (el.dataset.showArrows === "false") {
+            if (el.dataset.showArrows === 'false') {
                 showArrows = false;
             }
 
-            if (el.dataset.hasSingleSkinImg === "false") {
+            if (el.dataset.hasSingleSkinImg === 'false') {
                 destroy = false;
             }
             this.slider = new Splide(el, {
@@ -180,8 +180,8 @@ if (!customElements.get('product-modal')) {
                 destroy: destroy,
                 start: index,
                 type: 'loop',
-                arrowPath: 'M1.24796 20.2188L0.466675 19.3713L8.90411 10.2188L0.466675 1.06625L1.24796 0.21875L10.4667 10.2188L1.24796 20.2188Z'
-            })
+                arrowPath: 'M1.24796 20.2188L0.466675 19.3713L8.90411 10.2188L0.466675 1.06625L1.24796 0.21875L10.4667 10.2188L1.24796 20.2188Z',
+            });
 
             this.slider.on('ready', () => {
                 this.initVideoSlide(el);
@@ -206,7 +206,7 @@ if (!customElements.get('product-modal')) {
         }
 
         initVideoSlide(element) {
-            element.querySelectorAll('.splide__slide.is-active').forEach(slide => {
+            element.querySelectorAll('.splide__slide.is-active').forEach((slide) => {
                 const videoOverlay = slide.querySelector('.video-overlay');
                 videoOverlay?.addEventListener('click', () => {
                     this.hide();
@@ -222,7 +222,7 @@ if (!customElements.get('product-modal')) {
 
         hide() {
             super.hide();
-            this.slider.destroy()
+            this.slider.destroy();
             this.slider = null;
         }
 
@@ -241,8 +241,8 @@ if (!customElements.get('product-modal')) {
         showActiveMedia() {
             this.querySelectorAll('.splide.active').forEach((element) => {
                 element.classList.remove('active');
-            })
-            const activeMedia = this.querySelector(`[data-media-id="${this.openedBy.getAttribute("data-media-id")}"]`);
+            });
+            const activeMedia = this.querySelector(`[data-media-id="${this.openedBy.getAttribute('data-media-id')}"]`);
             if (activeMedia === null) return;
             const activeMediaTemplate = activeMedia.querySelector('template');
             const activeMediaContent = activeMediaTemplate ? activeMediaTemplate.content : null;
@@ -280,7 +280,7 @@ if (!customElements.get('product-modal')) {
             // Find the index of the target media ID in the carousel
             const carouselCells = document.querySelector(`.product-media-modal__dialog.--is-active ${activeMediaHTMLElement}[data-media-id="${targetMediaId}"]`).closest('.splide').querySelectorAll('.splide__slide:not(.splide__slide--clone)');
 
-            let index = 0
+            let index = 0;
             carouselCells.forEach((element, i) => {
                 if (element.firstElementChild.dataset.mediaId == targetMediaId) {
                     index = i;
@@ -297,8 +297,9 @@ if (!customElements.get('product-modal')) {
             const container = this.querySelector('[role="document"]');
             container.scrollLeft = (activeMedia.width - container.clientWidth) / 2;
 
-            if (activeMedia.nodeName == 'DEFERRED-MEDIA' && activeMediaContent && activeMediaContent.querySelector('.js-youtube'))
+            if (activeMedia.nodeName == 'DEFERRED-MEDIA' && activeMediaContent && activeMediaContent.querySelector('.js-youtube')) {
                 activeMedia.loadContent();
+            }
         }
     });
 }

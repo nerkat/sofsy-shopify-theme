@@ -1,16 +1,16 @@
-import Splide, { DEFAULTS } from '@splidejs/splide'
-import '@splidejs/splide/css'
+import Splide, {DEFAULTS} from '@splidejs/splide';
+import '@splidejs/splide/css';
 
 const initMobileGallery = () => {
     moveIndicatorTo();
     const elements = document.querySelectorAll('.main-mobile-slider');
-    const defaultSliderIndex = window.sessionStorage.getItem('defaultSliderIndex') || 0
-    let startIndex = parseInt(defaultSliderIndex, 10)
+    const defaultSliderIndex = window.sessionStorage.getItem('defaultSliderIndex') || 0;
+    const startIndex = parseInt(defaultSliderIndex, 10);
 
-    elements.forEach(element => {
+    elements.forEach((element) => {
         let destroy = true;
 
-        if (element.dataset.hasSingleSkinImg === "false") {
+        if (element.dataset.hasSingleSkinImg === 'false') {
             destroy = false;
         }
 
@@ -25,30 +25,30 @@ const initMobileGallery = () => {
             rewind: false,
             rewindByDrag: false,
             // Make touch drags less sensitive to avoid collisions with pinch gestures
-            dragMinThreshold: { touch: 10, mouse: 0 },
-            arrowPath: 'M1.24796 20.2188L0.466675 19.3713L8.90411 10.2188L0.466675 1.06625L1.24796 0.21875L10.4667 10.2188L1.24796 20.2188Z'
-        })
+            dragMinThreshold: {touch: 10, mouse: 0},
+            arrowPath: 'M1.24796 20.2188L0.466675 19.3713L8.90411 10.2188L0.466675 1.06625L1.24796 0.21875L10.4667 10.2188L1.24796 20.2188Z',
+        });
 
         slider.on('ready', () => {
-            const posters = element.querySelectorAll('.deferred-media__poster.loaded')
-            posters.forEach(poster => {
-                poster.classList.remove('loaded')
-            })
+            const posters = element.querySelectorAll('.deferred-media__poster.loaded');
+            posters.forEach((poster) => {
+                poster.classList.remove('loaded');
+            });
 
-            element.querySelectorAll('.splide__slide.is-active').forEach(el => {
-                const video = el.querySelector('.deferred-media__poster')
+            element.querySelectorAll('.splide__slide.is-active').forEach((el) => {
+                const video = el.querySelector('.deferred-media__poster');
                 if (video !== null) {
-                    window.dispatchEvent(new CustomEvent('videoPlay', { detail: { el: video } }))
+                    window.dispatchEvent(new CustomEvent('videoPlay', {detail: {el: video}}));
                 }
-            })
+            });
 
             // get first thumb li in uk and add .selected class to it
-            document.querySelectorAll('.thumbnail-list__item').forEach(thumbnail => {
+            document.querySelectorAll('.thumbnail-list__item').forEach((thumbnail) => {
                 thumbnail.classList.remove('selected');
                 if (thumbnail.dataset.mediaPosition == startIndex) {
                     thumbnail.classList.add('selected');
                     moveIndicatorTo(thumbnail);
-                };
+                }
                 thumbnail.addEventListener('click', (e) => {
                     //  for overflow slides; scroll to the thumbnail within its container
                     const thumbnailContainer = thumbnail.closest('.thumbnail-vertical-slider');
@@ -91,44 +91,41 @@ const initMobileGallery = () => {
                         requestAnimationFrame(animateScroll);
                     }
                 });
-
-            })
-
-
-        })
+            });
+        });
 
         slider.on('moved', (newIndex) => {
-            element.querySelectorAll('.splide__slide.is-active').forEach(el => {
-                const video = el.querySelector('.deferred-media__poster')
+            element.querySelectorAll('.splide__slide.is-active').forEach((el) => {
+                const video = el.querySelector('.deferred-media__poster');
                 if (video !== null) {
-                    window.dispatchEvent(new CustomEvent('videoPlay', { detail: { el: video } }))
+                    window.dispatchEvent(new CustomEvent('videoPlay', {detail: {el: video}}));
                 }
-            })
+            });
 
-            //add .selected to thumbnail
-            const thumbnails = document.querySelectorAll('.thumbnail-list__item')
-            thumbnails.forEach(thumbnail => {
+            // add .selected to thumbnail
+            const thumbnails = document.querySelectorAll('.thumbnail-list__item');
+            thumbnails.forEach((thumbnail) => {
                 thumbnail.classList.remove('selected');
                 if (thumbnail.dataset.mediaPosition == newIndex) {
                     thumbnail.classList.add('selected');
                     moveIndicatorTo(thumbnail);
                 }
             });
-        })
+        });
 
         document.addEventListener('skinPickerChange', () => {
             slider.refresh();
             slider.go(0);
         });
 
-        window.addEventListener('thumbnailClicked', e => {
+        window.addEventListener('thumbnailClicked', (e) => {
             if (slider.root.classList.contains('slider-active')) {
                 slider.go(e.detail.index);
             }
         });
 
 
-        slider.mount()
+        slider.mount();
 
         // Disable slider dragging during multi-touch (pinch) and keep it off
         // until page scaling has settled to avoid twitch during pinch-out.
@@ -173,27 +170,27 @@ const initMobileGallery = () => {
             }
         }
 
-        root.addEventListener('touchstart', onTouchStartOrMove, { passive: true });
-        root.addEventListener('touchmove', onTouchStartOrMove, { passive: true });
-        root.addEventListener('touchend', onTouchEndOrCancel, { passive: true });
-        root.addEventListener('touchcancel', onTouchEndOrCancel, { passive: true });
+        root.addEventListener('touchstart', onTouchStartOrMove, {passive: true});
+        root.addEventListener('touchmove', onTouchStartOrMove, {passive: true});
+        root.addEventListener('touchend', onTouchEndOrCancel, {passive: true});
+        root.addEventListener('touchcancel', onTouchEndOrCancel, {passive: true});
         // iOS gesture events (Safari/Chrome on iOS)
         root.addEventListener('gesturestart', () => {
             scaleActive = true;
             pinching = true;
             disableDrag();
-        }, { passive: true });
+        }, {passive: true});
         root.addEventListener('gesturechange', (e) => {
             // keep disabled while scale deviates from 1
             scaleActive = Math.abs((e.scale || 1) - 1) > 0.02;
-        }, { passive: true });
+        }, {passive: true});
         root.addEventListener('gestureend', () => {
             scaleActive = false;
             scheduleEnable();
-        }, { passive: true });
-    })
+        }, {passive: true});
+    });
 
-    setTimeout(function () {
+    setTimeout(function() {
         const toggler = document.querySelector('.product-extra-infos__main h3');
         if (!toggler) return;
         const wrapper = toggler.closest('.product-extra-infos');
@@ -206,18 +203,18 @@ const initMobileGallery = () => {
             html.classList.toggle('overflow-hidden');
         }
 
-        toggler.addEventListener('click', showHideElements)
+        toggler.addEventListener('click', showHideElements);
 
-        wrapper.addEventListener('click', function (event) {
+        wrapper.addEventListener('click', function(event) {
             if (!event.target.closest('.product-extra-infos__details') && event.target != toggler) {
                 showHideElements();
             }
         });
-    }, 1500)
+    }, 1500);
 
     // fire custome evnt 'mobileGalleryLoaded' when the mobile gallery is loaded
     document.dispatchEvent(new CustomEvent('mobileGalleryLoaded'));
-}
+};
 
 function moveIndicatorTo(thumb) {
     if (!thumb) {
@@ -243,15 +240,15 @@ const fadeInAnimation = () => {
     if (gallery) {
         gallery.classList.remove('no-opacity');
     }
-}
+};
 
 const initDesktopGallery = () => {
-    const elements = document.querySelectorAll('.sliderDesktop')
+    const elements = document.querySelectorAll('.sliderDesktop');
 
-    elements.forEach(element => {
-        const bar = element.querySelector('.pdp-slider-progress-bar')
-        const defaultSliderIndex = window.sessionStorage.getItem('defaultSliderIndex') || 0
-        const startIndex = parseInt(defaultSliderIndex, 10)
+    elements.forEach((element) => {
+        const bar = element.querySelector('.pdp-slider-progress-bar');
+        const defaultSliderIndex = window.sessionStorage.getItem('defaultSliderIndex') || 0;
+        const startIndex = parseInt(defaultSliderIndex, 10);
         const slider = new Splide(element, {
             type: 'slide',
             pagination: false,
@@ -263,17 +260,17 @@ const initDesktopGallery = () => {
             wheelSleep: 1000,
             easing: 'cubic-bezier(0.42, 0, 0.58, 1)',
             start: startIndex,
-        })
+        });
 
         slider.on('mounted move', (newIndex) => {
-            const end = slider.Components.Controller.getEnd() + 1
-            const rate = Math.min((slider.index + 1) / end, 1)
-            bar.style.height = String(100 * rate) + '%'
-            const newEl = element.querySelectorAll('.splide__slide')[newIndex]
+            const end = slider.Components.Controller.getEnd() + 1;
+            const rate = Math.min((slider.index + 1) / end, 1);
+            bar.style.height = String(100 * rate) + '%';
+            const newEl = element.querySelectorAll('.splide__slide')[newIndex];
             if (newEl) {
-                const newElVideo = newEl.querySelector('video')
+                const newElVideo = newEl.querySelector('video');
                 if (newElVideo) {
-                    newElVideo.play()
+                    newElVideo.play();
                 }
             }
 
@@ -287,19 +284,19 @@ const initDesktopGallery = () => {
             }
 
             scrollToTop();
-        })
+        });
 
-        window.addEventListener('thumbnailClicked', e => {
+        window.addEventListener('thumbnailClicked', (e) => {
             if (slider.root.classList.contains('slider-component-active')) {
-                slider.go(e.detail.index)
+                slider.go(e.detail.index);
             }
-        })
+        });
 
-        slider.mount()
-    })
+        slider.mount();
+    });
 
-    setTimeout(fadeInAnimation, 300)
-}
+    setTimeout(fadeInAnimation, 300);
+};
 
 const scrollToTop = () => {
     // Get the current viewport position
@@ -307,18 +304,18 @@ const scrollToTop = () => {
     // if the viewport is not at the top and the user is scrolling the gallery,
     // scroll to the top of the page
     if (viewPortPosition > 0) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({top: 0, behavior: 'smooth'});
     }
-}
+};
 
-const initSliders = el => window.innerWidth < 989 ? initMobileGallery(el) : initDesktopGallery(el)
+const initSliders = (el) => window.innerWidth < 989 ? initMobileGallery(el) : initDesktopGallery(el);
 
 const initProductGallery = () => {
-    initSliders()
-    document.addEventListener('sectionReloadFinished', () => initSliders())
-}
+    initSliders();
+    document.addEventListener('sectionReloadFinished', () => initSliders());
+};
 
-const sofsyProductGallery = initProductGallery()
+const sofsyProductGallery = initProductGallery();
 
-export default sofsyProductGallery
+export default sofsyProductGallery;
 
