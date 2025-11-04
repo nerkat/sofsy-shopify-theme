@@ -17,7 +17,6 @@ import "./partials/gorgiasChatOverrides"
 import "./partials/wishlist"
 import "./partials/third-party-gating"
 
-import collection from "./components/collection"
 import "./components/ProductNotification"
 import sofsyProductDetail from "./components/SofsyProductDetail"
 import sofsySizeQuiz from "./components/SofsySizeQuiz"
@@ -28,6 +27,3 @@ import sofsyProductGallery from "./components/sofsyProductGallery"
 import sofsyFormInputs from "./components/sofsyFormInputs"
 import sofsySlideshow from "./components/SofsySlideshow"
 import featuredCollection from "./sections/featured-collection"
-
-
-// console.log('%c\n\n\n\n\n\n\n\n\n\n\n\n🚀 Live Reload!!! 🚀\n🚀 Live Reload!!! 🚀\n🚀 Live Reload!!! 🚀\n🚀 Live Reload!!! 🚀\n\n\n\n\n\n\n\n\n\n\n\n', 'color: green; font-weight: bold;');
