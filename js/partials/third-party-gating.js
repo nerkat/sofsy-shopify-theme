@@ -137,15 +137,6 @@ function initAnalytics() {
         if (loaded) return;
         loaded = true;
 
-        // Load FB Pixel if consent granted
-        if (hasConsent('ads')) {
-            loadScript('https://connect.facebook.net/en_US/fbevents.js', {id: 'fb-pixel'})
-                .then(() => {
-                    // FB Pixel should already have buffer queue from theme.liquid
-                    // The official script will replay buffered events
-                })
-                .catch((err) => console.error('Failed to load FB Pixel:', err));
-        }
 
         // Load Clarity if consent granted
         if (hasConsent('analytics')) {

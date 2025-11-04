@@ -7,8 +7,8 @@ document.addEventListener("DOMContentLoaded", function() {
   });
   document.getElementById("fileUploadForm-app-ext").addEventListener("submit", function(event) {
     event.preventDefault();
-    var fileInput = document.getElementById("fileInput").files[0];
-    var emailInput = document.getElementById("ContactForm-email").value;
+    const fileInput = document.getElementById("fileInput").files[0];
+    const emailInput = document.getElementById("ContactForm-email").value;
     if (fileInput && emailInput) {
       uploadFile(fileInput, emailInput);
     } else {
@@ -17,16 +17,16 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 });
 function uploadFile(file, email) {
-  var event = new CustomEvent("ext-fileUpload-start", {});
+  const event = new CustomEvent("ext-fileUpload-start", {});
   document.dispatchEvent(event);
-  var secretKey = "YOUR_SECRET_KEY";
-  var timestamp = Math.floor(Date.now() / 1e3);
+  const secretKey = "YOUR_SECRET_KEY";
+  const timestamp = Math.floor(Date.now() / 1e3);
   createHmacSignatureFromFile(file, secretKey, timestamp).then(function(signature) {
     const headers = {
       "x-timestamp": timestamp,
       "x-signature": signature
     };
-    var formData = new FormData();
+    const formData = new FormData();
     formData.append("file", file);
     formData.append("email", email);
     fetch(url, {
@@ -36,11 +36,11 @@ function uploadFile(file, email) {
     }).then(function(response) {
       return response.json();
     }).then(function(data2) {
-      var event2 = new CustomEvent("ext-fileUploaded", { detail: data2.webViewLink });
+      const event2 = new CustomEvent("ext-fileUploaded", { detail: data2.webViewLink });
       document.dispatchEvent(event2);
       document.getElementById("responseMessage").innerHTML = data2.message + ": " + data2.webViewLink;
     }).catch(function(error) {
-      var event2 = new CustomEvent("ext-fileUploaded-fail", { detail: data.error });
+      const event2 = new CustomEvent("ext-fileUploaded-fail", { detail: data.error });
       document.dispatchEvent(event2);
       console.error("Error:", error);
     });

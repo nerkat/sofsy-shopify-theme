@@ -6844,7 +6844,7 @@ __name(setWidth, "setWidth");
 function setChildMenuWidth() {
   const parentMenu = document.querySelector(".parent");
   const childMenu = document.querySelectorAll(".child");
-  let boxWidth = parentMenu.offsetWidth;
+  const boxWidth = parentMenu.offsetWidth;
   if (boxWidth > 20) {
     setWidth(boxWidth, childMenu);
   } else {
@@ -7087,7 +7087,8 @@ inverseNavigation();
 document.addEventListener("DOMContentLoaded", function() {
   const placeholder = document.querySelector(".footer-scroll-placeholder");
   const footer = document.querySelector("footer");
-  let placeholderTop, ticking;
+  let placeholderTop;
+  let ticking;
   window.addEventListener("resize", onResize);
   window.addEventListener("accordion-toggle", updateHolderHeight);
   setTimeout(() => {
@@ -9588,8 +9589,8 @@ const drawer = /* @__PURE__ */ __name((selectorTarget, selectorTrigger, selector
       Element.prototype.matches = Element.prototype.msMatchesSelector || Element.prototype.webkitMatchesSelector;
     }
     Element.prototype.closest = function(s) {
-      var el = this;
-      var ancestor = this;
+      const el = this;
+      let ancestor = this;
       if (!document.documentElement.contains(el)) return null;
       do {
         if (ancestor.matches(s)) return ancestor;
@@ -9626,7 +9627,8 @@ const drawer = /* @__PURE__ */ __name((selectorTarget, selectorTrigger, selector
     }, settings.speedOpen);
   }, "openDrawer");
   const closeDrawer = /* @__PURE__ */ __name((event) => {
-    const closestParent = event.closest(settings.selectorTarget), childrenTrigger = document.querySelector(
+    const closestParent = event.closest(settings.selectorTarget);
+    const childrenTrigger = document.querySelector(
       '[aria-controls="' + closestParent.id + '"'
     );
     closestParent.classList.remove(settings.visibleClass);
@@ -9637,7 +9639,9 @@ const drawer = /* @__PURE__ */ __name((selectorTarget, selectorTrigger, selector
     }, settings.speedClose);
   }, "closeDrawer");
   const clickHanspaner = /* @__PURE__ */ __name((event) => {
-    var toggle = event.target, open = toggle.closest(settings.selectorTrigger), close = toggle.closest(settings.selectorClose);
+    const toggle = event.target;
+    const open = toggle.closest(settings.selectorTrigger);
+    const close = toggle.closest(settings.selectorClose);
     if (open) {
       openDrawer(open);
     }
@@ -9650,7 +9654,8 @@ const drawer = /* @__PURE__ */ __name((selectorTarget, selectorTrigger, selector
   }, "clickHanspaner");
   const keydownHanspaner = /* @__PURE__ */ __name((event) => {
     if (event.key === "Escape" || event.keyCode === 27) {
-      var drawers = document.querySelectorAll(settings.selectorTarget), i;
+      const drawers = document.querySelectorAll(settings.selectorTarget);
+      let i;
       for (i = 0; i < drawers.length; ++i) {
         if (drawers[i].classList.contains(settings.activeClass)) {
           closeDrawer(drawers[i]);
@@ -9679,7 +9684,7 @@ document.addEventListener("click", function(event) {
   if (event.target.matches(".sofsy-perfect-shade-picker__item")) {
     event.preventDefault();
     const activeItem = event.target;
-    var changeSkin = true;
+    let changeSkin = true;
     if (activeItem.matches(".mobile-skin-picker")) {
       if (window.innerWidth < 989) {
         changeSkin = false;
@@ -9698,7 +9703,7 @@ document.addEventListener("click", function(event) {
   }
 }, false);
 function setActiveSkinType(activeSkin, shouldSetImage = true) {
-  let previousActiveSkin = localStorage.getItem("activeSkin");
+  const previousActiveSkin = localStorage.getItem("activeSkin");
   localStorage.setItem("activeSkin", activeSkin);
   if (shouldSetImage) {
     window.setActiveSkinImage();
@@ -9801,7 +9806,7 @@ __name(getRandomSkinTypes, "getRandomSkinTypes");
 window.getRandomSkinTypes = getRandomSkinTypes;
 function setActiveSlider(activeSkin, previousSkin = null) {
   const availableOptions = ["light", "medium", "dark"];
-  let randomSkin = availableOptions[Math.floor(Math.random() * availableOptions.length)];
+  const randomSkin = availableOptions[Math.floor(Math.random() * availableOptions.length)];
   const originalActiveSkin = activeSkin;
   if (activeSkin === "default" || activeSkin === "null") {
     activeSkin = randomSkin;
@@ -9862,7 +9867,7 @@ function setActiveSlider(activeSkin, previousSkin = null) {
       const productCards = group.querySelectorAll(".skinPickerImage_card");
       const productId = group.getAttribute("data-product");
       const localstorageKey = productId + "_skinColor";
-      let groupSkin = productTypes[productId] || "default";
+      const groupSkin = productTypes[productId] || "default";
       if (groupSkin !== "default") {
         localStorage.setItem(localstorageKey, groupSkin);
         productCards.forEach((slider) => {
@@ -10064,10 +10069,10 @@ function pruneHiddenImages(root = document) {
 }
 __name(pruneHiddenImages, "pruneHiddenImages");
 document.addEventListener("DOMContentLoaded", function(event) {
-  let filterLinks = document.querySelectorAll(".sofsy-product-type-nav__item a");
-  let urlParams = new URLSearchParams(window.location.search);
+  const filterLinks = document.querySelectorAll(".sofsy-product-type-nav__item a");
+  const urlParams = new URLSearchParams(window.location.search);
   let selectedProductTypes = [];
-  let urlTypes = urlParams.getAll("filterType");
+  const urlTypes = urlParams.getAll("filterType");
   if (urlTypes.length) {
     selectedProductTypes = urlTypes[0].split(",");
   }
@@ -10086,17 +10091,17 @@ document.addEventListener("DOMContentLoaded", function(event) {
       let selectedProductTypes2 = [];
       filterLinks.forEach(function(link2) {
         if (link2.closest("li").classList.contains("sofsy-product-type-nav__item--active")) {
-          let selectedProductType2 = link2.getAttribute("data-filter-type");
+          const selectedProductType2 = link2.getAttribute("data-filter-type");
           if (selectedProductType2) {
             selectedProductTypes2.push(link2.getAttribute("data-filter-type"));
           }
         }
       });
-      let selectedProductType = this.getAttribute("data-filter-type");
+      const selectedProductType = this.getAttribute("data-filter-type");
       if (!selectedProductType) {
         selectedProductTypes2 = [];
       } else {
-        let index = selectedProductTypes2.indexOf(selectedProductType);
+        const index = selectedProductTypes2.indexOf(selectedProductType);
         if (index !== -1) {
           {
             selectedProductTypes2 = [];
@@ -10109,7 +10114,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
       }
       filterProducts(selectedProductTypes2);
       setActiveFilters(selectedProductTypes2);
-      let urlParams2 = new URLSearchParams(window.location.search);
+      const urlParams2 = new URLSearchParams(window.location.search);
       const filterTypeParam = "filterType";
       if (selectedProductTypes2.length) {
         urlParams2.set(filterTypeParam, selectedProductTypes2.join(","));
@@ -10126,13 +10131,13 @@ document.addEventListener("DOMContentLoaded", function(event) {
   });
   function scrollSelectedToLeft() {
     console.log("scrollSelectedToLeft");
-    let selectedFilter = document.querySelector(".sofsy-product-type-nav__item--active");
+    const selectedFilter = document.querySelector(".sofsy-product-type-nav__item--active");
     if (selectedFilter) {
       let selectedFilterPosition = selectedFilter.getBoundingClientRect().left;
-      let filtersList = document.querySelector(".sofsy-product-type-nav");
-      let filtersContainer = document.querySelector(".sofsy-pan-wrapper");
+      const filtersList = document.querySelector(".sofsy-product-type-nav");
+      const filtersContainer = document.querySelector(".sofsy-pan-wrapper");
       selectedFilterPosition = selectedFilterPosition - filtersContainer.getBoundingClientRect().left;
-      let scrollAmount = selectedFilterPosition;
+      const scrollAmount = selectedFilterPosition;
       filtersList.scrollTo({
         left: scrollAmount,
         behavior: "smooth"
@@ -10141,9 +10146,9 @@ document.addEventListener("DOMContentLoaded", function(event) {
   }
   __name(scrollSelectedToLeft, "scrollSelectedToLeft");
   function filterProducts(selectedProductTypes2) {
-    let products = document.querySelectorAll("[data-product-type]");
+    const products = document.querySelectorAll("[data-product-type]");
     products.forEach(function(product) {
-      let productType = product.getAttribute("data-product-type");
+      const productType = product.getAttribute("data-product-type");
       if (!selectedProductTypes2.length || selectedProductTypes2.includes(productType)) {
         product.removeAttribute("data-product-type-hidden");
       } else {
@@ -10158,7 +10163,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
       const menuCollectionFilter = document.querySelector(".menu-collection-filter");
       if (menuCollectionTitle) {
         if (selectedProductTypes2.length) {
-          let title = selectedProductTypes2.join(", ");
+          const title = selectedProductTypes2.join(", ");
           menuCollectionTitle.style.display = "none";
           menuCollectionFilter.innerHTML = title;
           menuCollectionFilter.style.display = "inline";
@@ -10169,8 +10174,8 @@ document.addEventListener("DOMContentLoaded", function(event) {
       }
     }
     filterLinks.forEach(function(link) {
-      let productType = link.getAttribute("data-filter-type");
-      let parentListItem = link.closest("li");
+      const productType = link.getAttribute("data-filter-type");
+      const parentListItem = link.closest("li");
       if (selectedProductTypes2.includes(productType) || !selectedProductTypes2.length && !productType) {
         parentListItem.classList.add("sofsy-product-type-nav__item--active");
       } else {
@@ -10180,15 +10185,15 @@ document.addEventListener("DOMContentLoaded", function(event) {
   }
   __name(setActiveFilters, "setActiveFilters");
   function showHideProductTypesMenuOnScroll() {
-    var productTypesFilter = document.querySelector(".sofsy-pan-wrapper");
-    var filtersButton = document.querySelector("#main-collection-filters");
-    var elementToScroll = document.querySelectorAll(".sofsy-image-with-text")[0];
+    const productTypesFilter = document.querySelector(".sofsy-pan-wrapper");
+    const filtersButton = document.querySelector("#main-collection-filters");
+    const elementToScroll = document.querySelectorAll(".sofsy-image-with-text")[0];
     if (!elementToScroll || !productTypesFilter) {
       return;
     }
     window.addEventListener("scroll", function() {
-      var windowBottom = window.scrollY + window.innerHeight;
-      var elementToScrollRect = elementToScroll.getBoundingClientRect();
+      const windowBottom = window.scrollY + window.innerHeight;
+      const elementToScrollRect = elementToScroll.getBoundingClientRect();
       if (windowBottom > elementToScrollRect.bottom + window.scrollY) {
         filtersButton.classList.add("--hidden");
         productTypesFilter.classList.add("--hidden");
@@ -10494,9 +10499,9 @@ function positionCloseButton() {
 __name(positionCloseButton, "positionCloseButton");
 function setFont() {
   setTimeout(() => {
-    var gorgiasIframe = document.querySelector("#gorgias-chat-container iframe");
-    var innerDoc = gorgiasIframe.contentDocument || gorgiasIframe.contentWindow.document;
-    var styleElement = innerDoc.createElement("style");
+    const gorgiasIframe = document.querySelector("#gorgias-chat-container iframe");
+    const innerDoc = gorgiasIframe.contentDocument || gorgiasIframe.contentWindow.document;
+    const styleElement = innerDoc.createElement("style");
     styleElement.type = "text/css";
     styleElement.innerHTML = `:not(.fas) { font-family: 'Helvetica Neue', sans-serif !important; }`;
     innerDoc.head.appendChild(styleElement);
@@ -10585,11 +10590,11 @@ apply(typeOf$1, "string");
 apply(typeOf$1, "undefined");
 function positionWishlistButton() {
   var _a2;
-  let wishlistButton = (_a2 = document.querySelector(".shopify-app-block wishlist-button-block")) == null ? void 0 : _a2.parentElement;
+  const wishlistButton = (_a2 = document.querySelector(".shopify-app-block wishlist-button-block")) == null ? void 0 : _a2.parentElement;
   if (!wishlistButton) {
     return;
   }
-  let productImageGallery = document.querySelector(".product__media-wrapper");
+  const productImageGallery = document.querySelector(".product__media-wrapper");
   if (wishlistButton && productImageGallery) {
     productImageGallery.appendChild(wishlistButton);
   }
@@ -10657,7 +10662,7 @@ const updateWishlistItem = /* @__PURE__ */ __name((item, wishlistProductMap) => 
   productTitleElement.insertAdjacentElement("afterend", productVariantSubtext);
 }, "updateWishlistItem");
 const toggleWishlistCardOpacity = /* @__PURE__ */ __name((wishlistCardEl) => {
-  let wishlistCard = wishlistCardEl.querySelector(".wk-product-card");
+  const wishlistCard = wishlistCardEl.querySelector(".wk-product-card");
   wishlistCard.classList.add("--active");
   const removeButton = wishlistCardEl.querySelector("remove-button button");
   let isManualTrigger = false;
@@ -10818,10 +10823,6 @@ function initAnalytics() {
   const load = /* @__PURE__ */ __name(() => {
     if (loaded) return;
     loaded = true;
-    if (hasConsent("ads")) {
-      loadScript("https://connect.facebook.net/en_US/fbevents.js", { id: "fb-pixel" }).then(() => {
-      }).catch((err) => console.error("Failed to load FB Pixel:", err));
-    }
     if (hasConsent("analytics")) {
       const clarityScript = document.createElement("script");
       clarityScript.type = "text/javascript";
@@ -15057,8 +15058,8 @@ const handleSubmit = /* @__PURE__ */ __name((container2, selectedVariant) => {
     const options = {
       method: "POST",
       headers: {
-        accept: "application/json",
-        revision: "2024-07-15",
+        "accept": "application/json",
+        "revision": "2024-07-15",
         "content-type": "application/json"
       },
       body: JSON.stringify({
@@ -16224,7 +16225,7 @@ if (!customElements.get("product-form")) {
         this.submitButton.setAttribute("aria-disabled", true);
         this.submitButton.classList.add("loading");
         this.querySelector(".loading-overlay__spinner").classList.remove("hidden");
-        let quantity = document.querySelector(".quantity__input").value;
+        const quantity = document.querySelector(".quantity__input").value;
         this.cartItems.addProducts([this.dataset.id], quantity, true).then((response) => {
           if (response.status) {
             this.handleErrorMessage(response.description);
@@ -16254,7 +16255,7 @@ if (!customElements.get("product-form")) {
           }
           this.cartItems.viewDrawer();
         }).finally(() => {
-          let bonuses = this.cartItems.updateTimeline("plus");
+          const bonuses = this.cartItems.updateTimeline("plus");
           if (bonuses.length > 0) {
             this.cartItems.addProducts(bonuses).then((response) => {
               this.cartItems.updateTimelineStateStyle();
@@ -16286,8 +16287,8 @@ if (!customElements.get("product-form")) {
       handleSoldOutMessage() {
         document.querySelectorAll(".product__info-container variant-radios input").forEach((input) => {
           input.addEventListener("change", () => {
-            let radios = document.querySelector("variant-radios");
-            let variants = JSON.parse(radios.querySelector('[type="application/json"]').textContent);
+            const radios = document.querySelector("variant-radios");
+            const variants = JSON.parse(radios.querySelector('[type="application/json"]').textContent);
             let selectedVariant = null;
             variants.forEach((variant) => {
               if (variant.title == input.value) {
@@ -16309,8 +16310,8 @@ if (!customElements.get("product-form")) {
         });
       }
       checkForSelecedVariant() {
-        let radios = document.querySelector("variant-radios");
-        let variants = JSON.parse(radios.querySelector('[type="application/json"]').textContent);
+        const radios = document.querySelector("variant-radios");
+        const variants = JSON.parse(radios.querySelector('[type="application/json"]').textContent);
         let selectedVariant = null;
         variants.forEach((variant) => {
           var _a2;
@@ -16488,8 +16489,9 @@ if (!customElements.get("product-modal")) {
       });
       const container2 = this.querySelector('[role="document"]');
       container2.scrollLeft = (activeMedia.width - container2.clientWidth) / 2;
-      if (activeMedia.nodeName == "DEFERRED-MEDIA" && activeMediaContent && activeMediaContent.querySelector(".js-youtube"))
+      if (activeMedia.nodeName == "DEFERRED-MEDIA" && activeMediaContent && activeMediaContent.querySelector(".js-youtube")) {
         activeMedia.loadContent();
+      }
     }
   }, __name(_e, "ProductModal"), _e));
 }
@@ -16527,7 +16529,7 @@ const initMobileGallery = /* @__PURE__ */ __name(() => {
   moveIndicatorTo();
   const elements = document.querySelectorAll(".main-mobile-slider");
   const defaultSliderIndex = window.sessionStorage.getItem("defaultSliderIndex") || 0;
-  let startIndex = parseInt(defaultSliderIndex, 10);
+  const startIndex = parseInt(defaultSliderIndex, 10);
   elements.forEach((element) => {
     let destroy = true;
     if (element.dataset.hasSingleSkinImg === "false") {
@@ -16781,11 +16783,11 @@ const initProductGallery = /* @__PURE__ */ __name(() => {
 initProductGallery();
 const inputCheck = /* @__PURE__ */ __name((input) => {
   if (input.type === "search" || !input.required) return;
-  let inputParentElement = input.id === "RegisterForm-phone" ? document.querySelector(".phone-fields") : input.parentNode;
+  const inputParentElement = input.id === "RegisterForm-phone" ? document.querySelector(".phone-fields") : input.parentNode;
   if (input.value === "") {
     inputParentElement.classList.add("field--with-error");
   } else if (input.type === "email" && input.value !== "") {
-    let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!regex.test(input.value)) {
       inputParentElement.classList.add("field--with-error", "field--invalid-email");
     } else {
@@ -16981,7 +16983,7 @@ function initSkin() {
     el.__skinInit = true;
     __vitePreload(() => import(
       /* webpackChunkName: "skin-picker" */
-      "./assets/skin-picker-CkR1IwoA.js"
+      "./assets/skin-picker-DHPdv87K.js"
     ), true ? [] : void 0).then((m) => m.init(el)).catch((err) => console.error("Failed to load skin picker module:", err));
   });
 }

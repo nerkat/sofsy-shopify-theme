@@ -2850,7 +2850,7 @@ Splide$1.defaults = {};
 Splide$1.STATES = STATES;
 const Splide = Splide$1;
 const initFeaturedSlider = /* @__PURE__ */ __name(() => {
-  var containers = document.querySelectorAll(".sofsy-featured-collection");
+  const containers = document.querySelectorAll(".sofsy-featured-collection");
   if (!containers) return;
   containers.forEach(function(container) {
     const sliderElement = container.querySelector(".splide");
