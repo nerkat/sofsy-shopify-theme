@@ -9905,6 +9905,14 @@ function getRandomSkinTypes(products) {
 }
 __name(getRandomSkinTypes, "getRandomSkinTypes");
 window.getRandomSkinTypes = getRandomSkinTypes;
+function setGroupSkinClass(group, shade) {
+  const SKIN_CLASSES = ["skin-light", "skin-medium", "skin-dark"];
+  SKIN_CLASSES.forEach((c) => group.classList.remove(c));
+  if (shade && SKIN_CLASSES.includes(`skin-${shade}`)) {
+    group.classList.add(`skin-${shade}`);
+  }
+}
+__name(setGroupSkinClass, "setGroupSkinClass");
 function setActiveSlider(activeSkin, previousSkin = null) {
   const availableOptions = ["light", "medium", "dark"];
   let randomSkin = availableOptions[Math.floor(Math.random() * availableOptions.length)];
@@ -9961,25 +9969,18 @@ function setActiveSlider(activeSkin, previousSkin = null) {
       slider.classList.remove("--is-active");
     }
   });
-  if (useRandomShades && originalActiveSkin === "default") {
-    const productGroups = document.querySelectorAll("[data-imagesGroupForSkin]");
-    const productTypes = getRandomSkinTypes(productGroups);
-    productGroups.forEach((group, i) => {
-      const productCards = group.querySelectorAll(".skinPickerImage_card");
-      const productId = group.getAttribute("data-product");
-      const localstorageKey = productId + "_skinColor";
-      let groupSkin = productTypes[productId] || "default";
-      if (groupSkin !== "default") {
-        localStorage.setItem(localstorageKey, groupSkin);
-        productCards.forEach((slider) => {
-          const skin = slider.getAttribute("data-imageSkin");
-          if (skin && skin.includes(groupSkin)) {
-            slider.classList.add("--is-active");
-          } else {
-            slider.classList.remove("--is-active");
-          }
-        });
+  if (typeof useRandomShades !== "undefined" && useRandomShades && (originalActiveSkin === "default" || originalActiveSkin === "null")) {
+    const groups = document.querySelectorAll("[data-imagesGroupForSkin]");
+    const assignments = getRandomSkinTypes(groups);
+    groups.forEach((group) => {
+      const productId = group.getAttribute("data-product") || group.dataset.product;
+      const lsKey = productId + "_skinColor";
+      let shade = localStorage.getItem(lsKey);
+      if (!shade || shade === "default") {
+        shade = assignments[productId] || availableOptions[Math.floor(Math.random() * availableOptions.length)];
       }
+      localStorage.setItem(lsKey, shade);
+      setGroupSkinClass(group, shade);
     });
     return;
   }

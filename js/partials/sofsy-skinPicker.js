@@ -189,6 +189,17 @@ function getRandomSkinTypes(products) {
 
 window.getRandomSkinTypes = getRandomSkinTypes;
 
+// Helper: set a specific skin class on a group container
+function setGroupSkinClass(group, shade) {
+    const SKIN_CLASSES = ['skin-light', 'skin-medium', 'skin-dark'];
+    // Remove any previous skin-* classes
+    SKIN_CLASSES.forEach(c => group.classList.remove(c));
+    // Add the new one
+    if (shade && SKIN_CLASSES.includes(`skin-${shade}`)) {
+        group.classList.add(`skin-${shade}`);
+    }
+}
+
 // Function to set the active slider
 function setActiveSlider(activeSkin, previousSkin = null) {
     // create random skin from the available options: light, medium, dark
@@ -284,34 +295,22 @@ function setActiveSlider(activeSkin, previousSkin = null) {
     });
 
     // Check if random skin types should be used and the original active skin was 'default'
-    if (useRandomShades && originalActiveSkin === 'default') {
-        // Get all the product groups that have a data-imagesGroupForSkin attribute
-        const productGroups = document.querySelectorAll('[data-imagesGroupForSkin]');
-        // Generate random skin types for each product group
-        const productTypes = getRandomSkinTypes(productGroups);
-        // Iterate through each product group and update the skin picker images
-        productGroups.forEach((group, i) => {
-            // Get the product cards for this group and the group's product ID
-            const productCards = group.querySelectorAll('.skinPickerImage_card');
-            const productId = group.getAttribute('data-product');
-            // Get the skin type for this group and save it to local storage
-            const localstorageKey = productId + '_skinColor';
-            let groupSkin = productTypes[productId] || 'default';
+    if (typeof useRandomShades !== 'undefined' && useRandomShades && (originalActiveSkin === 'default' || originalActiveSkin === "null")) {
+        const groups = document.querySelectorAll('[data-imagesGroupForSkin]');
+        // If you want an even distribution per page load, reuse getRandomSkinTypes
+        const assignments = getRandomSkinTypes(groups);
 
-            // Simply store the new skin type - no need for complex array logic
-            if (groupSkin && groupSkin !== 'default') {
-                localStorage.setItem(localstorageKey, groupSkin);
-                // Update the active state of the skin picker images based on the selected skin type for this group
-                productCards.forEach((slider) => {
-                    const skin = slider.getAttribute('data-imageSkin');
-
-                    if (skin && skin.includes(groupSkin)) {
-                        slider.classList.add('--is-active');
-                    } else {
-                        slider.classList.remove('--is-active');
-                    }
-                });
+        groups.forEach(group => {
+            const productId = group.getAttribute('data-product') || group.dataset.product;
+            const lsKey = productId + '_skinColor';
+            // Prefer a stable previous pick per product; otherwise use current assignment
+            let shade = localStorage.getItem(lsKey);
+            if (!shade || shade === 'default') {
+                shade = assignments[productId] || availableOptions[Math.floor(Math.random() * availableOptions.length)];
             }
+            localStorage.setItem(lsKey, shade);
+            // Apply a skin-* class to the group container
+            setGroupSkinClass(group, shade);
         });
         return;
     }
