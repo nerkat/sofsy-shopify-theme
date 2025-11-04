@@ -7,12 +7,21 @@ class SofsyProductDetail {
         // if not product page - return
         if (!document.getElementById('json-variants')) return;
 
+        this.initAll();
+
+        window.addEventListener('load', () => {
+            this.initAllLogic();
+        });
+
+
+    }
+
+    initAllLogic() {
         // if mobile, call 'SelectFirstTabOnMobile' method
         if (window.innerWidth <= 1024) {
             this.SelectFirstTabOnMobile();
         }
 
-        this.initAll();
         this.scrollToTabs();
         // on 'cartChanged' event
         document.addEventListener('cartChanged', () => {
@@ -25,7 +34,6 @@ class SofsyProductDetail {
             window.initProductPriceProgression();
         });
 
-        // on 'onDocumentLoaded' event
         this.reselectSizeAfterPageLoad();
 
         document.addEventListener('maxQtyEvent', (event) => {
@@ -1203,27 +1211,32 @@ class SofsyProductDetail {
                 const email = emailInput.value;
                 const variantId = variantInput.value;
 
-                $.ajax({
-                    type: "POST",
-                    url: "https://a.klaviyo.com/onsite/components/back-in-stock/subscribe",
-                    data: {
-                        a: "VMQtQt",
-                        email: email,
-                        variant: variantId,
-                        platform: "shopify"
+                const formData = new URLSearchParams({
+                    a: "VMQtQt",
+                    email: email,
+                    variant: variantId,
+                    platform: "shopify"
+                });
+
+                fetch("https://a.klaviyo.com/onsite/components/back-in-stock/subscribe", {
+                    method: "POST",
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
                     },
-                    success: function (response) {
-                        if (response.success === true) {
+                    body: formData.toString()
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success === true) {
                             successMessage.style.display = 'block';
                             notifyMeForm.style.display = 'none';
                         } else {
                             errorMessage.style.display = 'block';
                         }
-                    },
-                    error: function () {
+                    })
+                    .catch(error => {
                         errorMessage.style.display = 'block';
-                    }
-                });
+                    });
             });
         }
     }

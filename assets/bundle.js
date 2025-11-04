@@ -15512,26 +15512,27 @@ const _SofsyProductDetail = class _SofsyProductDetail {
           const errorMessage = document.querySelector(".klaviyo-back-in-stock-form .error-message");
           const email = emailInput.value;
           const variantId = variantInput.value;
-          $.ajax({
-            type: "POST",
-            url: "https://a.klaviyo.com/onsite/components/back-in-stock/subscribe",
-            data: {
-              a: "VMQtQt",
-              email,
-              variant: variantId,
-              platform: "shopify"
+          const formData = new URLSearchParams({
+            a: "VMQtQt",
+            email,
+            variant: variantId,
+            platform: "shopify"
+          });
+          fetch("https://a.klaviyo.com/onsite/components/back-in-stock/subscribe", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded"
             },
-            success: /* @__PURE__ */ __name(function(response) {
-              if (response.success === true) {
-                successMessage.style.display = "block";
-                notifyMeForm.style.display = "none";
-              } else {
-                errorMessage.style.display = "block";
-              }
-            }, "success"),
-            error: /* @__PURE__ */ __name(function() {
+            body: formData.toString()
+          }).then((response) => response.json()).then((data) => {
+            if (data.success === true) {
+              successMessage.style.display = "block";
+              notifyMeForm.style.display = "none";
+            } else {
               errorMessage.style.display = "block";
-            }, "error")
+            }
+          }).catch((error) => {
+            errorMessage.style.display = "block";
           });
         });
       }
@@ -15655,10 +15656,15 @@ const _SofsyProductDetail = class _SofsyProductDetail {
       });
     }, "SelectFirstTabOnMobile"));
     if (!document.getElementById("json-variants")) return;
+    this.initAll();
+    window.addEventListener("load", () => {
+      this.initAllLogic();
+    });
+  }
+  initAllLogic() {
     if (window.innerWidth <= 1024) {
       this.SelectFirstTabOnMobile();
     }
-    this.initAll();
     this.scrollToTabs();
     document.addEventListener("cartChanged", () => {
       this.updateProductQuantitySelector();
