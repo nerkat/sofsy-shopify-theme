@@ -16443,7 +16443,7 @@ function debounce(func, wait) {
   }, "executedFunction");
 }
 __name(debounce, "debounce");
-if (!customElements.get("product-modal")) {
+if (!customElements.get("product-modal") && document.getElementById("main-product")) {
   customElements.define("product-modal", (_e = class extends ModalDialog {
     constructor() {
       super();
@@ -16840,6 +16840,7 @@ const scrollToTop = /* @__PURE__ */ __name(() => {
 }, "scrollToTop");
 const initSliders = /* @__PURE__ */ __name((el) => window.innerWidth < 989 ? initMobileGallery() : initDesktopGallery(), "initSliders");
 const initProductGallery = /* @__PURE__ */ __name(() => {
+  if (!document.getElementById("main-product")) return;
   initSliders();
   document.addEventListener("sectionReloadFinished", () => initSliders());
 }, "initProductGallery");

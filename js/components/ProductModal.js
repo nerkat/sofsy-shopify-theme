@@ -70,58 +70,58 @@ function debounce(func, wait) {
     };
 };
 
-function scrollImageOnMobile(event) {
-    event.preventDefault();
-    // Get the target image element
-    const img = event.target;
+// function scrollImageOnMobile(event) {
+//     event.preventDefault();
+//     // Get the target image element
+//     const img = event.target;
 
-    // Get the parent container element
-    const parentContainer = img.parentNode;
+//     // Get the parent container element
+//     const parentContainer = img.parentNode;
 
-    // Calculate the maximum scrollable values
-    const rect = img.getBoundingClientRect();
-    const scaledWidth = rect.width;
-    const scaledHeight = rect.height;
+//     // Calculate the maximum scrollable values
+//     const rect = img.getBoundingClientRect();
+//     const scaledWidth = rect.width;
+//     const scaledHeight = rect.height;
 
-    const maxScrollX = (scaledWidth - parentContainer.offsetWidth) / 2;
-    const maxScrollY = (scaledHeight - parentContainer.offsetHeight) / 2;
+//     const maxScrollX = (scaledWidth - parentContainer.offsetWidth) / 2;
+//     const maxScrollY = (scaledHeight - parentContainer.offsetHeight) / 2;
 
-    // Get the touch position coordinates
-    const touchX = event.touches[0].clientX;
-    const touchY = event.touches[0].clientY;
+//     // Get the touch position coordinates
+//     const touchX = event.touches[0].clientX;
+//     const touchY = event.touches[0].clientY;
 
-    // Retrieve the stored drag data from the image's dataset
-    const lastTouchX = img.dataset.lastTouchX ? parseFloat(img.dataset.lastTouchX) : touchX;
-    const lastTouchY = img.dataset.lastTouchY ? parseFloat(img.dataset.lastTouchY) : touchY;
-    const transX = img.dataset.transX ? parseFloat(img.dataset.transX) : 0;
-    const transY = img.dataset.transY ? parseFloat(img.dataset.transY) : 0;
-    const scaleAmount = window.zoomLevel
+//     // Retrieve the stored drag data from the image's dataset
+//     const lastTouchX = img.dataset.lastTouchX ? parseFloat(img.dataset.lastTouchX) : touchX;
+//     const lastTouchY = img.dataset.lastTouchY ? parseFloat(img.dataset.lastTouchY) : touchY;
+//     const transX = img.dataset.transX ? parseFloat(img.dataset.transX) : 0;
+//     const transY = img.dataset.transY ? parseFloat(img.dataset.transY) : 0;
+//     const scaleAmount = window.zoomLevel
 
-    // Calculate the scroll amounts based on touch movement and the stored drag data
-    let scrollX = transX + (touchX - lastTouchX);
-    let scrollY = transY + (touchY - lastTouchY);
+//     // Calculate the scroll amounts based on touch movement and the stored drag data
+//     let scrollX = transX + (touchX - lastTouchX);
+//     let scrollY = transY + (touchY - lastTouchY);
 
-    if (scrollX < -maxScrollX) {
-        scrollX = -maxScrollX;
-    } else if (scrollX > maxScrollX) {
-        scrollX = maxScrollX;
-    }
+//     if (scrollX < -maxScrollX) {
+//         scrollX = -maxScrollX;
+//     } else if (scrollX > maxScrollX) {
+//         scrollX = maxScrollX;
+//     }
 
-    if (scrollY < -maxScrollY) {
-        scrollY = -maxScrollY;
-    } else if (scrollY > maxScrollY) {
-        scrollY = maxScrollY;
-    }
+//     if (scrollY < -maxScrollY) {
+//         scrollY = -maxScrollY;
+//     } else if (scrollY > maxScrollY) {
+//         scrollY = maxScrollY;
+//     }
 
-    // Apply the scroll amounts using transform: translate
-    img.style.transform = `translate3d(${scrollX}px, ${scrollY}px, 0px) scale(${scaleAmount})`;
+//     // Apply the scroll amounts using transform: translate
+//     img.style.transform = `translate3d(${scrollX}px, ${scrollY}px, 0px) scale(${scaleAmount})`;
 
-    // Store the updated drag data in the image's dataset
-    img.dataset.lastTouchX = touchX;
-    img.dataset.lastTouchY = touchY;
-    img.dataset.transX = scrollX;
-    img.dataset.transY = scrollY;
-}
+//     // Store the updated drag data in the image's dataset
+//     img.dataset.lastTouchX = touchX;
+//     img.dataset.lastTouchY = touchY;
+//     img.dataset.transX = scrollX;
+//     img.dataset.transY = scrollY;
+// }
 
 function handleTouchStart(event) {
     // Get the target image element
@@ -140,7 +140,8 @@ function handleTouchEnd(event) {
     delete img.dataset.lastTouchY;
 }
 
-if (!customElements.get('product-modal')) {
+if (!customElements.get('product-modal') && document.getElementById('main-product')) {
+
     customElements.define('product-modal', class ProductModal extends ModalDialog {
         constructor() {
             super();

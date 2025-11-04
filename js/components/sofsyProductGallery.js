@@ -314,6 +314,9 @@ const scrollToTop = () => {
 const initSliders = el => window.innerWidth < 989 ? initMobileGallery(el) : initDesktopGallery(el)
 
 const initProductGallery = () => {
+    // if id="main-product" not found, return
+    if (!document.getElementById('main-product')) return;
+    
     initSliders()
     document.addEventListener('sectionReloadFinished', () => initSliders())
 }
