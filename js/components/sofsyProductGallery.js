@@ -2,6 +2,7 @@ import Splide, { DEFAULTS } from '@splidejs/splide'
 import '@splidejs/splide/css'
 
 const initMobileGallery = () => {
+
     moveIndicatorTo();
     const elements = document.querySelectorAll('.main-mobile-slider');
     const defaultSliderIndex = window.sessionStorage.getItem('defaultSliderIndex') || 0
@@ -222,7 +223,8 @@ const initMobileGallery = () => {
 function moveIndicatorTo(thumb) {
     if (!thumb) {
         // If no thumb is provided, find the first thumbnail
-        thumb = document.querySelector('.thumbnail-list-active .thumbnail-list__item');
+        const thumbs = document.querySelectorAll('.thumbnail-list__item');
+        thumb = Array.from(thumbs).find(el => isVisible(el));
     }
     const scrollContainer = thumb.closest('.thumbnail-vertical-slider');
     const indicator = scrollContainer.querySelector('.thumb-indicator');
@@ -290,7 +292,8 @@ const initDesktopGallery = () => {
         })
 
         window.addEventListener('thumbnailClicked', e => {
-            if (slider.root.classList.contains('slider-component-active')) {
+
+            if (isVisible(slider.root)) {
                 slider.go(e.detail.index)
             }
         })
@@ -316,7 +319,7 @@ const initSliders = el => window.innerWidth < 989 ? initMobileGallery(el) : init
 const initProductGallery = () => {
     // if id="main-product" not found, return
     if (!document.getElementById('main-product')) return;
-    
+
     initSliders()
     document.addEventListener('sectionReloadFinished', () => initSliders())
 }

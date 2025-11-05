@@ -36,11 +36,7 @@
         height: calc(100svh + 3px) !important;
     }
 
-    &.slider-component-active {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-    }
+
 }
 
 .main-mobile-slider .skinPickerImage deferred-media {

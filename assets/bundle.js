@@ -15739,7 +15739,9 @@ const _SofsyProductDetail = class _SofsyProductDetail {
     this.scrollToTabs();
     this.openSizeGuideFromLink();
     window.addEventListener("resize", () => {
-      const item = document.querySelector(".slider-component-active .product__media-item.is-active");
+      const desktopSliders = document.querySelectorAll(".sliderDesktop");
+      const sliderComponentActive = Array.from(desktopSliders).find((el) => isVisible(el));
+      const item = sliderComponentActive.querySelector(".product__media-item.is-active");
       if (item) {
         item.scrollIntoView({ behavior: "instant", block: "center" });
       }
@@ -16006,9 +16008,13 @@ const _SofsyProductDetail = class _SofsyProductDetail {
         initTabs();
         let slideToShow;
         if (window.innerWidth <= 1024) {
-          slideToShow = document.querySelector(".main-mobile-slider .splide__slide.is-active img");
+          const desktopSliders = document.querySelectorAll(".sliderDesktop");
+          const sliderComponentActive = Array.from(desktopSliders).find((el) => isVisible(el));
+          slideToShow = sliderComponentActive.querySelector(".splide__slide.is-active img");
         } else {
-          slideToShow = document.querySelector(".sliderDesktop.slider-component-active .splide__slide.is-active img") || document.querySelector(".main-mobile-slider .splide__slide.is-active img");
+          const mobileSliders = document.querySelectorAll(".main-mobile-slider");
+          const mainMobileSlider = Array.from(mobileSliders).find((el) => isVisible(el));
+          slideToShow = mainMobileSlider.querySelector(".splide__slide.is-active img") || document.querySelector(".main-mobile-slider .splide__slide.is-active img");
         }
         if (slideToShow) {
           slideToShow.addEventListener("load", function() {
@@ -16032,9 +16038,11 @@ const _SofsyProductDetail = class _SofsyProductDetail {
       event.preventDefault();
       let activeSlider;
       if (window.innerWidth >= 989) {
-        activeSlider = document.querySelector(".sliderDesktop.slider-component-active");
+        const desktopSliders = document.querySelectorAll(".sliderDesktop");
+        activeSlider = Array.from(desktopSliders).find((el) => isVisible(el));
       } else {
-        activeSlider = document.querySelector(".main-mobile-slider.slider-active");
+        const desktopSliders = document.querySelectorAll(".main-mobile-slider");
+        activeSlider = Array.from(desktopSliders).find((el) => isVisible(el));
       }
       let slides = activeSlider.querySelectorAll(".splide__slide:not(.splide__slide--clone)"), activeElementIndex;
       slides.forEach((element, index) => {
@@ -16532,9 +16540,10 @@ if (!customElements.get("product-modal") && document.getElementById("main-produc
       const activeMediaTemplate = activeMedia.querySelector("template");
       const activeMediaContent = activeMediaTemplate ? activeMediaTemplate.content : null;
       const splideInstances = document.querySelectorAll(".product-media-modal__content.splide");
-      let activeProductGallerySlide;
-      const mainMobileSlider = document.querySelector(".main-mobile-slider.slider-active");
-      const sliderComponentActive = document.querySelector(".slider-component-active.is-initialized");
+      const mobileSliders = document.querySelectorAll(".main-mobile-slider");
+      const mainMobileSlider = Array.from(mobileSliders).find((el) => isVisible(el));
+      const desktopSliders = document.querySelectorAll(".sliderDesktop");
+      const sliderComponentActive = Array.from(desktopSliders).find((el) => isVisible(el));
       const allMobileSlides = mainMobileSlider.querySelectorAll(".splide__slide");
       if (window.innerWidth <= 988 && mainMobileSlider) {
         if (allMobileSlides.length > 1) {
@@ -16784,7 +16793,8 @@ const initMobileGallery = /* @__PURE__ */ __name(() => {
 }, "initMobileGallery");
 function moveIndicatorTo(thumb) {
   if (!thumb) {
-    thumb = document.querySelector(".thumbnail-list-active .thumbnail-list__item");
+    const thumbs = document.querySelectorAll(".thumbnail-list__item");
+    thumb = Array.from(thumbs).find((el) => isVisible(el));
   }
   const scrollContainer = thumb.closest(".thumbnail-vertical-slider");
   const indicator = scrollContainer.querySelector(".thumb-indicator");
@@ -16839,7 +16849,7 @@ const initDesktopGallery = /* @__PURE__ */ __name(() => {
       scrollToTop();
     });
     window.addEventListener("thumbnailClicked", (e) => {
-      if (slider.root.classList.contains("slider-component-active")) {
+      if (isVisible(slider.root)) {
         slider.go(e.detail.index);
       }
     });

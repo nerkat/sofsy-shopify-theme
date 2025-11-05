@@ -109,6 +109,9 @@ function focusVisiblePolyfill() {
   }, true);
 }
 
+function isVisible(el) {
+  return !!(el && el.offsetParent && el.getBoundingClientRect().width > 0);
+}
 
 
 function removeTrapFocus(elementToFocus = null) {

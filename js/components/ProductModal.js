@@ -250,9 +250,11 @@ if (!customElements.get('product-modal') && document.getElementById('main-produc
             const splideInstances = document.querySelectorAll('.product-media-modal__content.splide');
 
             // Get the target media ID from the active product gallery slide
-            let activeProductGallerySlide;
-            const mainMobileSlider = document.querySelector('.main-mobile-slider.slider-active');
-            const sliderComponentActive = document.querySelector('.slider-component-active.is-initialized');
+            const mobileSliders = document.querySelectorAll('.main-mobile-slider');
+            const mainMobileSlider = Array.from(mobileSliders).find(el => isVisible(el));
+
+            const desktopSliders = document.querySelectorAll('.sliderDesktop');
+            const sliderComponentActive = Array.from(desktopSliders).find(el => isVisible(el));
 
             const allMobileSlides = mainMobileSlider.querySelectorAll('.splide__slide');
 

@@ -151,7 +151,9 @@ class SofsyProductDetail {
         // on window resize
         window.addEventListener('resize', () => {
             // set the scroll again to the active slide
-            const item = document.querySelector('.slider-component-active .product__media-item.is-active');
+            const desktopSliders = document.querySelectorAll('.sliderDesktop');
+            const sliderComponentActive = Array.from(desktopSliders).find(el => isVisible(el));
+            const item = sliderComponentActive.querySelector('.product__media-item.is-active');
             if (item) {
                 item.scrollIntoView({ behavior: 'instant', block: 'center' });
             }
@@ -617,10 +619,14 @@ class SofsyProductDetail {
                 let slideToShow;
 
                 if (window.innerWidth <= 1024) {
-                    slideToShow = document.querySelector('.main-mobile-slider .splide__slide.is-active img')
+                    const desktopSliders = document.querySelectorAll('.sliderDesktop');
+                    const sliderComponentActive = Array.from(desktopSliders).find(el => isVisible(el));
+                    slideToShow = sliderComponentActive.querySelector('.splide__slide.is-active img')
                 }
                 else {
-                    slideToShow = document.querySelector('.sliderDesktop.slider-component-active .splide__slide.is-active img') || document.querySelector('.main-mobile-slider .splide__slide.is-active img')
+                    const mobileSliders = document.querySelectorAll('.main-mobile-slider');
+                    const mainMobileSlider = Array.from(mobileSliders).find(el => isVisible(el));
+                    slideToShow = mainMobileSlider.querySelector('.splide__slide.is-active img') || document.querySelector('.main-mobile-slider .splide__slide.is-active img')
                 }
 
 
@@ -659,9 +665,11 @@ class SofsyProductDetail {
 
             let activeSlider;
             if (window.innerWidth >= 989) {
-                activeSlider = document.querySelector('.sliderDesktop.slider-component-active')
+                const desktopSliders = document.querySelectorAll('.sliderDesktop');
+                activeSlider = Array.from(desktopSliders).find(el => isVisible(el));
             } else {
-                activeSlider = document.querySelector('.main-mobile-slider.slider-active')
+                const desktopSliders = document.querySelectorAll('.main-mobile-slider');
+                activeSlider = Array.from(desktopSliders).find(el => isVisible(el));
             }
 
             let slides = activeSlider.querySelectorAll('.splide__slide:not(.splide__slide--clone)'),
