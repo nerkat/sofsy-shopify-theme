@@ -76,7 +76,6 @@ function setActiveSkinType(activeSkin, shouldSetImage = true) {
 
     /* Show/hide images */
     setActiveSlider(activeSkin, previousActiveSkin);
-    // setActiveSlider('medium', previousActiveSkin);
 
     document.dispatchEvent(new Event('skinPickerChange'));
 
@@ -198,7 +197,7 @@ function setGroupSkinClass(group, shade) {
     if (shade && SKIN_CLASSES.includes(`skin-${shade}`)) {
         group.classList.add(`skin-${shade}`);
     }
-    
+
     updateAllSkinPickerImages('random');
 
 }
@@ -444,6 +443,12 @@ onload = (function () {
 // on filters render finish.
 document.addEventListener('facetFilters:change', () => {
     init();
+});
+
+
+
+document.addEventListener("predictiveSearchResultsRendered", function (event) {
+    predictiveSearchResultsRendered();
 });
 
 document.addEventListener("DOMContentLoaded", function (event) {

@@ -14,7 +14,7 @@
             aria-hidden="true"
             tabindex="-1"
           ></a>
-          <div class="cart-item__image-container gradient global-media-settings">
+          <div class="cart-item__image-container gradient global-media-settings" data-imagesGroupForSkin data-product="{{ item.product.id }}">
             {% comment %}
               <img
                 src="{{ item.image | image_url: width: 300 }}"

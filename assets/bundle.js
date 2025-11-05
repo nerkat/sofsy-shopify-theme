@@ -10078,6 +10078,9 @@ onload = function() {
 document.addEventListener("facetFilters:change", () => {
   init$2();
 });
+document.addEventListener("predictiveSearchResultsRendered", function(event) {
+  predictiveSearchResultsRendered();
+});
 document.addEventListener("DOMContentLoaded", function(event) {
   setDefaultSkinType();
   const perfectShadePopup = document.querySelector(".sofsy-perfect-shade-picker__popup");
