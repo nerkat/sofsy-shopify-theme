@@ -298,12 +298,7 @@ class PredictiveSearch extends HTMLElement {
 
     this.setLiveRegionResults();
     this.open();
-    // fire custome event after results are rendered
-    const event = new CustomEvent('predictiveSearchResultsRendered', {
-      bubbles: true,
-      cancelable: true,
-    });
-    this.dispatchEvent(event);
+  
     // this.filterSearchResultsBySkin();
   }
 

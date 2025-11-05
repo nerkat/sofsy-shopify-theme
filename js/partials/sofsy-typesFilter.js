@@ -91,7 +91,6 @@ document.addEventListener('DOMContentLoaded', function (event) {
   });
 
   function scrollSelectedToLeft() {
-    console.log('scrollSelectedToLeft');
     let selectedFilter = document.querySelector('.sofsy-product-type-nav__item--active');
     if (selectedFilter) {
       let selectedFilterPosition = selectedFilter.getBoundingClientRect().left;

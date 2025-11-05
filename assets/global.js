@@ -109,18 +109,7 @@ function focusVisiblePolyfill() {
   }, true);
 }
 
-function pauseAllMedia() {
-  document.querySelectorAll('.js-youtube').forEach((video) => {
-    video.contentWindow.postMessage('{"event":"command","func":"' + 'pauseVideo' + '","args":""}', '*');
-  });
-  // document.querySelectorAll('.js-vimeo').forEach((video) => {
-  //   video.contentWindow.postMessage('{"method":"pause"}', '*');
-  // });
-  document.querySelectorAll('video').forEach((video) => video.pause());
-  document.querySelectorAll('product-model').forEach((model) => {
-    if (model.modelViewerUI) model.modelViewerUI.pause();
-  });
-}
+
 
 function removeTrapFocus(elementToFocus = null) {
   document.removeEventListener('focusin', trapFocusHandlers.focusin);
@@ -548,8 +537,6 @@ class ModalDialog extends HTMLElement {
     if (popup) popup.loadContent();
     if (content) content.classList.add('--is-active');
 
-    // trapFocus(this, this.querySelector('[role="dialog"]')); // TODO: not sure if this is needed, but it's causing issues with the product model, so commenting out for now
-    // window.pauseAllMedia();
   }
 
   hide() {
@@ -565,7 +552,6 @@ class ModalDialog extends HTMLElement {
     setTimeout(() => {
       this.removeAttribute('open');
     }, 450)
-    // window.pauseAllMedia();
   }
 }
 customElements.define('modal-dialog', ModalDialog);
@@ -605,7 +591,6 @@ class DeferredMedia extends HTMLElement {
   }
 
   loadContent(focus = true) {
-    // window.pauseAllMedia();
     if (!this.getAttribute('loaded')) {
       const content = document.createElement('div');
       content.appendChild(this.querySelector('template').content.firstElementChild.cloneNode(true));
@@ -709,145 +694,145 @@ class SliderComponent extends HTMLElement {
 
 customElements.define('slider-component', SliderComponent);
 
-class SlideshowComponent extends SliderComponent {
-  constructor() {
-    super();
-    this.sliderControlWrapper = this.querySelector('.slider-buttons');
-    this.enableSliderLooping = true;
+// class SlideshowComponent extends SliderComponent {
+//   constructor() {
+//     super();
+//     this.sliderControlWrapper = this.querySelector('.slider-buttons');
+//     this.enableSliderLooping = true;
 
-    if (!this.sliderControlWrapper) return;
+//     if (!this.sliderControlWrapper) return;
 
-    this.sliderFirstItemNode = this.slider.querySelector('.slideshow__slide');
-    if (this.sliderItemsToShow.length > 0) this.currentPage = 1;
+//     this.sliderFirstItemNode = this.slider.querySelector('.slideshow__slide');
+//     if (this.sliderItemsToShow.length > 0) this.currentPage = 1;
 
-    this.sliderControlLinksArray = Array.from(this.sliderControlWrapper.querySelectorAll('.slider-counter__link'));
-    this.sliderControlLinksArray.forEach(link => link.addEventListener('click', this.linkToSlide.bind(this)));
-    this.slider.addEventListener('scroll', this.setSlideVisibility.bind(this));
-    this.setSlideVisibility();
+//     this.sliderControlLinksArray = Array.from(this.sliderControlWrapper.querySelectorAll('.slider-counter__link'));
+//     this.sliderControlLinksArray.forEach(link => link.addEventListener('click', this.linkToSlide.bind(this)));
+//     this.slider.addEventListener('scroll', this.setSlideVisibility.bind(this));
+//     this.setSlideVisibility();
 
-    if (this.slider.getAttribute('data-autoplay') === 'true') this.setAutoPlay();
-  }
+//     if (this.slider.getAttribute('data-autoplay') === 'true') this.setAutoPlay();
+//   }
 
-  setAutoPlay() {
-    this.sliderAutoplayButton = this.querySelector('.slideshow__autoplay');
-    this.autoplaySpeed = this.slider.dataset.speed * 1000;
+//   setAutoPlay() {
+//     this.sliderAutoplayButton = this.querySelector('.slideshow__autoplay');
+//     this.autoplaySpeed = this.slider.dataset.speed * 1000;
 
-    this.sliderAutoplayButton.addEventListener('click', this.autoPlayToggle.bind(this));
-    this.addEventListener('mouseover', this.focusInHandling.bind(this));
-    this.addEventListener('mouseleave', this.focusOutHandling.bind(this));
-    this.addEventListener('focusin', this.focusInHandling.bind(this));
-    this.addEventListener('focusout', this.focusOutHandling.bind(this));
+//     this.sliderAutoplayButton.addEventListener('click', this.autoPlayToggle.bind(this));
+//     this.addEventListener('mouseover', this.focusInHandling.bind(this));
+//     this.addEventListener('mouseleave', this.focusOutHandling.bind(this));
+//     this.addEventListener('focusin', this.focusInHandling.bind(this));
+//     this.addEventListener('focusout', this.focusOutHandling.bind(this));
 
-    this.play();
-    this.autoplayButtonIsSetToPlay = true;
-  }
+//     this.play();
+//     this.autoplayButtonIsSetToPlay = true;
+//   }
 
-  onButtonClick(event) {
-    super.onButtonClick(event);
-    const isFirstSlide = this.currentPage === 1;
-    const isLastSlide = this.currentPage === this.sliderItemsToShow.length;
+//   onButtonClick(event) {
+//     super.onButtonClick(event);
+//     const isFirstSlide = this.currentPage === 1;
+//     const isLastSlide = this.currentPage === this.sliderItemsToShow.length;
 
-    if (!isFirstSlide && !isLastSlide) return;
+//     if (!isFirstSlide && !isLastSlide) return;
 
-    if (isFirstSlide && event.currentTarget.name === 'previous') {
-      this.slideScrollPosition = this.slider.scrollLeft + this.sliderFirstItemNode.clientWidth * this.sliderItemsToShow.length;
-    } else if (isLastSlide && event.currentTarget.name === 'next') {
-      this.slideScrollPosition = 0;
-    }
-    this.slider.scrollTo({
-      left: this.slideScrollPosition
-    });
-  }
+//     if (isFirstSlide && event.currentTarget.name === 'previous') {
+//       this.slideScrollPosition = this.slider.scrollLeft + this.sliderFirstItemNode.clientWidth * this.sliderItemsToShow.length;
+//     } else if (isLastSlide && event.currentTarget.name === 'next') {
+//       this.slideScrollPosition = 0;
+//     }
+//     this.slider.scrollTo({
+//       left: this.slideScrollPosition
+//     });
+//   }
 
-  update() {
-    super.update();
-    this.sliderControlButtons = this.querySelectorAll('.slider-counter__link');
-    this.prevButton.removeAttribute('disabled');
+//   update() {
+//     super.update();
+//     this.sliderControlButtons = this.querySelectorAll('.slider-counter__link');
+//     this.prevButton.removeAttribute('disabled');
 
-    if (!this.sliderControlButtons.length) return;
+//     if (!this.sliderControlButtons.length) return;
 
-    this.sliderControlButtons.forEach(link => {
-      link.classList.remove('slider-counter__link--active');
-      link.removeAttribute('aria-current');
-    });
-    this.sliderControlButtons[this.currentPage - 1].classList.add('slider-counter__link--active');
-    this.sliderControlButtons[this.currentPage - 1].setAttribute('aria-current', true);
-  }
+//     this.sliderControlButtons.forEach(link => {
+//       link.classList.remove('slider-counter__link--active');
+//       link.removeAttribute('aria-current');
+//     });
+//     this.sliderControlButtons[this.currentPage - 1].classList.add('slider-counter__link--active');
+//     this.sliderControlButtons[this.currentPage - 1].setAttribute('aria-current', true);
+//   }
 
-  autoPlayToggle() {
-    this.togglePlayButtonState(this.autoplayButtonIsSetToPlay);
-    this.autoplayButtonIsSetToPlay ? this.pause() : this.play();
-    this.autoplayButtonIsSetToPlay = !this.autoplayButtonIsSetToPlay;
-  }
+//   autoPlayToggle() {
+//     this.togglePlayButtonState(this.autoplayButtonIsSetToPlay);
+//     this.autoplayButtonIsSetToPlay ? this.pause() : this.play();
+//     this.autoplayButtonIsSetToPlay = !this.autoplayButtonIsSetToPlay;
+//   }
 
-  focusOutHandling(event) {
-    const focusedOnAutoplayButton = event.target === this.sliderAutoplayButton || this.sliderAutoplayButton.contains(event.target);
-    if (!this.autoplayButtonIsSetToPlay || focusedOnAutoplayButton) return;
-    this.play();
-  }
+//   focusOutHandling(event) {
+//     const focusedOnAutoplayButton = event.target === this.sliderAutoplayButton || this.sliderAutoplayButton.contains(event.target);
+//     if (!this.autoplayButtonIsSetToPlay || focusedOnAutoplayButton) return;
+//     this.play();
+//   }
 
-  focusInHandling(event) {
-    const focusedOnAutoplayButton = event.target === this.sliderAutoplayButton || this.sliderAutoplayButton.contains(event.target);
-    if (focusedOnAutoplayButton && this.autoplayButtonIsSetToPlay) {
-      this.play();
-    } else if (this.autoplayButtonIsSetToPlay) {
-      this.pause();
-    }
-  }
+//   focusInHandling(event) {
+//     const focusedOnAutoplayButton = event.target === this.sliderAutoplayButton || this.sliderAutoplayButton.contains(event.target);
+//     if (focusedOnAutoplayButton && this.autoplayButtonIsSetToPlay) {
+//       this.play();
+//     } else if (this.autoplayButtonIsSetToPlay) {
+//       this.pause();
+//     }
+//   }
 
-  play() {
-    this.slider.setAttribute('aria-live', 'off');
-    clearInterval(this.autoplay);
-    this.autoplay = setInterval(this.autoRotateSlides.bind(this), this.autoplaySpeed);
-  }
+//   play() {
+//     this.slider.setAttribute('aria-live', 'off');
+//     clearInterval(this.autoplay);
+//     this.autoplay = setInterval(this.autoRotateSlides.bind(this), this.autoplaySpeed);
+//   }
 
-  pause() {
-    this.slider.setAttribute('aria-live', 'polite');
-    clearInterval(this.autoplay);
-  }
+//   pause() {
+//     this.slider.setAttribute('aria-live', 'polite');
+//     clearInterval(this.autoplay);
+//   }
 
-  togglePlayButtonState(pauseAutoplay) {
-    if (pauseAutoplay) {
-      this.sliderAutoplayButton.classList.add('slideshow__autoplay--paused');
-      this.sliderAutoplayButton.setAttribute('aria-label', window.accessibilityStrings.playSlideshow);
-    } else {
-      this.sliderAutoplayButton.classList.remove('slideshow__autoplay--paused');
-      this.sliderAutoplayButton.setAttribute('aria-label', window.accessibilityStrings.pauseSlideshow);
-    }
-  }
+//   togglePlayButtonState(pauseAutoplay) {
+//     if (pauseAutoplay) {
+//       this.sliderAutoplayButton.classList.add('slideshow__autoplay--paused');
+//       this.sliderAutoplayButton.setAttribute('aria-label', window.accessibilityStrings.playSlideshow);
+//     } else {
+//       this.sliderAutoplayButton.classList.remove('slideshow__autoplay--paused');
+//       this.sliderAutoplayButton.setAttribute('aria-label', window.accessibilityStrings.pauseSlideshow);
+//     }
+//   }
 
-  autoRotateSlides() {
-    const slideScrollPosition = this.currentPage === this.sliderItems.length ? 0 : this.slider.scrollLeft + this.slider.querySelector('.slideshow__slide').clientWidth;
-    this.slider.scrollTo({
-      left: slideScrollPosition
-    });
-  }
+//   autoRotateSlides() {
+//     const slideScrollPosition = this.currentPage === this.sliderItems.length ? 0 : this.slider.scrollLeft + this.slider.querySelector('.slideshow__slide').clientWidth;
+//     this.slider.scrollTo({
+//       left: slideScrollPosition
+//     });
+//   }
 
-  setSlideVisibility() {
-    this.sliderItemsToShow.forEach((item, index) => {
-      const button = item.querySelector('a');
-      if (index === this.currentPage - 1) {
-        if (button) button.removeAttribute('tabindex');
-        item.setAttribute('aria-hidden', 'false');
-        item.removeAttribute('tabindex');
-      } else {
-        if (button) button.setAttribute('tabindex', '-1');
-        item.setAttribute('aria-hidden', 'true');
-        item.setAttribute('tabindex', '-1');
-      }
-    });
-  }
+//   setSlideVisibility() {
+//     this.sliderItemsToShow.forEach((item, index) => {
+//       const button = item.querySelector('a');
+//       if (index === this.currentPage - 1) {
+//         if (button) button.removeAttribute('tabindex');
+//         item.setAttribute('aria-hidden', 'false');
+//         item.removeAttribute('tabindex');
+//       } else {
+//         if (button) button.setAttribute('tabindex', '-1');
+//         item.setAttribute('aria-hidden', 'true');
+//         item.setAttribute('tabindex', '-1');
+//       }
+//     });
+//   }
 
-  linkToSlide(event) {
-    event.preventDefault();
-    const slideScrollPosition = this.slider.scrollLeft + this.sliderFirstItemNode.clientWidth * (this.sliderControlLinksArray.indexOf(event.currentTarget) + 1 - this.currentPage);
-    this.slider.scrollTo({
-      left: slideScrollPosition
-    });
-  }
-}
+//   linkToSlide(event) {
+//     event.preventDefault();
+//     const slideScrollPosition = this.slider.scrollLeft + this.sliderFirstItemNode.clientWidth * (this.sliderControlLinksArray.indexOf(event.currentTarget) + 1 - this.currentPage);
+//     this.slider.scrollTo({
+//       left: slideScrollPosition
+//     });
+//   }
+// }
 
-customElements.define('slideshow-component', SlideshowComponent);
+// customElements.define('slideshow-component', SlideshowComponent);
 
 class VariantSelects extends HTMLElement {
   constructor() {

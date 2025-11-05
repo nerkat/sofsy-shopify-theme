@@ -446,11 +446,6 @@ document.addEventListener('facetFilters:change', () => {
 });
 
 
-
-document.addEventListener("predictiveSearchResultsRendered", function (event) {
-    predictiveSearchResultsRendered();
-});
-
 document.addEventListener("DOMContentLoaded", function (event) {
     setDefaultSkinType();
     // get element with attribute 'data-perfect-shade-popup' on click open popup with class 'sofsy-perfect-shade-picker__popup'
