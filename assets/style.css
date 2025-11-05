@@ -3486,12 +3486,6 @@ slider-component.slider-component-active {
     z-index: 1;
 }
 
-.thumbnail-list.thumbnail-list-active {
-        opacity: 1;
-        z-index: 2;
-        pointer-events: all;
-    }
-
 .splide__arrow {
     background-color: transparent !important;
 }
@@ -4138,6 +4132,17 @@ body.skin-random [data-imagesgroupforskin].skin-light .sliderDesktop[data-images
 body.skin-random [data-imagesgroupforskin].skin-medium .sliderDesktop[data-imageskin="medium"] {
   opacity: 1;
   pointer-events: auto;
+}
+
+body.skin-dark .thumbnail-list[data-imageskin="dark"],
+body.skin-light .thumbnail-list[data-imageskin="light"],
+body.skin-medium .thumbnail-list[data-imageskin="medium"],
+body.skin-random [data-imagesgroupforskin].skin-dark .thumbnail-list[data-imageskin="dark"],
+body.skin-random [data-imagesgroupforskin].skin-light .thumbnail-list[data-imageskin="light"],
+body.skin-random [data-imagesgroupforskin].skin-medium .thumbnail-list[data-imageskin="medium"] {
+  opacity: 1;
+  z-index: 2;
+  pointer-events: all;
 }
 
 /**

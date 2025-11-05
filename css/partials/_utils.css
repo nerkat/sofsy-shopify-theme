@@ -113,12 +113,6 @@ slider-component {
     bottom: 0;
     transition: opacity var(--transition-bezier-slow);
     z-index: 1;
-
-    &.thumbnail-list-active {
-        opacity: 1;
-        z-index: 2;
-        pointer-events: all;
-    }
 }
 
 .splide__arrow {

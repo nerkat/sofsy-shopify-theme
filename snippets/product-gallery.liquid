@@ -373,10 +373,10 @@
 
 {%- if media_count >= 1 -%}
   <div class="thumbnail-vertical-slider">
-    <ul
+    {% comment %} <ul
       id="Slider-Thumbnails-{{ section.id }}"
       data-imageSkin="{{defaultMediaSkin}}"
-      class="thumbnail-list list-unstyled slider slider--mobile thumbnail-list-active"
+      class="thumbnail-list list-unstyled slider slider--mobile"
     >
       {% assign gallIndex = 0 %}
       {% assign skinMetafield = 'sofsy_skin' | append: randomNumber | append: '_gallery_images_f' %}
@@ -391,7 +391,7 @@
           {% assign gallIndex = gallIndex | plus: 1 %}
         {%- endunless -%}
       {%- endfor -%}
-    </ul>
+    </ul> {% endcomment %}
     <ul
       id="Slider-Thumbnails-{{ section.id }}"
       data-imageSkin="{{skinTypes[1]}}"
