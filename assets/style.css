@@ -4136,7 +4136,6 @@ body.skin-random [data-imagesgroupforskin].skin-medium .skinPickerImage_card[dat
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background-color: #000;
   color: #fff;
   border: none;
   cursor: pointer;
@@ -4144,9 +4143,16 @@ body.skin-random [data-imagesgroupforskin].skin-medium .skinPickerImage_card[dat
   align-items: center;
   justify-content: center;
   font-size: 24px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   z-index: 9999;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+
+  background: none;
+  font-size: 12px;
+  color: #fff;
+  margin: 0;
+  padding: 5px 10px;
+  font-weight: 600;
 }
 
 /* Hide chat button on mobile devices */
@@ -4155,28 +4161,6 @@ body.skin-random [data-imagesgroupforskin].skin-medium .skinPickerImage_card[dat
   .ChatFacade {
     display: none;
   }
-}
-
-.ChatFacade:hover {
-  transform: scale(1.05);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-/* Chat icon using Unicode instead of emoji for better screen reader support */
-
-.ChatFacade::before {
-  content: '\1F4AC'; /* Speech bubble Unicode */
-  speak: none; /* Prevent screen readers from announcing */
-}
-
-.ChatFacade[data-loading="true"]::before {
-  content: '\231B'; /* Hourglass Unicode */
-  animation: pulse 1s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
 }
 
 /* Reviews Facade - Skeleton placeholder for reviews widget */
@@ -4221,8 +4205,13 @@ body.skin-random [data-imagesgroupforskin].skin-medium .skinPickerImage_card[dat
 }
 
 @keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 .ReviewsFacade[data-loading="true"]::after {
