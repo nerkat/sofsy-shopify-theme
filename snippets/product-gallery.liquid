@@ -109,9 +109,9 @@
     </div>
   </div>
 {% endfor %}
-<div
+{% comment %} <div
   id="GalleryViewer-{{ section.id }}"
-  class="slider-mobile-gutter splide sliderDesktop slider-component-active"
+  class="slider-mobile-gutter splide sliderDesktop"
   data-imageSkin="{{defaultMediaSkin}}"
 >
   <a class="skip-to-content-link button visually-hidden quick-add-hidden" href="#ProductInfo-{{ section.id }}">
@@ -174,7 +174,7 @@
       <div class="pdp-slider-progress-bar"></div>
     </div>
   </div>
-</div>
+</div> {% endcomment %}
 <div
   id="GalleryViewer-{{ section.id }}"
   class="slider-mobile-gutter splide sliderDesktop"

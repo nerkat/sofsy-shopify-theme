@@ -4130,6 +4130,16 @@ body.skin-random [data-imagesgroupforskin].skin-medium .main-mobile-slider[data-
   max-height: calc(100vh - 91px);
 }
 
+body.skin-dark .sliderDesktop[data-imageskin="dark"],
+body.skin-light .sliderDesktop[data-imageskin="light"],
+body.skin-medium .sliderDesktop[data-imageskin="medium"],
+body.skin-random [data-imagesgroupforskin].skin-dark .sliderDesktop[data-imageskin="dark"],
+body.skin-random [data-imagesgroupforskin].skin-light .sliderDesktop[data-imageskin="light"],
+body.skin-random [data-imagesgroupforskin].skin-medium .sliderDesktop[data-imageskin="medium"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 /**
  * Third-Party Facades Styles
  * Minimal styles for chat and review facades
