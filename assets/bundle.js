@@ -9979,7 +9979,7 @@ window.setActiveSkinImage = function() {
     }
   }
 };
-function init$2() {
+function init$1() {
   let activeSkin = localStorage.getItem("activeSkin");
   if (activeSkin) {
     const items = document.querySelectorAll("[data-sofsyShadeItem]");
@@ -10023,12 +10023,12 @@ function init$2() {
     }
   }
 }
-__name(init$2, "init$2");
+__name(init$1, "init$1");
 onload = function() {
-  init$2();
+  init$1();
 }();
 document.addEventListener("facetFilters:change", () => {
-  init$2();
+  init$1();
 });
 document.addEventListener("DOMContentLoaded", function(event) {
   setDefaultSkinType();
@@ -10047,7 +10047,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
   getSkinTypeFromParam();
 });
 document.addEventListener("sectionReloadFinished", () => {
-  init$2();
+  init$1();
 });
 let resizeTimer;
 window.addEventListener("resize", () => {
@@ -10220,98 +10220,6 @@ document.addEventListener("DOMContentLoaded", function(event) {
   __name(showHideProductTypesMenuOnScroll, "showHideProductTypesMenuOnScroll");
   showHideProductTypesMenuOnScroll();
 });
-function init$1() {
-  window.addEventListener("mousemove", (e) => {
-    e.clientY;
-  });
-  document.querySelectorAll(".product-media-modal__content.carousel .carousel-cell img").forEach((img) => {
-    img.addEventListener("click", function() {
-      onCarouselCellClick(this);
-    });
-  });
-  document.querySelectorAll(".product-media-modal__content.carousel .carousel-cell .video-overlay").forEach((video) => {
-    video.addEventListener("click", function() {
-      onCarouselCellClick(this);
-    });
-  });
-}
-__name(init$1, "init$1");
-function onCarouselCellClick(element) {
-  const modal = document.querySelector(".product-media-modal[open]");
-  if (modal) {
-    modal.removeAttribute("open");
-  }
-  element.style.transform = "";
-  document.documentElement.style.overflow = "";
-  document.body.removeAttribute("data-modal-open");
-  for (const activeItem of document.querySelectorAll(".product__media-toggle.--is-active")) {
-    activeItem.classList.remove("--is-active");
-  }
-}
-__name(onCarouselCellClick, "onCarouselCellClick");
-onload = function() {
-  init$1();
-}();
-document.addEventListener("sectionReloadFinished", () => {
-  init$1();
-});
-const _DetailsModal = class _DetailsModal extends HTMLElement {
-  constructor() {
-    super();
-    this.detailsContainer = this.querySelector("details");
-    this.summaryToggle = this.querySelector("summary");
-    this.detailsContainer.addEventListener(
-      "keyup",
-      (event) => event.code.toUpperCase() === "ESCAPE" && this.close()
-    );
-    this.summaryToggle.addEventListener(
-      "click",
-      this.onSummaryClick.bind(this)
-    );
-    this.querySelector('button[type="button"]').addEventListener(
-      "click",
-      this.close.bind(this)
-    );
-    this.summaryToggle.setAttribute("role", "button");
-  }
-  isOpen() {
-    return this.detailsContainer.hasAttribute("open");
-  }
-  onSummaryClick(event) {
-    event.preventDefault();
-    event.target.closest("details").hasAttribute("open") ? this.close() : this.open(event);
-  }
-  onBodyClick(event) {
-    if (!this.contains(event.target) || event.target.classList.contains("modal-overlay")) this.close(false);
-  }
-  open(event) {
-    this.onBodyClickEvent = this.onBodyClickEvent || this.onBodyClick.bind(this);
-    event.target.closest("details").setAttribute("open", true);
-    setTimeout(() => {
-      event.target.closest("details").classList.add("--is-active");
-      document.querySelector("html").classList.add("menu-open");
-    }, 50);
-    document.querySelector("html").addEventListener("click", this.onBodyClickEvent);
-    document.querySelector("html").classList.add("overflow-hidden");
-    trapFocus(
-      this.detailsContainer.querySelector('[tabindex="-1"]'),
-      this.detailsContainer.querySelector('input:not([type="hidden"])')
-    );
-  }
-  close(focusToggle = true) {
-    setTimeout(() => {
-      this.detailsContainer.removeAttribute("open");
-      document.querySelector("html").classList.remove("menu-open");
-    }, 800);
-    removeTrapFocus(focusToggle ? this.summaryToggle : null);
-    this.detailsContainer.classList.remove("--is-active");
-    document.querySelector("html").removeEventListener("click", this.onBodyClickEvent);
-    document.documentElement.classList.remove("overflow-hidden");
-  }
-};
-__name(_DetailsModal, "DetailsModal");
-let DetailsModal = _DetailsModal;
-customElements.define("details-modal", DetailsModal);
 const _LocalizationForm = class _LocalizationForm extends HTMLElement {
   constructor() {
     super();
@@ -16008,13 +15916,13 @@ const _SofsyProductDetail = class _SofsyProductDetail {
         initTabs();
         let slideToShow;
         if (window.innerWidth <= 1024) {
-          const desktopSliders = document.querySelectorAll(".sliderDesktop");
-          const sliderComponentActive = Array.from(desktopSliders).find((el) => isVisible(el));
-          slideToShow = sliderComponentActive.querySelector(".splide__slide.is-active img");
-        } else {
           const mobileSliders = document.querySelectorAll(".main-mobile-slider");
           const mainMobileSlider = Array.from(mobileSliders).find((el) => isVisible(el));
           slideToShow = mainMobileSlider.querySelector(".splide__slide.is-active img") || document.querySelector(".main-mobile-slider .splide__slide.is-active img");
+        } else {
+          const desktopSliders = document.querySelectorAll(".sliderDesktop");
+          const sliderComponentActive = Array.from(desktopSliders).find((el) => isVisible(el));
+          slideToShow = sliderComponentActive.querySelector(".splide__slide.is-active img");
         }
         if (slideToShow) {
           slideToShow.addEventListener("load", function() {
@@ -16637,16 +16545,6 @@ const initMobileGallery = /* @__PURE__ */ __name(() => {
       arrowPath: "M1.24796 20.2188L0.466675 19.3713L8.90411 10.2188L0.466675 1.06625L1.24796 0.21875L10.4667 10.2188L1.24796 20.2188Z"
     });
     slider.on("ready", () => {
-      const posters = element.querySelectorAll(".deferred-media__poster.loaded");
-      posters.forEach((poster) => {
-        poster.classList.remove("loaded");
-      });
-      element.querySelectorAll(".splide__slide.is-active").forEach((el) => {
-        const video = el.querySelector(".deferred-media__poster");
-        if (video !== null) {
-          window.dispatchEvent(new CustomEvent("videoPlay", { detail: { el: video } }));
-        }
-      });
       document.querySelectorAll(".thumbnail-list__item").forEach((thumbnail) => {
         thumbnail.classList.remove("selected");
         if (thumbnail.dataset.mediaPosition == startIndex) {
@@ -16683,12 +16581,6 @@ const initMobileGallery = /* @__PURE__ */ __name(() => {
       });
     });
     slider.on("moved", (newIndex) => {
-      element.querySelectorAll(".splide__slide.is-active").forEach((el) => {
-        const video = el.querySelector(".deferred-media__poster");
-        if (video !== null) {
-          window.dispatchEvent(new CustomEvent("videoPlay", { detail: { el: video } }));
-        }
-      });
       const thumbnails = document.querySelectorAll(".thumbnail-list__item");
       thumbnails.forEach((thumbnail) => {
         thumbnail.classList.remove("selected");

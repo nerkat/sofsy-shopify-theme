@@ -77,7 +77,7 @@ class FacetFiltersForm extends HTMLElement {
           }
           fadeLoadMore(loadMore, 0);
           setTimeout(() => {
-            appendAndrevealProducts(items, grid, skin);
+            // appendAndrevealProducts(items, grid, skin);
             fadeLoadMore(loadMore, 1);
             loadingOverlaySpinner.classList.add('hidden');
             loadMore.setAttribute('data-page', Number(page) + 1);

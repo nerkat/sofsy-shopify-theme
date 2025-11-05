@@ -1111,7 +1111,7 @@
       </div>
     </div>
 
-    <product-modal id="ProductModal-{{ section.id }}" class="product-media-modal">
+    {% comment %} <product-modal id="ProductModal-{{ section.id }}" class="product-media-modal">
       <div
         class="product-media-modal__dialog"
         role="dialog"
@@ -1245,7 +1245,7 @@
         {% endfor %}
         <div class="dialog-overlay"></div>
       </div>
-    </product-modal>
+    </product-modal> {% endcomment %}
 
     {% assign popups = section.blocks | where: 'type', 'popup' %}
 

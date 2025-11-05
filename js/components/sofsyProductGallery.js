@@ -31,17 +31,17 @@ const initMobileGallery = () => {
         })
 
         slider.on('ready', () => {
-            const posters = element.querySelectorAll('.deferred-media__poster.loaded')
-            posters.forEach(poster => {
-                poster.classList.remove('loaded')
-            })
+            // const posters = element.querySelectorAll('.deferred-media__poster.loaded')
+            // posters.forEach(poster => {
+            //     poster.classList.remove('loaded')
+            // })
 
-            element.querySelectorAll('.splide__slide.is-active').forEach(el => {
-                const video = el.querySelector('.deferred-media__poster')
-                if (video !== null) {
-                    window.dispatchEvent(new CustomEvent('videoPlay', { detail: { el: video } }))
-                }
-            })
+            // element.querySelectorAll('.splide__slide.is-active').forEach(el => {
+            //     const video = el.querySelector('.deferred-media__poster')
+            //     if (video !== null) {
+            //         window.dispatchEvent(new CustomEvent('videoPlay', { detail: { el: video } }))
+            //     }
+            // })
 
             // get first thumb li in uk and add .selected class to it
             document.querySelectorAll('.thumbnail-list__item').forEach(thumbnail => {
@@ -98,12 +98,12 @@ const initMobileGallery = () => {
         })
 
         slider.on('moved', (newIndex) => {
-            element.querySelectorAll('.splide__slide.is-active').forEach(el => {
-                const video = el.querySelector('.deferred-media__poster')
-                if (video !== null) {
-                    window.dispatchEvent(new CustomEvent('videoPlay', { detail: { el: video } }))
-                }
-            })
+            // element.querySelectorAll('.splide__slide.is-active').forEach(el => {
+            //     const video = el.querySelector('.deferred-media__poster')
+            //     if (video !== null) {
+            //         window.dispatchEvent(new CustomEvent('videoPlay', { detail: { el: video } }))
+            //     }
+            // })
 
             //add .selected to thumbnail
             const thumbnails = document.querySelectorAll('.thumbnail-list__item')

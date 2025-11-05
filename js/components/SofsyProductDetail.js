@@ -619,14 +619,14 @@ class SofsyProductDetail {
                 let slideToShow;
 
                 if (window.innerWidth <= 1024) {
-                    const desktopSliders = document.querySelectorAll('.sliderDesktop');
-                    const sliderComponentActive = Array.from(desktopSliders).find(el => isVisible(el));
-                    slideToShow = sliderComponentActive.querySelector('.splide__slide.is-active img')
-                }
-                else {
                     const mobileSliders = document.querySelectorAll('.main-mobile-slider');
                     const mainMobileSlider = Array.from(mobileSliders).find(el => isVisible(el));
-                    slideToShow = mainMobileSlider.querySelector('.splide__slide.is-active img') || document.querySelector('.main-mobile-slider .splide__slide.is-active img')
+                    slideToShow = mainMobileSlider.querySelector('.splide__slide.is-active img') || document.querySelector('.main-mobile-slider .splide__slide.is-active img');
+                }
+                else {
+                    const desktopSliders = document.querySelectorAll('.sliderDesktop');
+                    const sliderComponentActive = Array.from(desktopSliders).find(el => isVisible(el));
+                    slideToShow = sliderComponentActive.querySelector('.splide__slide.is-active img');
                 }
 
 
