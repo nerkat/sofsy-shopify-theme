@@ -61,9 +61,10 @@
   {% assign has_single_skin_img = has_single_skin_img | strip %}
 
   <div
-    class="main-mobile-slider splide slider-active"
+    class="main-mobile-slider splide"
     data-has-single-skin-img="{{ has_single_skin_img }}"
     data-imageSkin="{{ skinTypes[i] }}"
+    data-product="{{ item.product.id }}"
   >
     <div class="splide__track">
       <div class="carousel splide__list">

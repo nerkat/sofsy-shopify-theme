@@ -554,7 +554,7 @@
   <body
     data-customer-logged-in="{% if customer %}true{% else %}false{% endif %}"
     data-moneyFormat="{{ shop.money_with_currency_format | strip_html }}"
-    class="gradient pre-load template-{{ template.name }} collection-{{ collection.url | split: '/collections/' | last }} {{ template.suffix }}{% if template.name != "index" %} not-index{% endif %}"
+    class="gradient pre-load template-{{ template.name }} collection-{{ collection.url | split: '/collections/' | last }} {{ template.suffix }}{% if template.name != "index" %} not-index{% endif %} skin-dark"
 
     {% if template.name == 'index' %}
       style="background: black"

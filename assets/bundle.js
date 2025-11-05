@@ -9911,7 +9911,7 @@ function setGroupSkinClass(group, shade) {
   if (shade && SKIN_CLASSES.includes(`skin-${shade}`)) {
     group.classList.add(`skin-${shade}`);
   }
-  updateAllSkinPickerImages("random");
+  updateBodySkinClass("random");
 }
 __name(setGroupSkinClass, "setGroupSkinClass");
 function setActiveSlider(activeSkin, previousSkin = null) {
@@ -9922,54 +9922,6 @@ function setActiveSlider(activeSkin, previousSkin = null) {
     activeSkin = randomSkin;
   }
   localStorage.setItem("activeSkin", activeSkin);
-  const allSliders = document.querySelectorAll(".main-mobile-slider");
-  allSliders.forEach((slider) => {
-    const skin = slider.getAttribute("data-imageSkin");
-    if (skin.includes(activeSkin)) {
-      slider.classList.add("slider-active");
-    } else {
-      slider.classList.remove("slider-active");
-    }
-  });
-  const allSliderComponents = document.querySelectorAll(".sliderDesktop");
-  allSliderComponents.forEach((sliderComponent) => {
-    const skin = sliderComponent.getAttribute("data-imageSkin");
-    if (skin.includes(activeSkin)) {
-      sliderComponent.classList.add("slider-component-active");
-    } else {
-      sliderComponent.classList.remove("slider-component-active");
-    }
-  });
-  const allSliderSliders = document.querySelectorAll(".product__media-item");
-  allSliderSliders.forEach((sliderSlider) => {
-    const skin = sliderSlider.getAttribute("data-imageSkin");
-    const hasLcpImage = sliderSlider.querySelector('#pdp-lcp-image, [data-lcp="true"]');
-    if (skin.includes(activeSkin)) {
-      sliderSlider.classList.add("is-active");
-    } else {
-      if (!hasLcpImage) {
-        sliderSlider.classList.remove("is-active");
-      }
-    }
-  });
-  const allThumbnailLists = document.querySelectorAll(".thumbnail-list");
-  allThumbnailLists.forEach((thumbnailList) => {
-    const skin = thumbnailList.getAttribute("data-imageSkin");
-    if (skin.includes(activeSkin)) {
-      thumbnailList.classList.add("thumbnail-list-active");
-    } else {
-      thumbnailList.classList.remove("thumbnail-list-active");
-    }
-  });
-  const allZoomSliders = document.querySelectorAll(".product-media-modal__content.carousel");
-  allZoomSliders.forEach((slider) => {
-    const skin = slider.getAttribute("data-imageSkin");
-    if (skin.includes(activeSkin)) {
-      slider.classList.add("--is-active");
-    } else {
-      slider.classList.remove("--is-active");
-    }
-  });
   if (typeof useRandomShades !== "undefined" && useRandomShades && (originalActiveSkin === "default" || originalActiveSkin === "null")) {
     const groups = document.querySelectorAll("[data-imagesGroupForSkin]");
     const assignments = getRandomSkinTypes(groups);
@@ -9985,18 +9937,18 @@ function setActiveSlider(activeSkin, previousSkin = null) {
     });
     return;
   }
-  updateAllSkinPickerImages(activeSkin);
+  updateBodySkinClass(activeSkin);
 }
 __name(setActiveSlider, "setActiveSlider");
 let splideShadesSlider = null;
-function updateAllSkinPickerImages(activeSkin) {
+function updateBodySkinClass(activeSkin) {
   const previousSkinClass = Array.from(document.body.classList).find((cls) => cls.startsWith("skin-"));
   if (previousSkinClass) {
     document.body.classList.remove(previousSkinClass);
   }
   document.body.classList.add(`skin-${activeSkin}`);
 }
-__name(updateAllSkinPickerImages, "updateAllSkinPickerImages");
+__name(updateBodySkinClass, "updateBodySkinClass");
 window.setActiveSkinImage = function() {
   if (splideShadesSlider) {
     let activeSkin = localStorage.getItem("activeSkin");
@@ -10103,7 +10055,7 @@ window.addEventListener("resize", () => {
 });
 document.addEventListener("cartChanged", () => {
   const active = localStorage.getItem("activeSkin") || "default";
-  requestAnimationFrame(() => updateAllSkinPickerImages(active));
+  requestAnimationFrame(() => updateBodySkinClass(active));
 });
 function getSkinTypeFromParam() {
   const urlParams = new URLSearchParams(window.location.search);

@@ -198,7 +198,7 @@ function setGroupSkinClass(group, shade) {
         group.classList.add(`skin-${shade}`);
     }
 
-    updateAllSkinPickerImages('random');
+    updateBodySkinClass('random');
 
 }
 
@@ -218,83 +218,83 @@ function setActiveSlider(activeSkin, previousSkin = null) {
     localStorage.setItem('activeSkin', activeSkin);
 
     // Select all elements with class "main-mobile-slider"
-    const allSliders = document.querySelectorAll('.main-mobile-slider');
+    // const allSliders = document.querySelectorAll('.main-mobile-slider');
     // Loop through each element and check its data-imageSkin attribute
-    allSliders.forEach((slider) => {
-        const skin = slider.getAttribute('data-imageSkin');
-        // If the attribute includes the activeSkin, add class "slider-active"
-        if (skin.includes(activeSkin)) {
-            slider.classList.add('slider-active');
-        } else {
-            // Otherwise, remove class "slider-active"
-            slider.classList.remove('slider-active');
-        }
-    });
+    // allSliders.forEach((slider) => {
+    //     const skin = slider.getAttribute('data-imageSkin');
+    //     // If the attribute includes the activeSkin, add class "slider-active"
+    //     if (skin.includes(activeSkin)) {
+    //         slider.classList.add('slider-active');
+    //     } else {
+    //         // Otherwise, remove class "slider-active"
+    //         slider.classList.remove('slider-active');
+    //     }
+    // });
 
-    // Select all elements with class "slider-component"
-    const allSliderComponents = document.querySelectorAll('.sliderDesktop');
+    // // Select all elements with class "slider-component"
+    // const allSliderComponents = document.querySelectorAll('.sliderDesktop');
 
-    // Loop through each element and check its data-imageSkin attribute
-    allSliderComponents.forEach((sliderComponent) => {
-        const skin = sliderComponent.getAttribute('data-imageSkin');
-        // If the attribute includes the activeSkin, add class "slider-component-active"
-        if (skin.includes(activeSkin)) {
-            sliderComponent.classList.add('slider-component-active');
-        } else {
-            // Otherwise, remove class "slider-component-active"
-            sliderComponent.classList.remove('slider-component-active');
-        }
-    });
+    // // Loop through each element and check its data-imageSkin attribute
+    // allSliderComponents.forEach((sliderComponent) => {
+    //     const skin = sliderComponent.getAttribute('data-imageSkin');
+    //     // If the attribute includes the activeSkin, add class "slider-component-active"
+    //     if (skin.includes(activeSkin)) {
+    //         sliderComponent.classList.add('slider-component-active');
+    //     } else {
+    //         // Otherwise, remove class "slider-component-active"
+    //         sliderComponent.classList.remove('slider-component-active');
+    //     }
+    // });
 
-    // Select all elements with class "product__media-item"
-    const allSliderSliders = document.querySelectorAll('.product__media-item');
+    // // Select all elements with class "product__media-item"
+    // const allSliderSliders = document.querySelectorAll('.product__media-item');
 
-    // Loop through each element and check its data-imageSkin attribute
-    allSliderSliders.forEach((sliderSlider) => {
-        const skin = sliderSlider.getAttribute('data-imageSkin');
-        // Protect LCP image element from being hidden
-        const hasLcpImage = sliderSlider.querySelector('#pdp-lcp-image, [data-lcp="true"]');
+    // // Loop through each element and check its data-imageSkin attribute
+    // allSliderSliders.forEach((sliderSlider) => {
+    //     const skin = sliderSlider.getAttribute('data-imageSkin');
+    //     // Protect LCP image element from being hidden
+    //     const hasLcpImage = sliderSlider.querySelector('#pdp-lcp-image, [data-lcp="true"]');
 
-        // If the attribute includes the activeSkin, add class "is-active"
-        if (skin.includes(activeSkin)) {
-            sliderSlider.classList.add('is-active');
-        } else {
-            // Don't remove is-active from LCP image container to keep it visible
-            if (!hasLcpImage) {
-                sliderSlider.classList.remove('is-active');
-            }
-        }
-    });
+    //     // If the attribute includes the activeSkin, add class "is-active"
+    //     if (skin.includes(activeSkin)) {
+    //         sliderSlider.classList.add('is-active');
+    //     } else {
+    //         // Don't remove is-active from LCP image container to keep it visible
+    //         if (!hasLcpImage) {
+    //             sliderSlider.classList.remove('is-active');
+    //         }
+    //     }
+    // });
 
-    // Select all elements with class "thumbnail-list"
-    const allThumbnailLists = document.querySelectorAll('.thumbnail-list');
+    // // Select all elements with class "thumbnail-list"
+    // const allThumbnailLists = document.querySelectorAll('.thumbnail-list');
 
-    // Loop through each element and check its data-imageSkin attribute
-    allThumbnailLists.forEach((thumbnailList) => {
-        const skin = thumbnailList.getAttribute('data-imageSkin');
-        // If the attribute includes the activeSkin, add class "thumbnail-list-active"
-        if (skin.includes(activeSkin)) {
-            thumbnailList.classList.add('thumbnail-list-active');
-        } else {
-            // Otherwise, remove class "thumbnail-list-active"
-            thumbnailList.classList.remove('thumbnail-list-active');
-        }
-    });
+    // // Loop through each element and check its data-imageSkin attribute
+    // allThumbnailLists.forEach((thumbnailList) => {
+    //     const skin = thumbnailList.getAttribute('data-imageSkin');
+    //     // If the attribute includes the activeSkin, add class "thumbnail-list-active"
+    //     if (skin.includes(activeSkin)) {
+    //         thumbnailList.classList.add('thumbnail-list-active');
+    //     } else {
+    //         // Otherwise, remove class "thumbnail-list-active"
+    //         thumbnailList.classList.remove('thumbnail-list-active');
+    //     }
+    // });
 
-    // Select all elements with class "product-media-modal__content.carousel"
-    const allZoomSliders = document.querySelectorAll('.product-media-modal__content.carousel');
+    // // Select all elements with class "product-media-modal__content.carousel"
+    // const allZoomSliders = document.querySelectorAll('.product-media-modal__content.carousel');
 
-    // Loop through each element and check its data-imageSkin attribute
-    allZoomSliders.forEach((slider) => {
-        const skin = slider.getAttribute('data-imageSkin');
-        // If the attribute includes the activeSkin, add class "thumbnail-list-active"
-        if (skin.includes(activeSkin)) {
-            slider.classList.add('--is-active');
-        } else {
-            // Otherwise, remove class "thumbnail-list-active"
-            slider.classList.remove('--is-active');
-        }
-    });
+    // // Loop through each element and check its data-imageSkin attribute
+    // allZoomSliders.forEach((slider) => {
+    //     const skin = slider.getAttribute('data-imageSkin');
+    //     // If the attribute includes the activeSkin, add class "thumbnail-list-active"
+    //     if (skin.includes(activeSkin)) {
+    //         slider.classList.add('--is-active');
+    //     } else {
+    //         // Otherwise, remove class "thumbnail-list-active"
+    //         slider.classList.remove('--is-active');
+    //     }
+    // });
 
     // Check if random skin types should be used and the original active skin was 'default'
     if (typeof useRandomShades !== 'undefined' && useRandomShades && (originalActiveSkin === 'default' || originalActiveSkin === "null")) {
@@ -317,13 +317,13 @@ function setActiveSlider(activeSkin, previousSkin = null) {
         return;
     }
 
-    updateAllSkinPickerImages(activeSkin);
+    updateBodySkinClass(activeSkin);
 
 }
 
 let splideShadesSlider = null;
 
-function updateAllSkinPickerImages(activeSkin) {
+function updateBodySkinClass(activeSkin) {
     // add activeSkin as a class to the body and remove previous skin class
     const previousSkinClass = Array.from(document.body.classList).find(cls => cls.startsWith('skin-'));
     if (previousSkinClass) {
@@ -382,7 +382,6 @@ function init() {
     } else activeSkin = 'default';
     /* Show/hide images */
     setActiveSlider(activeSkin);
-    // setActiveSlider('medium');
 
     // Add/Remove default class to pickers
     setDefaultSkinType();
@@ -482,7 +481,7 @@ window.addEventListener('resize', () => {
 document.addEventListener('cartChanged', () => {
     const active = localStorage.getItem('activeSkin') || 'default';
     // Apply after the next paint so DOM injected by the cart render is settled
-    requestAnimationFrame(() => updateAllSkinPickerImages(active));
+    requestAnimationFrame(() => updateBodySkinClass(active));
 });
 
 
