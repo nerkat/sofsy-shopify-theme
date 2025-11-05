@@ -16655,31 +16655,30 @@ const initMobileGallery = /* @__PURE__ */ __name(() => {
         }
         thumbnail.addEventListener("click", (e) => {
           const thumbnailContainer = thumbnail.closest(".thumbnail-vertical-slider");
-          if (thumbnailContainer) {
-            let animateScroll = function(currentTime) {
-              const elapsed = currentTime - startTime;
-              const progress = Math.min(elapsed / duration, 1);
-              const easeProgress = 1 - Math.pow(1 - progress, 3);
-              thumbnailContainer.scrollLeft = currentScrollLeft + distance * easeProgress;
-              if (progress < 1) {
-                requestAnimationFrame(animateScroll);
-              }
-            };
-            __name(animateScroll, "animateScroll");
-            const containerRect = thumbnailContainer.getBoundingClientRect();
-            const thumbnailRect = thumbnail.getBoundingClientRect();
-            const targetScrollLeft = thumbnailContainer.scrollLeft + (thumbnailRect.left - containerRect.left) - containerRect.width / 2 + thumbnailRect.width / 2;
-            const maxScrollLeft = thumbnailContainer.scrollWidth - thumbnailContainer.clientWidth;
-            const clampedTargetScrollLeft = Math.max(0, Math.min(targetScrollLeft, maxScrollLeft));
-            const currentScrollLeft = thumbnailContainer.scrollLeft;
-            const distance = clampedTargetScrollLeft - currentScrollLeft;
-            if (Math.abs(distance) < 5) {
-              return;
-            }
-            const duration = 300;
-            const startTime = performance.now();
-            requestAnimationFrame(animateScroll);
+          if (!thumbnailContainer) return;
+          const containerRect = thumbnailContainer.getBoundingClientRect();
+          const thumbnailRect = thumbnail.getBoundingClientRect();
+          const targetScrollLeft = thumbnailContainer.scrollLeft + (thumbnailRect.left - containerRect.left) - containerRect.width / 2 + thumbnailRect.width / 2;
+          const maxScrollLeft = thumbnailContainer.scrollWidth - thumbnailContainer.clientWidth;
+          const clampedTargetScrollLeft = Math.max(0, Math.min(targetScrollLeft, maxScrollLeft));
+          const currentScrollLeft = thumbnailContainer.scrollLeft;
+          const distance = clampedTargetScrollLeft - currentScrollLeft;
+          if (Math.abs(distance) < 5) {
+            return;
           }
+          const duration = 300;
+          const startTime = performance.now();
+          function animateScroll(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const easeProgress = 1 - Math.pow(1 - progress, 3);
+            thumbnailContainer.scrollLeft = currentScrollLeft + distance * easeProgress;
+            if (progress < 1) {
+              requestAnimationFrame(animateScroll);
+            }
+          }
+          __name(animateScroll, "animateScroll");
+          requestAnimationFrame(animateScroll);
         });
       });
     });
@@ -16704,7 +16703,7 @@ const initMobileGallery = /* @__PURE__ */ __name(() => {
       slider.go(0);
     });
     window.addEventListener("thumbnailClicked", (e) => {
-      if (slider.root.classList.contains("slider-active")) {
+      if (isVisible(slider.root)) {
         slider.go(e.detail.index);
       }
     });
