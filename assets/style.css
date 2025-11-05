@@ -4108,12 +4108,7 @@ body.pre-load * {
 
 body.skin-dark .skinPickerImage_card[data-imageskin="dark"],
 body.skin-light .skinPickerImage_card[data-imageskin="light"],
-body.skin-medium .skinPickerImage_card[data-imageskin="medium"] {
-  opacity: 1 !important;
-  pointer-events: all;
-  display: initial !important;
-}
-
+body.skin-medium .skinPickerImage_card[data-imageskin="medium"],
 body.skin-random [data-imagesgroupforskin].skin-dark .skinPickerImage_card[data-imageskin="dark"],
 body.skin-random [data-imagesgroupforskin].skin-light .skinPickerImage_card[data-imageskin="light"],
 body.skin-random [data-imagesgroupforskin].skin-medium .skinPickerImage_card[data-imageskin="medium"] {
@@ -4124,7 +4119,10 @@ body.skin-random [data-imagesgroupforskin].skin-medium .skinPickerImage_card[dat
 
 body.skin-dark .main-mobile-slider[data-imageskin="dark"],
 body.skin-light .main-mobile-slider[data-imageskin="light"],
-body.skin-medium .main-mobile-slider[data-imageskin="medium"] {
+body.skin-medium .main-mobile-slider[data-imageskin="medium"],
+body.skin-random [data-imagesgroupforskin].skin-dark .main-mobile-slider[data-imageskin="dark"],
+body.skin-random [data-imagesgroupforskin].skin-light .main-mobile-slider[data-imageskin="light"],
+body.skin-random [data-imagesgroupforskin].skin-medium .main-mobile-slider[data-imageskin="medium"] {
   position: relative;
   opacity: 1;
   display: block;

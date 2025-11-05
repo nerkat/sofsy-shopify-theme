@@ -203,7 +203,7 @@ function setGroupSkinClass(group, shade) {
 }
 
 // Function to set the active slider
-function setActiveSlider(activeSkin, previousSkin = null) {
+function setActiveSlider(activeSkin) {
     // create random skin from the available options: light, medium, dark
     const availableOptions = ['light', 'medium', 'dark'];
     let randomSkin = availableOptions[Math.floor(Math.random() * availableOptions.length)];

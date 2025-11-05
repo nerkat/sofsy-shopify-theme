@@ -64,7 +64,11 @@
         {{ section.settings.skin_picker_hover_text }}
       </div>
     </div>
-    <div class="grid__item product__media-wrapper no-opacity">
+    <div
+      class="grid__item product__media-wrapper no-opacity"
+      data-imagesGroupForSkin
+      data-product="{{ product.id }}"
+    >
       <div id="GalleryStatus-{{ section.id }}" class="visually-hidden" role="status"></div>
 
       {% render 'product-gallery' %}
@@ -1126,59 +1130,61 @@
         {% if product.media.size == 1 %}
           {% assign has_single_skin_img = true %}
         {% endif %}
-        {% comment %} <div
-          class="product-media-modal__content gradient carousel --is-active splide"
-          role="document"
-          data-has-single-skin-img="{{ has_single_skin_img }}"
-          aria-label="{{ 'products.modal.label' | t }}"
-          tabindex="0"
-          data-imageSkin="default"
-        >
-          <div class="splide__track">
-            <div class="splide__list">
-              {% assign skinTypes = 'default,dark,medium,light' | split: ',' %}
-              {% assign defaultMediaSkin = 'default' %}
+        {% comment %}
+          <div
+            class="product-media-modal__content gradient carousel --is-active splide"
+            role="document"
+            data-has-single-skin-img="{{ has_single_skin_img }}"
+            aria-label="{{ 'products.modal.label' | t }}"
+            tabindex="0"
+            data-imageSkin="default"
+          >
+            <div class="splide__track">
+              <div class="splide__list">
+                {% assign skinTypes = 'default,dark,medium,light' | split: ',' %}
+                {% assign defaultMediaSkin = 'default' %}
 
-              {% for i in (1..3) %}
-                {% assign skinMetafield = 'sofsy_skin' | append: i | append: '_gallery_images_f' %}
-                {% if product.metafields.meta[skinMetafield] == blank %}
-                  {% assign defaultMediaSkin = defaultMediaSkin | append: '|' | append: skinTypes[i] %}
-                {% endif %}
-              {% endfor %}
+                {% for i in (1..3) %}
+                  {% assign skinMetafield = 'sofsy_skin' | append: i | append: '_gallery_images_f' %}
+                  {% if product.metafields.meta[skinMetafield] == blank %}
+                    {% assign defaultMediaSkin = defaultMediaSkin | append: '|' | append: skinTypes[i] %}
+                  {% endif %}
+                {% endfor %}
 
-              {% if product.selected_or_first_available_variant.featured_media != null %}
-                {% assign media = product.selected_or_first_available_variant.featured_media %}
+                {% if product.selected_or_first_available_variant.featured_media != null %}
+                  {% assign media = product.selected_or_first_available_variant.featured_media %}
 
-                <div class="carousel-cell product-carousel-cell splide__slide">
-                  {% render 'product-media',
-                    media: media,
-                    loop: section.settings.enable_video_looping,
-                    variant_image: section.settings.hide_variants,
-                    skin: defaultMediaSkin
-                  %}
-                </div>
-              {% endif %}
-
-              {%- for media in product.media -%}
-                {% if section.settings.hide_variants and variant_images contains media.src %}
-                  {% assign variant_image = true %}
-                {% else %}
-                  {% assign variant_image = false %}
-                {% endif %}
-                {% unless media.id == product.selected_or_first_available_variant.featured_media.id %}
                   <div class="carousel-cell product-carousel-cell splide__slide">
                     {% render 'product-media',
                       media: media,
                       loop: section.settings.enable_video_looping,
-                      variant_image: variant_image,
+                      variant_image: section.settings.hide_variants,
                       skin: defaultMediaSkin
                     %}
                   </div>
-                {% endunless %}
-              {%- endfor -%}
+                {% endif %}
+
+                {%- for media in product.media -%}
+                  {% if section.settings.hide_variants and variant_images contains media.src %}
+                    {% assign variant_image = true %}
+                  {% else %}
+                    {% assign variant_image = false %}
+                  {% endif %}
+                  {% unless media.id == product.selected_or_first_available_variant.featured_media.id %}
+                    <div class="carousel-cell product-carousel-cell splide__slide">
+                      {% render 'product-media',
+                        media: media,
+                        loop: section.settings.enable_video_looping,
+                        variant_image: variant_image,
+                        skin: defaultMediaSkin
+                      %}
+                    </div>
+                  {% endunless %}
+                {%- endfor -%}
+              </div>
             </div>
           </div>
-        </div> {% endcomment %}
+        {% endcomment %}
         {% for i in (1..3) %}
           {% assign skinCount = 0 %}
           {% assign skinMetafield = 'sofsy_skin' | append: i | append: '_gallery_images_f' %}

@@ -9804,7 +9804,7 @@ document.addEventListener("click", function(event) {
   }
 }, false);
 function setActiveSkinType(activeSkin, shouldSetImage = true) {
-  let previousActiveSkin = localStorage.getItem("activeSkin");
+  localStorage.getItem("activeSkin");
   localStorage.setItem("activeSkin", activeSkin);
   if (shouldSetImage) {
     window.setActiveSkinImage();
@@ -9828,7 +9828,7 @@ function setActiveSkinType(activeSkin, shouldSetImage = true) {
       console.error("Error:", error);
     });
   }
-  setActiveSlider(activeSkin, previousActiveSkin);
+  setActiveSlider(activeSkin);
   document.dispatchEvent(new Event("skinPickerChange"));
   setDefaultSkinType();
 }
@@ -9914,7 +9914,7 @@ function setGroupSkinClass(group, shade) {
   updateBodySkinClass("random");
 }
 __name(setGroupSkinClass, "setGroupSkinClass");
-function setActiveSlider(activeSkin, previousSkin = null) {
+function setActiveSlider(activeSkin) {
   const availableOptions = ["light", "medium", "dark"];
   let randomSkin = availableOptions[Math.floor(Math.random() * availableOptions.length)];
   const originalActiveSkin = activeSkin;

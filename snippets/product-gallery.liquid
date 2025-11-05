@@ -17,33 +17,35 @@
   {% assign has_single_skin_img = true %}
 {% endif %}
 
-{% comment %} <div
-  class="main-mobile-slider splide slider-active"
-  data-has-single-skin-img="{{ has_single_skin_img }}"
-  data-imageSkin="{{ defaultMediaSkin }}"
->
-  <div class="splide__track">
-    <div class="carousel splide__list">
-      {% assign skinMetafield = 'sofsy_skin' | append: i | append: '_gallery_images_f' %}
-      {% for media in product.media %}
-        <div
-          class="skinPickerImage splide__slide"
-          data-media-id="{{ section.id }}-{{ media.id }}"
-          data-imageSkin="{{ defaultMediaSkin }}"
-        >
-          {%- liquid
-            assign media_position = media_position | default: 0 | plus: 1
-            assign lazy_load = false
-            if media_position > 1
-              assign lazy_load = true
-            endif
-            render 'product-thumbnail', media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
-          -%}
-        </div>
-      {% endfor %}
+{% comment %}
+  <div
+    class="main-mobile-slider splide slider-active"
+    data-has-single-skin-img="{{ has_single_skin_img }}"
+    data-imageSkin="{{ defaultMediaSkin }}"
+  >
+    <div class="splide__track">
+      <div class="carousel splide__list">
+        {% assign skinMetafield = 'sofsy_skin' | append: i | append: '_gallery_images_f' %}
+        {% for media in product.media %}
+          <div
+            class="skinPickerImage splide__slide"
+            data-media-id="{{ section.id }}-{{ media.id }}"
+            data-imageSkin="{{ defaultMediaSkin }}"
+          >
+            {%- liquid
+              assign media_position = media_position | default: 0 | plus: 1
+              assign lazy_load = false
+              if media_position > 1
+                assign lazy_load = true
+              endif
+              render 'product-thumbnail', media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
+            -%}
+          </div>
+        {% endfor %}
+      </div>
     </div>
   </div>
-</div> {% endcomment %}
+{% endcomment %}
 {% for i in (1..3) %}
   {% assign skinCount = 0 %}
   {% assign skinMetafield = 'sofsy_skin' | append: i | append: '_gallery_images_f' %}
@@ -64,7 +66,6 @@
     class="main-mobile-slider splide"
     data-has-single-skin-img="{{ has_single_skin_img }}"
     data-imageSkin="{{ skinTypes[i] }}"
-    data-product="{{ item.product.id }}"
   >
     <div class="splide__track">
       <div class="carousel splide__list">
@@ -83,7 +84,7 @@
                 if media_position > 1
                   assign lazy_load = true
                 endif
-                render 'product-thumbnail',index: forloop.index, media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
+                render 'product-thumbnail', index: forloop.index, media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
               -%}
             </div>
           {% endfor %}
