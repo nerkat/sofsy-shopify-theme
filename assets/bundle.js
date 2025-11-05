@@ -2,7 +2,7 @@ var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
-var _a, _b, _c, _d, _e;
+var _a, _b, _c, _d;
 /* empty css      */
 import { S as Splide } from "./featured-collection-script.js";
 function waitForElm(selector) {
@@ -3800,6 +3800,63 @@ document.addEventListener("DOMContentLoaded", function(event) {
   __name(showHideProductTypesMenuOnScroll, "showHideProductTypesMenuOnScroll");
   showHideProductTypesMenuOnScroll();
 });
+const _DetailsModal = class _DetailsModal extends HTMLElement {
+  constructor() {
+    super();
+    this.detailsContainer = this.querySelector("details");
+    this.summaryToggle = this.querySelector("summary");
+    this.detailsContainer.addEventListener(
+      "keyup",
+      (event) => event.code.toUpperCase() === "ESCAPE" && this.close()
+    );
+    this.summaryToggle.addEventListener(
+      "click",
+      this.onSummaryClick.bind(this)
+    );
+    this.querySelector('button[type="button"]').addEventListener(
+      "click",
+      this.close.bind(this)
+    );
+    this.summaryToggle.setAttribute("role", "button");
+  }
+  isOpen() {
+    return this.detailsContainer.hasAttribute("open");
+  }
+  onSummaryClick(event) {
+    event.preventDefault();
+    event.target.closest("details").hasAttribute("open") ? this.close() : this.open(event);
+  }
+  onBodyClick(event) {
+    if (!this.contains(event.target) || event.target.classList.contains("modal-overlay")) this.close(false);
+  }
+  open(event) {
+    this.onBodyClickEvent = this.onBodyClickEvent || this.onBodyClick.bind(this);
+    event.target.closest("details").setAttribute("open", true);
+    setTimeout(() => {
+      event.target.closest("details").classList.add("--is-active");
+      document.querySelector("html").classList.add("menu-open");
+    }, 50);
+    document.querySelector("html").addEventListener("click", this.onBodyClickEvent);
+    document.querySelector("html").classList.add("overflow-hidden");
+    trapFocus(
+      this.detailsContainer.querySelector('[tabindex="-1"]'),
+      this.detailsContainer.querySelector('input:not([type="hidden"])')
+    );
+  }
+  close(focusToggle = true) {
+    setTimeout(() => {
+      this.detailsContainer.removeAttribute("open");
+      document.querySelector("html").classList.remove("menu-open");
+    }, 800);
+    removeTrapFocus(focusToggle ? this.summaryToggle : null);
+    this.detailsContainer.classList.remove("--is-active");
+    document.querySelector("html").removeEventListener("click", this.onBodyClickEvent);
+    document.documentElement.classList.remove("overflow-hidden");
+  }
+};
+__name(_DetailsModal, "DetailsModal");
+let DetailsModal = _DetailsModal;
+customElements.define("details-modal", DetailsModal);
 const _LocalizationForm = class _LocalizationForm extends HTMLElement {
   constructor() {
     super();
@@ -6550,7 +6607,7 @@ function _iterableToArrayLimit$2(arr, i) {
   var _arr = [];
   var _n = true;
   var _d2 = false;
-  var _s, _e2;
+  var _s, _e;
   try {
     for (_i = _i.call(arr); !(_n = (_s = _i.next()).done); _n = true) {
       _arr.push(_s.value);
@@ -6558,12 +6615,12 @@ function _iterableToArrayLimit$2(arr, i) {
     }
   } catch (err) {
     _d2 = true;
-    _e2 = err;
+    _e = err;
   } finally {
     try {
       if (!_n && _i["return"] != null) _i["return"]();
     } finally {
-      if (_d2) throw _e2;
+      if (_d2) throw _e;
     }
   }
   return _arr;
@@ -7793,7 +7850,7 @@ function _iterableToArrayLimit$1(arr, i) {
   var _arr = [];
   var _n = true;
   var _d2 = false;
-  var _s, _e2;
+  var _s, _e;
   try {
     for (_i = _i.call(arr); !(_n = (_s = _i.next()).done); _n = true) {
       _arr.push(_s.value);
@@ -7801,12 +7858,12 @@ function _iterableToArrayLimit$1(arr, i) {
     }
   } catch (err) {
     _d2 = true;
-    _e2 = err;
+    _e = err;
   } finally {
     try {
       if (!_n && _i["return"] != null) _i["return"]();
     } finally {
-      if (_d2) throw _e2;
+      if (_d2) throw _e;
     }
   }
   return _arr;
@@ -8143,7 +8200,7 @@ function _iterableToArrayLimit(arr, i) {
   var _arr = [];
   var _n = true;
   var _d2 = false;
-  var _s, _e2;
+  var _s, _e;
   try {
     for (_i = _i.call(arr); !(_n = (_s = _i.next()).done); _n = true) {
       _arr.push(_s.value);
@@ -8151,12 +8208,12 @@ function _iterableToArrayLimit(arr, i) {
     }
   } catch (err) {
     _d2 = true;
-    _e2 = err;
+    _e = err;
   } finally {
     try {
       if (!_n && _i["return"] != null) _i["return"]();
     } finally {
-      if (_d2) throw _e2;
+      if (_d2) throw _e;
     }
   }
   return _arr;
@@ -9912,163 +9969,6 @@ if (!customElements.get("product-form")) {
       }
     }, __name(_d, "ProductForm"), _d)
   );
-}
-let lastTranslateY = 0;
-let rafId = null;
-function getVerticalPositionPercentage(event, amplificationFactor = 1.3) {
-  const img = event.target;
-  const imgHeight = img.offsetHeight;
-  const containerHeight = img.parentElement.offsetHeight;
-  const excessHeight = Math.max(0, imgHeight - containerHeight);
-  const containerRect = img.parentElement.getBoundingClientRect();
-  const containerCenterY = containerRect.top + containerHeight / 2;
-  let verticalPositionPercent = (event.clientY - containerCenterY) / containerHeight * 100;
-  verticalPositionPercent = -verticalPositionPercent;
-  let translateY = verticalPositionPercent / 100 * excessHeight;
-  translateY *= amplificationFactor;
-  translateY = Math.max(Math.min(translateY, excessHeight / 2 - 1), -(excessHeight / 2) + 1);
-  translateY = Math.round(translateY);
-  if (translateY !== lastTranslateY) {
-    lastTranslateY = translateY;
-    if (rafId !== null) {
-      cancelAnimationFrame(rafId);
-    }
-    rafId = requestAnimationFrame(() => {
-      const debouncedTranslate = debounce((translateY2) => {
-        img.style.transform = `translateY(${translateY2}px)`;
-      }, 100);
-      debouncedTranslate(translateY);
-    });
-  }
-}
-__name(getVerticalPositionPercentage, "getVerticalPositionPercentage");
-function debounce(func, wait) {
-  let timeout;
-  return /* @__PURE__ */ __name(function executedFunction(...args) {
-    const later = /* @__PURE__ */ __name(() => {
-      clearTimeout(timeout);
-      func(...args);
-    }, "later");
-    clearTimeout(timeout);
-    timeout = setTimeout(later, wait);
-  }, "executedFunction");
-}
-__name(debounce, "debounce");
-if (!customElements.get("product-modal") && document.getElementById("main-product")) {
-  customElements.define("product-modal", (_e = class extends ModalDialog {
-    constructor() {
-      super();
-      this.slider = null;
-    }
-    init(el, index) {
-      let showArrows = true;
-      let destroy = true;
-      if (el.dataset.showArrows === "false") {
-        showArrows = false;
-      }
-      if (el.dataset.hasSingleSkinImg === "false") {
-        destroy = false;
-      }
-      this.slider = new Splide(el, {
-        pagination: false,
-        drag: false,
-        arrows: showArrows,
-        destroy,
-        start: index,
-        type: "loop",
-        arrowPath: "M1.24796 20.2188L0.466675 19.3713L8.90411 10.2188L0.466675 1.06625L1.24796 0.21875L10.4667 10.2188L1.24796 20.2188Z"
-      });
-      this.slider.on("ready", () => {
-        this.initVideoSlide(el);
-      });
-      this.slider.on("mounted", () => {
-        this.initVideoSlide(el);
-      });
-      this.slider.mount();
-      this.querySelectorAll(".product-media-modal__content .carousel-cell img").forEach((element) => {
-        if (window.innerWidth >= 1025) {
-          element.addEventListener("mousemove", getVerticalPositionPercentage);
-        }
-      });
-    }
-    initVideoSlide(element) {
-      element.querySelectorAll(".splide__slide.is-active").forEach((slide) => {
-        const videoOverlay = slide.querySelector(".video-overlay");
-        videoOverlay == null ? void 0 : videoOverlay.addEventListener("click", () => {
-          this.hide();
-          const slideMediaId = slide.querySelector("deferred-media").getAttribute("data-media-id");
-          const mainGalleryVideoOpener = document.querySelector(`.product__media-toggle[data-media-id="${slideMediaId}"]`);
-          if (mainGalleryVideoOpener.classList.contains("--is-active")) {
-            mainGalleryVideoOpener.classList.remove("--is-active");
-          }
-        });
-      });
-    }
-    hide() {
-      super.hide();
-      this.slider.destroy();
-      this.slider = null;
-    }
-    show(opener) {
-      super.show(opener);
-      this.showActiveMedia();
-      this.scrollSlidesToCenter();
-    }
-    scrollSlidesToCenter() {
-      this.querySelectorAll(".carousel-cell").forEach((element) => {
-        element.scrollLeft = element.scrollWidth / 2 - element.clientWidth / 2;
-      });
-    }
-    showActiveMedia() {
-      this.querySelectorAll(".splide.active").forEach((element) => {
-        element.classList.remove("active");
-      });
-      const activeMedia = this.querySelector(`[data-media-id="${this.openedBy.getAttribute("data-media-id")}"]`);
-      if (activeMedia === null) return;
-      const activeMediaTemplate = activeMedia.querySelector("template");
-      const activeMediaContent = activeMediaTemplate ? activeMediaTemplate.content : null;
-      const splideInstances = document.querySelectorAll(".product-media-modal__content.splide");
-      const mobileSliders = document.querySelectorAll(".main-mobile-slider");
-      const mainMobileSlider = Array.from(mobileSliders).find((el) => isVisible(el));
-      const desktopSliders = document.querySelectorAll(".sliderDesktop");
-      const sliderComponentActive = Array.from(desktopSliders).find((el) => isVisible(el));
-      const allMobileSlides = mainMobileSlider.querySelectorAll(".splide__slide");
-      if (window.innerWidth <= 988 && mainMobileSlider) {
-        if (allMobileSlides.length > 1) {
-          activeProductGallerySlide = mainMobileSlider.querySelector(".splide__slide.is-active");
-        } else if (allMobileSlides.length === 1) {
-          activeProductGallerySlide = allMobileSlides[0];
-        }
-      } else if (sliderComponentActive) {
-        activeProductGallerySlide = sliderComponentActive.querySelector(".splide__slide.is-active");
-      }
-      let activeMediaHTMLElement;
-      if (activeProductGallerySlide.querySelector("video")) {
-        activeMediaHTMLElement = "video";
-      } else if (activeProductGallerySlide.querySelector("img")) {
-        activeMediaHTMLElement = "img";
-      }
-      const targetMediaIdAttribute = activeProductGallerySlide.dataset.mediaId;
-      const match = targetMediaIdAttribute.match(/\d+(?=\D*$)/);
-      const targetMediaId = match ? match[0] : null;
-      const carouselCells = document.querySelector(`.product-media-modal__dialog.--is-active ${activeMediaHTMLElement}[data-media-id="${targetMediaId}"]`).closest(".splide").querySelectorAll(".splide__slide:not(.splide__slide--clone)");
-      let index = 0;
-      carouselCells.forEach((element, i) => {
-        if (element.firstElementChild.dataset.mediaId == targetMediaId) {
-          index = i;
-        }
-      });
-      splideInstances.forEach((splideInstance) => {
-        if (splideInstance) {
-          this.init(splideInstance, index);
-        }
-      });
-      const container2 = this.querySelector('[role="document"]');
-      container2.scrollLeft = (activeMedia.width - container2.clientWidth) / 2;
-      if (activeMedia.nodeName == "DEFERRED-MEDIA" && activeMediaContent && activeMediaContent.querySelector(".js-youtube"))
-        activeMedia.loadContent();
-    }
-  }, __name(_e, "ProductModal"), _e));
 }
 const _SofsyProductAndVideo = class _SofsyProductAndVideo {
   constructor() {
