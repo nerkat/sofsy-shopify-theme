@@ -9400,9 +9400,10 @@ const _SofsyProductDetail = class _SofsyProductDetail {
     this.scrollToTabs();
     this.openSizeGuideFromLink();
     window.addEventListener("resize", () => {
-      const desktopSliders = document.querySelectorAll(".sliderDesktop");
-      const sliderComponentActive = Array.from(desktopSliders).find((el) => isVisible(el));
-      const item = sliderComponentActive.querySelector(".product__media-item.is-active");
+      var _a2;
+      const unified = document.querySelector(".product-gallery");
+      const activeRoot = unified || Array.from(document.querySelectorAll(".sliderDesktop")).find((el) => isVisible(el));
+      const item = (_a2 = activeRoot == null ? void 0 : activeRoot.querySelector) == null ? void 0 : _a2.call(activeRoot, ".product__media-item.is-active");
       if (item) {
         item.scrollIntoView({ behavior: "instant", block: "center" });
       }
@@ -9668,14 +9669,19 @@ const _SofsyProductDetail = class _SofsyProductDetail {
         this.initBottomPanel();
         initTabs();
         let slideToShow;
-        if (window.innerWidth <= 1024) {
-          const mobileSliders = document.querySelectorAll(".main-mobile-slider");
-          const mainMobileSlider = Array.from(mobileSliders).find((el) => isVisible(el));
-          slideToShow = mainMobileSlider.querySelector(".splide__slide.is-active img") || document.querySelector(".main-mobile-slider .splide__slide.is-active img");
+        const unified = document.querySelector(".product-gallery");
+        if (unified) {
+          slideToShow = unified.querySelector(".splide__slide.is-active img") || unified.querySelector(".splide__slide img");
         } else {
-          const desktopSliders = document.querySelectorAll(".sliderDesktop");
-          const sliderComponentActive = Array.from(desktopSliders).find((el) => isVisible(el));
-          slideToShow = sliderComponentActive.querySelector(".splide__slide.is-active img");
+          if (window.innerWidth <= 1024) {
+            const mobileSliders = document.querySelectorAll(".main-mobile-slider");
+            const mainMobileSlider = Array.from(mobileSliders).find((el) => isVisible(el));
+            slideToShow = (mainMobileSlider == null ? void 0 : mainMobileSlider.querySelector(".splide__slide.is-active img")) || document.querySelector(".main-mobile-slider .splide__slide.is-active img");
+          } else {
+            const desktopSliders = document.querySelectorAll(".sliderDesktop");
+            const sliderComponentActive = Array.from(desktopSliders).find((el) => isVisible(el));
+            slideToShow = sliderComponentActive == null ? void 0 : sliderComponentActive.querySelector(".splide__slide.is-active img");
+          }
         }
         if (slideToShow) {
           slideToShow.addEventListener("load", function() {
@@ -9697,13 +9703,15 @@ const _SofsyProductDetail = class _SofsyProductDetail {
       if (!event.target.matches(".color-swatch__item a")) return;
       const pageUrl = event.target.dataset.productUrl;
       event.preventDefault();
-      let activeSlider;
-      if (window.innerWidth >= 989) {
-        const desktopSliders = document.querySelectorAll(".sliderDesktop");
-        activeSlider = Array.from(desktopSliders).find((el) => isVisible(el));
-      } else {
-        const desktopSliders = document.querySelectorAll(".main-mobile-slider");
-        activeSlider = Array.from(desktopSliders).find((el) => isVisible(el));
+      let activeSlider = document.querySelector(".product-gallery");
+      if (!activeSlider) {
+        if (window.innerWidth >= 989) {
+          const desktopSliders = document.querySelectorAll(".sliderDesktop");
+          activeSlider = Array.from(desktopSliders).find((el) => isVisible(el));
+        } else {
+          const mobileSliders = document.querySelectorAll(".main-mobile-slider");
+          activeSlider = Array.from(mobileSliders).find((el) => isVisible(el));
+        }
       }
       let slides = activeSlider.querySelectorAll(".splide__slide:not(.splide__slide--clone)"), activeElementIndex;
       slides.forEach((element, index) => {
@@ -10116,87 +10124,128 @@ const _SofsyProductAndVideo = class _SofsyProductAndVideo {
 __name(_SofsyProductAndVideo, "SofsyProductAndVideo");
 let SofsyProductAndVideo = _SofsyProductAndVideo;
 new SofsyProductAndVideo();
-const initMobileGallery = /* @__PURE__ */ __name(() => {
-  moveIndicatorTo();
-  const elements = document.querySelectorAll(".main-mobile-slider");
-  const defaultSliderIndex = window.sessionStorage.getItem("defaultSliderIndex") || 0;
-  let startIndex = parseInt(defaultSliderIndex, 10);
-  elements.forEach((element) => {
-    let destroy = true;
-    if (element.dataset.hasSingleSkinImg === "false") {
-      destroy = false;
+function getOptions(isDesktop) {
+  return isDesktop ? {
+    type: "slide",
+    pagination: false,
+    arrows: false,
+    direction: "ttb",
+    wheel: true,
+    height: "100svh",
+    speed: 700,
+    wheelSleep: 1e3,
+    easing: "cubic-bezier(0.42, 0, 0.58, 1)"
+  } : {
+    type: "slide",
+    pagination: false,
+    arrows: true,
+    perPage: 1,
+    drag: true,
+    rewind: false,
+    rewindByDrag: false,
+    dragMinThreshold: { touch: 10, mouse: 0 },
+    arrowPath: "M1.24796 20.2188L0.466675 19.3713L8.90411 10.2188L0.466675 1.06625L1.24796 0.21875L10.4667 10.2188L1.24796 20.2188Z"
+  };
+}
+__name(getOptions, "getOptions");
+function selectActiveSkin() {
+  const stored = localStorage.getItem("activeSkin");
+  return stored || "dark";
+}
+__name(selectActiveSkin, "selectActiveSkin");
+function moveIndicatorTo(thumb) {
+  if (!thumb) {
+    const thumbs = document.querySelectorAll(".thumbnail-list__item");
+    thumb = Array.from(thumbs).find((el) => isVisible(el));
+  }
+  if (!thumb) return;
+  const scrollContainer = thumb.closest(".thumbnail-vertical-slider");
+  if (!scrollContainer) return;
+  const indicator = scrollContainer.querySelector(".thumb-indicator");
+  if (!indicator) return;
+  const thumbRect = thumb.getBoundingClientRect();
+  const containerRect = scrollContainer.getBoundingClientRect();
+  const offsetLeft = thumbRect.left - containerRect.left + scrollContainer.scrollLeft;
+  const centerOffset = offsetLeft + thumb.offsetWidth / 2 - indicator.offsetWidth / 2;
+  indicator.style.transform = `translateX(${centerOffset}px)`;
+}
+__name(moveIndicatorTo, "moveIndicatorTo");
+function bindThumbSelection(startIndex) {
+  document.querySelectorAll(".thumbnail-list__item").forEach((thumbnail) => {
+    thumbnail.classList.remove("selected");
+    if (Number(thumbnail.dataset.mediaPosition) === Number(startIndex)) {
+      thumbnail.classList.add("selected");
+      moveIndicatorTo(thumbnail);
     }
-    const slider = new Splide(element, {
-      pagination: false,
-      arrows: true,
-      type: "slide",
-      destroy,
-      start: startIndex,
-      perPage: 1,
-      drag: true,
-      rewind: false,
-      rewindByDrag: false,
-      // Make touch drags less sensitive to avoid collisions with pinch gestures
-      dragMinThreshold: { touch: 10, mouse: 0 },
-      arrowPath: "M1.24796 20.2188L0.466675 19.3713L8.90411 10.2188L0.466675 1.06625L1.24796 0.21875L10.4667 10.2188L1.24796 20.2188Z"
-    });
-    slider.on("ready", () => {
-      document.querySelectorAll(".thumbnail-list__item").forEach((thumbnail) => {
-        thumbnail.classList.remove("selected");
-        if (thumbnail.dataset.mediaPosition == startIndex) {
-          thumbnail.classList.add("selected");
-          moveIndicatorTo(thumbnail);
+    thumbnail.addEventListener("click", () => moveIndicatorTo(thumbnail));
+  });
+}
+__name(bindThumbSelection, "bindThumbSelection");
+function updateProgressBar(rootEl, splide) {
+  var _a2, _b2, _c2;
+  const bar = rootEl.querySelector(".pdp-slider-progress-bar");
+  if (!bar) return;
+  const end = ((_c2 = (_b2 = (_a2 = splide == null ? void 0 : splide.Components) == null ? void 0 : _a2.Controller) == null ? void 0 : _b2.getEnd) == null ? void 0 : _c2.call(_b2)) + 1 || 1;
+  const rate = Math.min((((splide == null ? void 0 : splide.index) || 0) + 1) / end, 1);
+  bar.style.height = String(100 * rate) + "%";
+  const slideCount = rootEl.querySelectorAll("li.splide__slide").length;
+  bar.parentElement.style.opacity = slideCount <= 1 ? 0 : 1;
+}
+__name(updateProgressBar, "updateProgressBar");
+function scrollToTop() {
+  const viewPortPosition = window.scrollY;
+  if (viewPortPosition > 0) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+__name(scrollToTop, "scrollToTop");
+function mountUnifiedGallery() {
+  const container2 = document.querySelector(".product-gallery");
+  if (!container2) return;
+  const listEl = container2.querySelector(".splide__list");
+  if (!listEl) return;
+  const templates = Array.from(document.querySelectorAll("template[data-skin]"));
+  const bySkin = /* @__PURE__ */ new Map();
+  templates.forEach((tpl) => bySkin.set(tpl.dataset.skin, tpl));
+  let splide = null;
+  let currentSkin = selectActiveSkin();
+  if (!bySkin.has(currentSkin)) {
+    currentSkin = bySkin.keys().next().value;
+  }
+  function setSlidesForSkin(skin) {
+    currentSkin = skin;
+    while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
+    const tpl = bySkin.get(skin);
+    if (tpl) {
+      const frag = tpl.content.cloneNode(true);
+      listEl.appendChild(frag);
+    }
+  }
+  __name(setSlidesForSkin, "setSlidesForSkin");
+  function mount(startIndex = 0) {
+    const isDesktop = window.innerWidth >= 989;
+    splide = new Splide(container2, { ...getOptions(isDesktop), start: startIndex });
+    splide.on("mounted move", (newIndex) => {
+      var _a2;
+      updateProgressBar(container2, splide);
+      if (isDesktop) scrollToTop();
+      const slideEl = container2.querySelectorAll(".splide__slide")[newIndex];
+      const video = (_a2 = slideEl == null ? void 0 : slideEl.querySelector) == null ? void 0 : _a2.call(slideEl, "video");
+      if (video) {
+        try {
+          video.play();
+        } catch (_) {
         }
-        thumbnail.addEventListener("click", (e) => {
-          const thumbnailContainer = thumbnail.closest(".thumbnail-vertical-slider");
-          if (!thumbnailContainer) return;
-          const containerRect = thumbnailContainer.getBoundingClientRect();
-          const thumbnailRect = thumbnail.getBoundingClientRect();
-          const targetScrollLeft = thumbnailContainer.scrollLeft + (thumbnailRect.left - containerRect.left) - containerRect.width / 2 + thumbnailRect.width / 2;
-          const maxScrollLeft = thumbnailContainer.scrollWidth - thumbnailContainer.clientWidth;
-          const clampedTargetScrollLeft = Math.max(0, Math.min(targetScrollLeft, maxScrollLeft));
-          const currentScrollLeft = thumbnailContainer.scrollLeft;
-          const distance = clampedTargetScrollLeft - currentScrollLeft;
-          if (Math.abs(distance) < 5) {
-            return;
-          }
-          const duration = 300;
-          const startTime = performance.now();
-          function animateScroll(currentTime) {
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            const easeProgress = 1 - Math.pow(1 - progress, 3);
-            thumbnailContainer.scrollLeft = currentScrollLeft + distance * easeProgress;
-            if (progress < 1) {
-              requestAnimationFrame(animateScroll);
-            }
-          }
-          __name(animateScroll, "animateScroll");
-          requestAnimationFrame(animateScroll);
-        });
-      });
-    });
-    slider.on("moved", (newIndex) => {
-      const thumbnails = document.querySelectorAll(".thumbnail-list__item");
-      thumbnails.forEach((thumbnail) => {
-        thumbnail.classList.remove("selected");
-        if (thumbnail.dataset.mediaPosition == newIndex) {
-          thumbnail.classList.add("selected");
-          moveIndicatorTo(thumbnail);
-        }
-      });
-    });
-    document.addEventListener("skinPickerChange", () => {
-      slider.refresh();
-      slider.go(0);
-    });
-    window.addEventListener("thumbnailClicked", (e) => {
-      if (isVisible(slider.root)) {
-        slider.go(e.detail.index);
       }
     });
-    slider.mount();
-    const root = slider.root;
+    window.addEventListener("thumbnailClicked", (e) => {
+      if (!splide) return;
+      if (isVisible(splide.root)) {
+        splide.go(e.detail.index);
+      }
+    });
+    splide.mount();
+    const root = splide.root;
     let pinching = false;
     let scaleActive = false;
     let activeTouches = 0;
@@ -10204,11 +10253,11 @@ const initMobileGallery = /* @__PURE__ */ __name(() => {
     const vv = window.visualViewport;
     const disableDrag = /* @__PURE__ */ __name(() => {
       var _a2, _b2;
-      return (_b2 = (_a2 = slider.Components) == null ? void 0 : _a2.Drag) == null ? void 0 : _b2.disable(true);
+      return (_b2 = (_a2 = splide.Components) == null ? void 0 : _a2.Drag) == null ? void 0 : _b2.disable(true);
     }, "disableDrag");
     const enableDrag = /* @__PURE__ */ __name(() => {
       var _a2, _b2;
-      return (_b2 = (_a2 = slider.Components) == null ? void 0 : _a2.Drag) == null ? void 0 : _b2.disable(false);
+      return (_b2 = (_a2 = splide.Components) == null ? void 0 : _a2.Drag) == null ? void 0 : _b2.disable(false);
     }, "enableDrag");
     function scheduleEnable() {
       clearTimeout(reenableTimer);
@@ -10235,127 +10284,85 @@ const initMobileGallery = /* @__PURE__ */ __name(() => {
     __name(onTouchStartOrMove, "onTouchStartOrMove");
     function onTouchEndOrCancel(e) {
       activeTouches = e.touches ? e.touches.length : 0;
-      if (pinching) {
-        scheduleEnable();
-      }
+      if (pinching) scheduleEnable();
     }
     __name(onTouchEndOrCancel, "onTouchEndOrCancel");
     root.addEventListener("touchstart", onTouchStartOrMove, { passive: true });
     root.addEventListener("touchmove", onTouchStartOrMove, { passive: true });
     root.addEventListener("touchend", onTouchEndOrCancel, { passive: true });
     root.addEventListener("touchcancel", onTouchEndOrCancel, { passive: true });
-    root.addEventListener("gesturestart", () => {
-      scaleActive = true;
-      pinching = true;
-      disableDrag();
-    }, { passive: true });
-    root.addEventListener("gesturechange", (e) => {
-      scaleActive = Math.abs((e.scale || 1) - 1) > 0.02;
-    }, { passive: true });
-    root.addEventListener("gestureend", () => {
-      scaleActive = false;
-      scheduleEnable();
-    }, { passive: true });
-  });
-  setTimeout(function() {
-    const toggler = document.querySelector(".product-extra-infos__main h3");
-    if (!toggler) return;
-    const wrapper = toggler.closest(".product-extra-infos");
-    const infosContainer = document.querySelector(".product-extra-infos__details");
-    const html = document.querySelector("html");
-    function showHideElements() {
-      wrapper.classList.toggle("overlay-shown");
-      infosContainer.classList.toggle("hidden");
-      html.classList.toggle("overflow-hidden");
+    root.addEventListener(
+      "gesturestart",
+      () => {
+        scaleActive = true;
+        pinching = true;
+        disableDrag();
+      },
+      { passive: true }
+    );
+    root.addEventListener(
+      "gesturechange",
+      (e) => {
+        scaleActive = Math.abs((e.scale || 1) - 1) > 0.02;
+      },
+      { passive: true }
+    );
+    root.addEventListener(
+      "gestureend",
+      () => {
+        scaleActive = false;
+        scheduleEnable();
+      },
+      { passive: true }
+    );
+  }
+  __name(mount, "mount");
+  function remount(preserveIndex = 0) {
+    if (splide) {
+      try {
+        splide.destroy(true);
+      } catch (_) {
+      }
+      splide = null;
     }
-    __name(showHideElements, "showHideElements");
-    toggler.addEventListener("click", showHideElements);
-    wrapper.addEventListener("click", function(event) {
-      if (!event.target.closest(".product-extra-infos__details") && event.target != toggler) {
-        showHideElements();
-      }
-    });
-  }, 1500);
-  document.dispatchEvent(new CustomEvent("mobileGalleryLoaded"));
-}, "initMobileGallery");
-function moveIndicatorTo(thumb) {
-  if (!thumb) {
-    const thumbs = document.querySelectorAll(".thumbnail-list__item");
-    thumb = Array.from(thumbs).find((el) => isVisible(el));
+    bindThumbSelection(preserveIndex);
+    mount(preserveIndex);
+    updateProgressBar(container2, splide);
+    const galleryWrap = document.querySelector(".product__media-wrapper");
+    if (galleryWrap) galleryWrap.classList.remove("no-opacity");
+    document.dispatchEvent(new CustomEvent("mobileGalleryLoaded"));
   }
-  const scrollContainer = thumb.closest(".thumbnail-vertical-slider");
-  const indicator = scrollContainer.querySelector(".thumb-indicator");
-  const thumbRect = thumb.getBoundingClientRect();
-  const containerRect = scrollContainer.getBoundingClientRect();
-  const offsetLeft = thumbRect.left - containerRect.left + scrollContainer.scrollLeft;
-  const centerOffset = offsetLeft + thumb.offsetWidth / 2 - indicator.offsetWidth / 2;
-  indicator.style.transform = `translateX(${centerOffset}px)`;
-}
-__name(moveIndicatorTo, "moveIndicatorTo");
-const fadeInAnimation = /* @__PURE__ */ __name(() => {
-  const gallery = document.querySelector(".product__media-wrapper");
-  if (gallery) {
-    gallery.classList.remove("no-opacity");
-  }
-}, "fadeInAnimation");
-const initDesktopGallery = /* @__PURE__ */ __name(() => {
-  const elements = document.querySelectorAll(".sliderDesktop");
-  elements.forEach((element) => {
-    const bar = element.querySelector(".pdp-slider-progress-bar");
-    const defaultSliderIndex = window.sessionStorage.getItem("defaultSliderIndex") || 0;
-    const startIndex = parseInt(defaultSliderIndex, 10);
-    const slider = new Splide(element, {
-      type: "slide",
-      pagination: false,
-      arrows: false,
-      direction: "ttb",
-      wheel: true,
-      height: "100svh",
-      speed: 700,
-      wheelSleep: 1e3,
-      easing: "cubic-bezier(0.42, 0, 0.58, 1)",
-      start: startIndex
-    });
-    slider.on("mounted move", (newIndex) => {
-      const end = slider.Components.Controller.getEnd() + 1;
-      const rate = Math.min((slider.index + 1) / end, 1);
-      bar.style.height = String(100 * rate) + "%";
-      const newEl = element.querySelectorAll(".splide__slide")[newIndex];
-      if (newEl) {
-        const newElVideo = newEl.querySelector("video");
-        if (newElVideo) {
-          newElVideo.play();
-        }
-      }
-      const slideCount = element.querySelectorAll("li.splide__slide").length;
-      if (slideCount <= 1) {
-        bar.parentElement.style.opacity = 0;
-      } else {
-        bar.parentElement.style.opacity = 1;
-      }
-      scrollToTop();
-    });
-    window.addEventListener("thumbnailClicked", (e) => {
-      if (isVisible(slider.root)) {
-        slider.go(e.detail.index);
-      }
-    });
-    slider.mount();
+  __name(remount, "remount");
+  const defaultIndex = parseInt(window.sessionStorage.getItem("defaultSliderIndex") || "0", 10) || 0;
+  setSlidesForSkin(currentSkin);
+  bindThumbSelection(defaultIndex);
+  remount(defaultIndex);
+  document.addEventListener("skinPickerChange", () => {
+    let targetSkin = selectActiveSkin();
+    if (!bySkin.has(targetSkin)) {
+      targetSkin = bySkin.keys().next().value;
+    }
+    splide ? splide.index : 0;
+    setSlidesForSkin(targetSkin);
+    remount(0);
   });
-  setTimeout(fadeInAnimation, 300);
-}, "initDesktopGallery");
-const scrollToTop = /* @__PURE__ */ __name(() => {
-  const viewPortPosition = window.scrollY;
-  if (viewPortPosition > 0) {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-}, "scrollToTop");
-const initSliders = /* @__PURE__ */ __name((el) => window.innerWidth < 989 ? initMobileGallery() : initDesktopGallery(), "initSliders");
-const initProductGallery = /* @__PURE__ */ __name(() => {
+  let lastIsDesktop = window.innerWidth >= 989;
+  window.addEventListener("resize", () => {
+    const nowIsDesktop = window.innerWidth >= 989;
+    if (nowIsDesktop !== lastIsDesktop) {
+      const preserveIndex = splide ? splide.index : 0;
+      remount(preserveIndex);
+      lastIsDesktop = nowIsDesktop;
+    }
+  });
+}
+__name(mountUnifiedGallery, "mountUnifiedGallery");
+function initProductGallery() {
   if (!document.getElementById("main-product")) return;
-  initSliders();
-  document.addEventListener("sectionReloadFinished", () => initSliders());
-}, "initProductGallery");
+  mountUnifiedGallery();
+  document.addEventListener("sectionReloadFinished", () => mountUnifiedGallery());
+}
+__name(initProductGallery, "initProductGallery");
 initProductGallery();
 const inputCheck = /* @__PURE__ */ __name((input) => {
   if (input.type === "search" || !input.required) return;

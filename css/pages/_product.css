@@ -18,6 +18,23 @@
     min-height: calc(100svh + 3px);
 }
 
+/* Unified product gallery (single Splide for desktop/mobile/skins) */
+.product-gallery {
+    margin-bottom: 5px;
+    position: absolute !important;
+    inset: 0;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+.product-gallery .splide__track {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    overflow: visible;
+    height: calc(100svh + 3px) !important;
+}
+
 .sliderDesktop {
     margin-bottom: 5px;
     /* Stack all sliders on top of each other so only opacity changes, not layout */

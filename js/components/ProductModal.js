@@ -249,24 +249,34 @@ if (!customElements.get('product-modal') && document.getElementById('main-produc
             const activeMediaContent = activeMediaTemplate ? activeMediaTemplate.content : null;
             const splideInstances = document.querySelectorAll('.product-media-modal__content.splide');
 
-            // Get the target media ID from the active product gallery slide
-            const mobileSliders = document.querySelectorAll('.main-mobile-slider');
-            const mainMobileSlider = Array.from(mobileSliders).find(el => isVisible(el));
-
-            const desktopSliders = document.querySelectorAll('.sliderDesktop');
-            const sliderComponentActive = Array.from(desktopSliders).find(el => isVisible(el));
-
-            const allMobileSlides = mainMobileSlider.querySelectorAll('.splide__slide');
-
-            if (window.innerWidth <= 988 && mainMobileSlider) {
-                // if only one slide, the is-active class is not added to the slide
-                if (allMobileSlides.length > 1) {
-                    activeProductGallerySlide = mainMobileSlider.querySelector('.splide__slide.is-active');
-                } else if (allMobileSlides.length === 1) {
-                    activeProductGallerySlide = allMobileSlides[0];
+            // Prefer unified gallery if present
+            const unifiedSlider = document.querySelector('.product-gallery');
+            if (unifiedSlider) {
+                const unifiedSlides = unifiedSlider.querySelectorAll('.splide__slide:not(.splide__slide--clone)');
+                if (unifiedSlides.length > 1) {
+                    activeProductGallerySlide = unifiedSlider.querySelector('.splide__slide.is-active');
+                } else if (unifiedSlides.length === 1) {
+                    activeProductGallerySlide = unifiedSlides[0];
                 }
-            } else if (sliderComponentActive) {
-                activeProductGallerySlide = sliderComponentActive.querySelector('.splide__slide.is-active');
+            } else {
+                // Fallback to legacy split sliders
+                const mobileSliders = document.querySelectorAll('.main-mobile-slider');
+                const mainMobileSlider = Array.from(mobileSliders).find(el => isVisible(el));
+
+                const desktopSliders = document.querySelectorAll('.sliderDesktop');
+                const sliderComponentActive = Array.from(desktopSliders).find(el => isVisible(el));
+
+                const allMobileSlides = mainMobileSlider?.querySelectorAll('.splide__slide') || [];
+
+                if (window.innerWidth <= 988 && mainMobileSlider) {
+                    if (allMobileSlides.length > 1) {
+                        activeProductGallerySlide = mainMobileSlider.querySelector('.splide__slide.is-active');
+                    } else if (allMobileSlides.length === 1) {
+                        activeProductGallerySlide = allMobileSlides[0];
+                    }
+                } else if (sliderComponentActive) {
+                    activeProductGallerySlide = sliderComponentActive.querySelector('.splide__slide.is-active');
+                }
             }
 
             let activeMediaHTMLElement;
