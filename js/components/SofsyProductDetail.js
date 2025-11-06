@@ -17,6 +17,10 @@ class SofsyProductDetail {
     }
 
     initAllLogic() {
+
+        // Initialize product media video observer (autoplay/pause on view)
+        this.initProductGridVideoObserver();
+
         // if mobile, call 'SelectFirstTabOnMobile' method
         if (window.innerWidth <= 1024) {
             this.SelectFirstTabOnMobile();
@@ -66,6 +70,8 @@ class SofsyProductDetail {
             }, 10);
             // Re-init media wrapper aspect observer after dynamic section reloads
             this.initMediaWrapperAspectObserver();
+            // Re-init product media video observer after dynamic section reloads
+            this.initProductGridVideoObserver();
         });
 
         this.initReviewsIoRatings();
@@ -172,6 +178,7 @@ class SofsyProductDetail {
 
         // Initialize media wrapper aspect observer
         this.initMediaWrapperAspectObserver();
+
     }
 
     initReviewsIoRatings() {
@@ -290,6 +297,73 @@ class SofsyProductDetail {
         } catch (e) {
             // Silently ignore to avoid breaking PDP
             console.warn('initMediaWrapperAspectObserver error:', e);
+        }
+    }
+
+    // Observe product media videos and play/pause based on viewport visibility
+    initProductGridVideoObserver = () => {
+        try {
+            // Clean up any previous observer
+            if (this._videoIO) {
+                try { this._videoIO.disconnect(); } catch (_) { }
+                this._videoIO = null;
+            }
+
+            const videos = document.querySelectorAll('.product-media-video video');
+            if (!videos || !videos.length) return;
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '200px 0px',
+                threshold: [0, 0.25, 0.5, 1]
+            };
+
+            const onIntersect = (entries) => {
+                entries.forEach((entry) => {
+                    const vid = entry.target;
+                    if (!vid) return;
+                    if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+                        const playPromise = vid.play();
+                        if (playPromise && typeof playPromise.catch === 'function') {
+                            playPromise.catch(() => { });
+                        }
+                    } else {
+                        try { vid.pause(); } catch (_) { }
+                    }
+                });
+            };
+
+            this._videoIO = new IntersectionObserver(onIntersect, observerOptions);
+
+            videos.forEach((vid) => {
+                try { vid.removeAttribute('autoplay'); } catch (_) { }
+                try { vid.setAttribute('muted', ''); vid.muted = true; } catch (_) { }
+                try { vid.setAttribute('playsinline', ''); vid.playsInline = true; } catch (_) { }
+                try { vid.setAttribute('preload', 'none'); } catch (_) { }
+
+                // Avoid double-binding on section reload
+                if (!vid.dataset.ioStyled) {
+                    try {
+                        // Prevent flicker: fade in after first frame is ready
+                        vid.style.opacity = '0';
+                        const existingTransition = getComputedStyle(vid).transition || '';
+                        if (!existingTransition.includes('opacity')) {
+                            vid.style.transition = (existingTransition ? existingTransition + ', ' : '') + 'opacity .2s ease';
+                        }
+                        const reveal = () => { vid.style.opacity = '1'; };
+                        vid.addEventListener('canplay', reveal, { once: true });
+                        vid.addEventListener('loadeddata', reveal, { once: true });
+                        vid.dataset.ioStyled = '1';
+                    } catch (_) { }
+                }
+
+                // Ensure initial state matches visibility (pause by default)
+                try { vid.pause(); } catch (_) { }
+                this._videoIO.observe(vid);
+            });
+        } catch (e) {
+            // Silently ignore to avoid breaking PDP
+            console.warn('initProductGridVideoObserver error:', e);
         }
     }
 
