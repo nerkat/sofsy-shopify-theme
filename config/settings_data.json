@@ -788,6 +788,7 @@
       "skin-picker": {
         "type": "skin-picker",
         "settings": {
+          "shade_picker_logo": "shopify://shop_images/sofsy_Logo_Figma.webp",
           "default_skin_video_enabled": false,
           "default_skin_image": "shopify://shop_images/Placeholder_BW.png",
           "light_skin_video_enabled": false,
