@@ -100,7 +100,7 @@
                 if media_position > 1
                   assign lazy_load = true
                 endif
-                render 'product-thumbnail', media: product.metafields.meta[skinVideoMetafield].value, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
+                render 'product-thumbnail', index: forloop.index, media: product.metafields.meta[skinVideoMetafield].value, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
               -%}
             </div>
           {% endif %}
@@ -109,72 +109,74 @@
     </div>
   </div>
 {% endfor %}
-{% comment %} <div
-  id="GalleryViewer-{{ section.id }}"
-  class="slider-mobile-gutter splide sliderDesktop"
-  data-imageSkin="{{defaultMediaSkin}}"
->
-  <a class="skip-to-content-link button visually-hidden quick-add-hidden" href="#ProductInfo-{{ section.id }}">
-    {{ 'accessibility.skip_to_product_info' | t }}
-  </a>
-  <div class="splide__track">
-    <ul
-      id="Slider-Gallery-{{ section.id }}"
-      class="product__media-list splide__list  contains-media grid grid--peek list-unstyled slider slider--mobile carousel-mobile"
-      role="list"
-    >
-      {%- if product.selected_or_first_available_variant.featured_media != null -%}
-        {%- assign featured_media = product.selected_or_first_available_variant.featured_media -%}
-        <li
-          id="Slide-{{ section.id }}-{{ featured_media.id }}-default"
-          class="product__media-item splide__slide  grid__item slider__slide is-active --is-visible{% if featured_media.media_type != 'image' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains featured_media.src %} product__media-item--variant{% endif %} "
-          data-media-id="{{ section.id }}-{{ featured_media.id }}"
-          data-imageSkin="{{ defaultMediaSkin }}"
-        >
-          {%- assign media_position = 1 -%}
-          {% render 'product-thumbnail',
-            media: featured_media,
-            position: media_position,
-            loop: section.settings.enable_video_looping,
-            modal_id: section.id,
-            xr_button: true,
-            media_width: media_width
-          %}
-        </li>
-      {%- endif -%}
-      {% comment %} assign to random a value between 1 and 3 {% endcomment %}
-      {% assign min = 1 %}
-      {% assign max = 3 %}
-      {% assign diff = max | minus: min %}
-      {% assign randomNumber = 'now' | date: '%N' | modulo: diff | plus: min %}
-      {% assign skinMetafield = 'sofsy_skin' | append: randomNumber | append: '_gallery_images_f' %}
-      {% if product.metafields.meta[skinMetafield] != blank %}
-        {% for media in product.metafields.meta[skinMetafield].value %}
-          {%- unless media.id == product.selected_or_first_available_variant.featured_media.id -%}
-            <li
-              id="Slide-{{ section.id }}-{{ media.id }}-default"
-              class="product__media-item splide__slide  grid__item slider__slide{% if product.selected_or_first_available_variant.featured_media == null and forloop.index == 1 %} --is-visible{% endif %}{% if media.media_type != 'image' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains media.src %} product__media-item--variant{% endif %} "
-              data-media-id="{{ section.id }}-{{ media.id }}"
-              data-imageSkin="{{ defaultMediaSkin }}"
-            >
-              {%- liquid
-                assign media_position = media_position | default: 0 | plus: 1
-                assign lazy_load = false
-                if media_position > 1
-                  assign lazy_load = true
-                endif
-                render 'product-thumbnail', media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
-              -%}
-            </li>
-          {%- endunless -%}
-        {%- endfor -%}
-      {% endif %}
-    </ul>
-    <div class="pdp-slider-progress">
-      <div class="pdp-slider-progress-bar"></div>
+{% comment %}
+  <div
+    id="GalleryViewer-{{ section.id }}"
+    class="slider-mobile-gutter splide sliderDesktop"
+    data-imageSkin="{{defaultMediaSkin}}"
+  >
+    <a class="skip-to-content-link button visually-hidden quick-add-hidden" href="#ProductInfo-{{ section.id }}">
+      {{ 'accessibility.skip_to_product_info' | t }}
+    </a>
+    <div class="splide__track">
+      <ul
+        id="Slider-Gallery-{{ section.id }}"
+        class="product__media-list splide__list  contains-media grid grid--peek list-unstyled slider slider--mobile carousel-mobile"
+        role="list"
+      >
+        {%- if product.selected_or_first_available_variant.featured_media != null -%}
+          {%- assign featured_media = product.selected_or_first_available_variant.featured_media -%}
+          <li
+            id="Slide-{{ section.id }}-{{ featured_media.id }}-default"
+            class="product__media-item splide__slide  grid__item slider__slide is-active --is-visible{% if featured_media.media_type != 'image' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains featured_media.src %} product__media-item--variant{% endif %} "
+            data-media-id="{{ section.id }}-{{ featured_media.id }}"
+            data-imageSkin="{{ defaultMediaSkin }}"
+          >
+            {%- assign media_position = 1 -%}
+            {% render 'product-thumbnail',
+              media: featured_media,
+              position: media_position,
+              loop: section.settings.enable_video_looping,
+              modal_id: section.id,
+              xr_button: true,
+              media_width: media_width
+            %}
+          </li>
+        {%- endif -%}
+        {% comment %} assign to random a value between 1 and 3 {% endcomment %}
+        {% assign min = 1 %}
+        {% assign max = 3 %}
+        {% assign diff = max | minus: min %}
+        {% assign randomNumber = 'now' | date: '%N' | modulo: diff | plus: min %}
+        {% assign skinMetafield = 'sofsy_skin' | append: randomNumber | append: '_gallery_images_f' %}
+        {% if product.metafields.meta[skinMetafield] != blank %}
+          {% for media in product.metafields.meta[skinMetafield].value %}
+            {%- unless media.id == product.selected_or_first_available_variant.featured_media.id -%}
+              <li
+                id="Slide-{{ section.id }}-{{ media.id }}-default"
+                class="product__media-item splide__slide  grid__item slider__slide{% if product.selected_or_first_available_variant.featured_media == null and forloop.index == 1 %} --is-visible{% endif %}{% if media.media_type != 'image' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains media.src %} product__media-item--variant{% endif %} "
+                data-media-id="{{ section.id }}-{{ media.id }}"
+                data-imageSkin="{{ defaultMediaSkin }}"
+              >
+                {%- liquid
+                  assign media_position = media_position | default: 0 | plus: 1
+                  assign lazy_load = false
+                  if media_position > 1
+                    assign lazy_load = true
+                  endif
+                  render 'product-thumbnail', index: forloop.index, media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
+                -%}
+              </li>
+            {%- endunless -%}
+          {%- endfor -%}
+        {% endif %}
+      </ul>
+      <div class="pdp-slider-progress">
+        <div class="pdp-slider-progress-bar"></div>
+      </div>
     </div>
   </div>
-</div> {% endcomment %}
+{% endcomment %}
 <div
   id="GalleryViewer-{{ section.id }}"
   class="slider-mobile-gutter splide sliderDesktop"
@@ -204,7 +206,7 @@
               if media_position > 1
                 assign lazy_load = true
               endif
-              render 'product-thumbnail', media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
+              render 'product-thumbnail', index: forloop.index, media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
             -%}
           </li>
         {% endfor %}
@@ -225,7 +227,7 @@
             if media_position > 1
               assign lazy_load = true
             endif
-            render 'product-thumbnail', media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
+            render 'product-thumbnail', index: forloop.index, media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
           -%}
         </li>
       {% endif %}
@@ -264,7 +266,7 @@
               if media_position > 1
                 assign lazy_load = true
               endif
-              render 'product-thumbnail', media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
+              render 'product-thumbnail', index: forloop.index, media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
             -%}
           </li>
         {% endfor %}
@@ -285,7 +287,7 @@
             if media_position > 1
               assign lazy_load = true
             endif
-            render 'product-thumbnail', media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
+            render 'product-thumbnail', index: forloop.index, media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
           -%}
         </li>
       {% endif %}
@@ -324,7 +326,7 @@
               if media_position > 1
                 assign lazy_load = true
               endif
-              render 'product-thumbnail', media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
+              render 'product-thumbnail', index: forloop.index, media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
             -%}
           </li>
         {% endfor %}
@@ -345,7 +347,7 @@
             if media_position > 1
               assign lazy_load = true
             endif
-            render 'product-thumbnail', media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
+            render 'product-thumbnail', index: forloop.index, media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
           -%}
         </li>
       {% endif %}
@@ -373,25 +375,27 @@
 
 {%- if media_count >= 1 -%}
   <div class="thumbnail-vertical-slider">
-    {% comment %} <ul
-      id="Slider-Thumbnails-{{ section.id }}"
-      data-imageSkin="{{defaultMediaSkin}}"
-      class="thumbnail-list list-unstyled slider slider--mobile"
-    >
-      {% assign gallIndex = 0 %}
-      {% assign skinMetafield = 'sofsy_skin' | append: randomNumber | append: '_gallery_images_f' %}
+    {% comment %}
+      <ul
+        id="Slider-Thumbnails-{{ section.id }}"
+        data-imageSkin="{{defaultMediaSkin}}"
+        class="thumbnail-list list-unstyled slider slider--mobile"
+      >
+        {% assign gallIndex = 0 %}
+        {% assign skinMetafield = 'sofsy_skin' | append: randomNumber | append: '_gallery_images_f' %}
 
-      {%- if featured_media != null -%}
-        {% render 'product-gallery-item', skin: defaultMediaSkin, media: featured_media, index: 0 %}
-        {% assign gallIndex = gallIndex | plus: 1 %}
-      {%- endif -%}
-      {% for media in product.metafields.meta[skinMetafield].value %}
-        {%- unless media.id == product.selected_or_first_available_variant.featured_media.id -%}
-          {% render 'product-gallery-item', skin: defaultMediaSkin, media: media, index: gallIndex %}
+        {%- if featured_media != null -%}
+          {% render 'product-gallery-item', skin: defaultMediaSkin, media: featured_media, index: 0 %}
           {% assign gallIndex = gallIndex | plus: 1 %}
-        {%- endunless -%}
-      {%- endfor -%}
-    </ul> {% endcomment %}
+        {%- endif -%}
+        {% for media in product.metafields.meta[skinMetafield].value %}
+          {%- unless media.id == product.selected_or_first_available_variant.featured_media.id -%}
+            {% render 'product-gallery-item', skin: defaultMediaSkin, media: media, index: gallIndex %}
+            {% assign gallIndex = gallIndex | plus: 1 %}
+          {%- endunless -%}
+        {%- endfor -%}
+      </ul>
+    {% endcomment %}
     <ul
       id="Slider-Thumbnails-{{ section.id }}"
       data-imageSkin="{{skinTypes[1]}}"
