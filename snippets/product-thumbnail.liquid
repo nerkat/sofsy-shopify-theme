@@ -124,7 +124,7 @@
       >
     {% elsif media.media_type == 'video' %}
       <div class="product-media-video">
-        {{ media | video_tag: image_size: '600x', loop: loop, autoplay: true, muted: true }}
+        {{ media | video_tag: loop: loop, autoplay: true, muted: true, playsinline: true, preload: 'none', poster: '' }}
       </div>
       <template>
         {%- liquid
