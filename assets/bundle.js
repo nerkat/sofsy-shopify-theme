@@ -9325,12 +9325,12 @@ const _SofsyProductDetail = class _SofsyProductDetail {
       });
     }, "SelectFirstTabOnMobile"));
     if (!document.getElementById("json-variants")) return;
+    this.initAll();
     window.addEventListener("load", () => {
       this.initAllLogic();
     });
   }
   initAllLogic() {
-    this.initAll();
     this.initProductGridVideoObserver();
     if (window.innerWidth <= 1024) {
       this.SelectFirstTabOnMobile();
