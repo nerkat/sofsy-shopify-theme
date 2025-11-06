@@ -336,7 +336,6 @@ class SofsyProductDetail {
             this._videoIO = new IntersectionObserver(onIntersect, observerOptions);
 
             videos.forEach((vid) => {
-                try { vid.removeAttribute('autoplay'); } catch (_) { }
                 try { vid.setAttribute('muted', ''); vid.muted = true; } catch (_) { }
                 try { vid.setAttribute('playsinline', ''); vid.playsInline = true; } catch (_) { }
                 try { vid.setAttribute('preload', 'none'); } catch (_) { }
@@ -344,15 +343,54 @@ class SofsyProductDetail {
                 // Avoid double-binding on section reload
                 if (!vid.dataset.ioStyled) {
                     try {
-                        // Prevent flicker: fade in after first frame is ready
-                        vid.style.opacity = '0';
-                        const existingTransition = getComputedStyle(vid).transition || '';
-                        if (!existingTransition.includes('opacity')) {
-                            vid.style.transition = (existingTransition ? existingTransition + ', ' : '') + 'opacity .2s ease';
+                        const wrapper = vid.closest('.product-media-video');
+                        if (wrapper) {
+                            const cs = getComputedStyle(wrapper);
+                            if (cs.position === 'static') wrapper.style.position = 'relative';
                         }
-                        const reveal = () => { vid.style.opacity = '1'; };
-                        vid.addEventListener('canplay', reveal, { once: true });
-                        vid.addEventListener('loadeddata', reveal, { once: true });
+
+                        const poster = vid.getAttribute('poster');
+                        if (poster && wrapper && !wrapper.querySelector('.js-video-poster-overlay')) {
+                            // Create an overlay using the poster that will fade OUT once video can play
+                            const overlay = document.createElement('div');
+                            overlay.className = 'js-video-poster-overlay';
+                            overlay.style.position = 'absolute';
+                            overlay.style.top = '0';
+                            overlay.style.right = '0';
+                            overlay.style.bottom = '0';
+                            overlay.style.left = '0';
+                            overlay.style.backgroundImage = `url("${poster}")`;
+                            overlay.style.backgroundSize = 'cover';
+                            overlay.style.backgroundPosition = 'center';
+                            overlay.style.backgroundRepeat = 'no-repeat';
+                            overlay.style.transition = 'opacity .25s ease';
+                            overlay.style.opacity = '1';
+                            overlay.style.display = 'block';
+                            overlay.style.pointerEvents = 'none';
+                            overlay.style.zIndex = '1';
+                            wrapper.appendChild(overlay);
+
+                            const fadeOut = () => {
+                                overlay.style.opacity = '0';
+                                overlay.addEventListener('transitionend', () => {
+                                    try { overlay.remove(); } catch (_) {}
+                                }, { once: true });
+                            };
+                            // Fade when ready/playing
+                            vid.addEventListener('playing', fadeOut, { once: true });
+                            vid.addEventListener('canplay', fadeOut, { once: true });
+                        } else {
+                            // Fallback: if no poster, prevent blank flicker by fading IN the video itself
+                            const existingTransition = getComputedStyle(vid).transition || '';
+                            if (!existingTransition.includes('opacity')) {
+                                vid.style.transition = (existingTransition ? existingTransition + ', ' : '') + 'opacity .2s ease';
+                            }
+                            vid.style.opacity = '0';
+                            const reveal = () => { vid.style.opacity = '1'; };
+                            vid.addEventListener('canplay', reveal, { once: true });
+                            vid.addEventListener('loadeddata', reveal, { once: true });
+                        }
+
                         vid.dataset.ioStyled = '1';
                     } catch (_) { }
                 }
