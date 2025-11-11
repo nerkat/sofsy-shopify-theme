@@ -73,7 +73,9 @@ const REVIEWS_CONFIG = {
     '--primary-button-bg-color': 'transparent',
     '--primary-button-text-color': '#000',
     '--author-font-size': '12px',
-    '--author-text-transform': 'uppercase'
+    '--author-text-transform': 'uppercase',
+    '--common-button-font-size': '10px',
+    '--common-button-border-width': '0.5px'
   }
 };
 
