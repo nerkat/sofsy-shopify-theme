@@ -4327,6 +4327,34 @@ const REVIEWS_CONFIG = {
       enable_language_filter_language_change: false,
       enable_ratings_filters: false,
       enable_attributes_filters: false
+    },
+    // Review item content toggles: restore details visible in list
+    reviews: {
+      enable_avatar: false,
+      enable_reviewer_name: true,
+      // user name
+      enable_reviewer_address: true,
+      reviewer_address_format: "city, country",
+      enable_verified_badge: true,
+      // verified purchase badge
+      enable_subscriber_badge: true,
+      review_content_filter: "undefined",
+      enable_reviewer_recommends: true,
+      enable_attributes: true,
+      enable_product_name: true,
+      enable_review_title: true,
+      enable_replies: true,
+      enable_images: true,
+      // media images
+      enable_ratings: true,
+      enable_share: false,
+      enable_helpful_vote: true,
+      // show Was this helpful?
+      enable_helpful_display: true,
+      // show X people found this helpful
+      enable_report: false,
+      enable_date: true,
+      enable_third_party_source: true
     }
   },
   // Default widget CSS variables (can be overridden per-element via JSON config)
@@ -4336,7 +4364,9 @@ const REVIEWS_CONFIG = {
     "--common-button-letter-spacing": "1px",
     "--common-button-text-transform": "uppercase",
     "--primary-button-bg-color": "transparent",
-    "--primary-button-text-color": "#000"
+    "--primary-button-text-color": "#000",
+    "--author-font-size": "12px",
+    "--author-text-transform": "uppercase"
   }
 };
 function initGorgiasFacade() {
