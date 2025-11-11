@@ -1,47 +1,48 @@
-#ReviewsWidget .ElementsWidget__header {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__header {
   border-color: transparent;
   margin-bottom: 19px !important;
 }
 
-#ReviewsWidget .ElementsWidget__header .header__group {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__header .header__group {
   padding-right: 0 !important;
 }
 
-#ReviewsWidget .ElementsWidget__header .header__inner {
-  flex-wrap: nowrap;
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__header .header__inner {
+  flex-wrap: nowrap !important;
   margin-right: 0 !important;
 }
 
-#ReviewsWidget .ElementsWidget__header .header__inner .header__group--left {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__header .header__inner .header__group--left {
   flex-basis: content;
 }
 
-#ReviewsWidget .ElementsWidget__header .header__inner .header__group--left .R-TextBody {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__header .header__inner .header__group--left .R-TextBody {
   color: #a4a4a4;
   font-size: 14px;
 }
 
-#ReviewsWidget .ElementsWidget__header .header__inner .header__group--left .R-TextBody .avg-rating {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__header .header__inner .header__group--left .R-TextBody .avg-rating {
   color: #000;
   margin-right: 20px;
 }
 
-#ReviewsWidget .ElementsWidget__header .header__inner .header__group--right .R-Button {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__header .header__inner .header__group--right .R-Button {
   line-height: 1;
   padding: 18px 20px;
   white-space: nowrap;
+  border-width: 0.5px;
 }
 
-#ReviewsWidget .ElementsWidget__header .ElementsWidget__media {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__header .ElementsWidget__media {
   display: none;
 }
 
-#ReviewsWidget .ElementsWidget__subheader .subheader__group .R-TabControls,
-#ReviewsWidget .ElementsWidget__subheader .subheader__group .R-TabControls .R-TabControls__item {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__subheader .subheader__group .R-TabControls,
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__subheader .subheader__group .R-TabControls .R-TabControls__item {
   width: 100%;
 }
 
-#ReviewsWidget .ElementsWidget__subheader .subheader__group .R-TabControls .R-TabControls__item .R-TextHeading {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__subheader .subheader__group .R-TabControls .R-TabControls__item .R-TextHeading {
   align-items: center;
   display: flex;
   font-size: 14px;
@@ -51,31 +52,31 @@
   width: 100%;
 }
 
-#ReviewsWidget .ElementsWidget__subheader .subheader__group .R-TabControls .R-TabControls__item .R-DropUpDownMenu {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__subheader .subheader__group .R-TabControls .R-TabControls__item .R-DropUpDownMenu {
   box-shadow: none;
   width: 100%;
   border: 1px solid #e4e4e4;
 }
 
-#ReviewsWidget .ElementsWidget__subheader .subheader__group:nth-child(2) {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__subheader .subheader__group:nth-child(2) {
   display: none;
 }
 
-#ReviewsWidget .ElementsWidget__list .item__meta .c-meta__authorDetails .R-RatingStars span {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__list .item__meta .c-meta__authorDetails .R-RatingStars span {
   line-height: 1;
 }
 
-#ReviewsWidget .ElementsWidget__list .item__meta .c-meta__authorDetails .c-meta__authorName {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__list .item__meta .c-meta__authorDetails .c-meta__authorName {
   margin: 6px 0 9px;
 }
 
-#ReviewsWidget .ElementsWidget__list .item__meta .c-meta__authorDetails .c-meta__authorName .cssVar-authorName {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__list .item__meta .c-meta__authorDetails .c-meta__authorName .cssVar-authorName {
   font-weight: 700;
   letter-spacing: 0.6px;
   line-height: 1.1;
 }
 
-#ReviewsWidget .ElementsWidget__list .item__meta .c-meta__authorDetails .c-meta__authorName .cssVar-authorName::after {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__list .item__meta .c-meta__authorDetails .c-meta__authorName .cssVar-authorName::after {
   content: "Verified Purchase";
   display: inline-block;
   margin-left: 10px;
@@ -96,17 +97,17 @@
   /* Slightly faded appearance */
 }
 
-#ReviewsWidget .ElementsWidget__list .item__meta .c-meta__authorDetails .R-TextBody.R-TextBody--xxxs.u-textRight--all.u-marginBottom--none {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__list .item__meta .c-meta__authorDetails .R-TextBody.R-TextBody--xxxs.u-textRight--all.u-marginBottom--none {
   text-align: left !important;
 }
 
-#ReviewsWidget .ElementsWidget__list .item__meta .c-meta__authorDetails .R-TextBody.R-TextBody--xxxs.u-textRight--all.u-marginBottom--none div {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__list .item__meta .c-meta__authorDetails .R-TextBody.R-TextBody--xxxs.u-textRight--all.u-marginBottom--none div {
   font-size: 10px;
   letter-spacing: 0.5px;
   opacity: 0.5;
 }
 
-#ReviewsWidget .ElementsWidget__list .item__review .u-marginBottom--md .R-TextHeading {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__list .item__review .u-marginBottom--md .R-TextHeading {
   display: none;
 }
 
@@ -119,35 +120,35 @@
   margin: 30px 30px 0px 30px;
 }
 
-#ReviewsWidget .ElementsWidget__list .item__review .u-marginBottom--md .R-TextBody {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__list .item__review .u-marginBottom--md .R-TextBody {
   font-size: 12px;
   letter-spacing: 0.6px;
   line-height: 1.6;
   opacity: 0.8;
 }
 
-#ReviewsWidget .ElementsWidget__list .item__review .u-marginBottom--md [r-tooltip]:after,
-#ReviewsWidget .ElementsWidget__list .item__review .u-marginBottom--md [r-tooltip]:before {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__list .item__review .u-marginBottom--md [r-tooltip]:after,
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__list .item__review .u-marginBottom--md [r-tooltip]:before {
   content: none;
 }
 
-#ReviewsWidget .ElementsWidget__list .item__review .R-flex-row {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__list .item__review .R-flex-row {
   justify-content: flex-end;
 }
 
-#ReviewsWidget .ElementsWidget__list .item__review .R-flex-row .u-marginBottom--sm:first-child .R-flex-row {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__list .item__review .R-flex-row .u-marginBottom--sm:first-child .R-flex-row {
   opacity: 0.5;
 }
 
-#ReviewsWidget .ElementsWidget__list .item__review .R-flex-row .u-marginBottom--sm:first-child .R-flex-row .R-TextHeading {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__list .item__review .R-flex-row .u-marginBottom--sm:first-child .R-flex-row .R-TextHeading {
   font-weight: 400;
 }
 
-#ReviewsWidget .ElementsWidget__list .item__review .R-flex-row .u-marginBottom--sm:first-child .R-flex-row .R-TextBody {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__list .item__review .R-flex-row .u-marginBottom--sm:first-child .R-flex-row .R-TextBody {
   text-decoration: none;
 }
 
-#ReviewsWidget .ElementsWidget__list .item__review .R-flex-row .u-marginBottom--sm:first-child .R-flex-row .R-TextBody:hover {
+.product-popup-modal__content-info [data-reviews-io] .ElementsWidget__list .item__review .R-flex-row .u-marginBottom--sm:first-child .R-flex-row .R-TextBody:hover {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -194,6 +195,7 @@
   line-height: 1;
   padding: 18px 20px;
   white-space: nowrap;
+  border-width: 0.5px;
 }
 
 /* 10Jan
