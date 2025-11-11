@@ -1,5 +1,5 @@
 .product-popup-modal__content-info [data-reviews-io] .ElementsWidget__header {
-  border-color: transparent;
+  border-color: transparent !important;
   margin-bottom: 19px !important;
 }
 
@@ -164,7 +164,7 @@
 }
 
 #ReviewsSecondaryWidget .ElementsWidget__header {
-  border-color: transparent;
+  border-color: transparent !important;
   margin-bottom: 19px !important;
 }
 

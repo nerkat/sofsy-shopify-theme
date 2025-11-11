@@ -4479,7 +4479,7 @@ body.skin-random [data-imagesgroupforskin].skin-medium .thumbnail-list[data-imag
 }
 
 .product-popup-modal__content-info [data-reviews-io] .ElementsWidget__header {
-  border-color: transparent;
+  border-color: transparent !important;
   margin-bottom: 19px !important;
 }
 
@@ -4644,7 +4644,7 @@ body.skin-random [data-imagesgroupforskin].skin-medium .thumbnail-list[data-imag
 }
 
 #ReviewsSecondaryWidget .ElementsWidget__header {
-  border-color: transparent;
+  border-color: transparent !important;
   margin-bottom: 19px !important;
 }
 

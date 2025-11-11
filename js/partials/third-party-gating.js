@@ -26,6 +26,19 @@ const REVIEWS_CONFIG = {
       enable_sub_header: true,
       rating_decimal_places: 1,
       use_write_review_button: true
+    },
+    // Filtering: only show star rating filter (no Sort, no other filters)
+    filtering: {
+      enable: true,
+      enable_text_search: false,
+      enable_sorting: false,
+      enable_product_filter: false,
+      enable_media_filter: false,
+      enable_overall_rating_filter: true,
+      enable_language_filter: false,
+      enable_language_filter_language_change: false,
+      enable_ratings_filters: false,
+      enable_attributes_filters: false
     }
   },
   // Default widget CSS variables (can be overridden per-element via JSON config)
