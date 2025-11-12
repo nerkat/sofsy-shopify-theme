@@ -10210,6 +10210,7 @@ function mountUnifiedGallery() {
       var _a2;
       updateProgressBar(container2, splide);
       if (isDesktop) scrollToTop();
+      bindThumbSelection(newIndex);
       const slideEl = container2.querySelectorAll(".splide__slide")[newIndex];
       const video = (_a2 = slideEl == null ? void 0 : slideEl.querySelector) == null ? void 0 : _a2.call(slideEl, "video");
       if (video) {

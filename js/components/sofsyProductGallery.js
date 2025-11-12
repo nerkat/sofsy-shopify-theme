@@ -119,6 +119,7 @@ function mountUnifiedGallery() {
         splide.on('mounted move', (newIndex) => {
             updateProgressBar(container, splide);
             if (isDesktop) scrollToTop();
+            bindThumbSelection(newIndex);
             const slideEl = container.querySelectorAll('.splide__slide')[newIndex];
             const video = slideEl?.querySelector?.('video');
             if (video) {
