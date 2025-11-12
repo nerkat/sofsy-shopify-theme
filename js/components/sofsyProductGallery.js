@@ -221,13 +221,60 @@ function mountUnifiedGallery() {
 
     // Respond to skin picker changes
     document.addEventListener('skinPickerChange', () => {
+        const galleryEl = container; // .product-gallery
+        if (!galleryEl) return;
+        // Determine target skin safely
         let targetSkin = selectActiveSkin();
         if (!bySkin.has(targetSkin)) {
             targetSkin = bySkin.keys().next().value;
         }
-        const currentIndex = splide ? splide.index : 0;
-        setSlidesForSkin(targetSkin);
-        remount(0); // reset to first slide for clarity when skin changes
+
+        // Pause any playing video before transition (avoid audio bleed)
+        try {
+            const activeSlide = galleryEl.querySelector('.splide__slide.is-active');
+            const vid = activeSlide?.querySelector('video');
+            if (vid && !vid.paused) vid.pause();
+        } catch (_) { }
+
+        // Add transitioning + fade out classes
+        galleryEl.classList.add('skin-transitioning', 'skin-transition-out');
+        galleryEl.setAttribute('aria-hidden', 'true');
+
+        const doSwap = () => {
+            // Swap slides for new skin
+            setSlidesForSkin(targetSkin);
+            // Remount fresh starting at 0 for clarity on new skin
+            remount(0);
+            // Switch to fade-in state
+            galleryEl.classList.remove('skin-transition-out');
+            galleryEl.classList.add('skin-transition-in');
+            galleryEl.removeAttribute('aria-hidden');
+        };
+
+        // After fade-out completes, perform swap
+        const onTransitionEnd = (e) => {
+            if (e.propertyName === 'opacity' && galleryEl.classList.contains('skin-transition-out')) {
+                galleryEl.removeEventListener('transitionend', onTransitionEnd);
+                doSwap();
+            } else if (e.propertyName === 'opacity' && galleryEl.classList.contains('skin-transition-in')) {
+                // Clean up after fade-in
+                galleryEl.classList.remove('skin-transitioning', 'skin-transition-in');
+                galleryEl.removeEventListener('transitionend', onTransitionEnd);
+            }
+        };
+        galleryEl.addEventListener('transitionend', onTransitionEnd);
+
+        // Safety timeout in case transitionend doesn't fire (e.g., reduced motion)
+        setTimeout(() => {
+            if (galleryEl.classList.contains('skin-transition-out')) {
+                doSwap();
+            }
+            // Final cleanup fallback
+            setTimeout(() => {
+                galleryEl.classList.remove('skin-transitioning', 'skin-transition-in', 'skin-transition-out');
+                galleryEl.removeAttribute('aria-hidden');
+            }, 500);
+        }, 420); // slightly longer than CSS duration (350ms)
     });
 
     // Resize: direction changes across breakpoint

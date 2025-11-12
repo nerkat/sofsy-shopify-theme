@@ -10340,13 +10340,46 @@ function mountUnifiedGallery() {
   bindThumbSelection(defaultIndex);
   remount(defaultIndex);
   document.addEventListener("skinPickerChange", () => {
+    const galleryEl = container2;
+    if (!galleryEl) return;
     let targetSkin = selectActiveSkin();
     if (!bySkin.has(targetSkin)) {
       targetSkin = bySkin.keys().next().value;
     }
-    splide ? splide.index : 0;
-    setSlidesForSkin(targetSkin);
-    remount(0);
+    try {
+      const activeSlide = galleryEl.querySelector(".splide__slide.is-active");
+      const vid = activeSlide == null ? void 0 : activeSlide.querySelector("video");
+      if (vid && !vid.paused) vid.pause();
+    } catch (_) {
+    }
+    galleryEl.classList.add("skin-transitioning", "skin-transition-out");
+    galleryEl.setAttribute("aria-hidden", "true");
+    const doSwap = /* @__PURE__ */ __name(() => {
+      setSlidesForSkin(targetSkin);
+      remount(0);
+      galleryEl.classList.remove("skin-transition-out");
+      galleryEl.classList.add("skin-transition-in");
+      galleryEl.removeAttribute("aria-hidden");
+    }, "doSwap");
+    const onTransitionEnd = /* @__PURE__ */ __name((e) => {
+      if (e.propertyName === "opacity" && galleryEl.classList.contains("skin-transition-out")) {
+        galleryEl.removeEventListener("transitionend", onTransitionEnd);
+        doSwap();
+      } else if (e.propertyName === "opacity" && galleryEl.classList.contains("skin-transition-in")) {
+        galleryEl.classList.remove("skin-transitioning", "skin-transition-in");
+        galleryEl.removeEventListener("transitionend", onTransitionEnd);
+      }
+    }, "onTransitionEnd");
+    galleryEl.addEventListener("transitionend", onTransitionEnd);
+    setTimeout(() => {
+      if (galleryEl.classList.contains("skin-transition-out")) {
+        doSwap();
+      }
+      setTimeout(() => {
+        galleryEl.classList.remove("skin-transitioning", "skin-transition-in", "skin-transition-out");
+        galleryEl.removeAttribute("aria-hidden");
+      }, 500);
+    }, 420);
   });
   let lastIsDesktop = window.innerWidth >= 989;
   window.addEventListener("resize", () => {
