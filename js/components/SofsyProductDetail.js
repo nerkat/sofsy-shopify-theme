@@ -7,10 +7,9 @@ class SofsyProductDetail {
         // if not product page - return
         if (!document.getElementById('json-variants')) return;
 
-        this.initAll();
-
         window.addEventListener('load', () => {
             this.initAllLogic();
+            this.initAll();
         });
 
 
