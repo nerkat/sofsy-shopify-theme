@@ -3571,11 +3571,6 @@ section {
         overscroll-behavior: contain;
 }
 
-.product__media img,
-.main-mobile-slider img {
-    touch-action: manipulation;
-}
-
 @keyframes fade-in {
     0% {
         opacity: 0;
@@ -4105,29 +4100,6 @@ body.skin-random [data-imagesgroupforskin].skin-medium .skinPickerImage_card[dat
   opacity: 1 !important;
   pointer-events: all;
   display: initial !important;
-}
-
-body.skin-dark .main-mobile-slider[data-imageskin="dark"],
-body.skin-light .main-mobile-slider[data-imageskin="light"],
-body.skin-medium .main-mobile-slider[data-imageskin="medium"],
-body.skin-random [data-imagesgroupforskin].skin-dark .main-mobile-slider[data-imageskin="dark"],
-body.skin-random [data-imagesgroupforskin].skin-light .main-mobile-slider[data-imageskin="light"],
-body.skin-random [data-imagesgroupforskin].skin-medium .main-mobile-slider[data-imageskin="medium"] {
-  position: relative;
-  opacity: 1;
-  display: block;
-  visibility: visible;
-  max-height: calc(100vh - 91px);
-}
-
-body.skin-dark .sliderDesktop[data-imageskin="dark"],
-body.skin-light .sliderDesktop[data-imageskin="light"],
-body.skin-medium .sliderDesktop[data-imageskin="medium"],
-body.skin-random [data-imagesgroupforskin].skin-dark .sliderDesktop[data-imageskin="dark"],
-body.skin-random [data-imagesgroupforskin].skin-light .sliderDesktop[data-imageskin="light"],
-body.skin-random [data-imagesgroupforskin].skin-medium .sliderDesktop[data-imageskin="medium"] {
-  opacity: 1;
-  pointer-events: auto;
 }
 
 body.skin-dark .thumbnail-list[data-imageskin="dark"],
@@ -6392,6 +6364,40 @@ aside.facets-wrapper:has(details[open]) + .sofsy-pan-wrapper-grd + .sofsy-pan-wr
     min-height: calc(100svh + 3px);
 }
 
+/* Unified product gallery (single Splide for desktop/mobile/skins) */
+
+.product-gallery {
+    margin-bottom: 5px;
+    position: absolute !important;
+    inset: 0;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Lightweight fade transition when switching skins (no duplicate lists) */
+
+.product-gallery.skin-transitioning {
+    transition: opacity .35s ease;
+    pointer-events: none; /* block interactions during swap */
+}
+
+.product-gallery.skin-transition-out {
+    opacity: 0;
+}
+
+.product-gallery.skin-transition-in {
+    opacity: 1;
+}
+
+.product-gallery .splide__track {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    overflow: visible;
+    height: calc(100svh + 3px) !important;
+}
+
 .sliderDesktop {
     margin-bottom: 5px;
     /* Stack all sliders on top of each other so only opacity changes, not layout */
@@ -6411,14 +6417,6 @@ aside.facets-wrapper:has(details[open]) + .sofsy-pan-wrapper-grd + .sofsy-pan-wr
         flex-direction: row;
         overflow: visible;
         height: calc(100svh + 3px) !important;
-    }
-
-.main-mobile-slider .skinPickerImage deferred-media {
-    height: 100%;
-}
-
-.main-mobile-slider .skinPickerImage deferred-media video {
-        object-fit: cover;
     }
 
 /* Size chart table */
@@ -6568,12 +6566,38 @@ aside.facets-wrapper:has(details[open]) + .sofsy-pan-wrapper-grd + .sofsy-pan-wr
             object-fit: cover;
         }
 
-.product .main-mobile-slider {
+@media screen and (max-width: 1024px) {
+    .product-gallery {
+        position: relative !important;
+        visibility: visible;
+        max-height: calc(-91px + 100vh);
         width: 100%;
         aspect-ratio: 2 / 3;
+        margin: 0;
     }
 
-@media screen and (max-width: 1024px) {
+        .product-gallery .splide__track {
+            height: 100% !important;
+        }
+
+        .product-gallery .slider__slide {
+            height: 100% !important;
+            min-height: unset !important;
+        }
+
+        .product-gallery .product__media {
+            height: 100% !important;
+        }
+
+            .product-gallery .product__media img {
+                width: 100%;
+                height: auto;
+            }
+
+        .product-gallery .pdp-slider-progress {
+            display: none;
+        }
+
     .skinPickerImage {
         height: 100%;
         position: absolute;

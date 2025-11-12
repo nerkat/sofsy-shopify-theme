@@ -28,28 +28,6 @@ body.skin-random [data-imagesgroupforskin].skin-medium .skinPickerImage_card[dat
   display: initial !important;
 }
 
-body.skin-dark .main-mobile-slider[data-imageskin="dark"],
-body.skin-light .main-mobile-slider[data-imageskin="light"],
-body.skin-medium .main-mobile-slider[data-imageskin="medium"],
-body.skin-random [data-imagesgroupforskin].skin-dark .main-mobile-slider[data-imageskin="dark"],
-body.skin-random [data-imagesgroupforskin].skin-light .main-mobile-slider[data-imageskin="light"],
-body.skin-random [data-imagesgroupforskin].skin-medium .main-mobile-slider[data-imageskin="medium"] {
-  position: relative;
-  opacity: 1;
-  display: block;
-  visibility: visible;
-  max-height: calc(100vh - 91px);
-}
-
-body.skin-dark .sliderDesktop[data-imageskin="dark"],
-body.skin-light .sliderDesktop[data-imageskin="light"],
-body.skin-medium .sliderDesktop[data-imageskin="medium"],
-body.skin-random [data-imagesgroupforskin].skin-dark .sliderDesktop[data-imageskin="dark"],
-body.skin-random [data-imagesgroupforskin].skin-light .sliderDesktop[data-imageskin="light"],
-body.skin-random [data-imagesgroupforskin].skin-medium .sliderDesktop[data-imageskin="medium"] {
-  opacity: 1;
-  pointer-events: auto;
-}
 
 
 body.skin-dark .thumbnail-list[data-imageskin="dark"],

@@ -18,6 +18,37 @@
     min-height: calc(100svh + 3px);
 }
 
+/* Unified product gallery (single Splide for desktop/mobile/skins) */
+.product-gallery {
+    margin-bottom: 5px;
+    position: absolute !important;
+    inset: 0;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Lightweight fade transition when switching skins (no duplicate lists) */
+.product-gallery.skin-transitioning {
+    transition: opacity .35s ease;
+    pointer-events: none; /* block interactions during swap */
+}
+.product-gallery.skin-transition-out {
+    opacity: 0;
+}
+.product-gallery.skin-transition-in {
+    opacity: 1;
+}
+
+
+.product-gallery .splide__track {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    overflow: visible;
+    height: calc(100svh + 3px) !important;
+}
+
 .sliderDesktop {
     margin-bottom: 5px;
     /* Stack all sliders on top of each other so only opacity changes, not layout */
@@ -39,13 +70,6 @@
 
 }
 
-.main-mobile-slider .skinPickerImage deferred-media {
-    height: 100%;
-
-    video {
-        object-fit: cover;
-    }
-}
 
 /* Size chart table */
 
@@ -195,14 +219,41 @@
         }
     }
 
-    .main-mobile-slider {
-        width: 100%;
-        aspect-ratio: 2 / 3;
-    }
 }
 
 
 @media screen and (--tablet) {
+    .product-gallery {
+        position: relative !important;
+        visibility: visible;
+        max-height: calc(-91px + 100vh);
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        margin: 0;
+
+        .splide__track {
+            height: 100% !important;
+        }
+
+        .slider__slide {
+            height: 100% !important;
+            min-height: unset !important;
+        }
+
+        .product__media {
+            height: 100% !important;
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        .pdp-slider-progress {
+            display: none;
+        }
+    }
+
     .skinPickerImage {
         height: 100%;
         position: absolute;

@@ -2447,7 +2447,7 @@ a.product__text {
       }
 
 .product--thumbnail_vertical_slider .product__media-list {
-    overflow: hidden;
+    /* overflow: hidden; */
     display: flex;
     flex-wrap: nowrap;
     width: auto;
@@ -2466,9 +2466,7 @@ a.product__text {
         height: 100%;
       }
 
-.product--thumbnail_vertical_slider .product__media-list .slider__slide modal-opener .product__media {
-          height: calc(100svh + 4px) !important;
-        }
+/* height: calc(100svh + 4px) !important; */
 
 .product--thumbnail_vertical_slider .product__media-list .slider__slide modal-opener .product__media img {
             object-fit: cover;
@@ -2507,10 +2505,6 @@ a.product__text {
     width: auto;
 
   }
-
-.main-mobile-slider {
-  display: none;
-}
 
 @media screen and (min-width: 1025px) {
   .product__info-container .color-swatch-wrapper.selected-mobile {
@@ -3074,62 +3068,6 @@ a.product__text {
   .product__media-wrapper slider-component {
     display: none;
   }
-
-  .main-mobile-slider {
-    display: none;
-    opacity: 0;
-    /* touch-action: pan-y; */
-    position: absolute;
-    transition: opacity .8s ease 0s;
-  }
-
-    .main-mobile-slider .splide__arrow.splide__arrow--next {
-      padding: 30px 0px 30px 30px !important;
-    }
-
-    .main-mobile-slider .splide__arrow.splide__arrow--prev {
-      padding: 30px 30px 30px 0px !important;
-    }
-
-    .main-mobile-slider .splide__arrow svg {
-      height: 20px;
-    }
-
-      .main-mobile-slider .product__media img {
-        max-width: none !important;
-        object-fit: contain;
-        object-position: center center;
-        min-width: 100% !important;
-        width: 100%;
-      }
-
-        @media (max-width: 449px) {
-
-      .main-mobile-slider .product__media img {
-          object-fit: contain;
-          object-position: top left
-      }
-        }
-
-    .main-mobile-slider.slider-active {
-      position: relative;
-      opacity: 1;
-      display: block;
-      visibility: visible;
-      max-height: calc(100vh - 91px);
-    }
-
-    .main-mobile-slider:focus {
-      outline: 0;
-      box-shadow: none;
-    }
-      .main-mobile-slider.splide__arrows-hide .splide__arrows {
-        display: none;
-      }
-
-    .main-mobile-slider .splide__arrow splide__arrow--next {
-      transform: translateY(-20px);
-    }
     .product--thumbnail_vertical_slider .thumbnail-vertical-slider {
       opacity: 1;
       inset: 0;
@@ -3644,7 +3582,6 @@ a.product__text {
     .template-product .product--thumbnail_vertical_slider .product__media-list {
       gap: 0;
       height: 100%;
-      overflow: auto;
     }
 
     .template-product .product__info-wrapper {
