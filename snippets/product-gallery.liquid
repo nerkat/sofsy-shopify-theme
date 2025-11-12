@@ -14,12 +14,20 @@
   Unified product gallery. One Splide container; per-skin slides are provided as templates to avoid preloading all.
 {%- endcomment -%}
 
-<div id="GalleryViewer-{{ section.id }}" class="slider-mobile-gutter splide product-gallery" data-imageSkin="{{ skinTypes[1] }}">
+<div
+  id="GalleryViewer-{{ section.id }}"
+  class="slider-mobile-gutter splide product-gallery"
+  data-imageSkin="{{ skinTypes[1] }}"
+>
   <a class="skip-to-content-link button visually-hidden quick-add-hidden" href="#ProductInfo-{{ section.id }}">
     {{ 'accessibility.skip_to_product_info' | t }}
   </a>
   <div class="splide__track">
-    <ul id="Slider-Gallery-{{ section.id }}" class="product__media-list splide__list contains-media list-unstyled slider slider--mobile carousel-mobile" role="list">
+    <ul
+      id="Slider-Gallery-{{ section.id }}"
+      class="product__media-list splide__list contains-media list-unstyled slider slider--mobile carousel-mobile"
+      role="list"
+    >
       {# JS will populate slides for the active skin from templates below #}
     </ul>
     <div class="pdp-slider-progress">
@@ -36,10 +44,12 @@
   <template data-skin="{{ skin }}">
     {% if product.metafields.meta[skinMetafield] != blank %}
       {% for media in product.metafields.meta[skinMetafield].value %}
-        <li id="Slide-{{ section.id }}-{{ media.id }}-{{ skin }}"
-            class="product__media-item splide__slide grid__item slider__slide{% if media.media_type != 'image' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains media.src %} product__media-item--variant{% endif %}"
-            data-media-id="{{ section.id }}-{{ media.id }}"
-            data-imageSkin="{{ skin }}">
+        <li
+          id="Slide-{{ section.id }}-{{ media.id }}-{{ skin }}"
+          class="product__media-item splide__slide grid__item slider__slide{% if media.media_type != 'image' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains media.src %} product__media-item--variant{% endif %}"
+          data-media-id="{{ section.id }}-{{ media.id }}"
+          data-imageSkin="{{ skin }}"
+        >
           {%- liquid
             assign media_position = media_position | default: 0 | plus: 1
             assign lazy_load = false
@@ -53,10 +63,12 @@
     {% endif %}
     {% if product.metafields.meta[skinVideoMetafield] != blank %}
       {% assign v = product.metafields.meta[skinVideoMetafield].value %}
-      <li id="Slide-{{ section.id }}-{{ v.id }}-{{ skin }}"
-          class="product__media-item splide__slide grid__item slider__slide{% if v.media_type != 'image' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains v.src %} product__media-item--variant{% endif %}"
-          data-media-id="{{ section.id }}-{{ v.id }}"
-          data-imageSkin="{{ skin }}">
+      <li
+        id="Slide-{{ section.id }}-{{ v.id }}-{{ skin }}"
+        class="product__media-item splide__slide grid__item slider__slide{% if v.media_type != 'image' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains v.src %} product__media-item--variant{% endif %}"
+        data-media-id="{{ section.id }}-{{ v.id }}"
+        data-imageSkin="{{ skin }}"
+      >
         {%- liquid
           assign media_position = media_position | default: 0 | plus: 1
           assign lazy_load = false
@@ -87,27 +99,6 @@
 
 {%- if media_count >= 1 -%}
   <div class="thumbnail-vertical-slider">
-    {% comment %}
-      <ul
-        id="Slider-Thumbnails-{{ section.id }}"
-        data-imageSkin="{{defaultMediaSkin}}"
-        class="thumbnail-list list-unstyled slider slider--mobile"
-      >
-        {% assign gallIndex = 0 %}
-        {% assign skinMetafield = 'sofsy_skin' | append: randomNumber | append: '_gallery_images_f' %}
-
-        {%- if featured_media != null -%}
-          {% render 'product-gallery-item', skin: defaultMediaSkin, media: featured_media, index: 0 %}
-          {% assign gallIndex = gallIndex | plus: 1 %}
-        {%- endif -%}
-        {% for media in product.metafields.meta[skinMetafield].value %}
-          {%- unless media.id == product.selected_or_first_available_variant.featured_media.id -%}
-            {% render 'product-gallery-item', skin: defaultMediaSkin, media: media, index: gallIndex %}
-            {% assign gallIndex = gallIndex | plus: 1 %}
-          {%- endunless -%}
-        {%- endfor -%}
-      </ul>
-    {% endcomment %}
     <ul
       id="Slider-Thumbnails-{{ section.id }}"
       data-imageSkin="{{skinTypes[1]}}"
