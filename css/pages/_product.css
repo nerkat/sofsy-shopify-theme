@@ -223,6 +223,33 @@
 @media screen and (--tablet) {
     .product-gallery {
         position: relative !important;
+        visibility: visible;
+        max-height: calc(-91px + 100vh);
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        margin: 0;
+
+        .splide__track {
+            height: 100% !important;
+        }
+
+        .slider__slide {
+            height: 100% !important;
+            min-height: unset !important;
+        }
+
+        .product__media {
+            height: 100% !important;
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        .pdp-slider-progress {
+            display: none;
+        }
     }
 
     .skinPickerImage {

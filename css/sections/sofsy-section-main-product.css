@@ -2445,7 +2445,7 @@ a.product__text {
         height: 100%;
 
         .product__media {
-          height: calc(100svh + 4px) !important;
+          /* height: calc(100svh + 4px) !important; */
 
           img {
             object-fit: cover;

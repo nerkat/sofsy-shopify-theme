@@ -6,28 +6,27 @@ import '@splidejs/splide/css'
 function getOptions(isDesktop) {
     return isDesktop
         ? {
-                type: 'slide',
-                pagination: false,
-                arrows: false,
-                direction: 'ttb',
-                wheel: true,
-                height: '100svh',
-                speed: 700,
-                wheelSleep: 1000,
-                easing: 'cubic-bezier(0.42, 0, 0.58, 1)',
-            }
+            type: 'slide',
+            pagination: false,
+            arrows: false,
+            direction: 'ttb',
+            wheel: true,
+            height: '100svh',
+            speed: 700,
+            wheelSleep: 1000,
+            easing: 'cubic-bezier(0.42, 0, 0.58, 1)',
+        }
         : {
-                type: 'slide',
-                pagination: false,
-                arrows: true,
-                perPage: 1,
-                drag: true,
-                rewind: false,
-                rewindByDrag: false,
-                dragMinThreshold: { touch: 10, mouse: 0 },
-                arrowPath:
-                    'M1.24796 20.2188L0.466675 19.3713L8.90411 10.2188L0.466675 1.06625L1.24796 0.21875L10.4667 10.2188L1.24796 20.2188Z',
-            };
+            type: 'slide',
+            pagination: false,
+            arrows: true,
+            perPage: 1,
+            drag: true,
+            rewind: false,
+            rewindByDrag: false,
+            dragMinThreshold: { touch: 10, mouse: 0 },
+            arrowPath: 'M1.24796 20.2188L0.466675 19.3713L8.90411 10.2188L0.466675 1.06625L1.24796 0.21875L10.4667 10.2188L1.24796 20.2188Z'
+        };
 }
 
 function selectActiveSkin() {
@@ -89,15 +88,15 @@ function mountUnifiedGallery() {
     const listEl = container.querySelector('.splide__list');
     if (!listEl) return;
 
-        const templates = Array.from(document.querySelectorAll('template[data-skin]'));
-        const bySkin = new Map();
-        templates.forEach((tpl) => bySkin.set(tpl.dataset.skin, tpl));
+    const templates = Array.from(document.querySelectorAll('template[data-skin]'));
+    const bySkin = new Map();
+    templates.forEach((tpl) => bySkin.set(tpl.dataset.skin, tpl));
 
-        let splide = null;
-        let currentSkin = selectActiveSkin();
-        if (!bySkin.has(currentSkin)) {
-            currentSkin = bySkin.keys().next().value;
-        }
+    let splide = null;
+    let currentSkin = selectActiveSkin();
+    if (!bySkin.has(currentSkin)) {
+        currentSkin = bySkin.keys().next().value;
+    }
 
     function setSlidesForSkin(skin) {
         currentSkin = skin;
@@ -120,7 +119,7 @@ function mountUnifiedGallery() {
             const slideEl = container.querySelectorAll('.splide__slide')[newIndex];
             const video = slideEl?.querySelector?.('video');
             if (video) {
-                try { video.play(); } catch (_) {}
+                try { video.play(); } catch (_) { }
             }
         });
 
@@ -199,7 +198,7 @@ function mountUnifiedGallery() {
 
     function remount(preserveIndex = 0) {
         if (splide) {
-            try { splide.destroy(true); } catch (_) {}
+            try { splide.destroy(true); } catch (_) { }
             splide = null;
         }
         bindThumbSelection(preserveIndex);
@@ -218,11 +217,11 @@ function mountUnifiedGallery() {
     remount(defaultIndex);
 
     // Respond to skin picker changes
-        document.addEventListener('skinPickerChange', () => {
-            let targetSkin = selectActiveSkin();
-            if (!bySkin.has(targetSkin)) {
-                targetSkin = bySkin.keys().next().value;
-            }
+    document.addEventListener('skinPickerChange', () => {
+        let targetSkin = selectActiveSkin();
+        if (!bySkin.has(targetSkin)) {
+            targetSkin = bySkin.keys().next().value;
+        }
         const currentIndex = splide ? splide.index : 0;
         setSlidesForSkin(targetSkin);
         remount(0); // reset to first slide for clarity when skin changes

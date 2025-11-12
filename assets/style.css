@@ -6597,7 +6597,34 @@ aside.facets-wrapper:has(details[open]) + .sofsy-pan-wrapper-grd + .sofsy-pan-wr
 @media screen and (max-width: 1024px) {
     .product-gallery {
         position: relative !important;
+        visibility: visible;
+        max-height: calc(-91px + 100vh);
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        margin: 0;
     }
+
+        .product-gallery .splide__track {
+            height: 100% !important;
+        }
+
+        .product-gallery .slider__slide {
+            height: 100% !important;
+            min-height: unset !important;
+        }
+
+        .product-gallery .product__media {
+            height: 100% !important;
+        }
+
+            .product-gallery .product__media img {
+                width: 100%;
+                height: auto;
+            }
+
+        .product-gallery .pdp-slider-progress {
+            display: none;
+        }
 
     .skinPickerImage {
         height: 100%;

@@ -2466,9 +2466,7 @@ a.product__text {
         height: 100%;
       }
 
-.product--thumbnail_vertical_slider .product__media-list .slider__slide modal-opener .product__media {
-          height: calc(100svh + 4px) !important;
-        }
+/* height: calc(100svh + 4px) !important; */
 
 .product--thumbnail_vertical_slider .product__media-list .slider__slide modal-opener .product__media img {
             object-fit: cover;
