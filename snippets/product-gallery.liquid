@@ -16,7 +16,7 @@
 
 <div
   id="GalleryViewer-{{ section.id }}"
-  class="slider-mobile-gutter splide product-gallery"
+  class="splide product-gallery"
   data-imageSkin="{{ skinTypes[1] }}"
 >
   <a class="skip-to-content-link button visually-hidden quick-add-hidden" href="#ProductInfo-{{ section.id }}">
@@ -25,7 +25,7 @@
   <div class="splide__track">
     <ul
       id="Slider-Gallery-{{ section.id }}"
-      class="product__media-list splide__list contains-media list-unstyled slider slider--mobile carousel-mobile"
+      class="product__media-list splide__list slider"
       role="list"
     >
       {# JS will populate slides for the active skin from templates below #}

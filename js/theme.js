@@ -1,6 +1,6 @@
 import "../css/theme.css"
 
-import "./libs"
+// import "./libs"
 import "./partials/navigation"
 import "./partials/inverse-navigation"
 import "./partials/footer"
