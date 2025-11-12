@@ -6595,6 +6595,10 @@ aside.facets-wrapper:has(details[open]) + .sofsy-pan-wrapper-grd + .sofsy-pan-wr
     }
 
 @media screen and (max-width: 1024px) {
+    .product-gallery {
+        position: relative !important;
+    }
+
     .skinPickerImage {
         height: 100%;
         position: absolute;

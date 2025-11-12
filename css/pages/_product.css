@@ -27,6 +27,7 @@
     visibility: visible;
     pointer-events: auto;
 }
+
 .product-gallery .splide__track {
     width: 100%;
     display: flex;
@@ -220,6 +221,10 @@
 
 
 @media screen and (--tablet) {
+    .product-gallery {
+        position: relative !important;
+    }
+
     .skinPickerImage {
         height: 100%;
         position: absolute;
