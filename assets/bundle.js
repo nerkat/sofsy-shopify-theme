@@ -10224,6 +10224,8 @@ function mountUnifiedGallery() {
   __name(setSlidesForSkin, "setSlidesForSkin");
   function mount(startIndex = 0) {
     const isDesktop = window.innerWidth >= 989;
+    const defaultSliderIndex = window.sessionStorage.getItem("defaultSliderIndex") || 0;
+    startIndex = parseInt(defaultSliderIndex, 10);
     splide = new Splide(container2, { ...getOptions(isDesktop), start: startIndex });
     splide.on("mounted move", (newIndex) => {
       var _a2;

@@ -4,6 +4,7 @@ import '@splidejs/splide/css'
 // Unified Product Gallery: single Splide instance that switches skins via templates
 
 function getOptions(isDesktop) {
+
     return isDesktop
         ? {
             type: 'slide',
@@ -111,6 +112,8 @@ function mountUnifiedGallery() {
 
     function mount(startIndex = 0) {
         const isDesktop = window.innerWidth >= 989;
+        const defaultSliderIndex = window.sessionStorage.getItem('defaultSliderIndex') || 0
+        startIndex = parseInt(defaultSliderIndex, 10)
         splide = new Splide(container, { ...getOptions(isDesktop), start: startIndex });
 
         splide.on('mounted move', (newIndex) => {
