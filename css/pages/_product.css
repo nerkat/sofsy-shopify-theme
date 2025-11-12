@@ -70,13 +70,6 @@
 
 }
 
-.main-mobile-slider .skinPickerImage deferred-media {
-    height: 100%;
-
-    video {
-        object-fit: cover;
-    }
-}
 
 /* Size chart table */
 
@@ -226,10 +219,6 @@
         }
     }
 
-    .main-mobile-slider {
-        width: 100%;
-        aspect-ratio: 2 / 3;
-    }
 }
 
 

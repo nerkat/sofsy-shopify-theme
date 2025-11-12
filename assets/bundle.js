@@ -9669,20 +9669,8 @@ const _SofsyProductDetail = class _SofsyProductDetail {
         this.initBottomPanel();
         initTabs();
         let slideToShow;
-        const unified = document.querySelector(".product-gallery");
-        if (unified) {
-          slideToShow = unified.querySelector(".splide__slide.is-active img") || unified.querySelector(".splide__slide img");
-        } else {
-          if (window.innerWidth <= 1024) {
-            const mobileSliders = document.querySelectorAll(".main-mobile-slider");
-            const mainMobileSlider = Array.from(mobileSliders).find((el) => isVisible(el));
-            slideToShow = (mainMobileSlider == null ? void 0 : mainMobileSlider.querySelector(".splide__slide.is-active img")) || document.querySelector(".main-mobile-slider .splide__slide.is-active img");
-          } else {
-            const desktopSliders = document.querySelectorAll(".sliderDesktop");
-            const sliderComponentActive = Array.from(desktopSliders).find((el) => isVisible(el));
-            slideToShow = sliderComponentActive == null ? void 0 : sliderComponentActive.querySelector(".splide__slide.is-active img");
-          }
-        }
+        const gallery = document.querySelector(".product-gallery");
+        slideToShow = gallery.querySelector(".splide__slide.is-active img") || gallery.querySelector(".splide__slide img");
         if (slideToShow) {
           slideToShow.addEventListener("load", function() {
             if (slideToShow.complete) ;
@@ -9704,15 +9692,6 @@ const _SofsyProductDetail = class _SofsyProductDetail {
       const pageUrl = event.target.dataset.productUrl;
       event.preventDefault();
       let activeSlider = document.querySelector(".product-gallery");
-      if (!activeSlider) {
-        if (window.innerWidth >= 989) {
-          const desktopSliders = document.querySelectorAll(".sliderDesktop");
-          activeSlider = Array.from(desktopSliders).find((el) => isVisible(el));
-        } else {
-          const mobileSliders = document.querySelectorAll(".main-mobile-slider");
-          activeSlider = Array.from(mobileSliders).find((el) => isVisible(el));
-        }
-      }
       let slides = activeSlider.querySelectorAll(".splide__slide:not(.splide__slide--clone)"), activeElementIndex;
       slides.forEach((element, index) => {
         if (element.classList.contains("is-active")) {

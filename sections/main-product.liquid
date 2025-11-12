@@ -1594,13 +1594,7 @@
 <script>
   window.zoomLevel = {{ section.settings.zoom_level | default: 1.5 }};
 </script>
-<style>
-  @media (max-width: 749px) {
-    product-modal[open] .product-media-modal__content.carousel .carousel-cell img {
-      transform: translateZ(0) scale({{section.settings.zoom_level | default: 1.5}});
-    }
-  }
-</style>
+
 {% schema %}
 {
   "name": "t:sections.main-product.name",

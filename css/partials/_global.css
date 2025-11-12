@@ -35,10 +35,6 @@ section {
     overscroll-behavior: contain;
 }
 
-.product__media img,
-.main-mobile-slider img {
-    touch-action: manipulation;
-}
 
 @keyframes fade-in {
     0% {
