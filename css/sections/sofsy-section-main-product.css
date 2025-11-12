@@ -3670,7 +3670,6 @@ a.product__text {
     .product--thumbnail_vertical_slider .product__media-list {
       gap: 0;
       height: 100%;
-      overflow: auto;
     }
 
     .product__info-wrapper {
