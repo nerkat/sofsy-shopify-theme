@@ -2447,7 +2447,7 @@ a.product__text {
       }
 
 .product--thumbnail_vertical_slider .product__media-list {
-    overflow: hidden;
+    /* overflow: hidden; */
     display: flex;
     flex-wrap: nowrap;
     width: auto;
