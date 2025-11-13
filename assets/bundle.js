@@ -9215,10 +9215,6 @@ const _SofsyProductDetail = class _SofsyProductDetail {
           }
           const variantsLists = document.getElementsByClassName("variants-list");
           for (const variantList of variantsLists) {
-            variantList.scrollTo({
-              top: 0,
-              behavior: "smooth"
-            });
           }
         });
         document.querySelector(".size-selector-menu").addEventListener("click", function() {
@@ -9344,12 +9340,7 @@ const _SofsyProductDetail = class _SofsyProductDetail {
             return;
           }
           let tabsElement = document.querySelector("#tabsModals");
-          let elementPosition = tabsElement.getBoundingClientRect().top + window.pageYOffset;
-          let offsetPosition = elementPosition - 60;
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: "smooth"
-          });
+          tabsElement.getBoundingClientRect().top + window.pageYOffset;
         });
       });
     }, "scrollToTabs"));
@@ -9530,15 +9521,6 @@ const _SofsyProductDetail = class _SofsyProductDetail {
     this.initBottomPanel();
     this.scrollToTabs();
     this.openSizeGuideFromLink();
-    window.addEventListener("resize", () => {
-      var _a2;
-      const unified = document.querySelector(".product-gallery");
-      const activeRoot = unified || Array.from(document.querySelectorAll(".sliderDesktop")).find((el) => isVisible(el));
-      const item = (_a2 = activeRoot == null ? void 0 : activeRoot.querySelector) == null ? void 0 : _a2.call(activeRoot, ".product__media-item.is-active");
-      if (item) {
-        item.scrollIntoView({ behavior: "instant", block: "center" });
-      }
-    });
     this.activateMobileDetailsDrawer();
     document.addEventListener("sectionReloadFinished", () => {
       this.activateMobileDetailsDrawer();

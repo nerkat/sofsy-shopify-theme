@@ -153,16 +153,6 @@ class SofsyProductDetail {
         this.initBottomPanel();
         this.scrollToTabs();
         this.openSizeGuideFromLink();
-        // on window resize
-        window.addEventListener('resize', () => {
-            // set the scroll again to the active slide
-            const unified = document.querySelector('.product-gallery');
-            const activeRoot = unified || Array.from(document.querySelectorAll('.sliderDesktop')).find(el => isVisible(el));
-            const item = activeRoot?.querySelector?.('.product__media-item.is-active');
-            if (item) {
-                item.scrollIntoView({ behavior: 'instant', block: 'center' });
-            }
-        });
 
         this.activateMobileDetailsDrawer();
 
@@ -1194,10 +1184,10 @@ class SofsyProductDetail {
                 const variantsLists =
                     document.getElementsByClassName("variants-list");
                 for (const variantList of variantsLists) {
-                    variantList.scrollTo({
-                        top: 0,
-                        behavior: "smooth",
-                    });
+                    // variantList.scrollTo({
+                    //     top: 0,
+                    //     behavior: "smooth",
+                    // });
                 }
             });
 
@@ -1355,10 +1345,10 @@ class SofsyProductDetail {
                 let elementPosition = tabsElement.getBoundingClientRect().top + window.pageYOffset;
                 let offsetPosition = elementPosition - 60;
 
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: "smooth"
-                });
+                // window.scrollTo({
+                //     top: offsetPosition,
+                //     behavior: "smooth"
+                // });
             });
         });
     }
