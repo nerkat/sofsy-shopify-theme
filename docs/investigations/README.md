@@ -30,6 +30,13 @@ This directory contains detailed technical investigations and root cause analyse
    - Component interaction maps
    - Device comparisons
 
+4. **[Implementation Guide](./ios-pinch-zoom-implementation-guide.md)** 🛠️
+   - Step-by-step implementation instructions
+   - 4-phase rollout plan
+   - Testing checklists
+   - Rollback procedures
+   - Troubleshooting guide
+
 **Status:** ✅ Investigation Complete - Ready for Implementation
 
 **Priority:** 🔴 Critical
@@ -42,8 +49,8 @@ This directory contains detailed technical investigations and root cause analyse
 
 ### If you're a developer fixing the issue:
 1. Read the [Quick Reference](./ios-pinch-zoom-quick-reference.md) first
-2. Implement the critical fix (viewport meta tag)
-3. Refer to the [Full Report](./ios-pinch-zoom-crash-investigation.md) for additional optimizations
+2. Follow the [Implementation Guide](./ios-pinch-zoom-implementation-guide.md) step-by-step
+3. Refer to the [Full Report](./ios-pinch-zoom-crash-investigation.md) for additional context
 4. Use [Technical Diagrams](./ios-pinch-zoom-technical-diagrams.md) to understand the flow
 
 ### If you're a project manager:
