@@ -213,7 +213,7 @@ function toggleHoverClasses() {
   let touchStartX = 0;
   let touchEndX = 0;
   let isSwipe = false;
-  let resizeTimer2;
+  let resizeTimer;
   function scrollToActiveChildMenu() {
     const childMenu = document.querySelector(".sofsy-drawer-navigation-child-menu.--active");
     if (childMenu) {
@@ -229,8 +229,8 @@ function toggleHoverClasses() {
   }
   __name(scrollToActiveChildMenu, "scrollToActiveChildMenu");
   window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer2);
-    resizeTimer2 = setTimeout(() => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
       scrollToActiveChildMenu();
     }, 300);
   });
@@ -3628,10 +3628,6 @@ document.addEventListener("DOMContentLoaded", function(event) {
 });
 document.addEventListener("sectionReloadFinished", () => {
   init$1();
-});
-let resizeTimer;
-window.addEventListener("resize", () => {
-  clearTimeout(resizeTimer);
 });
 document.addEventListener("cartChanged", () => {
   const active = localStorage.getItem("activeSkin") || "default";

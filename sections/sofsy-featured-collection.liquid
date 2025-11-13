@@ -22,12 +22,6 @@
               productSubURL: productSubURL
             %}
           </div>
-        {%- else -%}
-          {%- for i in (1..4) -%}
-            <div class="carousel-cell splide__slide">
-              {% render 'card-product' %}
-            </div>
-          {%- endfor -%}
         {%- endfor -%}
       </div>
     </div>
