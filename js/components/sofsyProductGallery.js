@@ -75,12 +75,6 @@ function updateProgressBar(rootEl, splide) {
     bar.parentElement.style.opacity = slideCount <= 1 ? 0 : 1;
 }
 
-function scrollToTop() {
-    const viewPortPosition = window.scrollY;
-    if (viewPortPosition > 0) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-}
 
 function mountUnifiedGallery() {
     const container = document.querySelector('.product-gallery');
@@ -118,7 +112,6 @@ function mountUnifiedGallery() {
 
         splide.on('mounted move', (newIndex) => {
             updateProgressBar(container, splide);
-            if (isDesktop) scrollToTop();
             bindThumbSelection(newIndex);
             const slideEl = container.querySelectorAll('.splide__slide')[newIndex];
             const video = slideEl?.querySelector?.('video');
