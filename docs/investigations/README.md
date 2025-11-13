@@ -8,36 +8,43 @@ This directory contains detailed technical investigations and root cause analyse
 
 ### iOS Pinch Zoom Crash Investigation (2025-11-13)
 
+**⚠️ CRITICAL UPDATE:** Initial investigation was partially incorrect. Real root cause identified through testing.
+
 **Issue:** Pinch zooming on iOS causes page reload and crashes specifically on product-related pages.
+
+**Root Cause:** CSS `animation__zoom-in` transform on anchor tags containing product images conflicts with iOS native pinch zoom gestures.
 
 **Documents:**
 
-1. **[Quick Reference Guide](./ios-pinch-zoom-quick-reference.md)** ⚡
-   - Start here for TL;DR and quick fix
+1. **[🔴 CRITICAL UPDATE](./ios-pinch-zoom-CRITICAL-UPDATE.md)** ⚠️ **READ THIS FIRST**
+   - Real root cause identified
+   - Correct fix (remove animation class)
+   - Why viewport fix didn't work
+
+2. **[Quick Reference Guide](./ios-pinch-zoom-quick-reference.md)** ⚡ (UPDATED)
+   - Updated with correct fix
    - 2-minute read
    - Action items and checklist
 
-2. **[Full Investigation Report](./ios-pinch-zoom-crash-investigation.md)** 📋
+3. **[Full Investigation Report](./ios-pinch-zoom-crash-investigation.md)** 📋 (OUTDATED)
    - Comprehensive analysis (30-minute read)
+   - ⚠️ Note: Viewport meta tag theory was incorrect
+   - Still useful for understanding memory and other factors
    - 10+ root causes analyzed
-   - 9 mitigation strategies with code
-   - Testing matrix and success criteria
-   - Memory profiling techniques
+   - Testing matrix and device-specific findings
 
-3. **[Technical Diagrams](./ios-pinch-zoom-technical-diagrams.md)** 📊
+4. **[Technical Diagrams](./ios-pinch-zoom-technical-diagrams.md)** 📊 (OUTDATED)
+   - ⚠️ Based on incorrect viewport theory
    - Visual flow diagrams
-   - Memory breakdowns
-   - Component interaction maps
-   - Device comparisons
+   - Memory breakdowns still relevant
 
-4. **[Implementation Guide](./ios-pinch-zoom-implementation-guide.md)** 🛠️
-   - Step-by-step implementation instructions
-   - 4-phase rollout plan
-   - Testing checklists
-   - Rollback procedures
-   - Troubleshooting guide
+5. **[Implementation Guide](./ios-pinch-zoom-implementation-guide.md)** 🛠️ (OUTDATED)
+   - ⚠️ Viewport-focused approach was wrong
+   - Refer to CRITICAL UPDATE for correct implementation
 
-**Status:** ✅ Investigation Complete - Ready for Implementation
+**Status:** ✅ Root Cause Identified - CSS Animation Conflict
+
+**Priority:** 🔴 Critical - Remove `animation__zoom-in` from `card-product.liquid:53`
 
 **Priority:** 🔴 Critical
 
