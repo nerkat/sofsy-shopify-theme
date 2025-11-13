@@ -159,3 +159,5 @@ _Last updated: 2025-07-25_
 
 - **[Custom Logic Documentation](docs/custom-logic.md)** - Detailed documentation of all custom features and logic
 - **[PDP Performance Action Report](docs/perf/pdp-action-report.md)** - Comprehensive performance optimization guide for Product Detail Pages
+- **[Investigation Reports](docs/investigations/README.md)** - Technical investigations and root cause analyses
+  - [iOS Pinch Zoom Crash Investigation](docs/investigations/ios-pinch-zoom-quick-reference.md) - Analysis and fixes for iOS zoom-related crashes
