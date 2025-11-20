@@ -63,12 +63,13 @@ class SofsyProductDetail {
         document.addEventListener('sectionReloadFinished', () => {
             if (window.innerWidth <= 1024) {
                 this.fixCssOnSwatchForIphone();
+                // Re-init media wrapper aspect observer after dynamic section reloads
+                this.initMediaWrapperAspectObserver();
             };
             setTimeout(() => {
                 this.handleStickyBuyButton();
             }, 10);
-            // Re-init media wrapper aspect observer after dynamic section reloads
-            this.initMediaWrapperAspectObserver();
+
             // Re-init product media video observer after dynamic section reloads
             this.initProductGridVideoObserver();
         });

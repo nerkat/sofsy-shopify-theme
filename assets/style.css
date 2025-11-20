@@ -4070,20 +4070,6 @@ body.pre-load * {
                 }
 }
 
-/* default hidden */
-
-.card__media .skinPickerImage {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .18s ease;
-}
-
-/* optional: avoid stacking contexts explosions */
-
-.card__media .skinPickerImage img {
-  will-change: opacity;
-}
-
 body.skin-dark .skinPickerImage[data-imageskin="dark"],
 body.skin-light .skinPickerImage[data-imageskin="light"],
 body.skin-medium .skinPickerImage[data-imageskin="medium"],
@@ -6591,11 +6577,6 @@ aside.facets-wrapper:has(details[open]) + .sofsy-pan-wrapper-grd + .sofsy-pan-wr
             display: none;
         }
 
-    .skinPickerImage {
-        height: 100%;
-        position: absolute;
-        width: 100vw
-    }
 
     .sliderDesktop {
         display: none !important;

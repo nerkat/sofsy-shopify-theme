@@ -9485,11 +9485,11 @@ const _SofsyProductDetail = class _SofsyProductDetail {
     document.addEventListener("sectionReloadFinished", () => {
       if (window.innerWidth <= 1024) {
         this.fixCssOnSwatchForIphone();
+        this.initMediaWrapperAspectObserver();
       }
       setTimeout(() => {
         this.handleStickyBuyButton();
       }, 10);
-      this.initMediaWrapperAspectObserver();
       this.initProductGridVideoObserver();
     });
     this.initReviewsIoRatings();

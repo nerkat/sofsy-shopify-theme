@@ -7,10 +7,6 @@
     margin: 6rem 0;
     row-gap: var(--grid-mobile-vertical-spacing);
 
-    .sofsy-product-card .card__media .media img {
-        height: 100%;
-        width: auto;
-    }
 }
 
 .sofsy-product-and-video__video {

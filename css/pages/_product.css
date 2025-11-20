@@ -254,11 +254,6 @@
         }
     }
 
-    .skinPickerImage {
-        height: 100%;
-        position: absolute;
-        width: 100vw
-    }
 
     .sliderDesktop {
         display: none !important;

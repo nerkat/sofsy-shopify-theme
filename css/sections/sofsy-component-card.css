@@ -44,21 +44,21 @@
 }
 
 .card .card__inner .card__media {
-  overflow: hidden;
+  /* overflow: hidden; */
   /* Fix for Safari border bug on hover */
   z-index: 0;
   border-radius: calc(var(--card-corner-radius) - var(--card-border-width) - var(--card-image-padding));
 }
 
 .card .card__inner .card__media .skinPickerImage {
-  width: 100%;
-  height: 100%;
+  /* width: 100%; */
+  /* height: 100%; */
   object-fit: cover;
-  position: absolute;
+  /* position: absolute; */
   top: 0;
   left: 0;
-  opacity: 0;
-  transition: opacity .8s ease 0s;
+  /* opacity: 0; */
+  /* transition: opacity .8s ease 0s; */
 
   &.--is-active {
     opacity: 1;
@@ -94,7 +94,7 @@
 .card__media,
 .card .media {
   bottom: 0;
-  position: absolute;
+  /* position: absolute; */
   top: 0;
 }
 
@@ -335,113 +335,9 @@
 
 
 .sofsy-product-card {
-  .card__information {
-    text-align: var(--card-text-alignment);
-    display: flex;
-    justify-content: space-between;
-  }
+ 
 
-  .card__media {
-    width: 100%;
-
-    .media {
-      height: 100%;
-
-      img {
-        width: 100%;
-        height: auto;
-        max-height: 100%;
-        object-fit: cover;
-      }
-    }
-  }
-
-  .card__content {
-    text-align: left;
-    position: relative;
-    padding: 0;
-  }
-
-  .card__heading {
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    margin: 0;
-    letter-spacing: 0;
-  }
-
-  .template-collection .sofsy-featured-collection {
-    .card__heading {
-      margin-top: 1.25rem;
-    }
-  }
-
-  .card__collection {
-    color: rgba(0, 0, 0, 0.5);
-    font-size: 1.5rem;
-    letter-spacing: 0;
-  }
-
-  .price {
-    font-size: 12px;
-    font-weight: 300;
-    text-transform: uppercase;
-    /* margin-top: 1.5rem; */
-    letter-spacing: 0;
-  }
-
-  .card__badge {
-    position: absolute;
-    top: 60px;
-    right: 24px;
-    width: 100%;
-    display: flex;
-    justify-content: flex-end;
-  }
-
-  .price,
-  .badge,
-  .color-swatch-wrapper {
-    opacity: 0;
-    transition: opacity .8s ease 0s;
-  }
-
-  &:hover {
-
-    wishlist-button-collection .wk-floating,
-    .price,
-    .badge,
-    .color-swatch-wrapper {
-      opacity: 1;
-    }
-  }
-
-  .color-swatch-wrapper {
-    @media (--tablet) {
-      opacity: 1;
-      padding-right: 10px;
-    }
-
-    .color-swatch__item:not(.color-swatch-count):last-child {
-      margin-right: -2px;
-    }
-  }
-
-  @media (--medium-and-up) {
-    wishlist-button-collection .wk-floating {
-      opacity: 0;
-      transition: opacity .8s ease 0s !important;
-    }
-
-    wishlist-button-collection .wk-floating .wk-icon svg path {
-      transition: fill .8s ease 0s;
-    }
-  }
-}
-
-.sofsy-product-card {
-
-  .color-swatch {
+  /* .color-swatch {
     display: flex;
     list-style: none;
     flex-wrap: wrap;
@@ -500,6 +396,6 @@
         width: max-content;
       }
     }
-  }
+  } */
 
 }
