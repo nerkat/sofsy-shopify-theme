@@ -251,40 +251,6 @@
   top: calc(var(--card-border-width) * -1);
 }
 
-.card__heading a::after {
-  bottom: 0;
-  content: "";
-  left: 0;
-  position: absolute;
-  right: 0;
-  top: 0;
-  z-index: 1;
-}
-
-.card__heading a:after {
-  outline-offset: 0.3rem;
-}
-
-.card__heading a:focus:after {
-  box-shadow: 0 0 0 0.3rem rgb(var(--color-background)), 0 0 0.5rem 0.4rem rgba(var(--color-foreground), 0.3);
-  outline: 0.2rem solid rgba(var(--color-foreground), 0.5);
-}
-
-.card__heading a:focus-visible:after {
-  box-shadow: 0 0 0 0.3rem rgb(var(--color-background)), 0 0 0.5rem 0.4rem rgba(var(--color-foreground), 0.3);
-  outline: 0.2rem solid rgba(var(--color-foreground), 0.5);
-}
-
-.card__heading a:focus:not(:focus-visible):after {
-  box-shadow: none;
-  outline: 0;
-}
-
-.card__heading a:focus {
-  box-shadow: none;
-  outline: 0;
-}
-
 @media screen and (min-width: 989px) {
   .card-wrapper:hover .media.media--hover-effect>img:first-child:not(:only-child) {
     opacity: 0;
@@ -378,31 +344,32 @@
   margin-top: 1rem;
 }
 
-.sofsy-product-card {
- 
-
-  /* .color-swatch {
+.sofsy-product-card .color-swatch {
     display: flex;
     list-style: none;
     flex-wrap: wrap;
     flex-grow: 0;
     margin-top: -0.25rem;
-
-    @media (--medium-and-up) {
-      flex-wrap: nowrap;
-    }
   }
 
-  .color-swatch__label {
+@media (min-width: 1025px) {
+
+.sofsy-product-card .color-swatch {
+      flex-wrap: nowrap
+  }
+    }
+
+.sofsy-product-card .color-swatch__label {
     font-weight: 500;
   }
 
-  .color-swatch__item {
+.sofsy-product-card .color-swatch__item {
     height: 13px;
     position: relative;
     width: 13px;
+  }
 
-    span {
+.sofsy-product-card .color-swatch__item span {
       overflow: hidden;
       text-indent: -3000px;
       content: "";
@@ -418,7 +385,7 @@
       background-color: lightgrey;
     }
 
-    &.color-swatch-count {
+.sofsy-product-card .color-swatch__item.color-swatch-count {
       font-size: 9px;
       width: auto;
       font-weight: bold;
@@ -427,19 +394,19 @@
       align-items: center;
       padding-top: 0px;
       padding-left: 4px;
-
-      span {
-        display: none;
-      }
-
-      &:after {
-        display: none;
-      }
-
-      @media (--medium-and-up) {
-        width: max-content;
-      }
     }
-  } */
 
-}
+.sofsy-product-card .color-swatch__item.color-swatch-count span {
+        display: none;
+      }
+
+.sofsy-product-card .color-swatch__item.color-swatch-count:after {
+        display: none;
+      }
+
+@media (min-width: 1025px) {
+
+.sofsy-product-card .color-swatch__item.color-swatch-count {
+        width: max-content
+    }
+      }

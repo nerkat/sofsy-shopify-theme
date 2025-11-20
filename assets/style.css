@@ -4070,6 +4070,12 @@ body.pre-load * {
                 }
 }
 
+.skinPickerImage {
+  opacity: 0;
+  pointer-events: none;
+  display: none !important;
+}
+
 body.skin-dark .skinPickerImage[data-imageskin="dark"],
 body.skin-light .skinPickerImage[data-imageskin="light"],
 body.skin-medium .skinPickerImage[data-imageskin="medium"],
