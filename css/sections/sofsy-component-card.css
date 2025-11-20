@@ -205,6 +205,30 @@
   top: calc(var(--card-border-width) * -1);
 }
 
+.sofsy-product-card .card__heading {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0;
+  letter-spacing: 0
+}
+
+.sofsy-product-card .card__content {
+  position: relative;
+  padding: 0
+}
+
+.sofsy-product-card .card__information {
+  display: flex;
+  justify-content: space-between
+}
+
+@media (max-width: 1024px) {
+  .sofsy-product-card .color-swatch-wrapper {
+    padding-right: 8px
+  }
+}
+
 
 @media screen and (min-width: 989px) {
   .card-wrapper:hover .media.media--hover-effect>img:first-child:not(:only-child) {
