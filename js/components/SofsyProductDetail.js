@@ -142,8 +142,7 @@ class SofsyProductDetail {
             gallery.classList.remove('no-opacity');
         }
 
-        this.productInfoElm = [...document.querySelectorAll('.product__info-wrapper')];
-        this.productInfoElm.forEach((el) => this.init(el));
+        this.init();
         this.sizeOnHover();
         this.notifyMeButtonInit();
         this.notifyMeSendForm();

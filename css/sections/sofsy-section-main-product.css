@@ -3178,7 +3178,7 @@ a.product__text {
     }
   }
 
-  .product__info-wrapper {
+  /* .product__info-wrapper {
     margin-top: 26px;
 
     #PopupModal-productDrawer-mobile {
@@ -3256,7 +3256,7 @@ a.product__text {
         display: none;
       }
     }
-  }
+  } */
 
   .product__info-container {
     .sofsy-product__made-in {
