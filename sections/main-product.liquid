@@ -82,7 +82,7 @@
 
     <modal-dialog
       id="PopupModal-productDrawer"
-      data-append-to=".product__info-wrapper"
+      data-append-to=".product-wrapper"
       class="product-popup-modal"
       {{ block.shopify_attributes }}
     >
@@ -341,7 +341,7 @@
 
     <modal-dialog
       id="PopupModal-productDrawer-mobile"
-      data-append-to=".product__info-wrapper"
+      data-append-to=".product-wrapper"
       class="product-popup-modal size-guide-modal"
       {{ block.shopify_attributes }}
     >
@@ -370,7 +370,7 @@
 
     <modal-dialog
       id="PopupModal-productDrawer-mobile-notify"
-      data-append-to=".product__info-wrapper"
+      data-append-to=".product-wrapper"
       class="product-popup-modal"
       {{ block.shopify_attributes }}
     >
@@ -560,7 +560,7 @@
 
     {% comment %} reconstruct {% endcomment %}
 
-    <div class="">
+    <div class="product-wrapper">
       <div
         id="ProductInfo-{{ section.id }}"
         class="product__info-container"

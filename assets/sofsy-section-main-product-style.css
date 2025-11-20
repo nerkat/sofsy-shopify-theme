@@ -172,7 +172,7 @@
     height: auto;
   }
 
-  .product--large:not(.product--no-media) .product__info-wrapper {
+  .product--large:not(.product--no-media) .product-wrapper {
     margin-left: 4.6%;
     flex: initial;
     min-width: auto;
@@ -180,6 +180,7 @@
     width: 59.4%;
     flex: 0.3;
     position: relative;
+    padding: 95px 5.5vw 16px;
   }
 
   .product--medium:not(.product--no-media) .product__media-wrapper,
