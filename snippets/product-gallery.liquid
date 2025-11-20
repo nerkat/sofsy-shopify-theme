@@ -51,12 +51,7 @@
           data-imageSkin="{{ skin }}"
         >
           {%- liquid
-            assign media_position = media_position | default: 0 | plus: 1
-            assign lazy_load = false
-            if media_position > 1
-              assign lazy_load = true
-            endif
-            render 'product-thumbnail', index: forloop.index, media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
+            render 'product-thumbnail', index: forloop.index, media: media,  loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width
           -%}
         </li>
       {% endfor %}
@@ -70,12 +65,8 @@
         data-imageSkin="{{ skin }}"
       >
         {%- liquid
-          assign media_position = media_position | default: 0 | plus: 1
-          assign lazy_load = false
-          if media_position > 1
-            assign lazy_load = true
-          endif
-          render 'product-thumbnail', index: forloop.index, media: v, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
+        
+          render 'product-thumbnail', index: forloop.index, media: v, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width
         -%}
       </li>
     {% endif %}
