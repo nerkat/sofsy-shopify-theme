@@ -51,9 +51,10 @@ cart-items {
             opacity: 0;
             display: none;
             width: 100%;
+            height: 100%;
             position: initial;
 
-          
+
         }
     }
 
