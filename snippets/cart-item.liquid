@@ -14,7 +14,11 @@
             aria-hidden="true"
             tabindex="-1"
           ></a>
-          <div class="cart-item__image-container gradient global-media-settings" data-imagesGroupForSkin data-product="{{ item.product.id }}">
+          <div
+            class="cart-item__image-container gradient global-media-settings"
+            data-imagesGroupForSkin
+            data-product="{{ item.product.id }}"
+          >
             {% comment %}
               <img
                 src="{{ item.image | image_url: width: 300 }}"
@@ -69,7 +73,7 @@
                   {% else %}
                     {% assign index = 0 %}
                     {% for media in item.product.metafields.meta[skinMetafield].value %}
-                      {% render 'card-product-image', image: media, image_sizes: image_sizes %}
+                      {% render 'card-product-image', image: media, image_sizes: 'half' %}
                       {% assign index = index | plus: 1 %}
 
                       {% unless show_secondary_image %}

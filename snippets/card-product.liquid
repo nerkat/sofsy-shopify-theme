@@ -86,7 +86,7 @@
                       {% else %}
                         {% assign index = 0 %}
                         {% for media in card_product.metafields.meta[skinMetafield].value %}
-                          {% render 'card-product-image', image: media, image_sizes: image_sizes %}
+                          {% render 'card-product-image', image: media, image_sizes: 'half' %}
                           {% assign index = index | plus: 1 %}
 
                           {% unless show_secondary_image %}

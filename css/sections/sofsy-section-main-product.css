@@ -2451,8 +2451,7 @@ a.product__text {
             object-fit: cover;
             object-position: top right;
             width: auto;
-            left: auto;
-            right: 0;
+            height: auto;
           }
         }
       }
@@ -3309,7 +3308,7 @@ a.product__text {
       grid-template-columns: repeat(5, 1fr);
       /* fallback iphone*/
       grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
-      
+
 
       &.--expandable {
         max-height: 120px;
