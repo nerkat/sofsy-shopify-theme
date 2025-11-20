@@ -11,6 +11,7 @@ body.skin-random [data-imagesgroupforskin].skin-light .skinPickerImage[data-imag
 body.skin-random [data-imagesgroupforskin].skin-medium .skinPickerImage[data-imageskin="medium"] {
   pointer-events: all;
   display: initial !important;
+  opacity: 1 !important;
 }
 
 
