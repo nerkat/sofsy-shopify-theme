@@ -13,7 +13,6 @@
 .product__media-wrapper slider-component {
     display: flex;
     flex-direction: row;
-    /* Reserve space so absolutely-positioned sliders don't collapse the layout */
     position: relative;
     min-height: calc(100svh + 3px);
 }
