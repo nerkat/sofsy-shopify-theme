@@ -76,19 +76,6 @@
   margin: 0 auto;
 }
 
-.product__media-wrapper {
-  transition: opacity 0.3s cubic-bezier(0.25, 0.1, 0.25, 1) 0s;
-  opacity: 1;
-  padding-left: 0;
-  /* force hardware acceleration on iOS */
-  will-change: opacity;
-  transform: translateZ(0);
-}
-
-.product__media-wrapper:hover .thumbnail-vertical-slider {
-      opacity: 1;
-    }
-
 .product__info-wrapper {
   padding-bottom: 0;
   letter-spacing: 0;

@@ -6552,19 +6552,30 @@ aside.facets-wrapper:has(details[open]) + .sofsy-pan-wrapper-grd + .sofsy-pan-wr
 #gallery-container {
     flex: 1;
     position: relative;
+    display: flex;
+    flex-direction: column;
 }
 
 #gallery-container .splide__slide {
         display: flex;
         justify-content: flex-end;
+        align-items: flex-start;
     }
 
 #gallery-container .splide__slide img {
             max-width: 100%;
             max-height: 100%;
             width: auto;
-            height: auto;
+            height: 100%;
         }
+
+@media screen and (max-width: 1024px) {
+
+#gallery-container .splide__slide img {
+                width: 100%;
+                height: auto
+        }
+            }
 
 #gallery-container:hover .thumbnail-vertical-slider {
         opacity: 1;
@@ -6577,6 +6588,10 @@ aside.facets-wrapper:has(details[open]) + .sofsy-pan-wrapper-grd + .sofsy-pan-wr
 #gallery-container .product-gallery .splide__track {
             height: 100% !important;
         }
+
+.product-wrapper {
+    margin-top: 26px;
+}
 
 .customer.wishlist .wk-header {
     display: none;
