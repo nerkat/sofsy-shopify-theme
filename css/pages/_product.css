@@ -156,6 +156,7 @@
     .product-media-video {
         height: 100%;
         overflow: hidden !important;
+        width: 100%;
 
         video {
             width: 101%;

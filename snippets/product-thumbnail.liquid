@@ -16,22 +16,26 @@
   {% if media.preview_image.width >= 1946 %}{{ media.preview_image | image_url: width: 1946 }} 1946w,{% endif %}
   {{ media.preview_image | image_url }} {{ media.preview_image.width }}w
 {%- endcapture -%}
-
-<img
-  srcset="{{ srcset }}"
-  src="{{ media | image_url: width: 1946 }}"
-  sizes="(min-width: 992px) 640px, 90vw"
-  width="{{ media.preview_image.width }}"
-  height="{{ media.preview_image.height }}"
-  alt="{{ media.preview_image.alt | escape }}"
-  {% if is_lcp_image %}
-    id="pdp-lcp-image" data-lcp="true"
-    fetchpriority="high"
-  {% else %}
-    loading="lazy" decoding="async"
-  {% endif %}
->
-
+{% if media.media_type == 'image' %}
+  <img
+    srcset="{{ srcset }}"
+    src="{{ media | image_url: width: 1946 }}"
+    sizes="(min-width: 992px) 640px, 90vw"
+    width="{{ media.preview_image.width }}"
+    height="{{ media.preview_image.height }}"
+    alt="{{ media.preview_image.alt | escape }}"
+    {% if is_lcp_image %}
+      id="pdp-lcp-image" data-lcp="true"
+      fetchpriority="high"
+    {% else %}
+      loading="lazy" decoding="async"
+    {% endif %}
+  >
+{% elsif media.media_type == 'video' %}
+  <div class="product-media-video">
+    {{ media | video_tag: image_size: '240x', loop: loop, muted: true, playsinline: true, preload: 'none' }}
+  </div>
+{% endif %}
 {% comment %}
   {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
   {% comment %}

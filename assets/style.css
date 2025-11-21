@@ -6485,6 +6485,7 @@ aside.facets-wrapper:has(details[open]) + .sofsy-pan-wrapper-grd + .sofsy-pan-wr
 .product .product-media-video {
         height: 100%;
         overflow: hidden !important;
+        width: 100%;
     }
 
 .product .product-media-video video {
