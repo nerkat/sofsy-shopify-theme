@@ -6364,7 +6364,8 @@ aside.facets-wrapper:has(details[open]) + .sofsy-pan-wrapper-grd + .sofsy-pan-wr
 
 .product-gallery.skin-transitioning {
     transition: opacity .35s ease;
-    pointer-events: none; /* block interactions during swap */
+    pointer-events: none;
+    /* block interactions during swap */
 }
 
 .product-gallery.skin-transition-out {
@@ -6553,6 +6554,7 @@ aside.facets-wrapper:has(details[open]) + .sofsy-pan-wrapper-grd + .sofsy-pan-wr
 
 @media screen and (max-width: 1024px) {
     .product-gallery {
+        touch-action: pan-y pinch-zoom;
         position: relative !important;
         visibility: visible;
         max-height: calc(-91px + 100vh);

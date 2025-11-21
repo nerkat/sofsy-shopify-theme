@@ -31,11 +31,14 @@
 /* Lightweight fade transition when switching skins (no duplicate lists) */
 .product-gallery.skin-transitioning {
     transition: opacity .35s ease;
-    pointer-events: none; /* block interactions during swap */
+    pointer-events: none;
+    /* block interactions during swap */
 }
+
 .product-gallery.skin-transition-out {
     opacity: 0;
 }
+
 .product-gallery.skin-transition-in {
     opacity: 1;
 }
@@ -224,6 +227,7 @@
 
 @media screen and (--tablet) {
     .product-gallery {
+        touch-action: pan-y pinch-zoom;
         position: relative !important;
         visibility: visible;
         max-height: calc(-91px + 100vh);
