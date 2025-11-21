@@ -75,9 +75,9 @@ class SofsyProductDetail {
         el.style.setProperty('opacity', '0', 'important');
         el.style.setProperty('display', 'flex', 'important');
         el.offsetHeight;
+        el.style.setProperty('display', 'grid', 'important');
 
         setTimeout(() => {
-            el.style.setProperty('display', 'grid', 'important');
             el.style.setProperty('opacity', '1', 'important');
         }, 0);
 
