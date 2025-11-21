@@ -4149,7 +4149,7 @@ function positionWishlistButton() {
   if (!wishlistButton) {
     return;
   }
-  let productImageGallery = document.querySelector(".product__media-wrapper");
+  let productImageGallery = document.querySelector("#gallery-container");
   if (wishlistButton && productImageGallery) {
     productImageGallery.appendChild(wishlistButton);
   }
@@ -8896,16 +8896,6 @@ const _SofsyProductDetail = class _SofsyProductDetail {
       }
       bottomPanel.classList.add("open");
     }, "openQuanSizeSelectorPanel"));
-    __publicField(this, "fadeAnimation", /* @__PURE__ */ __name((addClass) => {
-      const gallery = document.querySelector(".product__media-wrapper");
-      if (addClass) {
-        gallery.classList.add("no-opacity");
-      } else {
-        setTimeout(() => {
-          gallery.classList.remove("no-opacity");
-        }, 300);
-      }
-    }, "fadeAnimation"));
     // Toggle 'is-tall' based on media wrapper aspect ratio (< 2/3) using window resize
     __publicField(this, "initMediaWrapperAspectObserver", /* @__PURE__ */ __name(() => {
       try {
@@ -8920,7 +8910,7 @@ const _SofsyProductDetail = class _SofsyProductDetail {
           window.removeEventListener("resize", this._mediaWrapperResizeHandler);
           this._mediaWrapperResizeHandler = null;
         }
-        const el = document.querySelector(".grid__item.product__media-wrapper") || document.querySelector(".product__media-wrapper");
+        const el = document.querySelector("#gallery-container");
         if (!el) return;
         const check2 = /* @__PURE__ */ __name(() => {
           const rect = el.getBoundingClientRect();
@@ -9475,10 +9465,6 @@ const _SofsyProductDetail = class _SofsyProductDetail {
         }
       }
     });
-    let _this = this;
-    document.addEventListener("mobileGalleryLoaded", () => {
-      _this.fadeAnimation(false);
-    });
     window.addEventListener("scroll", this.handleStickyBuyButton);
     window.addEventListener("load", this.handleStickyBuyButton);
     window.addEventListener("resize", this.handleStickyBuyButton);
@@ -9506,10 +9492,6 @@ const _SofsyProductDetail = class _SofsyProductDetail {
   }
   initAll() {
     window.sessionStorage.getItem("defaultSliderIndex") !== null ? window.sessionStorage.removeItem("defaultSliderIndex") : null;
-    const gallery = document.querySelector(".product__media-wrapper");
-    if (gallery && gallery.classList.contains("no-opacity")) {
-      gallery.classList.remove("no-opacity");
-    }
     this.init();
     this.sizeOnHover();
     this.notifyMeButtonInit();
@@ -9780,14 +9762,6 @@ const _SofsyProductDetail = class _SofsyProductDetail {
         this.initIndulgenceNotice();
         this.initBottomPanel();
         initTabs();
-        let slideToShow;
-        const gallery = document.querySelector(".product-gallery");
-        slideToShow = gallery.querySelector(".splide__slide.is-active img") || gallery.querySelector(".splide__slide img");
-        if (slideToShow) {
-          slideToShow.addEventListener("load", function() {
-            if (slideToShow.complete) ;
-          });
-        }
         window.initProdcutPageSwatches();
         this.initReviewsIoRatings();
       }
@@ -9798,7 +9772,6 @@ const _SofsyProductDetail = class _SofsyProductDetail {
       request.open("GET", window.location.origin + pageUrl + "&sections=" + sectionIds, true);
       request.send();
     }, "reloadSections");
-    let _this = this;
     document.addEventListener("click", function(event) {
       if (!event.target.matches(".color-swatch__item a")) return;
       const pageUrl = event.target.dataset.productUrl;
@@ -9811,7 +9784,6 @@ const _SofsyProductDetail = class _SofsyProductDetail {
         }
       });
       window.sessionStorage.setItem("defaultSliderIndex", activeElementIndex);
-      _this.fadeAnimation(true);
       reloadSections(pageUrl);
       document.dispatchEvent(new CustomEvent("colorSwatchChange"));
     }, false);
@@ -10414,8 +10386,6 @@ function mountUnifiedGallery() {
     bindThumbSelection(preserveIndex);
     mount(preserveIndex);
     updateProgressBar(container2, splide);
-    const galleryWrap = document.querySelector(".product__media-wrapper");
-    if (galleryWrap) galleryWrap.classList.remove("no-opacity");
     document.dispatchEvent(new CustomEvent("mobileGalleryLoaded"));
   }
   __name(remount, "remount");

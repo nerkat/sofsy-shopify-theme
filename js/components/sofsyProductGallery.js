@@ -201,9 +201,6 @@ function mountUnifiedGallery() {
         bindThumbSelection(preserveIndex);
         mount(preserveIndex);
         updateProgressBar(container, splide);
-        // Reveal gallery after first mount
-        const galleryWrap = document.querySelector('.product__media-wrapper');
-        if (galleryWrap) galleryWrap.classList.remove('no-opacity');
         document.dispatchEvent(new CustomEvent('mobileGalleryLoaded'));
     }
 

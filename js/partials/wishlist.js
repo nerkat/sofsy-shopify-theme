@@ -7,7 +7,7 @@ function positionWishlistButton() {
     return;
   }
 
-  let productImageGallery = document.querySelector('.product__media-wrapper');
+  let productImageGallery = document.querySelector('#gallery-container');
 
   if (wishlistButton && productImageGallery) {
     productImageGallery.appendChild(wishlistButton);

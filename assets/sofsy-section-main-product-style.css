@@ -3497,7 +3497,8 @@ a.product__text {
   display: block;
   height: calc(100% - 100px);
   top: 100px;
-  position: relative;
+  position: absolute;
+  right: 42px;
 }
 
 .pdp-slider-progress-bar {

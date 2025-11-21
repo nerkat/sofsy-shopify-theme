@@ -49,13 +49,6 @@ class SofsyProductDetail {
         });
 
 
-        let _this = this;
-        // on 'mobileGalleryLoaded'
-        document.addEventListener('mobileGalleryLoaded', () => {
-            _this.fadeAnimation(false);
-        })
-
-
         window.addEventListener('scroll', this.handleStickyBuyButton);
         window.addEventListener('load', this.handleStickyBuyButton);
         window.addEventListener('resize', this.handleStickyBuyButton);
@@ -121,26 +114,10 @@ class SofsyProductDetail {
         bottomPanel.classList.add('open');
     }
 
-    fadeAnimation = (addClass) => {
-        const gallery = document.querySelector('.product__media-wrapper');
-        if (addClass) {
-            gallery.classList.add('no-opacity');
-        } else {
-            setTimeout(() => {
-                gallery.classList.remove('no-opacity');
-            }, 300);
-        }
-    }
 
     initAll() {
 
         window.sessionStorage.getItem('defaultSliderIndex') !== null ? window.sessionStorage.removeItem('defaultSliderIndex') : null
-
-        // Reveal the product gallery with fade animation
-        const gallery = document.querySelector('.product__media-wrapper');
-        if (gallery && gallery.classList.contains('no-opacity')) {
-            gallery.classList.remove('no-opacity');
-        }
 
         this.init();
         this.sizeOnHover();
@@ -262,8 +239,7 @@ class SofsyProductDetail {
             }
 
             // Prefer the more specific selector when available
-            const el = document.querySelector('.grid__item.product__media-wrapper') ||
-                document.querySelector('.product__media-wrapper');
+            const el = document.querySelector('#gallery-container');
 
             if (!el) return;
 
@@ -716,21 +692,6 @@ class SofsyProductDetail {
 
                 initTabs();
 
-
-                let slideToShow;
-
-                const gallery = document.querySelector('.product-gallery');
-                slideToShow = gallery.querySelector('.splide__slide.is-active img') || gallery.querySelector('.splide__slide img');
-
-                if (slideToShow) {
-                    slideToShow.addEventListener('load', function () {
-                        if (slideToShow.complete) {
-                            // this.fadeAnimation(false);
-                        }
-                    })
-                }
-
-
                 window.initProdcutPageSwatches();
 
                 this.initReviewsIoRatings();
@@ -769,7 +730,6 @@ class SofsyProductDetail {
 
             window.sessionStorage.setItem('defaultSliderIndex', activeElementIndex)
 
-            _this.fadeAnimation(true);
             reloadSections(pageUrl);
 
             // custom event colorSwatchChange
@@ -780,8 +740,6 @@ class SofsyProductDetail {
         // register to 'skinPickerChange' event
 
         document.addEventListener('skinPickerChange', () => {
-            // TODO: return when skin picker is back
-            // this.fadeAnimation(false);
 
             let activeSkinType = localStorage.getItem('activeSkin');
 
