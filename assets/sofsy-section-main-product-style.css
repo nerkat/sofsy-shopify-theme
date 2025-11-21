@@ -3830,6 +3830,18 @@ a.product__text {
     color: #a4a4a4;
   }
 
+body.is-tall #gallery-container .product-gallery .splide__track {
+      overflow: visible;
+    }
+
+body.is-tall #gallery-container .product-gallery .splide__track img {
+        max-width: initial;
+        max-height: initial;
+        width: auto;
+        height: 100%;
+        position: absolute;
+      }
+
 body.is-tall .grid__item--perfect-shade {
     opacity: 0;
     visibility: hidden;

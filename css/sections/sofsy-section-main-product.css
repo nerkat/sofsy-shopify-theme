@@ -3859,6 +3859,21 @@ a.product__text {
 
 
 body.is-tall {
+
+  #gallery-container {
+    .product-gallery .splide__track {
+      overflow: visible;
+
+      img {
+        max-width: initial;
+        max-height: initial;
+        width: auto;
+        height: 100%;
+        position: absolute;
+      }
+    }
+  }
+
   .grid__item--perfect-shade {
     opacity: 0;
     visibility: hidden;
