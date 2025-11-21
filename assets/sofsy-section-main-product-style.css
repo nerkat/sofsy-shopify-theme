@@ -3253,6 +3253,11 @@ a.product__text {
       }
     }
   } */
+
+  .product__info-container {
+    position: relative;
+  }
+
     .product__info-container .sofsy-product__made-in {
       margin-bottom: 14px;
       margin-top: 14px;
