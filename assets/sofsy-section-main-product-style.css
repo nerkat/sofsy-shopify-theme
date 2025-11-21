@@ -2417,7 +2417,7 @@ a.product__text {
     padding-right: 15px;
     top: 100px;
     right: 0px;
-    z-index: 11;
+    z-index: 1;
   }
 
 .product--thumbnail_vertical_slider .thumbnail-vertical-slider .thumbnail-list {
