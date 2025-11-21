@@ -6570,6 +6570,14 @@ aside.facets-wrapper:has(details[open]) + .sofsy-pan-wrapper-grd + .sofsy-pan-wr
         opacity: 1;
     }
 
+#gallery-container .product-gallery {
+        height: 100%;
+    }
+
+#gallery-container .product-gallery .splide__track {
+            height: 100% !important;
+        }
+
 .customer.wishlist .wk-header {
     display: none;
   }

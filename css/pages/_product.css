@@ -244,4 +244,12 @@
     &:hover .thumbnail-vertical-slider {
         opacity: 1;
     }
+
+    .product-gallery {
+        height: 100%;
+
+        .splide__track {
+            height: 100% !important;
+        }
+    }
 }
