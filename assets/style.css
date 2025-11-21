@@ -6360,12 +6360,9 @@ aside.facets-wrapper:has(details[open]) + .sofsy-pan-wrapper-grd + .sofsy-pan-wr
     pointer-events: auto;
 }
 
-/* Lightweight fade transition when switching skins (no duplicate lists) */
-
 .product-gallery.skin-transitioning {
         transition: opacity .35s ease;
         pointer-events: none;
-        /* block interactions during swap */
     }
 
 .product-gallery.skin-transition-out {

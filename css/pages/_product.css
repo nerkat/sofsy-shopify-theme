@@ -27,11 +27,9 @@
     visibility: visible;
     pointer-events: auto;
 
-    /* Lightweight fade transition when switching skins (no duplicate lists) */
     &.skin-transitioning {
         transition: opacity .35s ease;
         pointer-events: none;
-        /* block interactions during swap */
     }
 
     &.skin-transition-out {
