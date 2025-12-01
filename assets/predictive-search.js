@@ -1,6 +1,14 @@
 class PredictiveSearch extends HTMLElement {
   constructor() {
     super();
+
+    window.addEventListener('load', () => {
+      this.initAllLogic();
+    });
+
+  }
+
+  initAllLogic() {
     this.cachedResults = {};
     this.input = this.querySelector('input[type="search"]');
     this.predictiveSearchResults = this.querySelector('[data-predictive-search]');
@@ -197,92 +205,92 @@ class PredictiveSearch extends HTMLElement {
     }, 1000);
   }
 
-  filterSearchResultsBySkin() {
-    let activeSkin = localStorage.getItem('activeSkin');
-    /* If random shades functionality is active and skin is set to default */
-    if (useRandomShades && activeSkin === 'default') {
-      const productGroups = document.querySelectorAll('.predictive-search-image[data-product]');
-      const productsOnPage = {}; const productsNotOnPage = [];
-      for (const product of productGroups) {
-        const productId = product.getAttribute('data-product');
-        const productElement = document.querySelector('[data-imagesGroupForSkin][data-product="' + productId + '"]');
-        /* If product exists on the page use same skin */
-        if (productElement) {
-          const localstorageKey = productId + '_skin';
-          const skin = localStorage.getItem(localstorageKey);
-          if (skin) {
-            productsOnPage[productId] = skin;
-          }
-        } else {
-          productsNotOnPage.push(product);
-        }
-      }
+  // filterSearchResultsBySkin() {
+  //   let activeSkin = localStorage.getItem('activeSkin');
+  //   /* If random shades functionality is active and skin is set to default */
+  //   if (useRandomShades && activeSkin === 'default') {
+  //     const productGroups = document.querySelectorAll('.predictive-search-image[data-product]');
+  //     const productsOnPage = {}; const productsNotOnPage = [];
+  //     for (const product of productGroups) {
+  //       const productId = product.getAttribute('data-product');
+  //       const productElement = document.querySelector('[data-imagesGroupForSkin][data-product="' + productId + '"]');
+  //       /* If product exists on the page use same skin */
+  //       if (productElement) {
+  //         const localstorageKey = productId + '_skin';
+  //         const skin = localStorage.getItem(localstorageKey);
+  //         if (skin) {
+  //           productsOnPage[productId] = skin;
+  //         }
+  //       } else {
+  //         productsNotOnPage.push(product);
+  //       }
+  //     }
 
-      let productTypes = productsOnPage;
-      if (productsNotOnPage.length) {
-        /* Generate product types for products which are not on page */
-        const productsNotOnPageTypes = window.getRandomSkinTypes(productsNotOnPage);
-        productTypes = Object.assign(productsOnPage, productsNotOnPageTypes);
-      }
-      productGroups.forEach((group, i) => {
-        // Get the product cards for this group and the group's product ID
-        const images = group.querySelectorAll('.skinPickerImage');
-        const productId = group.getAttribute('data-product');
-        // Get the skin type for this group and save it to local storage
-        const localstorageKey = productId + '_skin';
-        let groupSkin = productTypes[productId];
-        let groupSkinArray = [];
-        const previousGroupSkin = localStorage.getItem(localstorageKey);
+  //     let productTypes = productsOnPage;
+  //     if (productsNotOnPage.length) {
+  //       /* Generate product types for products which are not on page */
+  //       const productsNotOnPageTypes = window.getRandomSkinTypes(productsNotOnPage);
+  //       productTypes = Object.assign(productsOnPage, productsNotOnPageTypes);
+  //     }
+  //     productGroups.forEach((group, i) => {
+  //       // Get the product cards for this group and the group's product ID
+  //       const images = group.querySelectorAll('.skinPickerImage');
+  //       const productId = group.getAttribute('data-product');
+  //       // Get the skin type for this group and save it to local storage
+  //       const localstorageKey = productId + '_skin';
+  //       let groupSkin = productTypes[productId];
+  //       let groupSkinArray = [];
+  //       const previousGroupSkin = localStorage.getItem(localstorageKey);
 
-        if (previousGroupSkin) {
-          groupSkinArray = previousGroupSkin.split('|');
-        }
-        // Check if previous skin from skinSelector is set and if previous skin for product is set
-        if (this.previousSkin && previousGroupSkin) {
-          groupSkin = groupSkinArray.slice(-1);
-        } else {
-          if (groupSkinArray.length > 1) {
-            groupSkinArray.shift();
-          }
-          groupSkinArray.push(groupSkin);
-        }
-        if (groupSkin) {
-          localStorage.setItem(localstorageKey, groupSkinArray.join('|'));
-          // Update the active state of the skin picker images based on the selected skin type for this group
-          // Loop through each element and check its data-imageSkin attribute
-          images.forEach((image) => {
-            const skin = image.getAttribute('data-imageSkin');
-            // If the attribute includes the activeSkin, add class "thumbnail-list-active"
-            if (skin.includes(groupSkin)) {
-              image.classList.add('--is-active');
-            } else {
-              // Otherwise, remove class "thumbnail-list-active"
-              image.classList.remove('--is-active');
-            }
-          });
-        }
-      });
-      this.previousSkin = true;
-      return false;
-    }
+  //       if (previousGroupSkin) {
+  //         groupSkinArray = previousGroupSkin.split('|');
+  //       }
+  //       // Check if previous skin from skinSelector is set and if previous skin for product is set
+  //       if (this.previousSkin && previousGroupSkin) {
+  //         groupSkin = groupSkinArray.slice(-1);
+  //       } else {
+  //         if (groupSkinArray.length > 1) {
+  //           groupSkinArray.shift();
+  //         }
+  //         groupSkinArray.push(groupSkin);
+  //       }
+  //       if (groupSkin) {
+  //         localStorage.setItem(localstorageKey, groupSkinArray.join('|'));
+  //         // Update the active state of the skin picker images based on the selected skin type for this group
+  //         // Loop through each element and check its data-imageSkin attribute
+  //         images.forEach((image) => {
+  //           const skin = image.getAttribute('data-imageSkin');
+  //           // If the attribute includes the activeSkin, add class "thumbnail-list-active"
+  //           if (skin.includes(groupSkin)) {
+  //             image.classList.add('--is-active');
+  //           } else {
+  //             // Otherwise, remove class "thumbnail-list-active"
+  //             image.classList.remove('--is-active');
+  //           }
+  //         });
+  //       }
+  //     });
+  //     this.previousSkin = true;
+  //     return false;
+  //   }
 
-    if (activeSkin) {
-      const images = document.querySelectorAll('#predictive-search-results-list .skinPickerImage');
+  //   if (activeSkin) {
+  //     const images = document.querySelectorAll('#predictive-search-results-list .skinPickerImage');
 
-      // Loop through each element and check its data-imageSkin attribute
-      images.forEach((image) => {
-        const skin = image.getAttribute('data-imageSkin');
-        // If the attribute includes the activeSkin, add class "thumbnail-list-active"
-        if (skin.includes(activeSkin)) {
-          image.classList.add('--is-active');
-        } else {
-          // Otherwise, remove class "thumbnail-list-active"
-          image.classList.remove('--is-active');
-        }
-      });
-      return false;
-    }
-  }
+  //     // Loop through each element and check its data-imageSkin attribute
+  //     images.forEach((image) => {
+  //       const skin = image.getAttribute('data-imageSkin');
+  //       // If the attribute includes the activeSkin, add class "thumbnail-list-active"
+  //       if (skin.includes(activeSkin)) {
+  //         image.classList.add('--is-active');
+  //       } else {
+  //         // Otherwise, remove class "thumbnail-list-active"
+  //         image.classList.remove('--is-active');
+  //       }
+  //     });
+  //     return false;
+  //   }
+  // }
 
   renderSearchResults(resultsMarkup) {
     this.predictiveSearchResults.innerHTML = resultsMarkup;
@@ -290,7 +298,8 @@ class PredictiveSearch extends HTMLElement {
 
     this.setLiveRegionResults();
     this.open();
-    this.filterSearchResultsBySkin();
+  
+    // this.filterSearchResultsBySkin();
   }
 
   setLiveRegionResults() {
@@ -305,7 +314,7 @@ class PredictiveSearch extends HTMLElement {
     setTimeout(() => {
       this.querySelector('#predictive-search-results-list').classList.add('--is-active');
     }, 25);
-    this.filterSearchResultsBySkin();
+    // this.filterSearchResultsBySkin();
 
   }
 

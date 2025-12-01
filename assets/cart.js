@@ -36,6 +36,14 @@ class CartItems extends HTMLElement {
   constructor() {
     super();
 
+    window.addEventListener('load', () => {
+      this.initAllLogic();
+    });
+
+  }
+
+  initAllLogic() {
+
     this.closeBtn = this.querySelector(".icon-close");
     this.openBtn = document.querySelectorAll("cart-toggle");
     this.overlay = document.querySelector(".cart-overlay");

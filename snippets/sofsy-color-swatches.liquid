@@ -16,7 +16,7 @@
 {% for parent_product in parent_products %}
   {% assign child_products = parent_product.metafields.meta.sofsy_child_products.value %}
   {% if template_type == 'selected' %}
-    <div class="color-swatch-wrapper selected-mobile {{parent_product.handle}} hidden">
+    <div class="color-swatch-wrapper selected-mobile {{parent_product.handle}} ">
       <p class="color-swatch__label">{{ current_product_color_name }} | {{ current_product_color_code }}</p>
       <span class="color-swatch__item color-swatch__item--{{ current_product_color_name | handleize }}">
         <a>
@@ -33,7 +33,7 @@
       </span>
     </div>
   {% elsif template_type == 'normal' %}
-    <div class="color-swatch-wrapper {{parent_product.handle}} hidden">
+    <div class="color-swatch-wrapper {{parent_product.handle}} ">
       {% if show_header == true %}
         <div class="label_container">
           {% for child_product in child_products %}

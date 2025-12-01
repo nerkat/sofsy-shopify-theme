@@ -18,12 +18,9 @@
   {%- else -%}
     sizes="(min-width: 750px) calc((100vw) / 2), 100vw"
   {%- endif -%}
+  loading="lazy"
   alt="{{ image.alt | escape }}"
-  class="motion-reduce"
-  {% unless lazy_load == false %}
-  {% endunless %}
+  class=""
   width="{{ image.width }}"
   height="{{ image.height }}"
 >
-
-{% comment %}theme-check-enable ImgLazyLoading{% endcomment %}

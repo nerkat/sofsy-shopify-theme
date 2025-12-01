@@ -1,10 +1,6 @@
 {% assign skinTypes = 'default,dark,medium,light' | split: ',' %}
 {% assign defaultMediaSkin = 'default' %}
 
-{% for i in (1..3) %}
-  {% assign skinMetafield = 'sofsy_skin' | append: i | append: '_gallery_images_f' %}
-{% endfor %}
-
 {%- liquid
   assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src'
   assign media_count = product.media.size
@@ -13,346 +9,73 @@
   endif
   assign media_width = 0.65
 -%}
-{% if product.media.size == 1 %}
-  {% assign has_single_skin_img = true %}
-{% endif %}
 
-<div
-  class="main-mobile-slider splide slider-active"
-  data-has-single-skin-img="{{ has_single_skin_img }}"
-  data-imageSkin="{{ defaultMediaSkin }}"
->
-  <div class="splide__track">
-    <div class="carousel splide__list">
-      {% assign skinMetafield = 'sofsy_skin' | append: i | append: '_gallery_images_f' %}
-      {% for media in product.media %}
-        <div
-          class="skinPickerImage splide__slide"
-          data-media-id="{{ section.id }}-{{ media.id }}"
-          data-imageSkin="{{ defaultMediaSkin }}"
-        >
-          {%- liquid
-            assign media_position = media_position | default: 0 | plus: 1
-            assign lazy_load = false
-            if media_position > 1
-              assign lazy_load = true
-            endif
-            render 'product-thumbnail', media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
-          -%}
-        </div>
-      {% endfor %}
-    </div>
-  </div>
-</div>
-{% for i in (1..3) %}
-  {% assign skinCount = 0 %}
-  {% assign skinMetafield = 'sofsy_skin' | append: i | append: '_gallery_images_f' %}
-  {% for media in product.metafields.meta[skinMetafield].value %}
-    {% assign skinCount = skinCount | plus: 1 %}
-  {% endfor %}
+{%- comment -%}
+  Unified product gallery. One Splide container; per-skin slides are provided as templates to avoid preloading all.
+{%- endcomment -%}
 
-  {% capture has_single_skin_img %}
-    {% if skinCount == 1 %}
-      true
-    {% else %}
-      false
-    {% endif %}
-  {% endcapture %}
-  {% assign has_single_skin_img = has_single_skin_img | strip %}
-
-  <div
-    class="main-mobile-slider splide slider-active"
-    data-has-single-skin-img="{{ has_single_skin_img }}"
-    data-imageSkin="{{ skinTypes[i] }}"
-  >
-    <div class="splide__track">
-      <div class="carousel splide__list">
-        {% assign skinMetafield = 'sofsy_skin' | append: i | append: '_gallery_images_f' %}
-        {% assign skinVideoMetafield = 'sofsy_skin' | append: i | append: '_video' %}
-        {% if product.metafields.meta[skinMetafield] != blank or product.metafields.meta[skinVideoMetafield] != blank %}
-          {% for media in product.metafields.meta[skinMetafield].value %}
-            <div
-              class="skinPickerImage splide__slide"
-              data-media-id="{{ section.id }}-{{ media.id }}"
-              data-imageSkin="{{ skinTypes[i] }}"
-            >
-              {%- liquid
-                assign media_position = media_position | default: 0 | plus: 1
-                assign lazy_load = false
-                if media_position > 1
-                  assign lazy_load = true
-                endif
-                render 'product-thumbnail', media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
-              -%}
-            </div>
-          {% endfor %}
-          {% if product.metafields.meta[skinVideoMetafield].value %}
-            <div
-              class="skinPickerImage splide__slide"
-              data-media-id="{{ section.id }}-{{ product.metafields.meta[skinVideoMetafield].value.id }}"
-              data-imageSkin="{{ skinTypes[i] }}"
-            >
-              {%- liquid
-                assign media_position = media_position | default: 0 | plus: 1
-                assign lazy_load = false
-                if media_position > 1
-                  assign lazy_load = true
-                endif
-                render 'product-thumbnail', media: product.metafields.meta[skinVideoMetafield].value, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
-              -%}
-            </div>
-          {% endif %}
-        {% endif %}
-      </div>
-    </div>
-  </div>
-{% endfor %}
 <div
   id="GalleryViewer-{{ section.id }}"
-  class="slider-mobile-gutter splide sliderDesktop slider-component-active"
-  data-imageSkin="{{defaultMediaSkin}}"
->
-  <a class="skip-to-content-link button visually-hidden quick-add-hidden" href="#ProductInfo-{{ section.id }}">
-    {{ 'accessibility.skip_to_product_info' | t }}
-  </a>
-  <div class="splide__track">
-    <ul
-      id="Slider-Gallery-{{ section.id }}"
-      class="product__media-list splide__list  contains-media grid grid--peek list-unstyled slider slider--mobile carousel-mobile"
-      role="list"
-    >
-      {%- if product.selected_or_first_available_variant.featured_media != null -%}
-        {%- assign featured_media = product.selected_or_first_available_variant.featured_media -%}
-        <li
-          id="Slide-{{ section.id }}-{{ featured_media.id }}-default"
-          class="product__media-item splide__slide  grid__item slider__slide is-active --is-visible{% if featured_media.media_type != 'image' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains featured_media.src %} product__media-item--variant{% endif %} skinPickerImageDesktop"
-          data-media-id="{{ section.id }}-{{ featured_media.id }}"
-          data-imageSkin="{{ defaultMediaSkin }}"
-        >
-          {%- assign media_position = 1 -%}
-          {% render 'product-thumbnail',
-            media: featured_media,
-            position: media_position,
-            loop: section.settings.enable_video_looping,
-            modal_id: section.id,
-            xr_button: true,
-            media_width: media_width
-          %}
-        </li>
-      {%- endif -%}
-      {% comment %} assign to random a value between 1 and 3 {% endcomment %}
-      {% assign min = 1 %}
-      {% assign max = 3 %}
-      {% assign diff = max | minus: min %}
-      {% assign randomNumber = 'now' | date: '%N' | modulo: diff | plus: min %}
-      {% assign skinMetafield = 'sofsy_skin' | append: randomNumber | append: '_gallery_images_f' %}
-      {% if product.metafields.meta[skinMetafield] != blank %}
-        {% for media in product.metafields.meta[skinMetafield].value %}
-          {%- unless media.id == product.selected_or_first_available_variant.featured_media.id -%}
-            <li
-              id="Slide-{{ section.id }}-{{ media.id }}-default"
-              class="product__media-item splide__slide  grid__item slider__slide{% if product.selected_or_first_available_variant.featured_media == null and forloop.index == 1 %} is-active --is-visible{% endif %}{% if media.media_type != 'image' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains media.src %} product__media-item--variant{% endif %} skinPickerImageDesktop"
-              data-media-id="{{ section.id }}-{{ media.id }}"
-              data-imageSkin="{{ defaultMediaSkin }}"
-            >
-              {%- liquid
-                assign media_position = media_position | default: 0 | plus: 1
-                assign lazy_load = false
-                if media_position > 1
-                  assign lazy_load = true
-                endif
-                render 'product-thumbnail', media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
-              -%}
-            </li>
-          {%- endunless -%}
-        {%- endfor -%}
-      {% endif %}
-    </ul>
-    <div class="pdp-slider-progress">
-      <div class="pdp-slider-progress-bar"></div>
-    </div>
-  </div>
-</div>
-<div
-  id="GalleryViewer-{{ section.id }}"
-  class="slider-mobile-gutter splide sliderDesktop"
+  class="splide product-gallery"
   data-imageSkin="{{ skinTypes[1] }}"
 >
-  <a class="skip-to-content-link button visually-hidden quick-add-hidden" href="#ProductInfo-{{ section.id }}">
-    {{ 'accessibility.skip_to_product_info' | t }}
-  </a>
   <div class="splide__track">
     <ul
       id="Slider-Gallery-{{ section.id }}"
-      class="product__media-list splide__list  contains-media grid grid--peek list-unstyled slider slider--mobile carousel-mobile"
+      class="product__media-list splide__list slider"
       role="list"
     >
-      {% assign skinMetafield = 'sofsy_skin' | append: 1 | append: '_gallery_images_f' %}
-      {% if product.metafields.meta[skinMetafield] != blank %}
-        {% for media in product.metafields.meta[skinMetafield].value %}
-          <li
-            id="Slide-{{ section.id }}-{{ media.id }}-{{ skinTypes[1] }}"
-            class="product__media-item splide__slide  grid__item slider__slide{% if media.media_type != 'image' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains media.src %} product__media-item--variant{% endif %} skinPickerImageDesktop"
-            data-media-id="{{ section.id }}-{{ media.id }}"
-            data-imageSkin="{{ skinTypes[1] }}"
-          >
-            {%- liquid
-              assign media_position = media_position | default: 0 | plus: 1
-              assign lazy_load = false
-              if media_position > 1
-                assign lazy_load = true
-              endif
-              render 'product-thumbnail', media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
-            -%}
-          </li>
-        {% endfor %}
-      {% endif %}
-
-      {% assign skinVideoMetafield = 'sofsy_skin' | append: 1 | append: '_video' %}
-      {% if product.metafields.meta[skinVideoMetafield] != blank %}
-        {% assign media = product.metafields.meta[skinVideoMetafield].value %}
-        <li
-          id="Slide-{{ section.id }}-{{ media.id }}-{{ skinTypes[1] }}"
-          class="product__media-item splide__slide  grid__item slider__slide{% if media.media_type != 'image' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains media.src %} product__media-item--variant{% endif %} skinPickerImageDesktop"
-          data-media-id="{{ section.id }}-{{ media.id }}"
-          data-imageSkin="{{ skinTypes[1] }}"
-        >
-          {%- liquid
-            assign media_position = media_position | default: 0 | plus: 1
-            assign lazy_load = false
-            if media_position > 1
-              assign lazy_load = true
-            endif
-            render 'product-thumbnail', media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
-          -%}
-        </li>
-      {% endif %}
+      {# JS will populate slides for the active skin from templates below #}
     </ul>
     <div class="pdp-slider-progress">
       <div class="pdp-slider-progress-bar"></div>
     </div>
   </div>
 </div>
-<div
-  id="GalleryViewer-{{ section.id }}"
-  class="slider-mobile-gutter splide sliderDesktop"
-  data-imageSkin="{{ skinTypes[2] }}"
->
-  <a class="skip-to-content-link button visually-hidden quick-add-hidden" href="#ProductInfo-{{ section.id }}">
-    {{ 'accessibility.skip_to_product_info' | t }}
-  </a>
-  <div class="splide__track">
-    <ul
-      id="Slider-Gallery-{{ section.id }}"
-      class="product__media-list splide__list  contains-media grid grid--peek list-unstyled slider slider--mobile carousel-mobile"
-      role="list"
-    >
-      {% assign skinMetafield = 'sofsy_skin' | append: 2 | append: '_gallery_images_f' %}
-      {% if product.metafields.meta[skinMetafield] != blank %}
-        {% for media in product.metafields.meta[skinMetafield].value %}
-          <li
-            id="Slide-{{ section.id }}-{{ media.id }}-{{ skinTypes[2] }}"
-            class="product__media-item splide__slide  grid__item slider__slide{% if media.media_type != 'image' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains media.src %} product__media-item--variant{% endif %} skinPickerImageDesktop"
-            data-media-id="{{ section.id }}-{{ media.id }}"
-            data-imageSkin="{{ skinTypes[2] }}"
-          >
-            {%- liquid
-              assign media_position = media_position | default: 0 | plus: 1
-              assign lazy_load = false
-              if media_position > 1
-                assign lazy_load = true
-              endif
-              render 'product-thumbnail', media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
-            -%}
-          </li>
-        {% endfor %}
-      {% endif %}
 
-      {% assign skinVideoMetafield = 'sofsy_skin' | append: 2 | append: '_video' %}
-      {% if product.metafields.meta[skinVideoMetafield] != blank %}
-        {% assign media = product.metafields.meta[skinVideoMetafield].value %}
+{%- comment -%} Skin slide templates. Browser won't load media inside <template>. {%- endcomment -%}
+{% for i in (1..3) %}
+  {% assign skin = skinTypes[i] %}
+  {% assign skinMetafield = 'sofsy_skin' | append: i | append: '_gallery_images_f' %}
+  {% assign skinVideoMetafield = 'sofsy_skin' | append: i | append: '_video' %}
+  <template data-skin="{{ skin }}">
+    {% if product.metafields.meta[skinMetafield] != blank %}
+      {% for media in product.metafields.meta[skinMetafield].value %}
         <li
-          id="Slide-{{ section.id }}-{{ media.id }}-{{ skinTypes[2] }}"
-          class="product__media-item splide__slide  grid__item slider__slide{% if media.media_type != 'image' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains media.src %} product__media-item--variant{% endif %} skinPickerImageDesktop"
+          id="Slide-{{ section.id }}-{{ media.id }}-{{ skin }}"
+          class="product__media-item splide__slide grid__item slider__slide{% if media.media_type != 'image' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains media.src %} product__media-item--variant{% endif %}"
           data-media-id="{{ section.id }}-{{ media.id }}"
-          data-imageSkin="{{ skinTypes[2] }}"
+          data-imageSkin="{{ skin }}"
         >
-          {%- liquid
-            assign media_position = media_position | default: 0 | plus: 1
-            assign lazy_load = false
-            if media_position > 1
-              assign lazy_load = true
-            endif
-            render 'product-thumbnail', media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
+          {%- render 'product-thumbnail',
+            index: forloop.index,
+            media: media,
+            loop: section.settings.enable_video_looping,
+            xr_button: true,
+            media_width: media_width
           -%}
         </li>
-      {% endif %}
-    </ul>
-    <div class="pdp-slider-progress">
-      <div class="pdp-slider-progress-bar"></div>
-    </div>
-  </div>
-</div>
-<div
-  id="GalleryViewer-{{ section.id }}"
-  class="slider-mobile-gutter splide sliderDesktop"
-  data-imageSkin="{{ skinTypes[3] }}"
->
-  <a class="skip-to-content-link button visually-hidden quick-add-hidden" href="#ProductInfo-{{ section.id }}">
-    {{ 'accessibility.skip_to_product_info' | t }}
-  </a>
-  <div class="splide__track">
-    <ul
-      id="Slider-Gallery-{{ section.id }}"
-      class="product__media-list splide__list  contains-media grid grid--peek list-unstyled slider slider--mobile carousel-mobile"
-      role="list"
-    >
-      {% assign skinMetafield = 'sofsy_skin' | append: 3 | append: '_gallery_images_f' %}
-      {% if product.metafields.meta[skinMetafield] != blank %}
-        {% for media in product.metafields.meta[skinMetafield].value %}
-          <li
-            id="Slide-{{ section.id }}-{{ media.id }}-{{ skinTypes[3] }}"
-            class="product__media-item splide__slide  grid__item slider__slide{% if media.media_type != 'image' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains media.src %} product__media-item--variant{% endif %} skinPickerImageDesktop"
-            data-media-id="{{ section.id }}-{{ media.id }}"
-            data-imageSkin="{{ skinTypes[3] }}"
-          >
-            {%- liquid
-              assign media_position = media_position | default: 0 | plus: 1
-              assign lazy_load = false
-              if media_position > 1
-                assign lazy_load = true
-              endif
-              render 'product-thumbnail', media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
-            -%}
-          </li>
-        {% endfor %}
-      {% endif %}
-
-      {% assign skinVideoMetafield = 'sofsy_skin' | append: 3 | append: '_video' %}
-      {% if product.metafields.meta[skinVideoMetafield] != blank %}
-        {% assign media = product.metafields.meta[skinVideoMetafield].value %}
-        <li
-          id="Slide-{{ section.id }}-{{ media.id }}-{{ skinTypes[3] }}"
-          class="product__media-item splide__slide  grid__item slider__slide{% if media.media_type != 'image' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains media.src %} product__media-item--variant{% endif %} skinPickerImageDesktop"
-          data-media-id="{{ section.id }}-{{ media.id }}"
-          data-imageSkin="{{ skinTypes[3] }}"
-        >
-          {%- liquid
-            assign media_position = media_position | default: 0 | plus: 1
-            assign lazy_load = false
-            if media_position > 1
-              assign lazy_load = true
-            endif
-            render 'product-thumbnail', media: media, position: media_position, loop: section.settings.enable_video_looping, modal_id: section.id, xr_button: true, media_width: media_width, lazy_load: lazy_load
-          -%}
-        </li>
-      {% endif %}
-    </ul>
-    <div class="pdp-slider-progress">
-      <div class="pdp-slider-progress-bar"></div>
-    </div>
-  </div>
-</div>
+      {% endfor %}
+    {% endif %}
+    {% if product.metafields.meta[skinVideoMetafield] != blank %}
+      {% assign v = product.metafields.meta[skinVideoMetafield].value %}
+      <li
+        id="Slide-{{ section.id }}-{{ v.id }}-{{ skin }}"
+        class="product__media-item splide__slide grid__item slider__slide{% if v.media_type != 'image' %} product__media-item--full{% endif %}{% if section.settings.hide_variants and variant_images contains v.src %} product__media-item--variant{% endif %}"
+        data-media-id="{{ section.id }}-{{ v.id }}"
+        data-imageSkin="{{ skin }}"
+      >
+        {%- render 'product-thumbnail',
+          index: forloop.index,
+          media: v,
+          loop: section.settings.enable_video_looping,
+          xr_button: true,
+          media_width: media_width
+        -%}
+      </li>
+    {% endif %}
+  </template>
+{% endfor %}
 
 {%- if first_3d_model -%}
   <button
@@ -371,25 +94,6 @@
 
 {%- if media_count >= 1 -%}
   <div class="thumbnail-vertical-slider">
-    <ul
-      id="Slider-Thumbnails-{{ section.id }}"
-      data-imageSkin="{{defaultMediaSkin}}"
-      class="thumbnail-list list-unstyled slider slider--mobile thumbnail-list-active"
-    >
-      {% assign gallIndex = 0 %}
-      {% assign skinMetafield = 'sofsy_skin' | append: randomNumber | append: '_gallery_images_f' %}
-
-      {%- if featured_media != null -%}
-        {% render 'product-gallery-item', skin: defaultMediaSkin, media: featured_media, index: 0 %}
-        {% assign gallIndex = gallIndex | plus: 1 %}
-      {%- endif -%}
-      {% for media in product.metafields.meta[skinMetafield].value %}
-        {%- unless media.id == product.selected_or_first_available_variant.featured_media.id -%}
-          {% render 'product-gallery-item', skin: defaultMediaSkin, media: media, index: gallIndex %}
-          {% assign gallIndex = gallIndex | plus: 1 %}
-        {%- endunless -%}
-      {%- endfor -%}
-    </ul>
     <ul
       id="Slider-Thumbnails-{{ section.id }}"
       data-imageSkin="{{skinTypes[1]}}"

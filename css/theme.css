@@ -16,6 +16,7 @@
 @import './partials/_klaviyo-back-in-stock.css';
 @import './partials/_form-inputs.css';
 @import './partials/_skin-picker.css';
+@import './partials/third-party-facades.css';
 
 @import './partials/_sofsy-featured-collection-slider.css';
 @import './partials/_drawer-slider.css';
@@ -27,6 +28,9 @@
 @import './pages/_collection.css';
 @import './pages/_product.css';
 @import './pages/_wishlist.css';
+
+/* Components */
+@import './sections/sofsy-component-card.css';
 
 
 @import '@splidejs/splide/css'

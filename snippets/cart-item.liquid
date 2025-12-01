@@ -14,7 +14,11 @@
             aria-hidden="true"
             tabindex="-1"
           ></a>
-          <div class="cart-item__image-container gradient global-media-settings">
+          <div
+            class="cart-item__image-container gradient global-media-settings"
+            data-imagesGroupForSkin
+            data-product="{{ item.product.id }}"
+          >
             {% comment %}
               <img
                 src="{{ item.image | image_url: width: 300 }}"
@@ -38,7 +42,7 @@
               {% assign skinMetafield = 'sofsy_skin' | append: i | append: '_gallery_images_f' %}
               {% if item.product.metafields.meta[skinMetafield] != blank %}
                 <span
-                  class="skinPickerImage skinPickerImage_card {% if forloop.first %}--is-active{% endif %}"
+                  class="skinPickerImage skinPickerImage_card"
                   data-imageSkin="{{ skinTypes[i] }}"
                 >
                   {% assign defaultMediaSkin = defaultMediaSkin | append: '|' | append: skinTypes[i] %}
@@ -69,7 +73,7 @@
                   {% else %}
                     {% assign index = 0 %}
                     {% for media in item.product.metafields.meta[skinMetafield].value %}
-                      {% render 'card-product-image', image: media, image_sizes: image_sizes %}
+                      {% render 'card-product-image', image: media, image_sizes: 'half' %}
                       {% assign index = index | plus: 1 %}
 
                       {% unless show_secondary_image %}

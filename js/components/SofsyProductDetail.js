@@ -7,12 +7,24 @@ class SofsyProductDetail {
         // if not product page - return
         if (!document.getElementById('json-variants')) return;
 
+        window.addEventListener('load', () => {
+            this.initAllLogic();
+            this.initAll();
+        });
+
+
+    }
+
+    initAllLogic() {
+
+        // Initialize product media video observer (autoplay/pause on view)
+        this.initProductGridVideoObserver();
+
         // if mobile, call 'SelectFirstTabOnMobile' method
         if (window.innerWidth <= 1024) {
             this.SelectFirstTabOnMobile();
         }
 
-        this.initAll();
         this.scrollToTabs();
         // on 'cartChanged' event
         document.addEventListener('cartChanged', () => {
@@ -25,7 +37,6 @@ class SofsyProductDetail {
             window.initProductPriceProgression();
         });
 
-        // on 'onDocumentLoaded' event
         this.reselectSizeAfterPageLoad();
 
         document.addEventListener('maxQtyEvent', (event) => {
@@ -38,13 +49,6 @@ class SofsyProductDetail {
         });
 
 
-        let _this = this;
-        // on 'mobileGalleryLoaded'
-        document.addEventListener('mobileGalleryLoaded', () => {
-            _this.fadeAnimation(false);
-        })
-
-
         window.addEventListener('scroll', this.handleStickyBuyButton);
         window.addEventListener('load', this.handleStickyBuyButton);
         window.addEventListener('resize', this.handleStickyBuyButton);
@@ -52,12 +56,15 @@ class SofsyProductDetail {
         document.addEventListener('sectionReloadFinished', () => {
             if (window.innerWidth <= 1024) {
                 this.fixCssOnSwatchForIphone();
+                // Re-init media wrapper aspect observer after dynamic section reloads
+                this.initMediaWrapperAspectObserver();
             };
             setTimeout(() => {
                 this.handleStickyBuyButton();
             }, 10);
-            // Re-init media wrapper aspect observer after dynamic section reloads
-            this.initMediaWrapperAspectObserver();
+
+            // Re-init product media video observer after dynamic section reloads
+            this.initProductGridVideoObserver();
         });
 
         this.initReviewsIoRatings();
@@ -68,9 +75,9 @@ class SofsyProductDetail {
         el.style.setProperty('opacity', '0', 'important');
         el.style.setProperty('display', 'flex', 'important');
         el.offsetHeight;
+        el.style.setProperty('display', 'grid', 'important');
 
         setTimeout(() => {
-            el.style.setProperty('display', 'grid', 'important');
             el.style.setProperty('opacity', '1', 'important');
         }, 0);
 
@@ -107,29 +114,12 @@ class SofsyProductDetail {
         bottomPanel.classList.add('open');
     }
 
-    fadeAnimation = (addClass) => {
-        const gallery = document.querySelector('.product__media-wrapper');
-        if (addClass) {
-            gallery.classList.add('no-opacity');
-        } else {
-            setTimeout(() => {
-                gallery.classList.remove('no-opacity');
-            }, 300);
-        }
-    }
 
     initAll() {
 
         window.sessionStorage.getItem('defaultSliderIndex') !== null ? window.sessionStorage.removeItem('defaultSliderIndex') : null
 
-        // Reveal the product gallery with fade animation
-        const gallery = document.querySelector('.product__media-wrapper');
-        if (gallery && gallery.classList.contains('no-opacity')) {
-            gallery.classList.remove('no-opacity');
-        }
-
-        this.productInfoElm = [...document.querySelectorAll('.product__info-wrapper')];
-        this.productInfoElm.forEach((el) => this.init(el));
+        this.init();
         this.sizeOnHover();
         this.notifyMeButtonInit();
         this.notifyMeSendForm();
@@ -140,14 +130,6 @@ class SofsyProductDetail {
         this.initBottomPanel();
         this.scrollToTabs();
         this.openSizeGuideFromLink();
-        // on window resize
-        window.addEventListener('resize', () => {
-            // set the scroll again to the active slide
-            const item = document.querySelector('.slider-component-active .product__media-item.is-active');
-            if (item) {
-                item.scrollIntoView({ behavior: 'instant', block: 'center' });
-            }
-        });
 
         this.activateMobileDetailsDrawer();
 
@@ -162,6 +144,7 @@ class SofsyProductDetail {
 
         // Initialize media wrapper aspect observer
         this.initMediaWrapperAspectObserver();
+
     }
 
     initReviewsIoRatings() {
@@ -256,8 +239,7 @@ class SofsyProductDetail {
             }
 
             // Prefer the more specific selector when available
-            const el = document.querySelector('.grid__item.product__media-wrapper') ||
-                document.querySelector('.product__media-wrapper');
+            const el = document.querySelector('#gallery-container');
 
             if (!el) return;
 
@@ -280,6 +262,111 @@ class SofsyProductDetail {
         } catch (e) {
             // Silently ignore to avoid breaking PDP
             console.warn('initMediaWrapperAspectObserver error:', e);
+        }
+    }
+
+    // Observe product media videos and play/pause based on viewport visibility
+    initProductGridVideoObserver = () => {
+        try {
+            // Clean up any previous observer
+            if (this._videoIO) {
+                try { this._videoIO.disconnect(); } catch (_) { }
+                this._videoIO = null;
+            }
+
+            const videos = document.querySelectorAll('.product-media-video video');
+            if (!videos || !videos.length) return;
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '200px 0px',
+                threshold: [0, 0.25, 0.5, 1]
+            };
+
+            const onIntersect = (entries) => {
+                entries.forEach((entry) => {
+                    const vid = entry.target;
+                    if (!vid) return;
+                    if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+                        const playPromise = vid.play();
+                        if (playPromise && typeof playPromise.catch === 'function') {
+                            playPromise.catch(() => { });
+                        }
+                    } else {
+                        try { vid.pause(); } catch (_) { }
+                    }
+                });
+            };
+
+            this._videoIO = new IntersectionObserver(onIntersect, observerOptions);
+
+            videos.forEach((vid) => {
+                try { vid.setAttribute('muted', ''); vid.muted = true; } catch (_) { }
+                try { vid.setAttribute('playsinline', ''); vid.playsInline = true; } catch (_) { }
+                try { vid.setAttribute('preload', 'none'); } catch (_) { }
+
+                // Avoid double-binding on section reload
+                if (!vid.dataset.ioStyled) {
+                    try {
+                        const wrapper = vid.closest('.product-media-video');
+                        if (wrapper) {
+                            const cs = getComputedStyle(wrapper);
+                            if (cs.position === 'static') wrapper.style.position = 'relative';
+                        }
+
+                        const poster = vid.getAttribute('poster');
+                        if (poster && wrapper && !wrapper.querySelector('.js-video-poster-overlay')) {
+                            // Create an overlay using the poster that will fade OUT once video can play
+                            const overlay = document.createElement('div');
+                            overlay.className = 'js-video-poster-overlay';
+                            overlay.style.position = 'absolute';
+                            overlay.style.top = '0';
+                            overlay.style.right = '0';
+                            overlay.style.bottom = '0';
+                            overlay.style.left = '0';
+                            overlay.style.backgroundImage = `url("${poster}")`;
+                            overlay.style.backgroundSize = 'cover';
+                            overlay.style.backgroundPosition = 'center';
+                            overlay.style.backgroundRepeat = 'no-repeat';
+                            overlay.style.transition = 'opacity .25s ease';
+                            overlay.style.opacity = '1';
+                            overlay.style.display = 'block';
+                            overlay.style.pointerEvents = 'none';
+                            overlay.style.zIndex = '1';
+                            wrapper.appendChild(overlay);
+
+                            const fadeOut = () => {
+                                overlay.style.opacity = '0';
+                                overlay.addEventListener('transitionend', () => {
+                                    try { overlay.remove(); } catch (_) { }
+                                }, { once: true });
+                            };
+                            // Fade when ready/playing
+                            vid.addEventListener('playing', fadeOut, { once: true });
+                            vid.addEventListener('canplay', fadeOut, { once: true });
+                        } else {
+                            // Fallback: if no poster, prevent blank flicker by fading IN the video itself
+                            const existingTransition = getComputedStyle(vid).transition || '';
+                            if (!existingTransition.includes('opacity')) {
+                                vid.style.transition = (existingTransition ? existingTransition + ', ' : '') + 'opacity .2s ease';
+                            }
+                            vid.style.opacity = '0';
+                            const reveal = () => { vid.style.opacity = '1'; };
+                            vid.addEventListener('canplay', reveal, { once: true });
+                            vid.addEventListener('loadeddata', reveal, { once: true });
+                        }
+
+                        vid.dataset.ioStyled = '1';
+                    } catch (_) { }
+                }
+
+                // Ensure initial state matches visibility (pause by default)
+                try { vid.pause(); } catch (_) { }
+                this._videoIO.observe(vid);
+            });
+        } catch (e) {
+            // Silently ignore to avoid breaking PDP
+            console.warn('initProductGridVideoObserver error:', e);
         }
     }
 
@@ -605,26 +692,6 @@ class SofsyProductDetail {
 
                 initTabs();
 
-
-                let slideToShow;
-
-                if (window.innerWidth <= 1024) {
-                    slideToShow = document.querySelector('.main-mobile-slider .splide__slide.is-active img')
-                }
-                else {
-                    slideToShow = document.querySelector('.sliderDesktop.slider-component-active .splide__slide.is-active img') || document.querySelector('.main-mobile-slider .splide__slide.is-active img')
-                }
-
-
-                if (slideToShow) {
-                    slideToShow.addEventListener('load', function () {
-                        if (slideToShow.complete) {
-                            // this.fadeAnimation(false);
-                        }
-                    })
-                }
-
-
                 window.initProdcutPageSwatches();
 
                 this.initReviewsIoRatings();
@@ -649,12 +716,7 @@ class SofsyProductDetail {
 
             event.preventDefault();
 
-            let activeSlider;
-            if (window.innerWidth >= 989) {
-                activeSlider = document.querySelector('.sliderDesktop.slider-component-active')
-            } else {
-                activeSlider = document.querySelector('.main-mobile-slider.slider-active')
-            }
+            let activeSlider = document.querySelector('.product-gallery');
 
             let slides = activeSlider.querySelectorAll('.splide__slide:not(.splide__slide--clone)'),
                 activeElementIndex;
@@ -668,7 +730,6 @@ class SofsyProductDetail {
 
             window.sessionStorage.setItem('defaultSliderIndex', activeElementIndex)
 
-            _this.fadeAnimation(true);
             reloadSections(pageUrl);
 
             // custom event colorSwatchChange
@@ -679,8 +740,6 @@ class SofsyProductDetail {
         // register to 'skinPickerChange' event
 
         document.addEventListener('skinPickerChange', () => {
-            // TODO: return when skin picker is back
-            // this.fadeAnimation(false);
 
             let activeSkinType = localStorage.getItem('activeSkin');
 
@@ -1083,10 +1142,10 @@ class SofsyProductDetail {
                 const variantsLists =
                     document.getElementsByClassName("variants-list");
                 for (const variantList of variantsLists) {
-                    variantList.scrollTo({
-                        top: 0,
-                        behavior: "smooth",
-                    });
+                    // variantList.scrollTo({
+                    //     top: 0,
+                    //     behavior: "smooth",
+                    // });
                 }
             });
 
@@ -1203,27 +1262,32 @@ class SofsyProductDetail {
                 const email = emailInput.value;
                 const variantId = variantInput.value;
 
-                $.ajax({
-                    type: "POST",
-                    url: "https://a.klaviyo.com/onsite/components/back-in-stock/subscribe",
-                    data: {
-                        a: "VMQtQt",
-                        email: email,
-                        variant: variantId,
-                        platform: "shopify"
+                const formData = new URLSearchParams({
+                    a: "VMQtQt",
+                    email: email,
+                    variant: variantId,
+                    platform: "shopify"
+                });
+
+                fetch("https://a.klaviyo.com/onsite/components/back-in-stock/subscribe", {
+                    method: "POST",
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
                     },
-                    success: function (response) {
-                        if (response.success === true) {
+                    body: formData.toString()
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success === true) {
                             successMessage.style.display = 'block';
                             notifyMeForm.style.display = 'none';
                         } else {
                             errorMessage.style.display = 'block';
                         }
-                    },
-                    error: function () {
+                    })
+                    .catch(error => {
                         errorMessage.style.display = 'block';
-                    }
-                });
+                    });
             });
         }
     }
@@ -1239,10 +1303,10 @@ class SofsyProductDetail {
                 let elementPosition = tabsElement.getBoundingClientRect().top + window.pageYOffset;
                 let offsetPosition = elementPosition - 60;
 
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: "smooth"
-                });
+                // window.scrollTo({
+                //     top: offsetPosition,
+                //     behavior: "smooth"
+                // });
             });
         });
     }

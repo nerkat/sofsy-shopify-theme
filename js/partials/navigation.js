@@ -51,9 +51,6 @@ function openSofsySkinPicker() {
         }
         if (openPopup) {
             showSofySkinPicker();
-
-            // Scroll to top using gsap
-            gsap.to(window, { duration: 1, scrollTo: 0 });
         }
     });
 }

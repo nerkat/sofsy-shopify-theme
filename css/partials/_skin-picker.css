@@ -1,32 +1,28 @@
-.slider-active~.slider,
-.slider-component-active~.slider,
-.thumbnail-list-active~.thumbnail-list,
-.product__media-item:not(.is-active),
-.skinPickerImage_card:not(.--is-active) {
+.skinPickerImage {
+  pointer-events: none;
   display: none !important;
 }
 
-
-/* default hidden */
-.skinPickerImage_card {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .18s ease;
+body.skin-dark .skinPickerImage[data-imageskin="dark"],
+body.skin-light .skinPickerImage[data-imageskin="light"],
+body.skin-medium .skinPickerImage[data-imageskin="medium"],
+body.skin-random [data-imagesgroupforskin].skin-dark .skinPickerImage[data-imageskin="dark"],
+body.skin-random [data-imagesgroupforskin].skin-light .skinPickerImage[data-imageskin="light"],
+body.skin-random [data-imagesgroupforskin].skin-medium .skinPickerImage[data-imageskin="medium"] {
+  pointer-events: all;
+  display: initial !important;
+  opacity: 1 !important;
 }
 
-/* cross-fade target */
-.skinPickerImage_card.--is-active {
+
+
+body.skin-dark .thumbnail-list[data-imageskin="dark"],
+body.skin-light .thumbnail-list[data-imageskin="light"],
+body.skin-medium .thumbnail-list[data-imageskin="medium"],
+body.skin-random [data-imagesgroupforskin].skin-dark .thumbnail-list[data-imageskin="dark"],
+body.skin-random [data-imagesgroupforskin].skin-light .thumbnail-list[data-imageskin="light"],
+body.skin-random [data-imagesgroupforskin].skin-medium .thumbnail-list[data-imageskin="medium"] {
   opacity: 1;
-  pointer-events: auto;
-}
-
-/* when deactivating, we add this to run the fade-out */
-.skinPickerImage_card.--fading-out {
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* optional: avoid stacking contexts explosions */
-.skinPickerImage_card img {
-  will-change: opacity;
+  z-index: 2;
+  pointer-events: all;
 }

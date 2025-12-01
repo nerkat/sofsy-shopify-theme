@@ -1,24 +1,7 @@
-{% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
-{% comment %}
-    Renders a product thumbnail with a modal-opener
-
-    Accepts:
-    - media: {Object} Product Media object
-    - position: {String} Position of the media. Used for accessible label.
-    - loop: {Boolean} Enable video looping (optional)
-    - modal_id: {String} The product modal that will be shown by clicking the thumbnail
-    - xr_button: {Boolean} Renders the "View in your space" button (shopify-xr-button) if the media is a 3D Model
-    - media_width: {Float} The width percentage that the media column occupies on desktop.
-    - lazy_load: {Boolean} Image should be lazy loaded. Default: true (optional)
-
-    Usage:
-    {% render 'product-thumbnail',
-      media: media,
-      position: forloop.index,
-      loop: section.settings.enable_video_looping,
-      modal_id: section.id
-    %}
-{% endcomment %}
+{%- assign is_lcp_image = false -%}
+{%- if index == 1 and media.media_type == 'image' -%}
+  {%- assign is_lcp_image = true -%}
+{%- endif -%}
 {%- capture srcset -%}
   {% if media.preview_image.width >= 493 %}{{ media.preview_image | image_url: width: 493 }} 493w,{% endif %}
   {% if media.preview_image.width >= 600 %}{{ media.preview_image | image_url: width: 600 }} 600w,{% endif %}
@@ -33,114 +16,196 @@
   {% if media.preview_image.width >= 1946 %}{{ media.preview_image | image_url: width: 1946 }} 1946w,{% endif %}
   {{ media.preview_image | image_url }} {{ media.preview_image.width }}w
 {%- endcapture -%}
-
-<noscript>
-  {%- if media.media_type == 'video' or media.media_type == 'external_video' -%}
-    <span class="product__media-icon motion-reduce quick-add-hidden">{% render 'icon-play' %}</span>
-    <div class="product__media media gradient global-media-settings" style="padding-top: {{ 1 | divided_by: media.preview_image.aspect_ratio | times: 100 }}%;">
-
-      <img
-          srcset="{{ srcset }}"
-          src="{{ media | image_url: width: 1946 }}"
-        sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | times: media_width | round }}px, (min-width: 989px) calc({{ media_width | times: 100 }}vw - 10rem), (min-width: 750px) calc((100vw - 11.5rem) / 2), calc(100vw - 4rem)"
-        width="973"
-        height="{{ 973 | divided_by: media.preview_image.aspect_ratio | ceil }}"
-        alt="{{ media.preview_image.alt | escape }}"
-        loading="lazy"
-      >
-    </div>
-    <a href="{% if media.media_type == 'video' %}{{ media.sources[1].url }}{% else %}{{ media | external_video_url }}{% endif %}" class="product__media-toggle">
-      <span class="visually-hidden">{{ 'products.product.video_exit_message' | t: title: product.title | escape }}</span>
-    </a>
-  {%- else -%}
-    <div class="product__media media gradient global-media-settings" style="padding-top: {{ 1 | divided_by: media.preview_image.aspect_ratio | times: 100 }}%;">
-      <img
-          srcset="{{ srcset }}"
-          src="{{ media | image_url: width: 1946 }}"
-        sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | times: media_width | round }}px, (min-width: 989px) calc({{ media_width | times: 100 }}vw - 10rem), (min-width: 750px) calc((100vw - 11.5rem) / 2), calc(100vw - 4rem)"
-
-        width="973"
-        height="{{ 973 | divided_by: media.preview_image.aspect_ratio | ceil }}"
-        alt="{{ media.preview_image.alt | escape }}"
-        loading="lazy"
-      >
-    </div>
-  {%- endif -%}
-</noscript>
-
-<modal-opener class="product__modal-opener product__modal-opener--{{ media.media_type }} no-js-hidden" data-modal="#ProductModal-{{ modal_id }}">
-  <span class="product__media-icon motion-reduce quick-add-hidden" aria-hidden="true">
-    {%- liquid
-      case media.media_type
-      when 'video' or 'external_video'
-        render 'icon-play'
-      when 'model'
-        render 'icon-3d-model'
-      else
-        render 'icon-zoom'
-      endcase
-    -%}
-  </span>
-
-  <div class="product__media media media--transparent gradient global-media-settings" style="height: 100%;">
-    {% if media.media_type == 'image' %}
-      <img
-          srcset="{{ srcset }}"
-          src="{{ media | image_url: width: 1946 }}"
-        sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | times: media_width | round }}px, (min-width: 989px) calc({{ media_width | times: 100 }}vw - 10rem), (min-width: 750px) calc((100vw - 11.5rem) / 2), calc(100vw - 4rem)"
-        height="{{ 973 | divided_by: media.preview_image.aspect_ratio | ceil }}"
-        alt="{{ media.preview_image.alt | escape }}"
-        loading="lazy"
-      >
-    {% elsif media.media_type == 'video' %}
-      <div class="product-media-video">
-        {{ media | video_tag: image_size: '600x', loop: loop, autoplay: true, muted: true }}
-      </div>
-      <template>
-        {%- liquid
-          case media.media_type
-            when 'external_video'
-              assign video_class = 'js-' | append: media.host
-              if media.host == 'youtube'
-                echo media | external_video_url: autoplay: true, loop: loop, playlist: media.external_id | external_video_tag: class: video_class, loading: "lazy"
-              else
-                echo media | external_video_url: autoplay: true, loop: loop | external_video_tag: class: video_class, loading: "lazy"
-              endif
-            when 'video'
-              echo media | media_tag: image_size: "2048x", autoplay: true, loop: loop, controls: false, preload: "none"
-          endcase
-        -%}
-      </template>
+{% if media.media_type == 'image' %}
+  <img
+    srcset="{{ srcset }}"
+    src="{{ media | image_url: width: 1946 }}"
+    sizes="(min-width: 992px) 640px, 90vw"
+    width="{{ media.preview_image.width }}"
+    height="{{ media.preview_image.height }}"
+    alt="{{ media.preview_image.alt | escape }}"
+    {% if is_lcp_image %}
+      id="pdp-lcp-image" data-lcp="true"
+      fetchpriority="high"
+    {% else %}
+      loading="lazy" decoding="async"
     {% endif %}
+  >
+{% elsif media.media_type == 'video' %}
+  <div class="product-media-video">
+    {{ media | video_tag: image_size: '240x', loop: loop, muted: true, playsinline: true, preload: 'none' }}
   </div>
-  {% if section.settings.enable_mobile_zoom %}
-    <button class="product__media-toggle quick-add-hidden" type="button" aria-haspopup="dialog" data-media-id="{{ media.id }}">
-      <span class="visually-hidden">
-        {{ 'products.product.media.open_media' | t: index: position }}
-      </span>
-    </button>
-  {% endif %}
-</modal-opener>
+{% endif %}
+{% comment %}
+  {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
+  {% comment %}
+    Renders a product thumbnail with a modal-opener
 
-{%- if media.media_type != 'image' and media.media_type != 'video' -%}
-  <product-model class="deferred-media media media--transparent gradient global-media-settings no-js-hidden" style="padding-top: 100%" data-media-id="{{ media.id }}">
-    <template>
-      {%- echo media | media_tag: image_size: "2048x", toggleable: true -%}
-    </template>
+    Accepts:
+    - media: {Object} Product Media object
+    - loop: {Boolean} Enable video looping (optional)
+    - modal_id: {String} The product modal that will be shown by clicking the thumbnail
+    - xr_button: {Boolean} Renders the "View in your space" button (shopify-xr-button) if the media is a 3D Model
+    - media_width: {Float} The width percentage that the media column occupies on desktop.
+    - lazy_load: {Boolean} Image should be lazy loaded. Default: true (optional)
 
-  </product-model>
-  {%- if xr_button -%}
-    <button
-      class="button button--full-width product__xr-button"
-      type="button"
-      aria-label="{{ 'products.product.xr_button_label' | t }}"
-      data-shopify-xr
-      data-shopify-model3d-id="{{ media.id }}"
-      data-shopify-title="title"
-      data-shopify-xr-hidden
-      >
-      {% render 'icon-3d-model' %}
-      {{ 'products.product.xr_button' | t }}
-    </button>
+    Usage:
+    {% render 'product-thumbnail',
+      media: media,
+      index: forloop.index,
+      loop: section.settings.enable_video_looping,
+      modal_id: section.id
+    %}
+  {% endcomment %}
+  {%- assign is_lcp_image = false -%}
+  {%- if index == 1 and media.media_type == 'image' -%}
+    {%- assign is_lcp_image = true -%}
   {%- endif -%}
-{%- endif -%}
+  {%- capture srcset -%}
+    {% if media.preview_image.width >= 493 %}{{ media.preview_image | image_url: width: 493 }} 493w,{% endif %}
+    {% if media.preview_image.width >= 600 %}{{ media.preview_image | image_url: width: 600 }} 600w,{% endif %}
+    {% if media.preview_image.width >= 713 %}{{ media.preview_image | image_url: width: 713 }} 713w,{% endif %}
+    {% if media.preview_image.width >= 823 %}{{ media.preview_image | image_url: width: 823 }} 823w,{% endif %}
+    {% if media.preview_image.width >= 990 %}{{ media.preview_image | image_url: width: 990 }} 990w,{% endif %}
+    {% if media.preview_image.width >= 1100 %}{{ media.preview_image | image_url: width: 1100 }} 1100w,{% endif %}
+    {% if media.preview_image.width >= 1206 %}{{ media.preview_image | image_url: width: 1206 }} 1206w,{% endif %}
+    {% if media.preview_image.width >= 1346 %}{{ media.preview_image | image_url: width: 1346 }} 1346w,{% endif %}
+    {% if media.preview_image.width >= 1426 %}{{ media.preview_image | image_url: width: 1426 }} 1426w,{% endif %}
+    {% if media.preview_image.width >= 1646 %}{{ media.preview_image | image_url: width: 1646 }} 1646w,{% endif %}
+    {% if media.preview_image.width >= 1946 %}{{ media.preview_image | image_url: width: 1946 }} 1946w,{% endif %}
+    {{ media.preview_image | image_url }} {{ media.preview_image.width }}w
+  {%- endcapture -%}
+
+  <noscript>
+    {%- if media.media_type == 'video' or media.media_type == 'external_video' -%}
+      <span class="product__media-icon  quick-add-hidden">{% render 'icon-play' %}</span>
+      <div
+        class="product__media media gradient global-media-settings"
+        style="padding-top: {{ 1 | divided_by: media.preview_image.aspect_ratio | times: 100 }}%;"
+      >
+        <img
+          srcset="{{ srcset }}"
+          src="{{ media | image_url: width: 1946 }}"
+          sizes="(min-width: 992px) 640px, 90vw"
+          width="{{ media.preview_image.width }}"
+          height="{{ media.preview_image.height }}"
+          alt="{{ media.preview_image.alt | escape }}"
+          loading="lazy"
+        >
+      </div>
+      <a
+        href="{% if media.media_type == 'video' %}{{ media.sources[1].url }}{% else %}{{ media | external_video_url }}{% endif %}"
+        class="product__media-toggle"
+      >
+        <span class="visually-hidden">
+          {{- 'products.product.video_exit_message' | t: title: product.title | escape -}}
+        </span>
+      </a>
+    {%- else -%}
+      <div
+        class="product__media media gradient global-media-settings"
+        style="padding-top: {{ 1 | divided_by: media.preview_image.aspect_ratio | times: 100 }}%;"
+      >
+        <img
+          {% if is_lcp_image %}
+            id="pdp-lcp-image-noscript"
+          {% endif %}
+          srcset="{{ srcset }}"
+          src="{{ media | image_url: width: 1946 }}"
+          sizes="(min-width: 992px) 640px, 90vw"
+          width="{{ media.preview_image.width }}"
+          height="{{ media.preview_image.height }}"
+          alt="{{ media.preview_image.alt | escape }}"
+          {% if is_lcp_image %}
+          {% else %}
+            loading="lazy"
+          {% endif %}
+        >
+      </div>
+    {%- endif -%}
+  </noscript>
+
+  <modal-opener
+    class="product__modal-opener product__modal-opener--{{ media.media_type }} no-js-hidden"
+    data-modal="#ProductModal-{{ modal_id }}"
+  >
+    <span class="product__media-icon  quick-add-hidden" aria-hidden="true">
+      {%- liquid
+        case media.media_type
+          when 'video', 'external_video'
+            render 'icon-play'
+          when 'model'
+            render 'icon-3d-model'
+          else
+            render 'icon-zoom'
+        endcase
+      -%}
+    </span>
+
+    <div class="product__media media media--transparent gradient global-media-settings" style="height: 100%;">
+      {% if media.media_type == 'image' %}
+        <img
+          {% if is_lcp_image %}
+            id="pdp-lcp-image" data-lcp="true"
+          {% endif %}
+          srcset="{{ srcset }}"
+          src="{{ media | image_url: width: 1946 }}"
+          sizes="(min-width: 992px) 640px, 90vw"
+          width="{{ media.preview_image.width }}"
+          height="{{ media.preview_image.height }}"
+          alt="{{ media.preview_image.alt | escape }}"
+          {% if is_lcp_image %}
+            fetchpriority="high"
+          {% else %}
+            loading="lazy" decoding="async"
+          {% endif %}
+        >
+      {% elsif media.media_type == 'video' %}
+        <div class="product-media-video">
+          {{ media | video_tag: image_size: '240x', loop: loop, muted: true, playsinline: true, preload: 'none' }}
+        </div>
+        <template>
+          {%- liquid
+            case media.media_type
+              when 'external_video'
+                assign video_class = 'js-' | append: media.host
+                if media.host == 'youtube'
+                  echo media | external_video_url: loop: loop, playlist: media.external_id | external_video_tag: class: video_class, loading: 'lazy'
+                else
+                  echo media | external_video_url: loop: loop | external_video_tag: class: video_class, loading: 'lazy'
+                endif
+              when 'video'
+                echo media | media_tag: image_size: '2048x', loop: loop, controls: false, preload: 'none'
+            endcase
+          -%}
+        </template>
+      {% endif %}
+    </div>
+  </modal-opener>
+
+  {%- if media.media_type != 'image' and media.media_type != 'video' -%}
+    <product-model
+      class="deferred-media media media--transparent gradient global-media-settings no-js-hidden"
+      style="padding-top: 100%"
+      data-media-id="{{ media.id }}"
+    >
+      <template>
+        {%- echo media | media_tag: image_size: '2048x', toggleable: true -%}
+      </template>
+    </product-model>
+    {%- if xr_button -%}
+      <button
+        class="button button--full-width product__xr-button"
+        type="button"
+        aria-label="{{ 'products.product.xr_button_label' | t }}"
+        data-shopify-xr
+        data-shopify-model3d-id="{{ media.id }}"
+        data-shopify-title="title"
+        data-shopify-xr-hidden
+      >
+        {% render 'icon-3d-model' %}
+        {{ 'products.product.xr_button' | t }}
+      </button>
+    {%- endif -%}
+  {%- endif -%}
+{% endcomment %}

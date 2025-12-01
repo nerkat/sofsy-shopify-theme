@@ -788,6 +788,7 @@
       "skin-picker": {
         "type": "skin-picker",
         "settings": {
+          "shade_picker_logo": "shopify://shop_images/sofsy_Logo_Figma.webp",
           "default_skin_video_enabled": false,
           "default_skin_image": "shopify://shop_images/Placeholder_BW.png",
           "light_skin_video_enabled": false,
@@ -873,11 +874,6 @@
           "show_variant_input_label": false
         }
       },
-      "14327677521557774844": {
-        "type": "shopify://apps/simprosys-google-shopping-feed/blocks/core_settings_block/1f0b859e-9fa6-4007-97e8-4513aff5ff3b",
-        "disabled": false,
-        "settings": {}
-      },
       "14197025361042770389": {
         "type": "shopify://apps/swish-formerly-wishlist-king/blocks/app-settings-main/194f5011-a43c-4b22-b12e-eaf20dc4506a",
         "disabled": false,
@@ -930,6 +926,11 @@
       "855628211100114053": {
         "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507",
         "disabled": false,
+        "settings": {}
+      },
+      "14327677521557774844": {
+        "type": "shopify://apps/simprosys-google-shopping-feed/blocks/core_settings_block/1f0b859e-9fa6-4007-97e8-4513aff5ff3b",
+        "disabled": true,
         "settings": {}
       }
     }

@@ -76,7 +76,6 @@ function setActiveSkinType(activeSkin, shouldSetImage = true) {
 
     /* Show/hide images */
     setActiveSlider(activeSkin, previousActiveSkin);
-    // setActiveSlider('medium', previousActiveSkin);
 
     document.dispatchEvent(new Event('skinPickerChange'));
 
@@ -189,8 +188,22 @@ function getRandomSkinTypes(products) {
 
 window.getRandomSkinTypes = getRandomSkinTypes;
 
+// Helper: set a specific skin class on a group container
+function setGroupSkinClass(group, shade) {
+    const SKIN_CLASSES = ['skin-light', 'skin-medium', 'skin-dark'];
+    // Remove any previous skin-* classes
+    SKIN_CLASSES.forEach(c => group.classList.remove(c));
+    // Add the new one
+    if (shade && SKIN_CLASSES.includes(`skin-${shade}`)) {
+        group.classList.add(`skin-${shade}`);
+    }
+
+    updateBodySkinClass('random');
+
+}
+
 // Function to set the active slider
-function setActiveSlider(activeSkin, previousSkin = null) {
+function setActiveSlider(activeSkin) {
     // create random skin from the available options: light, medium, dark
     const availableOptions = ['light', 'medium', 'dark'];
     let randomSkin = availableOptions[Math.floor(Math.random() * availableOptions.length)];
@@ -204,133 +217,40 @@ function setActiveSlider(activeSkin, previousSkin = null) {
     // set the active skin to local storage
     localStorage.setItem('activeSkin', activeSkin);
 
-    // Select all elements with class "main-mobile-slider"
-    const allSliders = document.querySelectorAll('.main-mobile-slider');
-    // Loop through each element and check its data-imageSkin attribute
-    allSliders.forEach((slider) => {
-        const skin = slider.getAttribute('data-imageSkin');
-        // If the attribute includes the activeSkin, add class "slider-active"
-        if (skin.includes(activeSkin)) {
-            slider.classList.add('slider-active');
-        } else {
-            // Otherwise, remove class "slider-active"
-            slider.classList.remove('slider-active');
-        }
-    });
-
-    // Select all elements with class "slider-component"
-    const allSliderComponents = document.querySelectorAll('.sliderDesktop');
-
-    // Loop through each element and check its data-imageSkin attribute
-    allSliderComponents.forEach((sliderComponent) => {
-        const skin = sliderComponent.getAttribute('data-imageSkin');
-        // If the attribute includes the activeSkin, add class "slider-component-active"
-        if (skin.includes(activeSkin)) {
-            sliderComponent.classList.add('slider-component-active');
-        } else {
-            // Otherwise, remove class "slider-component-active"
-            sliderComponent.classList.remove('slider-component-active');
-        }
-    });
-
-    // Select all elements with class "product__media-item"
-    const allSliderSliders = document.querySelectorAll('.product__media-item');
-
-    // Loop through each element and check its data-imageSkin attribute
-    allSliderSliders.forEach((sliderSlider) => {
-        const skin = sliderSlider.getAttribute('data-imageSkin');
-        // If the attribute includes the activeSkin, add class "is-active"
-        if (skin.includes(activeSkin)) {
-            sliderSlider.classList.add('is-active');
-        } else {
-            // Otherwise, remove class "is-active"
-            sliderSlider.classList.remove('is-active');
-        }
-    });
-
-    // Select all elements with class "thumbnail-list"
-    const allThumbnailLists = document.querySelectorAll('.thumbnail-list');
-
-    // Loop through each element and check its data-imageSkin attribute
-    allThumbnailLists.forEach((thumbnailList) => {
-        const skin = thumbnailList.getAttribute('data-imageSkin');
-        // If the attribute includes the activeSkin, add class "thumbnail-list-active"
-        if (skin.includes(activeSkin)) {
-            thumbnailList.classList.add('thumbnail-list-active');
-        } else {
-            // Otherwise, remove class "thumbnail-list-active"
-            thumbnailList.classList.remove('thumbnail-list-active');
-        }
-    });
-
-    // Select all elements with class "product-media-modal__content.carousel"
-    const allZoomSliders = document.querySelectorAll('.product-media-modal__content.carousel');
-
-    // Loop through each element and check its data-imageSkin attribute
-    allZoomSliders.forEach((slider) => {
-        const skin = slider.getAttribute('data-imageSkin');
-        // If the attribute includes the activeSkin, add class "thumbnail-list-active"
-        if (skin.includes(activeSkin)) {
-            slider.classList.add('--is-active');
-        } else {
-            // Otherwise, remove class "thumbnail-list-active"
-            slider.classList.remove('--is-active');
-        }
-    });
-
     // Check if random skin types should be used and the original active skin was 'default'
-    if (useRandomShades && originalActiveSkin === 'default') {
-        // Get all the product groups that have a data-imagesGroupForSkin attribute
-        const productGroups = document.querySelectorAll('[data-imagesGroupForSkin]');
-        // Generate random skin types for each product group
-        const productTypes = getRandomSkinTypes(productGroups);
-        // Iterate through each product group and update the skin picker images
-        productGroups.forEach((group, i) => {
-            // Get the product cards for this group and the group's product ID
-            const productCards = group.querySelectorAll('.skinPickerImage_card');
-            const productId = group.getAttribute('data-product');
-            // Get the skin type for this group and save it to local storage
-            const localstorageKey = productId + '_skinColor';
-            let groupSkin = productTypes[productId] || 'default';
+    if (typeof useRandomShades !== 'undefined' && useRandomShades && (originalActiveSkin === 'default' || originalActiveSkin === "null")) {
+        const groups = document.querySelectorAll('[data-imagesGroupForSkin]');
+        // If you want an even distribution per page load, reuse getRandomSkinTypes
+        const assignments = getRandomSkinTypes(groups);
 
-            // Simply store the new skin type - no need for complex array logic
-            if (groupSkin && groupSkin !== 'default') {
-                localStorage.setItem(localstorageKey, groupSkin);
-                // Update the active state of the skin picker images based on the selected skin type for this group
-                productCards.forEach((slider) => {
-                    const skin = slider.getAttribute('data-imageSkin');
-
-                    if (skin && skin.includes(groupSkin)) {
-                        slider.classList.add('--is-active');
-                    } else {
-                        slider.classList.remove('--is-active');
-                    }
-                });
+        groups.forEach(group => {
+            const productId = group.getAttribute('data-product') || group.dataset.product;
+            const lsKey = productId + '_skinColor';
+            // Prefer a stable previous pick per product; otherwise use current assignment
+            let shade = localStorage.getItem(lsKey);
+            if (!shade || shade === 'default') {
+                shade = assignments[productId] || availableOptions[Math.floor(Math.random() * availableOptions.length)];
             }
+            localStorage.setItem(lsKey, shade);
+            // Apply a skin-* class to the group container
+            setGroupSkinClass(group, shade);
         });
         return;
     }
 
-    updateAllSkinPickerImages(activeSkin);
+    updateBodySkinClass(activeSkin);
 
 }
 
 let splideShadesSlider = null;
 
-function updateAllSkinPickerImages(activeSkin) {
-
-    // If random skin types should not be used or the active skin is not set to 'default', update all skin picker images with the active skin
-    const allProductCards = document.querySelectorAll('.skinPickerImage_card');
-    allProductCards.forEach((slider) => {
-        const skin = slider.getAttribute('data-imageSkin');
-        if (skin.includes(activeSkin)) {
-            slider.classList.add('--is-active');
-        } else {
-            slider.classList.remove('--is-active');
-        }
-    });
-    
-    pruneHiddenImages();
+function updateBodySkinClass(activeSkin) {
+    // add activeSkin as a class to the body and remove previous skin class
+    const previousSkinClass = Array.from(document.body.classList).find(cls => cls.startsWith('skin-'));
+    if (previousSkinClass) {
+        document.body.classList.remove(previousSkinClass);
+    }
+    document.body.classList.add(`skin-${activeSkin}`);
 
 }
 
@@ -383,7 +303,6 @@ function init() {
     } else activeSkin = 'default';
     /* Show/hide images */
     setActiveSlider(activeSkin);
-    // setActiveSlider('medium');
 
     // Add/Remove default class to pickers
     setDefaultSkinType();
@@ -446,6 +365,7 @@ document.addEventListener('facetFilters:change', () => {
     init();
 });
 
+
 document.addEventListener("DOMContentLoaded", function (event) {
     setDefaultSkinType();
     // get element with attribute 'data-perfect-shade-popup' on click open popup with class 'sofsy-perfect-shade-picker__popup'
@@ -473,16 +393,11 @@ document.addEventListener('sectionReloadFinished', () => {
     init();
 });
 
-let resizeTimer;
-
-window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-});
 
 document.addEventListener('cartChanged', () => {
     const active = localStorage.getItem('activeSkin') || 'default';
     // Apply after the next paint so DOM injected by the cart render is settled
-    requestAnimationFrame(() => updateAllSkinPickerImages(active));
+    requestAnimationFrame(() => updateBodySkinClass(active));
 });
 
 
@@ -512,41 +427,4 @@ function getSkinTypeFromParam() {
 
 function getSkinTypes() {
     return ["dark", "medium", "light", null];
-}
-
-function inertImg(img) {
-    if (!img) return;
-    if (!img.dataset.src) img.dataset.src = img.getAttribute('src') || '';
-    if (!img.dataset.srcset) img.dataset.srcset = img.getAttribute('srcset') || '';
-    img.removeAttribute('srcset');
-    img.removeAttribute('src');
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    img.style.willChange = 'auto';
-}
-
-function activateImg(img) {
-    if (!img) return;
-    // restore sources
-    if (img.dataset.srcset) img.setAttribute('srcset', img.dataset.srcset);
-    if (img.dataset.src) img.setAttribute('src', img.dataset.src);
-    img.decoding = 'async';
-}
-
-function pruneHiddenImages(root = document) {
-    // All cards grouped by your per-skin container class
-    const cards = root.querySelectorAll('.skinPickerImage_card');
-    cards.forEach(card => {
-        const imgs = card.querySelectorAll('img');
-        const active = card.classList.contains('--is-active');
-        imgs.forEach(img => active ? activateImg(img) : inertImg(img));
-    });
-
-    // Do the same for product media blocks if they contain <img>
-    const media = root.querySelectorAll('.product__media-item');
-    media.forEach(block => {
-        const imgs = block.querySelectorAll('img');
-        const active = block.classList.contains('is-active');
-        imgs.forEach(img => active ? activateImg(img) : inertImg(img));
-    });
 }

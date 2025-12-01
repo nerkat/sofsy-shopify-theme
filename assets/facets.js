@@ -1,23 +1,25 @@
 class FacetFiltersForm extends HTMLElement {
   constructor() {
     super();
-    this.onActiveFilterClick = this.onActiveFilterClick.bind(this);
+    window.addEventListener('load', () => {
 
-    this.debouncedOnSubmit = debounce((event) => {
-      this.onSubmitHandler(event);
-    }, 500);
+      this.onActiveFilterClick = this.onActiveFilterClick.bind(this);
 
-    const facetForm = this.querySelector('form');
-    facetForm.addEventListener('input', this.debouncedOnSubmit.bind(this));
+      this.debouncedOnSubmit = debounce((event) => {
+        this.onSubmitHandler(event);
+      }, 500);
 
-    const facetWrapper = this.querySelector('#FacetsWrapperDesktop');
-    if (facetWrapper) facetWrapper.addEventListener('keyup', onKeyUpEscape);
-    // document.querySelector('.mobile-facets__close').addEventListener('click', () => {
-    //   setTimeout(() => {
-    //     document.documentElement.classList.remove('overflow-hidden')
-    //   }, 500);
-    // });
+      const facetForm = this.querySelector('form');
+      facetForm.addEventListener('input', this.debouncedOnSubmit.bind(this));
 
+      const facetWrapper = this.querySelector('#FacetsWrapperDesktop');
+      if (facetWrapper) facetWrapper.addEventListener('keyup', onKeyUpEscape);
+      // document.querySelector('.mobile-facets__close').addEventListener('click', () => {
+      //   setTimeout(() => {
+      //     document.documentElement.classList.remove('overflow-hidden')
+      //   }, 500);
+      // });
+    });
   }
 
 
@@ -27,7 +29,7 @@ class FacetFiltersForm extends HTMLElement {
     const fadeLoadMore = (btn, value) => {
       if (btn) btn.style.opacity = value
     }
-    
+
     const appendAndrevealProducts = (items, grid, skin) => {
       items.forEach((item, index) => {
         const skinimage = item.querySelector(`.skinPickerImage[data-imageskin="${skin}"]`)
@@ -44,9 +46,9 @@ class FacetFiltersForm extends HTMLElement {
         }, index * 300)
       })
     }
-  
+
     if (loadMore === null) return;
-  
+
     loadMore?.addEventListener('click', e => {
       e.preventDefault()
       const endpoint = loadMore.getAttribute('data-endpoint')
@@ -54,14 +56,14 @@ class FacetFiltersForm extends HTMLElement {
       const searchTerm = loadMore.getAttribute('data-search-term')
       const page = loadMore.getAttribute('data-page')
       const pages = loadMore.getAttribute('data-pages')
-  
+
       let url;
       if (endpoint === 'collection' || endpoint === 'collections') {
         url = `/collections/${collectionName}?page=${page}&view=loadMore`
       } else if (endpoint === 'search') {
         url = `/search?q=${searchTerm}&page=${page}&view=loadMore`
       }
-  
+
       fadeLoadMore(loadMore, 0);
       loadingOverlaySpinner.classList.remove('hidden');
       fetch(url)
@@ -77,7 +79,7 @@ class FacetFiltersForm extends HTMLElement {
           }
           fadeLoadMore(loadMore, 0);
           setTimeout(() => {
-            appendAndrevealProducts(items, grid, skin);
+            // appendAndrevealProducts(items, grid, skin);
             fadeLoadMore(loadMore, 1);
             loadingOverlaySpinner.classList.add('hidden');
             loadMore.setAttribute('data-page', Number(page) + 1);
@@ -85,7 +87,7 @@ class FacetFiltersForm extends HTMLElement {
               loadMore.remove();
             }
           }, 500);
-  
+
         });
     });
   };
@@ -139,7 +141,7 @@ class FacetFiltersForm extends HTMLElement {
 
     if (updateURLHash) FacetFiltersForm.updateURLHash(searchParams);
     document.body.scrollTop = document.documentElement.scrollTop = 0;
-    
+
     setTimeout(() => {
       const loadMore = document.querySelector('.loadMore');
       FacetFiltersForm.initLoadMore(loadMore)
@@ -344,9 +346,11 @@ FacetFiltersForm.setListeners();
 class PriceRange extends HTMLElement {
   constructor() {
     super();
-    this.querySelectorAll('input')
-      .forEach(element => element.addEventListener('change', this.onRangeChange.bind(this)));
-    this.setMinAndMaxValues();
+    window.addEventListener('load', () => {
+      this.querySelectorAll('input')
+        .forEach(element => element.addEventListener('change', this.onRangeChange.bind(this)));
+      this.setMinAndMaxValues();
+    });
   }
 
   onRangeChange(event) {
@@ -379,12 +383,14 @@ customElements.define('price-range', PriceRange);
 class FacetRemove extends HTMLElement {
   constructor() {
     super();
-    const facetLink = this.querySelector('a');
-    facetLink.setAttribute('role', 'button');
-    facetLink.addEventListener('click', this.closeFilter.bind(this));
-    facetLink.addEventListener('keyup', (event) => {
-      event.preventDefault();
-      if (event.code.toUpperCase() === 'SPACE') this.closeFilter(event);
+    window.addEventListener('load', () => {
+      const facetLink = this.querySelector('a');
+      facetLink.setAttribute('role', 'button');
+      facetLink.addEventListener('click', this.closeFilter.bind(this));
+      facetLink.addEventListener('keyup', (event) => {
+        event.preventDefault();
+        if (event.code.toUpperCase() === 'SPACE') this.closeFilter(event);
+      });
     });
   }
 

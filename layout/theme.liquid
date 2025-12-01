@@ -1,18 +1,34 @@
 <!doctype html>
 <html class="no-js" lang="{{ request.locale.iso_code }}">
+  {%- comment -%}
+  Clarity script moved to be loaded via third-party-gating.js after interaction/idle
+  The inline script below just sets up the queue
+  {%- endcomment -%}
   <script type="text/javascript">
+    // Clarity queue setup (loads actual script via third-party-gating.js)
     (function (c, l, a, r, i, t, y) {
-      c[a] =
-        c[a] ||
-        function () {
-          (c[a].q = c[a].q || []).push(arguments);
-        };
-      t = l.createElement(r);
-      t.async = 1;
-      t.src = 'https://www.clarity.ms/tag/' + i;
-      y = l.getElementsByTagName(r)[0];
-      y.parentNode.insertBefore(t, y);
+      c[a] = c[a] || function () {
+        (c[a].q = c[a].q || []).push(arguments);
+      };
+      // Note: actual script tag removed, will be injected via third-party-gating.js
+      // after first interaction or idle period with consent check
     })(window, document, 'clarity', 'script', 'opiz3uc5d9');
+  </script>
+
+  {%- comment -%}
+  FB Pixel queue buffer - preserves events before real library loads
+  The actual FB Pixel script loads via third-party-gating.js after interaction/idle
+  {%- endcomment -%}
+  <script type="text/javascript">
+    (function(w){
+      if (w.fbq) return; // already initialized, preserve existing instance
+      const q = [];
+      function fbq(){ q.push(arguments); }
+      fbq.q = q; 
+      fbq.loaded = false; 
+      fbq.version = '2.0';
+      w.fbq = fbq;
+    })(window);
   </script>
 
   <head>
@@ -38,7 +54,7 @@
 
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=1.0, user-scalable=0">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="">
     {% if template == 'list-collections' %}
       <meta name="robots" content="noindex">
@@ -156,7 +172,6 @@
       href="https://fonts.gstatic.com"
       crossorigin
     >
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz@1,6..96" rel="stylesheet">
 
     {% style %}
          :root
@@ -501,11 +516,6 @@
       >
     {%- endif -%}
     {% render 'halo-popup' %}
-    <script
-      src="https://code.jquery.com/jquery-3.6.1.min.js"
-      integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ="
-      crossorigin="anonymous"
-    ></script>
     <script src="{{ 'custom.js' | asset_url }}"></script>
 
     <script>
@@ -515,7 +525,6 @@
       }
     </script>
 
-    {{ 'jquery.min.js' | asset_url | script_tag }}
     {% render 'customer-hmac' %}
     {% if template contains 'product' %}
       {{ 'sofsy-section-main-product-style.css' | asset_url | stylesheet_tag }}
@@ -545,7 +554,7 @@
   <body
     data-customer-logged-in="{% if customer %}true{% else %}false{% endif %}"
     data-moneyFormat="{{ shop.money_with_currency_format | strip_html }}"
-    class="gradient pre-load template-{{ template.name }} collection-{{ collection.url | split: '/collections/' | last }} {{ template.suffix }}{% if template.name != "index" %} not-index{% endif %}"
+    class="gradient pre-load template-{{ template.name }} collection-{{ collection.url | split: '/collections/' | last }} {{ template.suffix }}{% if template.name != "index" %} not-index{% endif %} skin-dark"
 
     {% if template.name == 'index' %}
       style="background: black"
@@ -713,11 +722,6 @@
     {%- if settings.predictive_search_enabled -%}
       <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
-    <script
-      defer
-      type="text/javascript"
-      src="https://code.jquery.com/jquery-1.7.1.min.js"
-    ></script>
 
     {% comment %}
       This was added by Ben
@@ -746,141 +750,6 @@
     {% endcomment %}
     {% comment %} {% render 'cookies-bar' %} {% endcomment %}
     {% render 'gorgias-chat-script' %}
-
-    {% comment %}
-      The code below for Klaviyo was added to trigger on both mobile and desktop classes
-    {% endcomment %}
-    {% comment %}
-      <script type="text/javascript">
-      document.addEventListener("DOMContentLoaded", function() {
-        // Function to trigger the Klaviyo form
-        function triggerKlaviyoForm(event) {
-          event.preventDefault(); // Prevents any link navigation
-          window._klOnsite = window._klOnsite || [];
-          window._klOnsite.push(['openForm', 'QYh2M7']); // Replace 'YOUR_FORM_ID' with your actual Klaviyo form ID
-        }
-
-        // Select elements with mobile, desktop, and additional trigger classes
-        const membersOnlyMobileTrigger = document.querySelector('.kform-membersonly-mobile');
-        const membersOnlyMobileTrigger2 = document.querySelector('.kform-membersonly-mobile2'); // New mobile trigger
-        const membersOnlyDesktopTrigger = document.querySelector('.kform-membersonly-desktop');
-        const membersOnlyDesktopTrigger2 = document.querySelector('.kform-membersonly-desktop2'); // New desktop trigger
-
-        // Add event listeners for each element
-        if (membersOnlyMobileTrigger) {
-          membersOnlyMobileTrigger.addEventListener('click', triggerKlaviyoForm);
-        }
-
-        if (membersOnlyMobileTrigger2) {
-          membersOnlyMobileTrigger2.addEventListener('click', triggerKlaviyoForm);
-        }
-
-        if (membersOnlyDesktopTrigger) {
-          membersOnlyDesktopTrigger.addEventListener('click', triggerKlaviyoForm);
-        }
-
-        if (membersOnlyDesktopTrigger2) {
-          membersOnlyDesktopTrigger2.addEventListener('click', triggerKlaviyoForm);
-        }
-      });
-      </script>
-    {% endcomment %}
-    {% comment %}
-      <script type="text/javascript">
-      document.addEventListener("DOMContentLoaded", function() {
-        // Function to trigger the Klaviyo form
-        function triggerKlaviyoForm(event) {
-          event.preventDefault();
-          window._klOnsite = window._klOnsite || [];
-          window._klOnsite.push(['openForm', 'QYh2M7']);
-        }
-
-        // Select all elements with your preferred trigger class
-        const formTriggers = document.querySelectorAll('.kform-trigger-membersonly');
-
-        // Add event listeners to all triggers
-        formTriggers.forEach(trigger => {
-          trigger.addEventListener('click', triggerKlaviyoForm);
-        });
-      });
-      </script>
-
-      <script type="text/javascript">
-      document.addEventListener("DOMContentLoaded", function() {
-        // Function to trigger the second Klaviyo form
-        function triggerKlaviyoForm2(event) {
-          event.preventDefault(); // Prevents any link navigation
-          window._klOnsite = window._klOnsite || [];
-          window._klOnsite.push(['openForm', 'T5cFza']); // Second Klaviyo form ID
-        }
-
-        // Select elements for the second form's triggers
-        const waitlistMobileTrigger = document.querySelector('.kform-waitlist-mobile');
-        const waitlistDesktopTrigger = document.querySelector('.kform-waitlist-desktop');
-
-        // Add event listeners for the second form
-        if (waitlistMobileTrigger) {
-          waitlistMobileTrigger.addEventListener('click', triggerKlaviyoForm2);
-        }
-
-        if (waitlistDesktopTrigger) {
-          waitlistDesktopTrigger.addEventListener('click', triggerKlaviyoForm2);
-        }
-      });
-      </script>
-    {% endcomment %}
-    <script type="text/javascript">
-      document.addEventListener('DOMContentLoaded', function () {
-        // Initialize Klaviyo onsite array if it doesn't exist
-        window._klOnsite = window._klOnsite || [];
-
-        // Function to trigger the members-only Klaviyo form
-        function triggerMembersOnlyForm(event) {
-          event.preventDefault();
-          window._klOnsite.push(['openForm', 'QYh2M7']);
-        }
-
-        // Function to trigger the knee highs waitlist form
-        function triggerKneeHighsForm(event) {
-          event.preventDefault();
-          window._klOnsite.push(['openForm', 'T5cFza']);
-        }
-
-        // Function to trigger the socks waitlist form
-        function triggerSocksForm(event) {
-          event.preventDefault();
-          window._klOnsite.push(['openForm', 'ShQRVh']);
-        }
-
-        // Select all trigger elements
-        const membersOnlyTriggers = document.querySelectorAll('.kform-trigger-membersonly');
-        const kneeHighsMobileTrigger = document.querySelector('.kform-waitlist-mobile-knee-highs');
-        const kneeHighsDesktopTrigger = document.querySelector('.kform-waitlist-desktop-knee-highs');
-        const SocksMobileTrigger = document.querySelector('.kform-waitlist-mobile-socks');
-        const SocksDesktopTrigger = document.querySelector('.kform-waitlist-desktop-socks');
-
-        // Add event listeners for members-only form
-        membersOnlyTriggers.forEach((trigger) => {
-          if (trigger) {
-            trigger.addEventListener('click', triggerMembersOnlyForm);
-          }
-        });
-
-        // Add event listeners for knee highs form
-        [kneeHighsMobileTrigger, kneeHighsDesktopTrigger].forEach((trigger) => {
-          if (trigger) {
-            trigger.addEventListener('click', triggerKneeHighsForm);
-          }
-        });
-
-        // Add event listeners for socks form
-        [SocksMobileTrigger, SocksDesktopTrigger].forEach((trigger) => {
-          if (trigger) {
-            trigger.addEventListener('click', triggerSocksForm);
-          }
-        });
-      });
-    </script>
 
    
   </body>

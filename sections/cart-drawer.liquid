@@ -7,21 +7,11 @@
 
 <link
   rel="stylesheet"
-  href="{{ 'sofsy-component-card-style.css' | asset_url }}"
-  media="print"
-  onload="this.media='all'"
->
-<link
-  rel="stylesheet"
   href="{{ 'section-product-recommendations.css' | asset_url }}"
   media="print"
   onload="this.media='all'"
 >
 
-<noscript>{{ 'sofsy-component-card-style.css' | asset_url | stylesheet_tag }}</noscript>
-<noscript>
-  {{- 'section-product-recommendations.css' | asset_url | stylesheet_tag -}}
-</noscript>
 
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
 <div class="cart-overlay">&nbsp</div>
@@ -243,6 +233,61 @@
             </div>
           </div>
         {%- endif -%}
+  <div class="cart__footer">
+          <div class="cart__blocks">
+            <div class="js-contents" {{ block.shopify_attributes }}>
+              {%- liquid
+                if cart.original_total_price != cart.total_price
+                  assign price_difference = cart.original_total_price | minus: cart.total_price
+                endif
+              -%}
+              <div class="sub-total">
+                <div class="sub-total__label">
+                  <h3>{{ 'sections.cart.headings.subtotal' | t }}</h3>
+                </div>
+                <div>
+                  <h3>
+                    {{ cart.original_total_price | money_with_currency }}
+                  </h3>
+                </div>
+              </div>
+              <div class="discount-total">
+                <div class="discount-total__label">
+                  {% if price_difference > 0 %}
+                    <h3>
+                      {{ cart.discount_applications[0].title }}
+                      <span class="discount-total__icon">
+                        {{
+                          section.settings.discount_icon
+                          | image_url: width: 10
+                          | image_tag: width: '10px', height: '10px'
+                        }}
+                      </span>
+                    </h3>
+                  {% else %}
+                    <h3></h3>
+                  {% endif %}
+                  {% if price_difference > 0 %}
+                    <h3>-{{ price_difference | money_with_currency }}</h3>
+                  {% else %}
+                    <h3></h3>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="discount-info">
+                <p>{{ section.settings.discount_text }}</p>
+              </div>
+              <div class="final-total">
+                <div class="total-label">
+                  <h3>{{ 'sections.cart.headings.total' | t }}</h3>
+                </div>
+                <div>
+                  <h3>
+                    {{ cart.total_price | money_with_currency }}
+                  </h3>
+                </div>
+              </div>
+            </div>
 
           <div class="cart__footer">
           <div class="cart__blocks">
@@ -339,7 +384,6 @@
             <div id="cart-errors"></div>
           </div>
         </div>
-
       
       </div>
     </div>

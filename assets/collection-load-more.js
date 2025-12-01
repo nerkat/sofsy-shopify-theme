@@ -1,26 +1,25 @@
 const fadeLoadMore = (btn, value) => {
-    if (btn) btn.style.opacity = value
-  }
+  if (btn) btn.style.opacity = value
+}
 
-  const appendAndrevealProducts = (items, grid, skin) => {
-    items.forEach((item, index) => {
-      const skinimage = item.querySelector(`.skinPickerImage[data-imageskin="${skin}"]`)
-      if (skinimage !== null) {
-        skinimage.classList.add('--is-active')
-      } else {
-        const defaultSkin = item.querySelector('.skinPickerImage')
-        if (defaultSkin) defaultSkin.classList.add('--is-active')
-      }
-      item.style.opacity = 0
-      grid.appendChild(item)
-      setTimeout(() => {
-        item.style.opacity = 1
-      }, index * 300)
-    })
-  }
+const appendAndrevealProducts = (items, grid, skin) => {
+  items.forEach((item, index) => {
+    const skinimage = item.querySelector(`.skinPickerImage[data-imageskin="${skin}"]`)
+    if (skinimage !== null) {
+      skinimage.classList.add('--is-active')
+    } else {
+      const defaultSkin = item.querySelector('.skinPickerImage')
+      if (defaultSkin) defaultSkin.classList.add('--is-active')
+    }
+    item.style.opacity = 0
+    grid.appendChild(item)
+    setTimeout(() => {
+      item.style.opacity = 1
+    }, index * 300)
+  })
+}
 
-
-  const initLoadMore = () => {
+const initLoadMore = () => {
   const loadMore = document.querySelector('.loadMore');
   const loadingOverlaySpinner = document.querySelector('.load-more-container .loading-overlay__spinner');
 
@@ -67,6 +66,7 @@ const fadeLoadMore = (btn, value) => {
       });
   });
 }
-document.addEventListener('DOMContentLoaded', function() {
+
+document.addEventListener('DOMContentLoaded', function () {
   initLoadMore();
 })

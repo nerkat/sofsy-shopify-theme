@@ -1,10 +1,19 @@
-{% assign skinTypes = 'dark,medium,light,default' | split: ',' %}
+{% assign skin_types = 'dark,medium,light,default' | split: ',' %}
 {% capture gallery %}
-    {% for skin in skinTypes %}
+  {% for skin in skin_types %}
       {% if skin == 'default' %}
         <div class="image splide__slide"  data-skin="{{ skin }}" data-index="{{ forloop.index }}">
           {% if section.settings.default_skin_video_enabled == false %}
-            <img src="{{ section.settings.default_skin_image | image_url: width: 800 }}"  />
+            {{ section.settings.default_skin_image
+              | image_url: width: 800
+              | image_tag:
+                loading: 'lazy',
+                widths: '320, 480, 640, 800, 1024, 1280',
+                sizes: '(min-width: 1200px) 800px, (min-width: 768px) 60vw, 100vw',
+                width: section.settings.default_skin_image.width,
+                height: section.settings.default_skin_image.height,
+                alt: section.settings.default_skin_image.alt
+            }}
           {% else %}
             {{ section.settings.default_skin_video | video_tag: autoplay: true, loop: true, muted: true, image_size: '800x', poster: "" }}
           {% endif %}
@@ -13,7 +22,16 @@
       {% if skin == 'light' %}
         <div class="image splide__slide"  data-skin="{{ skin }}" data-index="{{ forloop.index }}">
           {% if section.settings.light_skin_video_enabled == false %}
-            <img src="{{ section.settings.light_skin_image | image_url: width: 800 }}"  />
+            {{ section.settings.light_skin_image
+              | image_url: width: 800
+              | image_tag:
+                loading: 'lazy',
+                widths: '320, 480, 640, 800, 1024, 1280',
+                sizes: '(min-width: 1200px) 800px, (min-width: 768px) 60vw, 100vw',
+                width: section.settings.light_skin_image.width,
+                height: section.settings.light_skin_image.height,
+                alt: section.settings.light_skin_image.alt
+            }}
           {% else %}
             {{ section.settings.light_skin_video | video_tag: autoplay: true, loop: true, muted: true, image_size: '800x', poster: "" }}
           {% endif %}
@@ -22,7 +40,16 @@
       {% if skin == 'medium' %}
         <div class="image splide__slide"  data-skin="{{ skin }}" data-index="{{ forloop.index }}">
           {% if section.settings.medium_skin_video_enabled == false %}
-            <img src="{{ section.settings.medium_skin_image | image_url: width: 800 }}" />
+            {{ section.settings.medium_skin_image
+              | image_url: width: 800
+              | image_tag:
+                loading: 'lazy',
+                widths: '320, 480, 640, 800, 1024, 1280',
+                sizes: '(min-width: 1200px) 800px, (min-width: 768px) 60vw, 100vw',
+                width: section.settings.medium_skin_image.width,
+                height: section.settings.medium_skin_image.height,
+                alt: section.settings.medium_skin_image.alt
+            }}
           {% else %}
             {{ section.settings.medium_skin_video | video_tag: autoplay: true, loop: true, muted: true, image_size: '800x', poster: "" }}
           {% endif %}
@@ -31,7 +58,16 @@
       {% if skin == 'dark' %}
         <div class="image splide__slide"  data-skin="{{ skin }}" data-index="{{ forloop.index }}">
           {% if section.settings.dark_skin_video_enabled == false %}
-            <img src="{{ section.settings.dark_skin_image | image_url: width: 800 }}"  />
+            {{ section.settings.dark_skin_image
+              | image_url: width: 800
+              | image_tag:
+                loading: 'lazy', 
+                widths: '320, 480, 640, 800, 1024, 1280',
+                sizes: '(min-width: 1200px) 800px, (min-width: 768px) 60vw, 100vw',
+                width: section.settings.dark_skin_image.width,
+                height: section.settings.dark_skin_image.height,
+                alt: section.settings.dark_skin_image.alt
+            }}
           {% else %}
             {{ section.settings.dark_skin_video | video_tag: autoplay: true, loop: true, muted: true, image_size: '800x', poster: "" }}
           {% endif %}
@@ -43,29 +79,41 @@
   {% endcapture %}
 
 <div class="sofsy-perfect-shade-picker__gallerySlider splide" style="display: none;">
-  <img class="shade-picker-logo" src="https://sofsy.com/cdn/shop/files/sofsy_Logo_Figma.png?v=1705133236&width=480" width="80" height="30">
+  {% if section.settings.shade_picker_logo %}
+    {{ section.settings.shade_picker_logo
+      | image_url: width: 240
+      | image_tag:
+        class: 'shade-picker-logo',
+        loading: 'lazy',
+        widths: '80, 120, 160, 240',
+        sizes: '80px',
+        alt: section.settings.shade_picker_logo.alt,
+        style: 'width:80px;height:auto;display:block;'
+    }}
+  {% endif %}
   <div class="splide__track">
     <div class="splide__list">
       {{ gallery }}
     </div>
-    {% comment %} <div class="sofsy-perfect-shade-picker__more-info save_button" >
-      {% if customer.id %}
-        <button>
-          {{ 'skin-picker.save' | t }}
-        </button>
-      {% else %}
-        <a href="/account">
-          {{ 'skin-picker.save' | t }}
-        </a>
-      {% endif %}
-    </div> {% endcomment %}
+    {% comment %}
+      <div class="sofsy-perfect-shade-picker__more-info save_button" >
+        {% if customer.id %}
+          <button>
+            {{ 'skin-picker.save' | t }}
+          </button>
+        {% else %}
+          <a href="/account">
+            {{ 'skin-picker.save' | t }}
+          </a>
+        {% endif %}
+      </div>
+    {% endcomment %}
     <div class="sofsy-perfect-shade-picker__more-info confirm_button">
       <button>
         {{ 'skin-picker.confirm' | t }}
       </button>
     </div>
-    <div class="sofsy-perfect-shade-picker__more-info" data-perfect-shade-popup>
-    </div>
+    <div class="sofsy-perfect-shade-picker__more-info" data-perfect-shade-popup></div>
     <div class="sofsy-perfect-shade-picker__popup">
       <h3>{{ section.settings.popup_title }}</h3>
       <strong class="vendor">{{ section.settings.popup_vendor }}</strong>
