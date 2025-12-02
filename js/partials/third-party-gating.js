@@ -79,6 +79,10 @@ const REVIEWS_CONFIG = {
   }
 };
 
+// Keep a shared promise so multiple re-inits don't race while script loads
+let reviewsScriptPromise = null;
+let reviewsRewireAttached = false;
+
 /**
  * Initialize Gorgias Chat Facade
  * Loads real chat script on click or after idle period
@@ -130,14 +134,14 @@ function initGorgiasFacade() {
 
 /**
  * Initialize Reviews.io Lazy Loading
- * Loads reviews widget when scrolled into viewport
+ * Binds IntersectionObserver to any [data-reviews-io] under the provided root (default: document)
+ * Re-entrant and safe to call after partial re-renders (variant change, section load, etc.)
  */
-function initReviewsLazyLoad() {
-  const els = document.querySelectorAll('[data-reviews-io]');
+function initReviewsLazyLoad(root = document) {
+  const els = root.querySelectorAll('[data-reviews-io]');
   if (!els || els.length === 0) return;
 
   // Ensure the Reviews.io script loads only once and share the same promise
-  let reviewsScriptPromise = null;
   const ensureReviewsScript = () => {
     if (window.ReviewsWidget) return Promise.resolve();
     if (reviewsScriptPromise) return reviewsScriptPromise;
@@ -149,6 +153,10 @@ function initReviewsLazyLoad() {
   let widgetCounter = 0;
 
   els.forEach((el) => {
+    // Skip if already mounted or already bound to an observer
+    if (el.classList.contains('reviews-mounted') || el.hasAttribute('data-reviews-bound')) return;
+    el.setAttribute('data-reviews-bound', '1');
+
     const io = new IntersectionObserver(entries => {
       if (!entries[0].isIntersecting) return;
       io.disconnect();
@@ -264,6 +272,47 @@ function initReviewsLazyLoad() {
   });
 }
 
+// Debounce utility to prevent thrashing on rapid DOM mutations
+function debounce(fn, wait = 100) {
+  let t;
+  return (...args) => {
+    clearTimeout(t);
+    t = setTimeout(() => fn.apply(null, args), wait);
+  };
+}
+
+// Re-wire reviews observers after Shopify partial re-renders or variant changes
+function attachReviewsRewireHandlers() {
+  if (reviewsRewireAttached) return;
+  reviewsRewireAttached = true;
+
+  const reinit = debounce(() => initReviewsLazyLoad(), 120);
+
+  // Common Shopify events for dynamic section/variant updates
+  const events = [
+    'shopify:section:load',
+    'shopify:section:select',
+    'shopify:section:reorder',
+    'product:variant-change',
+    'variant:change',
+    'variant:changed',
+    'theme:variant:change'
+  ];
+  events.forEach(evt => document.addEventListener(evt, () => reinit()));
+
+  // Observe DOM for added [data-reviews-io] nodes after AJAX renders
+  const mo = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      m.addedNodes && m.addedNodes.forEach(node => {
+        if (!(node instanceof Element)) return;
+        if (node.matches && node.matches('[data-reviews-io]')) { reinit(); return; }
+        if (node.querySelector && node.querySelector('[data-reviews-io]')) { reinit(); return; }
+      });
+    }
+  });
+  mo.observe(document.documentElement, {childList: true, subtree: true});
+}
+
 /**
  * Initialize Analytics Scripts (Clarity)
  * Loads after first interaction or idle period
@@ -377,6 +426,7 @@ function initKlaviyoTriggers() {
 function initThirdPartyGating() {
   initGorgiasFacade();
   initReviewsLazyLoad();
+  attachReviewsRewireHandlers();
   initAnalytics();
   initKlaviyoTriggers();
 }

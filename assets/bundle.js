@@ -4367,6 +4367,8 @@ const REVIEWS_CONFIG = {
     "--common-button-border-width": "0.5px"
   }
 };
+let reviewsScriptPromise = null;
+let reviewsRewireAttached = false;
 function initGorgiasFacade() {
   const btn = document.querySelector('.ChatFacade[data-facade="gorgias"]');
   if (!btn) return;
@@ -4400,10 +4402,9 @@ function initGorgiasFacade() {
   onFirstInteraction(() => onIdle(load, 2500));
 }
 __name(initGorgiasFacade, "initGorgiasFacade");
-function initReviewsLazyLoad() {
-  const els = document.querySelectorAll("[data-reviews-io]");
+function initReviewsLazyLoad(root = document) {
+  const els = root.querySelectorAll("[data-reviews-io]");
   if (!els || els.length === 0) return;
-  let reviewsScriptPromise = null;
   const ensureReviewsScript = /* @__PURE__ */ __name(() => {
     if (window.ReviewsWidget) return Promise.resolve();
     if (reviewsScriptPromise) return reviewsScriptPromise;
@@ -4412,6 +4413,8 @@ function initReviewsLazyLoad() {
   }, "ensureReviewsScript");
   let widgetCounter = 0;
   els.forEach((el) => {
+    if (el.classList.contains("reviews-mounted") || el.hasAttribute("data-reviews-bound")) return;
+    el.setAttribute("data-reviews-bound", "1");
     const io = new IntersectionObserver((entries) => {
       if (!entries[0].isIntersecting) return;
       io.disconnect();
@@ -4508,6 +4511,46 @@ function initReviewsLazyLoad() {
   });
 }
 __name(initReviewsLazyLoad, "initReviewsLazyLoad");
+function debounce(fn, wait = 100) {
+  let t;
+  return (...args) => {
+    clearTimeout(t);
+    t = setTimeout(() => fn.apply(null, args), wait);
+  };
+}
+__name(debounce, "debounce");
+function attachReviewsRewireHandlers() {
+  if (reviewsRewireAttached) return;
+  reviewsRewireAttached = true;
+  const reinit = debounce(() => initReviewsLazyLoad(), 120);
+  const events = [
+    "shopify:section:load",
+    "shopify:section:select",
+    "shopify:section:reorder",
+    "product:variant-change",
+    "variant:change",
+    "variant:changed",
+    "theme:variant:change"
+  ];
+  events.forEach((evt) => document.addEventListener(evt, () => reinit()));
+  const mo = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      m.addedNodes && m.addedNodes.forEach((node) => {
+        if (!(node instanceof Element)) return;
+        if (node.matches && node.matches("[data-reviews-io]")) {
+          reinit();
+          return;
+        }
+        if (node.querySelector && node.querySelector("[data-reviews-io]")) {
+          reinit();
+          return;
+        }
+      });
+    }
+  });
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+}
+__name(attachReviewsRewireHandlers, "attachReviewsRewireHandlers");
 function initAnalytics() {
   let loaded = false;
   const load = /* @__PURE__ */ __name(() => {
@@ -4589,6 +4632,7 @@ __name(initKlaviyoTriggers, "initKlaviyoTriggers");
 function initThirdPartyGating() {
   initGorgiasFacade();
   initReviewsLazyLoad();
+  attachReviewsRewireHandlers();
   initAnalytics();
   initKlaviyoTriggers();
 }
