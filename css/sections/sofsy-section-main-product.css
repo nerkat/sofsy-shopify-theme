@@ -1038,7 +1038,9 @@ a.product__text {
   overflow: hidden;
 
   @media (--medium-and-up) {
+    position: absolute;
     z-index: 99999999999;
+    top: -25px;
   }
 
   &.--is-opened {

@@ -1094,7 +1094,9 @@ a.product__text {
 @media (min-width: 1025px) {
 
 .product-popup-modal {
-    z-index: 99999999999
+    position: absolute;
+    z-index: 99999999999;
+    top: -25px
 }
   }
 
