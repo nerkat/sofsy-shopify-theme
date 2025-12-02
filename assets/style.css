@@ -6562,20 +6562,21 @@ aside.facets-wrapper:has(details[open]) + .sofsy-pan-wrapper-grd + .sofsy-pan-wr
         align-items: flex-start;
     }
 
+@media screen and (max-width: 1024px) {
+
+#gallery-container .splide__slide {
+            justify-content: center
+    }
+        }
+
 #gallery-container .splide__slide img {
             max-width: 100%;
             max-height: 100%;
             width: auto;
             height: 100%;
-        }
 
-@media screen and (max-width: 1024px) {
 
-#gallery-container .splide__slide img {
-                width: 100%;
-                height: auto
         }
-            }
 
 #gallery-container:hover .thumbnail-vertical-slider {
         opacity: 1;

@@ -235,6 +235,9 @@
         justify-content: flex-end;
         align-items: flex-start;
 
+        @media screen and (--tablet) {
+            justify-content: center;
+        }
 
         img {
             max-width: 100%;
@@ -242,10 +245,7 @@
             width: auto;
             height: 100%;
 
-            @media screen and (--tablet) {
-                width: 100%;
-                height: auto;
-            }
+
         }
     }
 
