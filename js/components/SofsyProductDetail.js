@@ -67,20 +67,48 @@ class SofsyProductDetail {
             this.initProductGridVideoObserver();
         });
 
+        // Re-run iPhone swatch layout fix when navigating back (BFCache/pageshow or history pop)
+        const rerunIphoneFix = () => {
+            if (window.innerWidth <= 1024) {
+                this.fixCssOnSwatchForIphone();
+            }
+        };
+        // pageshow fires on BFCache restore; event.persisted indicates restore without reload
+        window.addEventListener('pageshow', (e) => {
+            if (e.persisted) rerunIphoneFix();
+            else rerunIphoneFix(); // Also run on normal pageshow for safety
+        });
+        // popstate fires on history navigation (e.g., browser back)
+        window.addEventListener('popstate', rerunIphoneFix);
+
         this.initReviewsIoRatings();
     }
 
     fixCssOnSwatchForIphone() {
-        const el = document.querySelector('.color-swatch.--reset-list');
-        el.style.setProperty('opacity', '0', 'important');
-        el.style.setProperty('display', 'flex', 'important');
-        el.offsetHeight;
-        el.style.setProperty('display', 'grid', 'important');
+        try {
+            // Guard: element must exist
+            const el = document.querySelector('.color-swatch.--reset-list');
+            if (!el) return;
 
-        setTimeout(() => {
-            el.style.setProperty('opacity', '1', 'important');
-        }, 0);
+            // Guard: only apply on iOS Safari-like environments
+            const ua = navigator.userAgent || '';
+            const isIOS = /iPhone|iPad|iPod/i.test(ua);
+            if (!isIOS) return;
 
+            // Force layout reset: opacity -> flex -> reflow -> grid -> fade in
+            el.style.setProperty('opacity', '0', 'important');
+            el.style.setProperty('display', 'flex', 'important');
+            // Force a reflow to apply intermediate state
+            void el.offsetHeight;
+            el.style.setProperty('display', 'grid', 'important');
+
+            setTimeout(() => {
+                el.style.setProperty('opacity', '1', 'important');
+            }, 0);
+        } catch (e) {
+            // Avoid breaking PDP due to layout fix
+            console.warn('fixCssOnSwatchForIphone error:', e);
+        }
     }
 
     handleStickyBuyButton = () => {

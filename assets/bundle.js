@@ -9522,17 +9522,35 @@ const _SofsyProductDetail = class _SofsyProductDetail {
       }, 10);
       this.initProductGridVideoObserver();
     });
+    const rerunIphoneFix = /* @__PURE__ */ __name(() => {
+      if (window.innerWidth <= 1024) {
+        this.fixCssOnSwatchForIphone();
+      }
+    }, "rerunIphoneFix");
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted) rerunIphoneFix();
+      else rerunIphoneFix();
+    });
+    window.addEventListener("popstate", rerunIphoneFix);
     this.initReviewsIoRatings();
   }
   fixCssOnSwatchForIphone() {
-    const el = document.querySelector(".color-swatch.--reset-list");
-    el.style.setProperty("opacity", "0", "important");
-    el.style.setProperty("display", "flex", "important");
-    el.offsetHeight;
-    el.style.setProperty("display", "grid", "important");
-    setTimeout(() => {
-      el.style.setProperty("opacity", "1", "important");
-    }, 0);
+    try {
+      const el = document.querySelector(".color-swatch.--reset-list");
+      if (!el) return;
+      const ua = navigator.userAgent || "";
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      if (!isIOS) return;
+      el.style.setProperty("opacity", "0", "important");
+      el.style.setProperty("display", "flex", "important");
+      void el.offsetHeight;
+      el.style.setProperty("display", "grid", "important");
+      setTimeout(() => {
+        el.style.setProperty("opacity", "1", "important");
+      }, 0);
+    } catch (e) {
+      console.warn("fixCssOnSwatchForIphone error:", e);
+    }
   }
   initAll() {
     window.sessionStorage.getItem("defaultSliderIndex") !== null ? window.sessionStorage.removeItem("defaultSliderIndex") : null;
