@@ -386,6 +386,6 @@ Defined in `config/settings_schema.json`:
 
 ---
 
-_Last updated: December 2024_
+_Last updated: December 2025_
 
 For questions or issues, refer to inline code comments or contact the previous development team.
