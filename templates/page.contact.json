@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -118,7 +127,7 @@
         "heading": "Contact Us",
         "button_text": "SUBMIT",
         "show_attachments_button": false,
-        "contact_info": "<p>If you would like to speak to a human,<\/p><p>Please leave a message and call +1 (855) 729 3486<\/p><p>Our Client Concierge is available to answer all your questions, seven days a week.<\/p>"
+        "contact_info": "<p>Please fill the form. Our Client Concierge is available to answer all your questions, seven days a week.</p>"
       }
     }
   },
