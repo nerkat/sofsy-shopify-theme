@@ -16,20 +16,13 @@
   </script>
 
   {%- comment -%}
-  FB Pixel queue buffer - preserves events before real library loads
-  The actual FB Pixel script loads via third-party-gating.js after interaction/idle
+  [2026-04-21] FB Pixel shim REMOVED (change_log fix #4, audit ref TRACKING_AUDIT_2026-04-21).
+  Reason: the inline shim installed a global `fbq` queue that intercepted WPM/Meta Pixel,
+  prevented fbevents.js from setting `_fbp`/`_fbc` cookies, and drove Meta Event Match Quality
+  to 0% on PageView. Meta Pixel now loads exclusively via Shopify Web Pixel Manager.
+  Do NOT re-add a global `fbq` override. If you need pre-WPM behaviour, use Shopify's
+  customerEvents API (analytics.publish) instead. Full rationale in the change_log row.
   {%- endcomment -%}
-  <script type="text/javascript">
-    (function(w){
-      if (w.fbq) return; // already initialized, preserve existing instance
-      const q = [];
-      function fbq(){ q.push(arguments); }
-      fbq.q = q; 
-      fbq.loaded = false; 
-      fbq.version = '2.0';
-      w.fbq = fbq;
-    })(window);
-  </script>
 
   <head>
     {% render 'gtm-customer-events-storefront' %}
