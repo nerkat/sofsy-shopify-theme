@@ -19,6 +19,31 @@
     "1651760415e4d009f3": {
       "type": "sofsy-slideshow",
       "blocks": {
+        "slide_EtRLNj": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "white_on_black",
+            "image": "shopify://shop_images/The_Olivia-Capri_First_Snow_169.jpg",
+            "image_mobile": "shopify://shop_images/The_Olivia-Capri_First_Snow.jpg",
+            "heading": "First Snow",
+            "subheading": "Fishnet Thigh Highs",
+            "button_label": "See More",
+            "link": "shopify://products/the-olivia-capri"
+          }
+        },
+        "slide_PLWR4a": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "white_on_black",
+            "image": "shopify://shop_images/The_Rita_-_Shorter_Days_Longer_Nights_169.jpg",
+            "image_mobile": "shopify://shop_images/The_Rita_-_Shorter_Days_Longer_Nights.jpg",
+            "heading": "Shorter days. Longer nights.",
+            "subheading": "Opaque Tights",
+            "button_label": "See More",
+            "link": "shopify://products/the-rita"
+          }
+        },
         "slide_GFWr6A": {
           "type": "slide",
           "disabled": true,
@@ -30,18 +55,6 @@
             "subheading": "Suspender Tights",
             "button_label": "Reveal More",
             "link": "shopify://products/the-lola-belle-ice-white"
-          }
-        },
-        "slide_EtRLNj": {
-          "type": "slide",
-          "settings": {
-            "color_scheme": "white_on_black",
-            "image": "shopify://shop_images/The_Rita_-_Shorter_Days_Longer_Nights_169.jpg",
-            "image_mobile": "shopify://shop_images/The_Rita_-_Shorter_Days_Longer_Nights.jpg",
-            "heading": "Shorter days. Longer nights.",
-            "subheading": "Opaque Tights",
-            "button_label": "See More",
-            "link": "shopify://products/the-rita"
           }
         },
         "1651760415644305a3-0": {
@@ -59,8 +72,9 @@
         }
       },
       "block_order": [
-        "slide_GFWr6A",
         "slide_EtRLNj",
+        "slide_PLWR4a",
+        "slide_GFWr6A",
         "1651760415644305a3-0"
       ],
       "custom_css": [
